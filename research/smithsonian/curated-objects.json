@@ -1,0 +1,2169 @@
+{
+  "verification_date": "2026-12-04",
+  "selection": "Curadoria intencional de registros do S3 e da busca Open Access API, fora das estatísticas da amostra.",
+  "image_policy": "Cada foto tem uso CC0 registrado no seu próprio item de mídia. A URL verificada é uma derivação IDS de até 640 px.",
+  "objects": [
+    {
+      "record_id": "nasm_A19830233000",
+      "edan_id": "ld1-1643400021979-1643400034260-0",
+      "edan_url": "edanmdm:nasm_A19830233000",
+      "title": "Model, 1:5, Hubble Space Telescope",
+      "museum": "National Air and Space Museum",
+      "unit_code": "NASM",
+      "category": "Astronomia e exploração espacial",
+      "date_display": "Doado em 1983",
+      "date_fields": [],
+      "description_pt_br": "Modelo em escala 1:5 do módulo de suporte do Hubble, construído pela contratada responsável pelo telescópio de voo.",
+      "selection_reason_pt_br": "Mostra a abertura óptica, os painéis solares e o papel dos modelos de engenharia.",
+      "record_url": "https://n2t.net/ark:/65665/nv934b60e0f-1aa6-4246-96ac-cec566f3a069",
+      "metadata_rights": "CC0",
+      "source": {
+        "url": "https://smithsonian-open-access.s3.us-west-2.amazonaws.com/metadata/edan/nasm/ad.txt",
+        "byte_offset": 0,
+        "in_statistical_sample": true
+      },
+      "catalog_evidence": {
+        "identifiers": [
+          {
+            "label": "Inventory Number",
+            "content": "A19830233000"
+          }
+        ],
+        "credit_line": [
+          {
+            "label": "Credit Line",
+            "content": "Gift of Lockheed Missiles and Space Company"
+          }
+        ],
+        "object_type": [
+          {
+            "label": "Type",
+            "content": "MODELS-Uncrewed Spacecraft & Parts"
+          }
+        ],
+        "description_original": [
+          "This a 1:5 scale model of the support systems module of the Hubble Space Telescope. It was fabricated by the Lockheed Missile and Space Company, the contractor responsible for building the flight spacecraft. The model depicts the exterior shell of the spacecraft as well as the exterior assemblies required for its operation. Prominent features on the model include the light shield/aperture door and the two wing-like solar arrays which flank the main tubular assembly. This is one of four scale models of the HST in the NASM collection (see also Catalogue #s 19810041000, 19830232000,). The model was donated to NASM by the Lockheed Company in August 1983."
+        ]
+      },
+      "image": {
+        "media_id": "media:NASM-A19830233000-NASM2018-10111-000001",
+        "ids_id": "NASM-A19830233000-NASM2018-10111-000001",
+        "asset_ark": "http://n2t.net/ark:/65665/gf42c54dd40-2912-4dfa-99d5-6aaeb9741026",
+        "source_url": "https://ids.si.edu/ids/deliveryService?id=NASM-A19830233000-NASM2018-10111-000001",
+        "thumbnail_url_from_source": "https://ids.si.edu/ids/deliveryService?id=NASM-A19830233000-NASM2018-10111-000001",
+        "rights": "CC0",
+        "rights_field": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+        "alt_pt_br": "Modelo do Hubble inclinado, com dois painéis solares retangulares sobre fundo escuro.",
+        "verification": {
+          "url": "https://ids.si.edu/ids/deliveryService?id=NASM-A19830233000-NASM2018-10111-000001&max=640",
+          "status": 200,
+          "mime": "image/jpeg",
+          "width": 627,
+          "height": 640,
+          "bytes": 71432,
+          "access_control_allow_origin": "*",
+          "cache_control": "max-age=3600"
+        }
+      }
+    },
+    {
+      "record_id": "nasm_A20080417000",
+      "edan_id": "ld1-1643400021979-1643400044462-0",
+      "edan_url": "edanmdm:nasm_A20080417000",
+      "title": "Capsule, Stardust",
+      "museum": "National Air and Space Museum",
+      "unit_code": "NASM",
+      "category": "Astronomia e exploração espacial",
+      "date_display": "Missão 1999–2006",
+      "date_fields": [],
+      "description_pt_br": "Cápsula da Stardust que trouxe à Terra amostras do cometa Wild 2 e poeira interestelar.",
+      "selection_reason_pt_br": "O coletor exposto torna visível a diferença entre observar a distância e recolher uma amostra.",
+      "record_url": "https://n2t.net/ark:/65665/nv951424e2f-40b0-4dad-8c23-7fbed6d5b748",
+      "metadata_rights": "CC0",
+      "source": {
+        "url": "https://smithsonian-open-access.s3.us-west-2.amazonaws.com/metadata/edan/nasm/c2.txt",
+        "byte_offset": 31966,
+        "in_statistical_sample": true
+      },
+      "catalog_evidence": {
+        "identifiers": [
+          {
+            "label": "Inventory Number",
+            "content": "A20080417000"
+          }
+        ],
+        "credit_line": [
+          {
+            "label": "Credit Line",
+            "content": "Transferred from the National Aeronautics and Space Administration"
+          }
+        ],
+        "object_type": [
+          {
+            "label": "Type",
+            "content": "SPACECRAFT-Uncrewed"
+          }
+        ],
+        "description_original": [
+          "Stardust was the first U.S. space mission dedicated solely to returning extraterrestrial material from beyond the Moon. It collected samples from Comet Wild 2 and interstellar dust. Launched in 1999, it returned to Earth seven years later, parachuting to a landing in the Utah desert in 2006.",
+          "The Stardust return system has six major components: a heat shield, back shell, sample canister, sample collector grids, parachute system, and avionics. The canister containing the samples was sealed in an exterior shell that protected them from the heat of reentering Earth's atmosphere. The material Stardust returned may date from the formation of the solar system. Scientific studies of the samples are altering our understanding of the universe. One major discovery is that ice-rich comets, the coldest and most distant bodies in the solar system, also contain fragments of materials.",
+          "NASA transferred Stardust to the Museum in 2008.",
+          "Stardust",
+          "Comet Sample Return Capsule",
+          "Stardust was the first U.S. space mission dedicated solely to returning extraterrestrial material from outside the Earth-Moon orbit. Its main goal was to collect samples from Comet Wild 2 and interstellar dust. Launched on February 7, 1999, Stardust flew nearly 3 billion miles before returning to Earth and parachuting to a landing in the Utah desert on January 15, 2006.",
+          "The Stardust return system has six major components: a heat shield, backshell, sample canister, sample collector grid with aerogel (shown here deployed for flight as it passed through cometary clouds and rotated 180 degrees for display with the dust impact side facing toward the viewer ), parachute system, and avionics. The samples were sealed in an aluminum canister encased in an exterior shell composed of ablative materials to protect them from the heat of re-entry into the Earth's atmosphere. Stardust made the fastest atmospheric entry of a human-made object at about 29,000 miles per hour.",
+          "Stardust also carried several other science packages that remain in space aboard the central vehicle. The sample return capsule brought back material that may date from the formation of the solar system. Those cometary and interstellar dust samples have gone to scientists worldwide, and results from their study are altering our understanding of the universe. One of the major scientific findings of the mission is that ice-rich comets also contain fragments of high temperature materials.",
+          "Transferred from NASA",
+          "First Comet Sample Return Mission",
+          "Stardust was the first U.S. space mission dedicated solely to returning extraterrestrial material from beyond the Moon. It collected samples from Comet Wild 2 and interstellar dust. Launched in 1999, it returned to Earth seven years later, landing in the Utah desert in 2006."
+        ]
+      },
+      "image": {
+        "media_id": "media:NASM-A20080417000-NASM2018-10780",
+        "ids_id": "NASM-A20080417000-NASM2018-10780",
+        "asset_ark": "http://n2t.net/ark:/65665/gf4bf38861b-e15c-4150-859f-51dda367b24e",
+        "source_url": "https://ids.si.edu/ids/deliveryService?id=NASM-A20080417000-NASM2018-10780",
+        "thumbnail_url_from_source": "https://ids.si.edu/ids/deliveryService?id=NASM-A20080417000-NASM2018-10780",
+        "rights": "CC0",
+        "rights_field": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+        "alt_pt_br": "Cápsula aberta com escudo circular e coletor elevado sobre fundo preto.",
+        "verification": {
+          "url": "https://ids.si.edu/ids/deliveryService?id=NASM-A20080417000-NASM2018-10780&max=640",
+          "status": 200,
+          "mime": "image/jpeg",
+          "width": 412,
+          "height": 640,
+          "bytes": 33108,
+          "access_control_allow_origin": "*",
+          "cache_control": "max-age=3600"
+        }
+      }
+    },
+    {
+      "record_id": "nasm_A20160080000",
+      "edan_id": "ld1-1643400021979-1643400045512-0",
+      "edan_url": "edanmdm:nasm_A20160080000",
+      "title": "Model, Mars Science Laboratory, Mars Rover Curiosity",
+      "museum": "National Air and Space Museum",
+      "unit_code": "NASM",
+      "category": "Astronomia e exploração espacial",
+      "date_display": "Pouso da missão em 2012",
+      "date_fields": [],
+      "description_pt_br": "Modelo em escala natural do rover Curiosity, enviado à cratera Gale para investigar o ambiente marciano.",
+      "selection_reason_pt_br": "A escala e os instrumentos à vista ajudam a apresentar o rover como laboratório móvel.",
+      "record_url": "https://n2t.net/ark:/65665/nv9715679d6-5fdd-49d2-978b-2f1fcc42e13c",
+      "metadata_rights": "CC0",
+      "source": {
+        "url": "https://smithsonian-open-access.s3.us-west-2.amazonaws.com/metadata/edan/nasm/18.txt",
+        "byte_offset": 0,
+        "in_statistical_sample": true
+      },
+      "catalog_evidence": {
+        "identifiers": [
+          {
+            "label": "Inventory Number",
+            "content": "A20160080000"
+          }
+        ],
+        "credit_line": [
+          {
+            "label": "Credit Line",
+            "content": "Transferred from the National Aeronautics and Space Administration"
+          }
+        ],
+        "object_type": [
+          {
+            "label": "Type",
+            "content": "MODELS-Uncrewed Spacecraft & Parts"
+          }
+        ],
+        "description_original": [
+          "The Mars Science Laboratory, Curiosity, successfully landed on the red planet on August 6, 2012, after nearly a year traveling from Earth. At that time Curiosity began a multi-year mission to explore the Gale Crater and to climb Mt. Sharp in its center. Curiosity brought to the red planet’s surface a formidable life sciences laboratory that may well help resolve beyond serious question whether or not life ever existed on Mars. This rover is the first full-scale astrobiology mission to Mars since the Viking landers of 1976. Having followed the water, and found evidence of it, Curiosity now seeks to answer if Mars could have supported—or might still support—life. Mars Curiosity has ten different instruments designed to help find the answer to this question. It will look for processes that might have preserve clues about life, either now or in the past, on the red planet.",
+          "Transferred from NASA Jet Propulsion Laboratory to the Museum in 2016.",
+          "Since the 1960s humans have been engaged on a concerted effort to understand Mars. The landing of Mars Curiosity on the surface in the early hours of August 6, 2012, is the latest effort to learn about one of our closest neighbors in the solar system. And its success has been remarkable.",
+          "NASA has been pursuing a strategy for Mars exploration that may best be characterized with the motto, “Follow the Water.” In essence, this approach noted that life on Earth is built upon liquid water and that any life elsewhere would probably have chemistries built upon these same elements. Accordingly, to search for life on Mars, past or present, NASA’s strategy must be to follow the water. If scientists could find any liquid water on Mars, probably only deep beneath the surface, the potential for life to exist was also present.",
+          "The Mars of today, without any evidence of water whatsoever currently on the surface, probably had water flowing freely in its ancient history. Evidence of changes to the planet’s surface from fast flowing water has been collected by many space probes orbiting the planet since the latter 1990s. The spacecraft to open this possibility was Mars Global Surveyor, reaching the planet in 1998 and a new and exciting era of scientific missions to study the red planet. Its discoveries tantalized us about the possibility of life on Mars, at least in the distant past, for there was evidence present that there might actually be water in the substrata of Mars.",
+          "But reaching Mars has always been difficult, and globally more missions have failed than have succeeded in accomplishing what they set out to do. Early on, there were spectacular failures, but even in the last fifteen years there have been several failures. Until Curiosity's successful landing, out of 40 missions, only 16 have been successful. This means that overall any individual Mars mission has a 1 in 3 chance of success. That is not a bad batting average in major league baseball, but for the limited number of chances we have for reaching Mars with individual missions we have to increase our success rate.",
+          "With Mars Curiosity’s successful landing on August 6, this new mission represents a major step forward in a long process of Mars exploration. It is important to recognize just how difficult exploration of the red planet has been and continues to be. For one thing, the success of the entry, descent, and landing technology pioneered on this mission will permanently affect how NASA undertakes future Mars efforts. Many were skeptical about the Sky Crane Landing System used here, questioning its complexity, but it proved to be spectacularly effective. This will become a standard approach to touching down on the Martian surface for successively heavier and more capable payloads in the future.",
+          "Since landing, Curiosity has made some stunning discoveries. For example, in measuring radiation levels on the surface of the red planets it has found that Martian radiation levels are comparable to those experienced by astronauts aboard the International Space Station. This enhances the possibility that human activities on the surface are possible. Additionally, Curiosity has found beyond any real doubt that there is an ancient streambed where water once flowed roughly knee-deep for thousands of years at a time. In drilling into the soil, Curiosity also spotted some of the key chemical ingredients for life, including sulfur, nitrogen, hydrogen, oxygen, phosphorus and carbon."
+        ]
+      },
+      "image": {
+        "media_id": "media:NASM-NASM2022-06443_v1",
+        "ids_id": "NASM-NASM2022-06443_v1",
+        "asset_ark": "http://n2t.net/ark:/65665/gf453d53c3c-3077-49ae-a79e-8d3e52d1d996",
+        "source_url": "https://ids.si.edu/ids/deliveryService?id=NASM-NASM2022-06443_v1",
+        "thumbnail_url_from_source": "https://ids.si.edu/ids/deliveryService?id=NASM-NASM2022-06443_v1",
+        "rights": "CC0",
+        "rights_field": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+        "alt_pt_br": "Rover Curiosity com a câmera elevada e rodas visíveis, diante de uma paisagem marciana cenográfica.",
+        "verification": {
+          "url": "https://ids.si.edu/ids/deliveryService?id=NASM-NASM2022-06443_v1&max=640",
+          "status": 200,
+          "mime": "image/jpeg",
+          "width": 640,
+          "height": 483,
+          "bytes": 68367,
+          "access_control_allow_origin": "*",
+          "cache_control": "max-age=3600"
+        }
+      }
+    },
+    {
+      "record_id": "nasm_A19750019000",
+      "edan_id": "ld1-1643400021979-1643400027069-0",
+      "edan_url": "edanmdm:nasm_A19750019000",
+      "title": "Camera, Stereo 35mm, Lunar Surface, Apollo",
+      "museum": "National Air and Space Museum",
+      "unit_code": "NASM",
+      "category": "Astronomia e exploração espacial",
+      "date_display": "Transferida ao museu em 1974",
+      "date_fields": [],
+      "description_pt_br": "Câmera Eastman Kodak de 35 mm do tipo usado para produzir pares estereoscópicos de imagens da superfície lunar.",
+      "selection_reason_pt_br": "O formato desperta curiosidade e permite explicar como se registrava relevo em close.",
+      "record_url": "https://n2t.net/ark:/65665/nv9b31fe9eb-941e-4259-96e9-69e66b78744a",
+      "metadata_rights": "CC0",
+      "source": {
+        "url": "https://smithsonian-open-access.s3.us-west-2.amazonaws.com/metadata/edan/nasm/f8.txt",
+        "byte_offset": 0,
+        "in_statistical_sample": true
+      },
+      "catalog_evidence": {
+        "identifiers": [
+          {
+            "label": "Inventory Number",
+            "content": "A19750019000"
+          }
+        ],
+        "credit_line": [
+          {
+            "label": "Credit Line",
+            "content": "Transferred from the National Aeronautics and Space Administration"
+          }
+        ],
+        "object_type": [
+          {
+            "label": "Type",
+            "content": "EQUIPMENT-Photographic"
+          }
+        ],
+        "description_original": [
+          "This Eastman Kodak 35mm camera is the same as the ones used to take pairs of close-up photographs of the lunar surface. When the camera’s base was placed on the Moon's surface and the trigger under the handle pulled, the camera would photograph the area beneath its lenses. The resulting photographs would give a three dimensional or stereoscopic effect when placed in a special viewer.",
+          "This item was transferred to the Smithsonian in 1974."
+        ]
+      },
+      "image": {
+        "media_id": "media:NASM-A19750019000_PS01",
+        "ids_id": "NASM-A19750019000_PS01",
+        "asset_ark": "http://n2t.net/ark:/65665/gf4c45e3616-51aa-4f7e-95ff-735d31364f5e",
+        "source_url": "https://ids.si.edu/ids/deliveryService?id=NASM-A19750019000_PS01",
+        "thumbnail_url_from_source": "https://ids.si.edu/ids/deliveryService?id=NASM-A19750019000_PS01",
+        "rights": "CC0",
+        "rights_field": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+        "alt_pt_br": "Câmera lunar cilíndrica com haste vertical, vista sobre fundo preto.",
+        "verification": {
+          "url": "https://ids.si.edu/ids/deliveryService?id=NASM-A19750019000_PS01&max=640",
+          "status": 200,
+          "mime": "image/jpeg",
+          "width": 395,
+          "height": 640,
+          "bytes": 18122,
+          "access_control_allow_origin": "*",
+          "cache_control": "max-age=3600"
+        }
+      }
+    },
+    {
+      "record_id": "nmah_1814345",
+      "edan_id": "ld1-1643399625297-1643399667427-0",
+      "edan_url": "edanmdm:nmah_1814345",
+      "title": "Spectroscope",
+      "museum": "National Museum of American History",
+      "unit_code": "NMAH",
+      "category": "Física e instrumentos científicos",
+      "date_display": "Início da década de 1860",
+      "date_fields": [
+        {
+          "label": "date made",
+          "content": "early 1860s"
+        }
+      ],
+      "description_pt_br": "Espectroscópio de Jules Duboscq usado na Academia Militar dos Estados Unidos, com braços para a fenda, a escala e a observação.",
+      "selection_reason_pt_br": "A geometria dos braços ajuda a explicar o percurso da luz.",
+      "record_url": "https://n2t.net/ark:/65665/ng49ca746b3-506b-704b-e053-15f76fa0b4fa",
+      "metadata_rights": "CC0",
+      "source": {
+        "api_query": "https://api.si.edu/openaccess/api/v1.0/search?api_key=DEMO_KEY&q=unit_code%3ANMAH+AND+media_usage%3ACC0+AND+%28microscope+OR+telescope+OR+galvanometer+OR+compass+OR+chronometer+OR+sextant+OR+spectroscope+OR+barometer+OR+stethoscope+OR+vaccine+OR+surgery+OR+anesthesia+OR+telegraph+OR+telephone+OR+computer+OR+calculator+OR+phonograph+OR+dynamo+OR+%22steam+engine%22+OR+%22light+bulb%22+OR+locomotive+OR+%22sewing+machine%22%29&rows=160&row_group=objects",
+        "in_statistical_sample": false
+      },
+      "catalog_evidence": {
+        "identifiers": [
+          {
+            "label": "ID Number",
+            "content": "PH.315431"
+          },
+          {
+            "label": "catalog number",
+            "content": "315431"
+          },
+          {
+            "label": "accession number",
+            "content": "217544"
+          }
+        ],
+        "credit_line": [
+          {
+            "label": "Credit Line",
+            "content": "United States Military Academy"
+          }
+        ],
+        "object_type": [
+          {
+            "label": "Object Name",
+            "content": "spectroscope"
+          }
+        ],
+        "description_original": [
+          "Jules Duboscq began making spectroscopes soon after Robert Bunsen and Gustav Kirchhoff announced their pioneering observations in this field, and by 1863 he could boast of having supplied instruments of this sort to numerous chemical laboratories and cabinets of physics. In this example, used at the U.S. Military Academy, the medium arm holds the slit facing the light source, the short arm holds a linear scale, the long arm holds the viewing telescope, and the central platform holds the prism that dispersed the light into a spectrum. The inscription reads “J. Duboscq / à Paris / No. 303.”",
+          "Ref: J. Duboscq, Catalogue Raisonés des Spectroscopes (Paris, 1870), p. 5.",
+          "Maison Jules Duboscq, Historique & Catalogue de tous les Instruments d’Optique Supérieure Appliqués aux Sciences et à l’Industrie (Paris, 1885), p. 52."
+        ]
+      },
+      "image": {
+        "media_id": "media:NMAH-AHB2017q129734",
+        "ids_id": "NMAH-AHB2017q129734",
+        "asset_ark": "https://n2t.net/ark:/65665/bq99ca746bd-0da2-704b-e053-15f76fa0b4fa",
+        "source_url": "https://ids.si.edu/ids/deliveryService?id=NMAH-AHB2017q129734",
+        "thumbnail_url_from_source": "https://ids.si.edu/ids/deliveryService?id=NMAH-AHB2017q129734&max=150",
+        "rights": "CC0",
+        "rights_field": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+        "alt_pt_br": "Espectroscópio de latão com braços horizontais e suporte de três pés.",
+        "verification": {
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-AHB2017q129734&max=640",
+          "status": 200,
+          "mime": "image/jpeg",
+          "width": 640,
+          "height": 480,
+          "bytes": 21142,
+          "access_control_allow_origin": "*",
+          "cache_control": "max-age=3600"
+        }
+      }
+    },
+    {
+      "record_id": "nmah_1167496",
+      "edan_id": "ld1-1643399625297-1643399666404-0",
+      "edan_url": "edanmdm:nmah_1167496",
+      "title": "Winlock & Huddleston Psychrometer",
+      "museum": "National Museum of American History",
+      "unit_code": "NMAH",
+      "category": "Física e instrumentos científicos",
+      "date_display": "1873",
+      "date_fields": [
+        {
+          "label": "date made",
+          "content": "1873"
+        }
+      ],
+      "description_pt_br": "Modelo de patente de psicrômetro com termômetro de bulbo úmido sobre placa de latão. O de bulbo seco está ausente.",
+      "selection_reason_pt_br": "A peça permite falar de medição indireta e de lacunas no estado atual do objeto.",
+      "record_url": "https://n2t.net/ark:/65665/ng49ca746a9-fa48-704b-e053-15f76fa0b4fa",
+      "metadata_rights": "CC0",
+      "source": {
+        "api_query": "https://api.si.edu/openaccess/api/v1.0/search?api_key=DEMO_KEY&q=unit_code%3ANMAH+AND+media_usage%3ACC0+AND+%28microscope+OR+telescope+OR+galvanometer+OR+compass+OR+chronometer+OR+sextant+OR+spectroscope+OR+barometer+OR+stethoscope+OR+vaccine+OR+surgery+OR+anesthesia+OR+telegraph+OR+telephone+OR+computer+OR+calculator+OR+phonograph+OR+dynamo+OR+%22steam+engine%22+OR+%22light+bulb%22+OR+locomotive+OR+%22sewing+machine%22%29&rows=160&row_group=objects",
+        "in_statistical_sample": false
+      },
+      "catalog_evidence": {
+        "identifiers": [
+          {
+            "label": "ID Number",
+            "content": "PH.309319"
+          },
+          {
+            "label": "catalog number",
+            "content": "309319"
+          },
+          {
+            "label": "accession number",
+            "content": "89797"
+          },
+          {
+            "label": "patent number",
+            "content": "149,176"
+          }
+        ],
+        "credit_line": [],
+        "object_type": [
+          {
+            "label": "Object Name",
+            "content": "psychrometer"
+          },
+          {
+            "label": "Object Type",
+            "content": "Patent Model"
+          }
+        ],
+        "description_original": [
+          "Patent model for Joseph Winlock and John S F. Huddleston, \"Psychrometer,\" U.S. Patent 149,176 (March 31, 1874). Joseph Winlock was a professor of astronomy at Harvard College, and John S. F. Huddleston was a thermometer and barometer maker in Boston. The wet bulb thermometer is mounted on a brass plate that is marked \"HUDDLESTON BOSTON\" and graduated every degree Fahrenheit from +10 to +115. The dry bulb thermometer is missing.",
+          "The wooden tower holds a rotating chart that indicates relative humidity, and carries a brass plate graduated every degree from +6 to +113. The patent described \"a simple, efficient, and convenient means of determining the relative humidity of the atmosphere or the dew-point, so called, without calculation.\""
+        ]
+      },
+      "image": {
+        "media_id": "media:NMAH-AHB2017q050640",
+        "ids_id": "NMAH-AHB2017q050640",
+        "asset_ark": "https://n2t.net/ark:/65665/bq99ca746bc-7872-704b-e053-15f76fa0b4fa",
+        "source_url": "https://ids.si.edu/ids/deliveryService?id=NMAH-AHB2017q050640",
+        "thumbnail_url_from_source": "https://ids.si.edu/ids/deliveryService?id=NMAH-AHB2017q050640&max=150",
+        "rights": "CC0",
+        "rights_field": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+        "alt_pt_br": "Psicrômetro com coluna de madeira, escala vertical e termômetro lateral.",
+        "verification": {
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-AHB2017q050640&max=640",
+          "status": 200,
+          "mime": "image/jpeg",
+          "width": 480,
+          "height": 640,
+          "bytes": 21657,
+          "access_control_allow_origin": "*",
+          "cache_control": "max-age=3600"
+        }
+      }
+    },
+    {
+      "record_id": "nmah_994345",
+      "edan_id": "ld1-1643398986850-1643398997824-0",
+      "edan_url": "edanmdm:nmah_994345",
+      "title": "Microscope",
+      "museum": "National Museum of American History",
+      "unit_code": "NMAH",
+      "category": "Medicina e biologia",
+      "date_display": "1730–1760",
+      "date_fields": [
+        {
+          "label": "date made",
+          "content": "1730-1760"
+        }
+      ],
+      "description_pt_br": "Microscópio de bolso de latão com rosca, lentes e lâminas, de um tipo descrito por James Wilson em 1702.",
+      "selection_reason_pt_br": "Estojo e acessórios mostram a portabilidade dos instrumentos ópticos do século XVIII.",
+      "record_url": "https://n2t.net/ark:/65665/ng49ca746ab-142a-704b-e053-15f76fa0b4fa",
+      "metadata_rights": "CC0",
+      "source": {
+        "api_query": "https://api.si.edu/openaccess/api/v1.0/search?api_key=DEMO_KEY&q=unit_code%3ANMAH+AND+media_usage%3ACC0+AND+%28microscope+OR+telescope+OR+galvanometer+OR+compass+OR+chronometer+OR+sextant+OR+spectroscope+OR+barometer+OR+stethoscope+OR+vaccine+OR+surgery+OR+anesthesia+OR+telegraph+OR+telephone+OR+computer+OR+calculator+OR+phonograph+OR+dynamo+OR+%22steam+engine%22+OR+%22light+bulb%22+OR+locomotive+OR+%22sewing+machine%22%29&rows=160&row_group=objects",
+        "in_statistical_sample": false
+      },
+      "catalog_evidence": {
+        "identifiers": [
+          {
+            "label": "ID Number",
+            "content": "1991.0664.0906"
+          },
+          {
+            "label": "accession number",
+            "content": "1991.0664"
+          },
+          {
+            "label": "catalog number",
+            "content": "M-06302"
+          },
+          {
+            "label": "collector/donor number",
+            "content": "SAP 994"
+          },
+          {
+            "label": "catalog number",
+            "content": "1991.0664.0906"
+          }
+        ],
+        "credit_line": [
+          {
+            "label": "Credit Line",
+            "content": "Gift of American Pharmaceutical Association and Bristol-Myers Squibb Company"
+          }
+        ],
+        "object_type": [
+          {
+            "label": "Object Name",
+            "content": "microscope"
+          }
+        ],
+        "description_original": [
+          "Brass screw barrel microscope with several lenses, ivory handle, six ivory slides, and wooden box covered with dark fish skin. James Wilson, an optical instrument maker in London, described the form in 1702. He did not make the first instruments of this sort, and never claimed to, but the form was often associated with him.",
+          "Ref: James Wilson, “The Description and Manner of Using a Late Invented Set of Small Pocket-Microscopes, Made by James Wilson,” Philosophical Transactions of the Royal Society of London 23 (1702): 1241-1247.",
+          "Reginald Clay and Thomas Court, The History of the Microscope (London, 1932), pp. 44-50."
+        ]
+      },
+      "image": {
+        "media_id": "media:NMAH-AHB2009q11409",
+        "ids_id": "NMAH-AHB2009q11409",
+        "asset_ark": "https://n2t.net/ark:/65665/bq99ca746b6-6329-704b-e053-15f76fa0b4fa",
+        "source_url": "https://ids.si.edu/ids/deliveryService?id=NMAH-AHB2009q11409",
+        "thumbnail_url_from_source": "https://ids.si.edu/ids/deliveryService?id=NMAH-AHB2009q11409&max=150",
+        "rights": "CC0",
+        "rights_field": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+        "alt_pt_br": "Estojo aberto de bordas vermelhas com peças de latão, lentes e acessórios.",
+        "verification": {
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-AHB2009q11409&max=640",
+          "status": 200,
+          "mime": "image/jpeg",
+          "width": 588,
+          "height": 640,
+          "bytes": 73900,
+          "access_control_allow_origin": "*",
+          "cache_control": "max-age=3600"
+        }
+      }
+    },
+    {
+      "record_id": "nmah_728052",
+      "edan_id": "ld1-1643398775873-1643398788306-1",
+      "edan_url": "edanmdm:nmah_728052",
+      "title": "Microscope, Lerebours",
+      "museum": "National Museum of American History",
+      "unit_code": "NMAH",
+      "category": "Medicina e biologia",
+      "date_display": "1829",
+      "date_fields": [
+        {
+          "label": "date made",
+          "content": "1829"
+        }
+      ],
+      "description_pt_br": "Microscópio composto monocular de Lerebours, comprado para a Academia Militar dos Estados Unidos em 1829.",
+      "selection_reason_pt_br": "É um contraponto ao modelo de bolso, com platina, espelho e base em tripé.",
+      "record_url": "https://n2t.net/ark:/65665/ng49ca746a5-79a7-704b-e053-15f76fa0b4fa",
+      "metadata_rights": "CC0",
+      "source": {
+        "api_query": "https://api.si.edu/openaccess/api/v1.0/search?api_key=DEMO_KEY&q=unit_code%3ANMAH+AND+media_usage%3ACC0+AND+%28microscope+OR+telescope+OR+galvanometer+OR+compass+OR+chronometer+OR+sextant+OR+spectroscope+OR+barometer+OR+stethoscope+OR+vaccine+OR+surgery+OR+anesthesia+OR+telegraph+OR+telephone+OR+computer+OR+calculator+OR+phonograph+OR+dynamo+OR+%22steam+engine%22+OR+%22light+bulb%22+OR+locomotive+OR+%22sewing+machine%22%29&rows=160&row_group=objects",
+        "in_statistical_sample": false
+      },
+      "catalog_evidence": {
+        "identifiers": [
+          {
+            "label": "ID Number",
+            "content": "MG.M-09792"
+          },
+          {
+            "label": "catalog number",
+            "content": "M-09792"
+          },
+          {
+            "label": "accession number",
+            "content": "217544"
+          },
+          {
+            "label": "catalog number",
+            "content": "217544.02"
+          }
+        ],
+        "credit_line": [
+          {
+            "label": "Credit Line",
+            "content": "U.S. Military Academy"
+          }
+        ],
+        "object_type": [
+          {
+            "label": "Object Name",
+            "content": "microscope"
+          },
+          {
+            "label": "Other Terms",
+            "content": "microscope; Medicine"
+          }
+        ],
+        "description_original": [
+          "This heavy compound monocular microscope has a push-pull focus, square stage, sub-stage aperture ring, sub-stage mirror, and tri-leg base. The “Lerebours Opticien / Place du Pont Neuf N. 13 / à Paris” inscription on the tube refers to the firm begun by Noël Marie Lerebours (1762-1840) and continued by his son, Noël Marie Paymal Lerebours (1807–1873). This was purchased for the U.S. Military Academy in 1829. That was one year before the first achromatic microscope lenses were produced, in England."
+        ]
+      },
+      "image": {
+        "media_id": "media:NMAH-AHB2015q009259",
+        "ids_id": "NMAH-AHB2015q009259",
+        "asset_ark": "https://n2t.net/ark:/65665/bq99ca746b9-87ed-704b-e053-15f76fa0b4fa",
+        "source_url": "https://ids.si.edu/ids/deliveryService?id=NMAH-AHB2015q009259",
+        "thumbnail_url_from_source": "https://ids.si.edu/ids/deliveryService?id=NMAH-AHB2015q009259&max=150",
+        "rights": "CC0",
+        "rights_field": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+        "alt_pt_br": "Microscópio de latão com base em tripé e lente horizontal.",
+        "verification": {
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-AHB2015q009259&max=640",
+          "status": 200,
+          "mime": "image/jpeg",
+          "width": 640,
+          "height": 621,
+          "bytes": 25549,
+          "access_control_allow_origin": "*",
+          "cache_control": "max-age=3600"
+        }
+      }
+    },
+    {
+      "record_id": "nmah_874829",
+      "edan_id": "ld1-1643398775873-1643398779392-0",
+      "edan_url": "edanmdm:nmah_874829",
+      "title": "Salk Polio Vaccine, Mahoney Strain",
+      "museum": "National Museum of American History",
+      "unit_code": "NMAH",
+      "category": "Medicina e biologia",
+      "date_display": "1952",
+      "date_fields": [
+        {
+          "label": "date made",
+          "content": "1952"
+        }
+      ],
+      "description_pt_br": "Amostra histórica da vacina contra a poliomielite associada aos primeiros testes de Jonas Salk.",
+      "selection_reason_pt_br": "Relaciona um objeto pequeno e reconhecível à história da pesquisa clínica.",
+      "record_url": "https://n2t.net/ark:/65665/ng49ca746ac-02f3-704b-e053-15f76fa0b4fa",
+      "metadata_rights": "CC0",
+      "source": {
+        "api_query": "https://api.si.edu/openaccess/api/v1.0/search?api_key=DEMO_KEY&q=unit_code%3ANMAH+AND+media_usage%3ACC0+AND+%28microscope+OR+telescope+OR+galvanometer+OR+compass+OR+chronometer+OR+sextant+OR+spectroscope+OR+barometer+OR+stethoscope+OR+vaccine+OR+surgery+OR+anesthesia+OR+telegraph+OR+telephone+OR+computer+OR+calculator+OR+phonograph+OR+dynamo+OR+%22steam+engine%22+OR+%22light+bulb%22+OR+locomotive+OR+%22sewing+machine%22%29&rows=160&row_group=objects",
+        "in_statistical_sample": false
+      },
+      "catalog_evidence": {
+        "identifiers": [
+          {
+            "label": "ID Number",
+            "content": "MG.221419.04"
+          },
+          {
+            "label": "catalog number",
+            "content": "221419.04"
+          },
+          {
+            "label": "accession number",
+            "content": "221419"
+          }
+        ],
+        "credit_line": [
+          {
+            "label": "Credit Line",
+            "content": "Gift of The National Foundation for Infantile Paralysis"
+          }
+        ],
+        "object_type": [
+          {
+            "label": "Object Name",
+            "content": "biological"
+          },
+          {
+            "label": "Object Name",
+            "content": "vaccine, polio"
+          }
+        ],
+        "description_original": [
+          "Jonas Salk first tested his polio vaccine on humans in July 1952 when he inoculated thirty children at the D. T. Watson Home for Crippled Children near Pittsburgh, Pennsylvania. These children had already had polio, so Salk's test was designed to prove that his vaccine would create a higher level of immunity than a natural infection. Salk also tested his vaccine on residents of the Polk State Home and on himself and members of his laboratory staff.",
+          "This vial contains residue of polio vaccine from these first tests. The polio virus exists in hundreds of different strains, all of which fall into three major types. A complete vaccine must contain a strain from each of these three types. However, the children at the Watson Home received only one type of vaccine matching the strain of their original polio infection. This vial is labeled for the Mahoney strain (Type I).",
+          "The Mahoney strain of the polio virus was isolated in 1941 from three children in the Mahoney family of Akron, Ohio. The children themselves were asymptomatic although they had been in contact with some serious cases of poliomyelitis."
+        ]
+      },
+      "image": {
+        "media_id": "media:NMAH-99-315",
+        "ids_id": "NMAH-99-315",
+        "asset_ark": "https://n2t.net/ark:/65665/bq99ca746bc-4870-704b-e053-15f76fa0b4fa",
+        "source_url": "https://ids.si.edu/ids/deliveryService?id=NMAH-99-315",
+        "thumbnail_url_from_source": "https://ids.si.edu/ids/deliveryService?id=NMAH-99-315&max=150",
+        "rights": "CC0",
+        "rights_field": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+        "alt_pt_br": "Três frascos rotulados de vacina, com tampas marrons.",
+        "verification": {
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-99-315&max=640",
+          "status": 200,
+          "mime": "image/jpeg",
+          "width": 640,
+          "height": 416,
+          "bytes": 35505,
+          "access_control_allow_origin": "*",
+          "cache_control": "max-age=3600"
+        }
+      }
+    },
+    {
+      "record_id": "nmah_734498",
+      "edan_id": "ld1-1643398775873-1643398779396-0",
+      "edan_url": "edanmdm:nmah_734498",
+      "title": "Jonas Salk's Syringe",
+      "museum": "National Museum of American History",
+      "unit_code": "NMAH",
+      "category": "Medicina e biologia",
+      "date_display": "Cerca de 1950",
+      "date_fields": [
+        {
+          "label": "date made",
+          "content": "ca 1950"
+        }
+      ],
+      "description_pt_br": "Seringa usada por Jonas Salk em testes iniciais da vacina contra a poliomielite.",
+      "selection_reason_pt_br": "A fotografia de conjunto permite comparar recipiente, instrumento e o contexto de uso.",
+      "record_url": "https://n2t.net/ark:/65665/ng49ca746a5-866b-704b-e053-15f76fa0b4fa",
+      "metadata_rights": "CC0",
+      "source": {
+        "api_query": "https://api.si.edu/openaccess/api/v1.0/search?api_key=DEMO_KEY&q=unit_code%3ANMAH+AND+media_usage%3ACC0+AND+%28microscope+OR+telescope+OR+galvanometer+OR+compass+OR+chronometer+OR+sextant+OR+spectroscope+OR+barometer+OR+stethoscope+OR+vaccine+OR+surgery+OR+anesthesia+OR+telegraph+OR+telephone+OR+computer+OR+calculator+OR+phonograph+OR+dynamo+OR+%22steam+engine%22+OR+%22light+bulb%22+OR+locomotive+OR+%22sewing+machine%22%29&rows=160&row_group=objects",
+        "in_statistical_sample": false
+      },
+      "catalog_evidence": {
+        "identifiers": [
+          {
+            "label": "ID Number",
+            "content": "MG.221419.07"
+          },
+          {
+            "label": "catalog number",
+            "content": "221419.07"
+          },
+          {
+            "label": "accession number",
+            "content": "221419"
+          }
+        ],
+        "credit_line": [
+          {
+            "label": "Credit Line",
+            "content": "Gift of The National Foundation for Infantile Paralysis"
+          }
+        ],
+        "object_type": [
+          {
+            "label": "Object Name",
+            "content": "biological"
+          },
+          {
+            "label": "Object Name",
+            "content": "syringe, vaccine, polio"
+          },
+          {
+            "label": "Other Terms",
+            "content": "syringe, hypodermic; Hypodermic"
+          }
+        ],
+        "description_original": [
+          "Jonas Salk used this syringe during the testing of his polio vaccine. In the early tests carried out in 1952 and 1953, Salk gave all the vaccinations himself. The first subjects included children at the D. T. Watson Home for Crippled Children, residents of the Polk State Home, Salk, and members of his laboratory staff. In 1953, the first community-based, pilot vaccine trial was carried out with volunteer families in the Pittsburgh area. A second pilot trial included thousands of Pittsburgh schoolchildren. The success of these early tests paved the way for the Salk Vaccine National Field Trial of 1954."
+        ]
+      },
+      "image": {
+        "media_id": "media:NMAH-2005-2469",
+        "ids_id": "NMAH-2005-2469",
+        "asset_ark": "https://n2t.net/ark:/65665/bq99ca746b5-e348-704b-e053-15f76fa0b4fa",
+        "source_url": "https://ids.si.edu/ids/deliveryService?id=NMAH-2005-2469",
+        "thumbnail_url_from_source": "https://ids.si.edu/ids/deliveryService?id=NMAH-2005-2469&max=150",
+        "rights": "CC0",
+        "rights_field": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+        "alt_pt_br": "Seringa deitada diante de três frascos rotulados.",
+        "verification": {
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-2005-2469&max=640",
+          "status": 200,
+          "mime": "image/jpeg",
+          "width": 640,
+          "height": 640,
+          "bytes": 56040,
+          "access_control_allow_origin": "*",
+          "cache_control": "max-age=3600"
+        }
+      }
+    },
+    {
+      "record_id": "nmah_1096762",
+      "edan_id": "ld1-1643398853934-1643398870277-0",
+      "edan_url": "edanmdm:nmah_1096762",
+      "title": "Morse-Vail Telegraph Key",
+      "museum": "National Museum of American History",
+      "unit_code": "NMAH",
+      "category": "Comunicação",
+      "date_display": "1844",
+      "date_fields": [
+        {
+          "label": "Date made",
+          "content": "1844"
+        },
+        {
+          "label": "used date",
+          "content": "1844"
+        }
+      ],
+      "description_pt_br": "Chave telegráfica construída por Alfred Vail e que o museu associa, com ressalva, à primeira linha Baltimore–Washington.",
+      "selection_reason_pt_br": "Forma simples que ajuda a mostrar a passagem de um gesto a um sinal elétrico. Também tem modelo 3D.",
+      "record_url": "https://n2t.net/ark:/65665/ng49ca746a9-46b1-704b-e053-15f76fa0b4fa",
+      "metadata_rights": "CC0",
+      "source": {
+        "api_query": "https://api.si.edu/openaccess/api/v1.0/search?api_key=DEMO_KEY&q=unit_code%3ANMAH+AND+media_usage%3ACC0+AND+%28microscope+OR+telescope+OR+galvanometer+OR+compass+OR+chronometer+OR+sextant+OR+spectroscope+OR+barometer+OR+stethoscope+OR+vaccine+OR+surgery+OR+anesthesia+OR+telegraph+OR+telephone+OR+computer+OR+calculator+OR+phonograph+OR+dynamo+OR+%22steam+engine%22+OR+%22light+bulb%22+OR+locomotive+OR+%22sewing+machine%22%29&rows=160&row_group=objects",
+        "in_statistical_sample": false
+      },
+      "catalog_evidence": {
+        "identifiers": [
+          {
+            "label": "ID Number",
+            "content": "EM.181411"
+          },
+          {
+            "label": "catalog number",
+            "content": "181411"
+          },
+          {
+            "label": "accession number",
+            "content": "31652"
+          }
+        ],
+        "credit_line": [
+          {
+            "label": "Credit Line",
+            "content": "from Western Union Telegraph Co."
+          }
+        ],
+        "object_type": [
+          {
+            "label": "Object Name",
+            "content": "telegraph transmitter"
+          },
+          {
+            "label": "Object Name",
+            "content": "telegraph key"
+          }
+        ],
+        "description_original": [
+          "Alfred Vail made this key, believed to be from the first Baltimore-Washington telegraph line, as an improvement on Samuel Morse's original transmitter. Vail helped Morse develop a practical system for sending and receiving coded electrical signals over a wire, which was successfully demonstrated in 1844.",
+          "Morse's telegraph marked the arrival of instant long-distance communication in America. The revolutionary technology excited the public imagination, inspiring predictions that the telegraph would bring about economic prosperity, national unity, and even world peace."
+        ]
+      },
+      "image": {
+        "media_id": "media:NMAH-JN2014-3911",
+        "ids_id": "NMAH-JN2014-3911",
+        "asset_ark": "https://n2t.net/ark:/65665/bq99ca746b9-d5cf-704b-e053-15f76fa0b4fa",
+        "source_url": "https://ids.si.edu/ids/deliveryService?id=NMAH-JN2014-3911",
+        "thumbnail_url_from_source": "https://ids.si.edu/ids/deliveryService?id=NMAH-JN2014-3911&max=150",
+        "rights": "CC0",
+        "rights_field": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+        "alt_pt_br": "Chave de latão com alavanca horizontal sobre base de madeira.",
+        "verification": {
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-JN2014-3911&max=640",
+          "status": 200,
+          "mime": "image/jpeg",
+          "width": 639,
+          "height": 419,
+          "bytes": 27104,
+          "access_control_allow_origin": "*",
+          "cache_control": "max-age=3600"
+        }
+      },
+      "model_3d": {
+        "media_id": "3d_package:ed99f44d-3c60-4111-b666-e2908e1b64ef",
+        "rights": "CC0",
+        "rights_field": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+        "viewer_url": "https://3d-api.si.edu/voyager/3d_package:ed99f44d-3c60-4111-b666-e2908e1b64ef",
+        "viewer_http_status": 200,
+        "file_http_range_status": 206,
+        "file_url": "https://3d-api.si.edu/content/document/3d_package:ed99f44d-3c60-4111-b666-e2908e1b64ef/resources/morse-telegraph-key-150k-2048-medium-100k-2048_std_draco.glb",
+        "file_signature": "glTF",
+        "file_size_bytes": 1344184,
+        "s3_scene_url": "https://smithsonian-open-access.s3.us-west-2.amazonaws.com/3d/ed99f44d-3c60-4111-b666-e2908e1b64ef/scene.svx.json",
+        "rights_note": "O portal 3D combina um cabeçalho genérico de condições de uso com texto explícito de domínio público. O campo EDAN do pacote é CC0 e a listagem oficial de Open Access 3D confirma a identificação. A galeria oferece um link externo ao visualizador."
+      }
+    },
+    {
+      "record_id": "nmah_689864",
+      "edan_id": "ld1-1643398853934-1643398870854-0",
+      "edan_url": "edanmdm:nmah_689864",
+      "title": "Alexander Graham Bell Experimental Telephone",
+      "museum": "National Museum of American History",
+      "unit_code": "NMAH",
+      "category": "Comunicação",
+      "date_display": "1876",
+      "date_fields": [
+        {
+          "label": "date made",
+          "content": "1876"
+        }
+      ],
+      "description_pt_br": "Telefone experimental de Alexander Graham Bell que usava um eletroímã e podia transmitir e receber.",
+      "selection_reason_pt_br": "Liga um componente visível à transmissão da voz e a uma patente de telegrafia.",
+      "record_url": "https://n2t.net/ark:/65665/ng49ca746a5-1e5f-704b-e053-15f76fa0b4fa",
+      "metadata_rights": "CC0",
+      "source": {
+        "api_query": "https://api.si.edu/openaccess/api/v1.0/search?api_key=DEMO_KEY&q=unit_code%3ANMAH+AND+media_usage%3ACC0+AND+%28microscope+OR+telescope+OR+galvanometer+OR+compass+OR+chronometer+OR+sextant+OR+spectroscope+OR+barometer+OR+stethoscope+OR+vaccine+OR+surgery+OR+anesthesia+OR+telegraph+OR+telephone+OR+computer+OR+calculator+OR+phonograph+OR+dynamo+OR+%22steam+engine%22+OR+%22light+bulb%22+OR+locomotive+OR+%22sewing+machine%22%29&rows=160&row_group=objects",
+        "in_statistical_sample": false
+      },
+      "catalog_evidence": {
+        "identifiers": [
+          {
+            "label": "ID Number",
+            "content": "EM.252599"
+          },
+          {
+            "label": "accession number",
+            "content": "49064"
+          },
+          {
+            "label": "catalog number",
+            "content": "252599"
+          },
+          {
+            "label": "patent number",
+            "content": "174465"
+          }
+        ],
+        "credit_line": [],
+        "object_type": [
+          {
+            "label": "Object Name",
+            "content": "experimental telephone"
+          },
+          {
+            "label": "Object Name",
+            "content": "telephone"
+          }
+        ],
+        "description_original": [
+          "An experimental telephone from 1876. Associated with United States patent 174465, “Improvement in Telegraphy,” issued 7 March 1876 to Alexander Graham Bell.",
+          "Alexander Graham Bell (1847–1922) demonstrated this and several other experimental telephones at the Philadelphia Centennial Exposition in 1876. This unit features a single electromagnet and could be used both as transmitter and receiver. Bell approached the problem of transmitting speech differently from other telephone inventors like Elisha Gray and Thomas Edison. They were mostly experienced telegraphers trying to make a better telegraph. Bell's in-depth study of hearing and speech strongly influenced his work as he sought to invent a device to help deaf people.",
+          "The object has a wooden base on which is mounted an electromagnet supported by a brass post. The cylinder-shaped electromagnet faces a parchment diaphragm that has a metal plate in the center. The diaphragm and a cone-shaped, tin mouthpiece are supported by two brass brackets. Two brass binding posts are set on one end of the base. A separate battery provides the electricity.",
+          "To transmit, a person speaks into the mouthpiece. The sound waves cause the diaphragm to vibrate like a drum. The metal plate on the diaphragm makes an electrical current in the electromagnet fluctuate. That current is transmitted by wires from the transmitter to an electromagnet on the receiver, which interacts with the metal plate on the receiver’s diaphragm. The diaphragm vibrates, recreating the sound waves for the listener."
+        ]
+      },
+      "image": {
+        "media_id": "media:NMAH-JN2014-3618",
+        "ids_id": "NMAH-JN2014-3618",
+        "asset_ark": "https://n2t.net/ark:/65665/bq99ca746be-8a6d-704b-e053-15f76fa0b4fa",
+        "source_url": "https://ids.si.edu/ids/deliveryService?id=NMAH-JN2014-3618",
+        "thumbnail_url_from_source": "https://ids.si.edu/ids/deliveryService?id=NMAH-JN2014-3618&max=150",
+        "rights": "CC0",
+        "rights_field": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+        "alt_pt_br": "Telefone experimental sobre base de madeira, com bocal preto em formato de funil.",
+        "verification": {
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-JN2014-3618&max=640",
+          "status": 200,
+          "mime": "image/jpeg",
+          "width": 640,
+          "height": 480,
+          "bytes": 24839,
+          "access_control_allow_origin": "*",
+          "cache_control": "max-age=3600"
+        }
+      }
+    },
+    {
+      "record_id": "nmah_855475",
+      "edan_id": "ld1-1643398775873-1643398776838-1",
+      "edan_url": "edanmdm:nmah_855475",
+      "title": "Edison Tin Foil Phonograph",
+      "museum": "National Museum of American History",
+      "unit_code": "NMAH",
+      "category": "Comunicação",
+      "date_display": "1878",
+      "date_fields": [
+        {
+          "label": "date made",
+          "content": "1878"
+        }
+      ],
+      "description_pt_br": "Fonógrafo que registrava e reproduzia vibrações sonoras em folha metálica sobre um cilindro.",
+      "selection_reason_pt_br": "A fotografia permite reconhecer as peças relacionadas à gravação e à reprodução.",
+      "record_url": "https://n2t.net/ark:/65665/ng49ca746a6-afac-704b-e053-15f76fa0b4fa",
+      "metadata_rights": "CC0",
+      "source": {
+        "api_query": "https://api.si.edu/openaccess/api/v1.0/search?api_key=DEMO_KEY&q=unit_code%3ANMAH+AND+media_usage%3ACC0+AND+%28microscope+OR+telescope+OR+galvanometer+OR+compass+OR+chronometer+OR+sextant+OR+spectroscope+OR+barometer+OR+stethoscope+OR+vaccine+OR+surgery+OR+anesthesia+OR+telegraph+OR+telephone+OR+computer+OR+calculator+OR+phonograph+OR+dynamo+OR+%22steam+engine%22+OR+%22light+bulb%22+OR+locomotive+OR+%22sewing+machine%22%29&rows=160&row_group=objects",
+        "in_statistical_sample": false
+      },
+      "catalog_evidence": {
+        "identifiers": [
+          {
+            "label": "ID Number",
+            "content": "ME.320551"
+          },
+          {
+            "label": "catalog number",
+            "content": "320551"
+          },
+          {
+            "label": "accession number",
+            "content": "241402"
+          }
+        ],
+        "credit_line": [
+          {
+            "label": "Credit Line",
+            "content": "Gift of the International Business Machines Corporation"
+          }
+        ],
+        "object_type": [
+          {
+            "label": "Object Name",
+            "content": "Phonograph"
+          },
+          {
+            "label": "Other Terms",
+            "content": "Phonograph; Mechanical"
+          }
+        ],
+        "description_original": [
+          "In 1877, Thomas Edison invented the first device to ever record and play back sound. Speaking into a mouthpiece caused a metal stylus attached to a diaphragm to move up and down. The stylus made indentations on a sheet of tinfoil wrapped around a rotating drum. During playback, the stylus traced those indentations. That caused the diaphragm to vibrate, making sound waves that recreated the original sound. Other experimenters had recorded sound visually before this, but Edison’s machine could also reproduce the recorded sound.",
+          "Thomas Edison’s so-called talking machine, soon named the phonograph, surprised even him when it worked. The invention became a public sensation, earned him the moniker “Wizard of Menlo Park,” and enabled him to raise capital for his next major project—the light bulb. Americans first read about phonographs in the newspapers, but soon heard it for themselves in public demonstrations around the country. Although the sound quality was poor by today’s standards and the tinfoil only held about a minute’s worth of recorded sound, listeners were impressed with this truly original invention.",
+          "This unmarked machine is 33\" wide and has 12\" diameter wheels at each end. The unit is not operated with an electric motor, the user spins the wheels by hand. The tinfoil folds into a horizontal slot in a steel drum set in the machine’s center. A brass assembly holds the diaphragm and needle against the tinfoil. Tension can be adjusted by brass gears. This unit does not have a speaking horn. Two glass oilers lubricate the machine as the wheels spin."
+        ]
+      },
+      "image": {
+        "media_id": "media:NMAH-JN2018-01092-000001",
+        "ids_id": "NMAH-JN2018-01092-000001",
+        "asset_ark": "https://n2t.net/ark:/65665/bq99ca746be-0120-704b-e053-15f76fa0b4fa",
+        "source_url": "https://ids.si.edu/ids/deliveryService?id=NMAH-JN2018-01092-000001",
+        "thumbnail_url_from_source": "https://ids.si.edu/ids/deliveryService?id=NMAH-JN2018-01092-000001&max=150",
+        "rights": "CC0",
+        "rights_field": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+        "alt_pt_br": "Fonógrafo com cilindro e mecanismo entre duas grandes rodas.",
+        "verification": {
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-JN2018-01092-000001&max=640",
+          "status": 200,
+          "mime": "image/jpeg",
+          "width": 640,
+          "height": 381,
+          "bytes": 27740,
+          "access_control_allow_origin": "*",
+          "cache_control": "max-age=3600"
+        }
+      }
+    },
+    {
+      "record_id": "nmah_705499",
+      "edan_id": "ld1-1643398853934-1643398871034-1",
+      "edan_url": "edanmdm:nmah_705499",
+      "title": "Submarine telephone cable sample - Martha's Vineyard to Nantucket",
+      "museum": "National Museum of American History",
+      "unit_code": "NMAH",
+      "category": "Comunicação",
+      "date_display": "1916",
+      "date_fields": [
+        {
+          "label": "Date made",
+          "content": "1916"
+        }
+      ],
+      "description_pt_br": "Trecho cortado do cabo telefônico submarino instalado entre Martha’s Vineyard e Nantucket.",
+      "selection_reason_pt_br": "O corte mostra as camadas do cabo e amplia o tema da comunicação para a infraestrutura.",
+      "record_url": "https://n2t.net/ark:/65665/ng49ca746ab-5c39-704b-e053-15f76fa0b4fa",
+      "metadata_rights": "CC0",
+      "source": {
+        "api_query": "https://api.si.edu/openaccess/api/v1.0/search?api_key=DEMO_KEY&q=unit_code%3ANMAH+AND+media_usage%3ACC0+AND+%28microscope+OR+telescope+OR+galvanometer+OR+compass+OR+chronometer+OR+sextant+OR+spectroscope+OR+barometer+OR+stethoscope+OR+vaccine+OR+surgery+OR+anesthesia+OR+telegraph+OR+telephone+OR+computer+OR+calculator+OR+phonograph+OR+dynamo+OR+%22steam+engine%22+OR+%22light+bulb%22+OR+locomotive+OR+%22sewing+machine%22%29&rows=160&row_group=objects",
+        "in_statistical_sample": false
+      },
+      "catalog_evidence": {
+        "identifiers": [
+          {
+            "label": "ID Number",
+            "content": "EM.303669"
+          },
+          {
+            "label": "catalog number",
+            "content": "303669"
+          },
+          {
+            "label": "accession number",
+            "content": "62631"
+          }
+        ],
+        "credit_line": [
+          {
+            "label": "Credit Line",
+            "content": "from the New England Telephone and Telegraph Company"
+          }
+        ],
+        "object_type": [
+          {
+            "label": "Object Name",
+            "content": "Cable, Telephone"
+          },
+          {
+            "label": "Object Name",
+            "content": "cable sample"
+          },
+          {
+            "label": "Other Terms",
+            "content": "Cable, Telephone; Cables and Wires; Submarine"
+          }
+        ],
+        "description_original": [
+          "A non-duplex submarine telephone cable, cut to show construction, mounted on a metal base. Metal plate attached engraved - \"Submarine telephone cable / Martha's Vineyard to Nantucket / Laid August 1916 by / New England Telephone and Telegraph Company / Made by / Western Electric Company.\"",
+          "Cable is single armored with steel wire and has an inner lead sheath surrounding the paper-insulated conductors. The cable's total length was 19.2 miles, Specifications provided by the donor: six conductors, each 13 gauge B&S, carrying three \"physical\" and one \"phantom\" telephone circuits. The armor consists of 2 layers of 18 steel wires, #4 BWG, with 2 wraps of 3-ply, #16 jute yarn. The outer sheath is 5/32\" thick, made of 3 layers of 100 pound jute roving."
+        ]
+      },
+      "image": {
+        "media_id": "media:NMAH-JN2026-00644-000001",
+        "ids_id": "NMAH-JN2026-00644-000001",
+        "asset_ark": "https://n2t.net/ark:/65665/bq993aca9a6-f9b3-418f-a608-c39dc44bbd4f",
+        "source_url": "https://ids.si.edu/ids/deliveryService?id=NMAH-JN2026-00644-000001",
+        "thumbnail_url_from_source": "https://ids.si.edu/ids/deliveryService?id=NMAH-JN2026-00644-000001&max=150",
+        "rights": "CC0",
+        "rights_field": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+        "alt_pt_br": "Amostra de um cabo com as camadas expostas, montada em base metálica.",
+        "verification": {
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-JN2026-00644-000001&max=640",
+          "status": 200,
+          "mime": "image/jpeg",
+          "width": 480,
+          "height": 640,
+          "bytes": 20984,
+          "access_control_allow_origin": "*",
+          "cache_control": "max-age=3600"
+        }
+      }
+    },
+    {
+      "record_id": "nmah_690692",
+      "edan_id": "ld1-1643399055209-1643399094704-0",
+      "edan_url": "edanmdm:nmah_690692",
+      "title": "Thomas Arithmometer",
+      "museum": "National Museum of American History",
+      "unit_code": "NMAH",
+      "category": "Computação e matemática",
+      "date_display": "Cerca de 1820",
+      "date_fields": [
+        {
+          "label": "date made",
+          "content": "ca 1820"
+        }
+      ],
+      "description_pt_br": "Exemplar sobrevivente do tipo de calculadora de tambor escalonado patenteado por Charles Xavier Thomas em 1820.",
+      "selection_reason_pt_br": "Apresenta a automação do cálculo aritmético em um objeto com controles reconhecíveis.",
+      "record_url": "https://n2t.net/ark:/65665/ng49ca746a5-0dd5-704b-e053-15f76fa0b4fa",
+      "metadata_rights": "CC0",
+      "source": {
+        "api_query": "https://api.si.edu/openaccess/api/v1.0/search?api_key=DEMO_KEY&q=unit_code%3ANMAH+AND+media_usage%3ACC0+AND+%28microscope+OR+telescope+OR+galvanometer+OR+compass+OR+chronometer+OR+sextant+OR+spectroscope+OR+barometer+OR+stethoscope+OR+vaccine+OR+surgery+OR+anesthesia+OR+telegraph+OR+telephone+OR+computer+OR+calculator+OR+phonograph+OR+dynamo+OR+%22steam+engine%22+OR+%22light+bulb%22+OR+locomotive+OR+%22sewing+machine%22%29&rows=160&row_group=objects",
+        "in_statistical_sample": false
+      },
+      "catalog_evidence": {
+        "identifiers": [
+          {
+            "label": "ID Number",
+            "content": "1987.0731.02"
+          },
+          {
+            "label": "catalog number",
+            "content": "326649"
+          },
+          {
+            "label": "accession number",
+            "content": "1987.0731"
+          }
+        ],
+        "credit_line": [],
+        "object_type": [
+          {
+            "label": "Object Name",
+            "content": "calculating machine"
+          }
+        ],
+        "description_original": [
+          "This is the oldest surviving example of the type of stepped drum calculating machine constructed under patents obtained by the Frenchman Charles Xavier Thomas of the French town of Colmar in 1820. Machines that could do arithmetic automatically were built as mechanical marvels in the 1600s on the design of mathematicians such as Blaise Pascal and Gottfried Leibniz. However, it was only with the introduction and improvement of the machine of Thomas that calculating machines became part of the world of practical calculation. The instrument was made for Thomas by the Parisian mechanician and clockmaker Devrine. Thomas arithmometers, as the machines were called, became the first commercially successful calculating machines.",
+          "The brass machine fits snugly in a wooden case covered with red shagreen and lined with green fabric intended to look like velvet - the fabric may be a synthetic fiber. It has three levers that are moved back to enter digits on brass stepped drums. A fourth lever, to the left of these, is labeled Multiplication, and used to determine the number of times the stepped drums rotate. Hence in this early machine, Thomas attempted direct multiplication by a single digit. This feature would not be successfully used in calculating machines until the late 19th century.",
+          "In back of the digit levers is a movable carriage with a row of six pairs of windows. Beneath each pair is a button. The levers are labeled: Unités, Dixaines, and Centaines. The pairs of windows are labeled: Unité, Dixaine, Centaine, Mille, Dix Mille, and Cent Mille.",
+          "Beneath each window is a numeral wheel. Two sets of digits are marked on each wheel, one in black and the other in red. Shifting a lever on the right of the carriage to “add e multiplication” opens six windows to show in black digits the result of addition and multiplication problems. In the other positions, six windows open to show in red digits the result of division and subtraction problems. Beneath the windows are thumbscrews for zeroing the result digits one at a time. There is no revolution register.",
+          "Pulling a red ribbon operates the machine. Pulling a shorter ribbon attached to the front assists in removing it from the case. Later Thomas machines would be crank-operated. The lid of the case has a brass handle, lock, and key. Part of the right side of the case turns down to allow for the motion of the carriage.",
+          "A mark on the left of the levers reads: Arithmomètre (/) du Chr. Thomas de Colmar (/) Par Brevet d’invention (/) Devrine fecit. A mark on a button at the front of the machine reads: Régulateur. A mark on the top of the lid reads: ARITHMOMÊTRE (/) De MR. LE CHER THOMAS DE COLMAR.",
+          "The machine is not identical to that shown in the drawings of Thomas’s 1820 patent. It resembles the drawings made in 1821 for a report by Hoyau published in 1822.",
+          "References:",
+          "Stephen Johnson, “Making the Arithmometer Count,” Bulletin of the Scientific Instrument Society , No. 52, 1997, 12–21.",
+          "“Rapport fait par M. Francoueur. . .,” Bulletin de la Société d'Encouragement pour l’Industrie Nationale , 21, 1822, pp. 33–36.",
+          "Charles-Xavier Thomas, “1420,” 18 Novembre 1820. This is the number of Thomas’s 1820 French patent.",
+          "Hoyau, “Description d’une machine à calculer nommée Arithmomètre. . . ,” Bulletin de la Société d'Encouragement pour l’Industrie Nationale , 21, 1822, pp. 355–365."
+        ]
+      },
+      "image": {
+        "media_id": "media:NMAH-89-13225",
+        "ids_id": "NMAH-89-13225",
+        "asset_ark": "https://n2t.net/ark:/65665/bq99ca746b5-74e6-704b-e053-15f76fa0b4fa",
+        "source_url": "https://ids.si.edu/ids/deliveryService?id=NMAH-89-13225",
+        "thumbnail_url_from_source": "https://ids.si.edu/ids/deliveryService?id=NMAH-89-13225&max=150",
+        "rights": "CC0",
+        "rights_field": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+        "alt_pt_br": "Aritmômetro de latão com seletores deslizantes em um estojo aberto.",
+        "verification": {
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-89-13225&max=640",
+          "status": 200,
+          "mime": "image/jpeg",
+          "width": 640,
+          "height": 427,
+          "bytes": 35236,
+          "access_control_allow_origin": "*",
+          "cache_control": "max-age=3600"
+        }
+      }
+    },
+    {
+      "record_id": "nmah_1127592",
+      "edan_id": "ld1-1643399055209-1643399092096-0",
+      "edan_url": "edanmdm:nmah_1127592",
+      "title": "Fuller's Computing Telegraph Circular Slide Rule",
+      "museum": "National Museum of American History",
+      "unit_code": "NMAH",
+      "category": "Computação e matemática",
+      "date_display": "1861–1865",
+      "date_fields": [
+        {
+          "label": "date made",
+          "content": "1861-1865"
+        }
+      ],
+      "description_pt_br": "Régua de cálculo circular de John Fuller, com escalas rotativas que permitem calcular intervalos entre datas.",
+      "selection_reason_pt_br": "A aparência gráfica convida a comparar a leitura de escalas com a operação de calculadoras mecânicas.",
+      "record_url": "https://n2t.net/ark:/65665/ng49ca746aa-a800-704b-e053-15f76fa0b4fa",
+      "metadata_rights": "CC0",
+      "source": {
+        "api_query": "https://api.si.edu/openaccess/api/v1.0/search?api_key=DEMO_KEY&q=unit_code%3ANMAH+AND+media_usage%3ACC0+AND+%28microscope+OR+telescope+OR+galvanometer+OR+compass+OR+chronometer+OR+sextant+OR+spectroscope+OR+barometer+OR+stethoscope+OR+vaccine+OR+surgery+OR+anesthesia+OR+telegraph+OR+telephone+OR+computer+OR+calculator+OR+phonograph+OR+dynamo+OR+%22steam+engine%22+OR+%22light+bulb%22+OR+locomotive+OR+%22sewing+machine%22%29&rows=160&row_group=objects",
+        "in_statistical_sample": false
+      },
+      "catalog_evidence": {
+        "identifiers": [
+          {
+            "label": "ID Number",
+            "content": "1987.0284.01"
+          },
+          {
+            "label": "catalog number",
+            "content": "1987.0284.01"
+          },
+          {
+            "label": "accession number",
+            "content": "1987.0284"
+          }
+        ],
+        "credit_line": [],
+        "object_type": [
+          {
+            "label": "Object Name",
+            "content": "calculating rule with case"
+          },
+          {
+            "label": "Object Name",
+            "content": "slide rule with case"
+          }
+        ],
+        "description_original": [
+          "This square yellow cardboard instrument has circular discs that rotate about a metal pin. The edges of the instrument are bound in red morocco leather. The disc on one side, Fuller's Time Telegraph, is designed to rapidly compute intervals between dates on the calendar. It has linear scales for the 365 days of the year around the edge of the disc and on the surrounding circle on the frame. In addition to the name of the instrument and directions for finding the number of days and weeks between two dates, there is a copyright mark: Entered according to Act of Congress in the year 1845 by John E. Fuller in the Clerk's Office of the District Court of the State of Massachusetts (/) Eng[rave]d by G. G. Smith, Boston.",
+          "The disc on the other side, Palmer's Computing Scale, has logarithmic scales for area, distance, weight, and volume. The scales are marked with various equivalents, such as 5,280 feet to one mile. The surrounding circle on the frame has logarithmic scales for days, months, and costs per hundredweight. The center of the disc is marked: IMPROVED BY (/) FULLER. Near the top of the disc is marked: Use the inner circle for Dollars, Cents & Mills, (/) or Pounds, Shillings & Pence. Below the name of the instrument is a copyright mark: Entered according to Act of Congress, in the year 1843, by Aaron Palmer in the Clerks [ sic ]Office of the District Court of the State of Massachusetts (/) and by J. E. Fuller 1847. (/) Engraved by George G. Smith 186 Washington St. Boston. Above the name of the instrument is a second copyright mark: Entered according to Act of Congress, in the year 1847, by J. E. Fuller, In the Clerks [ sic ] office of the District Court of the United States, for the Southern District of New York.",
+          "The instrument fits in a folder with a dark green cover marked: FULLER'S (/) COMPUTING (/) TELEGRAPH. Inside the front cover is a 21-page booklet. The booklet, published in London, is titled: Fuller's Computing Telegraph: Multiplication and Division by one Single Process . . . To Which is Added Fuller's Complete and Perpetual Calendar. The booklet advertises the instrument's capabilities, explains how to solve various problems, and provides more detailed instructions. There are various tables for mechanics and engineers, including squares and cubes and the pressure of steam engines, and rules for solving problems of machines and of geometry. A circular statistical chart for the 35 states of the United States, separated into free and slave states, is also provided. Inside the back cover is a pictorial chart of 178 \"mechanical movements,\" depicting gears and other machines carrying out rectilinear and circular motions. W. Nicholson prepared the chart, O. Pelton engraved it, and John E. Fuller published it.",
+          "This instrument was one of the first circular slide rules sold in the United States. It was introduced by Aaron Palmer of Boston, who made a prototype in 1841, took out a copyright for a computing scale in 1843, and published an account of it in 1844. He exhibited both the original and a smaller version at the 18th American Institute Fair, held in New York, N.Y., in 1845. There it may have attracted the attention of John Emery Fuller (1799–1878). By 1846, Fuller had acquired rights to Palmer's instrument and published an account of his improvements. He also added the time telegraph, which he had copyrighted in 1845. Fuller copyrighted the revised form of Palmer's scale in 1847. He exhibited the slide rule at the Crystal Palace exhibition in London in 1851 and prepared an English version of the instrument.",
+          "Bobby Feazel counted seven separate issues of the instrument, the four by Palmer listed above and three by Fuller (1847, 1848, 1871). The marks on this example correspond to the sixth issue, which was the English version and was manufactured between 1848 and 1871. The references in the instruction booklet to slave states and data from the 1860 Census suggest a date between 1861 and 1865.",
+          "References: Aaron Palmer, A Key to the Endless, Self-computing Scale, Showing Its Application to the Different Rules of Arithmetic, &c. (Boston: Smith & Palmer, 1844); Scientific American 1, no. 8 (October 16, 1845): 3; \"The Eighteenth Annual Fair of the American Institute,\" American Whig Review 2, no. 5 (November 1845): 538–542, on 541; John E. Fuller, Improvement to Palmer's Endless Self-computing Scale and Key: Adapting It to the Different Professions . . . and Also to Colleges, Academies and Schools, With a Time Telegraph, Making, by Uniting the Two, a Computing Telegraph (New York, 1846; new ed., New York, 1851); \"Fuller's Computing Telegraph,\" The Public Ledger , St. John's, Newfoundland, August 11, 1857, 2; Florian Cajori, \"Aaron Palmer's Computing Scale\" and \"John E. Fuller's Circular Slide Rules,\" Colorado College Publication: Engineering Series 1 (1909): 111–122; Bobby Feazel, \"Palmer's Computing Scale,\" Journal of the Oughtred Society 3, no. 1 (1994): 9–17; 4, no. 1 (1995): 5–8."
+        ]
+      },
+      "image": {
+        "media_id": "media:NMAH-87-4844-000001",
+        "ids_id": "NMAH-87-4844-000001",
+        "asset_ark": "https://n2t.net/ark:/65665/bq99ca746b5-766d-704b-e053-15f76fa0b4fa",
+        "source_url": "https://ids.si.edu/ids/deliveryService?id=NMAH-87-4844-000001",
+        "thumbnail_url_from_source": "https://ids.si.edu/ids/deliveryService?id=NMAH-87-4844-000001&max=150",
+        "rights": "CC0",
+        "rights_field": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+        "alt_pt_br": "Régua de cálculo quadrada de bordas vermelhas com escalas circulares.",
+        "verification": {
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-87-4844-000001&max=640",
+          "status": 200,
+          "mime": "image/jpeg",
+          "width": 640,
+          "height": 427,
+          "bytes": 30106,
+          "access_control_allow_origin": "*",
+          "cache_control": "max-age=3600"
+        }
+      }
+    },
+    {
+      "record_id": "nmah_690752",
+      "edan_id": "ld1-1643398853934-1643398890826-0",
+      "edan_url": "edanmdm:nmah_690752",
+      "title": "Odhner Arithmometer",
+      "museum": "National Museum of American History",
+      "unit_code": "NMAH",
+      "category": "Computação e matemática",
+      "date_display": "Cerca de 1896",
+      "date_fields": [
+        {
+          "label": "date made",
+          "content": "ca 1896"
+        }
+      ],
+      "description_pt_br": "Aritmômetro de W. T. Odhner com mecanismo de rodas de pinos, aperfeiçoado e comercializado no fim do século XIX.",
+      "selection_reason_pt_br": "Permite comparar duas soluções mecânicas para o mesmo tipo de tarefa.",
+      "record_url": "https://n2t.net/ark:/65665/ng49ca746a5-1cc7-704b-e053-15f76fa0b4fa",
+      "metadata_rights": "CC0",
+      "source": {
+        "api_query": "https://api.si.edu/openaccess/api/v1.0/search?api_key=DEMO_KEY&q=unit_code%3ANMAH+AND+media_usage%3ACC0+AND+%28microscope+OR+telescope+OR+galvanometer+OR+compass+OR+chronometer+OR+sextant+OR+spectroscope+OR+barometer+OR+stethoscope+OR+vaccine+OR+surgery+OR+anesthesia+OR+telegraph+OR+telephone+OR+computer+OR+calculator+OR+phonograph+OR+dynamo+OR+%22steam+engine%22+OR+%22light+bulb%22+OR+locomotive+OR+%22sewing+machine%22%29&rows=160&row_group=objects",
+        "in_statistical_sample": false
+      },
+      "catalog_evidence": {
+        "identifiers": [
+          {
+            "label": "ID Number",
+            "content": "MA.323601"
+          },
+          {
+            "label": "accession number",
+            "content": "250163"
+          },
+          {
+            "label": "catalog number",
+            "content": "323601"
+          },
+          {
+            "label": "maker number",
+            "content": "2676"
+          }
+        ],
+        "credit_line": [
+          {
+            "label": "Credit Line",
+            "content": "Gift of Victor Comptometer Corporation"
+          }
+        ],
+        "object_type": [
+          {
+            "label": "Object Name",
+            "content": "calculating machine"
+          }
+        ],
+        "description_original": [
+          "In about 1886 the Swede W. T. Odhner, who worked in St. Petersburg, Russia, opened his own shop where he worked on improvements to the pinwheel calculating machine he had introduced the previous decade. By 1890, Odhner had a commercial product, and had begun to produce calculating machines in some numbers. In 1893 he exhibited his arithmometer, or reckoning machine, at the Columbian Exposition, a World’s Fair held in Chicago.",
+          "This is an example of an Odhner arithmometer from the 1890s. The machine has a brass frame, painted black, with eight metal pinwheels and a wooden base. Numbers are set by rotating the pinwheels forward, using levers that extend from the wheels. Digits inscribed on the frame next to the rotating pinwheels show the number set. The machine has no separate set of windows to show these digits.",
+          "The carriage is at the front of the machine, with eight windows for the revolution counter on the left and 13 windows for the result register on the right. Wing nuts at opposite ends of the carriage zero these registers. To release the carriage, one pushes down a lever at the front. the machine has no metal holds to ease the shifting. A crank with a wooden knob on the right side of the machine rotates clockwise for addition and multiplication, and counterclockwise for subtraction and division. The machine has no decimal markers.",
+          "A mark on the top reads: No 2676. Another mark there reads: The Spectator Company (/) New York",
+          "Compare MA.328418.",
+          "According to the Odhner History , W. T. Odhner manufactured calculating machines in Russia on his own from 1886 until his death in 1905. According to Timo Leiipälä, from 1892 until 1896 Odhner manufactured calculating machines in conjunction with an Englishman named Hill. These machines are marked (in Cyrillic) Odhner and Hill. There appears to be no mention of Hill on this machine. By the time Odhner manufactured machine number 2490, Hill was no longer in the picture. Leipälä dates the machine to between 1896 and 1899. The Spectator Company of New York was the U.S. agent for the Odhner calculating machine from at least 1897 through at least 1903. In 1897 it advertised this model of the Odhner as selling for $125.",
+          "References:",
+          "Timo Leipälä, “The Life and Works of W. T. Odhner,” Greifswalder Symposium zur Entwicklung der Rechentechnik , ed. W. Girbardt, Greifswald: Univ. Greifswald, Inst. für Mathematik und Informatik, 2003 and 2006.",
+          "Timo Leipälä, Personal communication.",
+          "Henry Wassen, Odhner History , Gothenburg, Aktiebolaget Original-Odhner, 1951.",
+          "The Spectator Company, The Insurance Year Book 1897-8 , New York, 1897, p. 30."
+        ]
+      },
+      "image": {
+        "media_id": "media:SIA-2006-950",
+        "ids_id": "SIA-2006-950",
+        "asset_ark": "https://n2t.net/ark:/65665/bq99ca746b5-c02f-704b-e053-15f76fa0b4fa",
+        "source_url": "https://ids.si.edu/ids/deliveryService?id=SIA-2006-950",
+        "thumbnail_url_from_source": "https://ids.si.edu/ids/deliveryService?id=SIA-2006-950&max=150",
+        "rights": "CC0",
+        "rights_field": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+        "alt_pt_br": "Calculadora mecânica com fileira de rodas e manivela, montada em base de madeira.",
+        "verification": {
+          "url": "https://ids.si.edu/ids/deliveryService?id=SIA-2006-950&max=640",
+          "status": 200,
+          "mime": "image/jpeg",
+          "width": 640,
+          "height": 485,
+          "bytes": 34703,
+          "access_control_allow_origin": "*",
+          "cache_control": "max-age=3600"
+        }
+      }
+    },
+    {
+      "record_id": "nasm_A19610048000",
+      "edan_id": "ld1-1643400021979-1643400023622-0",
+      "edan_url": "edanmdm:nasm_A19610048000",
+      "title": "1903 Wright Flyer",
+      "museum": "National Air and Space Museum",
+      "unit_code": "NASM",
+      "category": "Transportes e aviação",
+      "date_display": "1903",
+      "date_fields": [
+        {
+          "label": "Date",
+          "content": "1903"
+        }
+      ],
+      "description_pt_br": "Biplano dos irmãos Wright que realizou os primeiros voos motorizados bem-sucedidos descritos pelo museu, em Kitty Hawk.",
+      "selection_reason_pt_br": "Foto de conjunto e modelo 3D permitem examinar a configuração da aeronave.",
+      "record_url": "https://n2t.net/ark:/65665/nv9aa91e7c2-85b2-4904-aff0-d990694b6f1d",
+      "metadata_rights": "CC0",
+      "source": {
+        "url": "https://smithsonian-open-access.s3.us-west-2.amazonaws.com/metadata/edan/nasm/d6.txt",
+        "byte_offset": 124054,
+        "in_statistical_sample": true
+      },
+      "catalog_evidence": {
+        "identifiers": [
+          {
+            "label": "Inventory Number",
+            "content": "A19610048000"
+          }
+        ],
+        "credit_line": [
+          {
+            "label": "Credit Line",
+            "content": "Deposited by the Estate of Orville Wright"
+          }
+        ],
+        "object_type": [
+          {
+            "label": "Type",
+            "content": "CRAFT-Aircraft"
+          }
+        ],
+        "description_original": [
+          "The Wright brothers inaugurated the aerial age with the world's first successful flights of a powered heavier-than-air flying machine. The Wright Flyer was the product of a sophisticated four-year program of research and development conducted by Wilbur and Orville Wright beginning in 1899. After building and testing three full-sized gliders, the Wrights' first powered airplane flew at Kitty Hawk, North Carolina, on December 17, 1903, making a 12-second flight, traveling 36 m (120 ft), with Orville piloting. The best flight of the day, with Wilbur at the controls, covered 255.6 m (852 ft) in 59 seconds.",
+          "The Wrights pioneered many of the basic tenets and techniques of modern aeronautical engineering, such as the use of a wind tunnel and flight testing as design tools. Their seminal accomplishment encompassed not only the breakthrough first flight of an airplane, but also the equally important achievement of establishing the foundation of aeronautical engineering.",
+          "On December 17, 1903, the Wright brothers inaugurated the aerial age with their successful first flights of a heavier-than-air flying machine at Kitty Hawk, North Carolina. This airplane, known as the Wright Flyer, sometimes referred to as the Kitty Hawk Flyer, was the product of a sophisticated four-year program of research and development conducted by Wilbur and Orville Wright beginning in 1899. During the Wrights' design and construction of their experimental aircraft they also pioneered many of the basic tenets and techniques of modern aeronautical engineering, such as the use of a wind tunnel and flight testing as design tools. Their seminal accomplishment encompassed not only the breakthrough first flight of an airplane, but also the equally important achievement of establishing the foundation of aeronautical engineering.",
+          "The Wright brothers had a passing interest in flight as youngsters. In 1878 their father gave them a toy flying helicopter model powered by strands of twisted rubber. They played and experimented with it extensively and even built several larger copies of the device. They also had some experience with kites. But not until 1896, prompted by the widely publicized fatal crash of famed glider pioneer Otto Lilienthal, did the Wrights begin serious study of flight. After absorbing what materials related to the subject the brothers had available locally, Wilbur wrote to the Smithsonian Institution on May 30, 1899, requesting any publications on aeronautics that it could offer.",
+          "Shortly after their receipt of the Smithsonian materials, the Wrights built their first aeronautical craft, a five-foot-wingspan biplane kite, in the summer of 1899. The Wrights chose to follow Lilienthal's lead of using gliders as a stepping stone towards a practical powered airplane. The 1899 kite was built as a preliminary test device to establish the viability of the control system that they planned to use in their first full-size glider. This means of control would be a central feature of the later successful powered airplane.",
+          "Rather than controlling the craft by altering the center of gravity by shifting the pilot's body weight as Lilienthal had done, the Wrights intended to balance their glider aerodynamically. They reasoned that if a wing generates lift when presented to an oncoming flow of air, producing differing amounts of lift on either end of the wing would cause one side to rise more than the other, which in turn would bank the entire aircraft. A mechanical means of inducing this differential lift would provide the pilot with effective lateral control of the airplane. The Wrights accomplished this by twisting, or warping, the tips of the wings in opposite directions via a series of lines attached to the outer edges of the wings that were manipulated by the pilot. The idea advanced aeronautical experimentation significantly because it provided an effective method of controlling an airplane in three-dimensional space and, because it was aerodynamically based, it did not limit the size of the aircraft as shifting body weight obviously did. The satisfactory performance of the 1899 kite demonstrated the practicality of the wing warping control system.",
+          "Encouraged by the success of their small wing warping kite, the brothers built and flew two full-size piloted gliders in 1900 and 1901. Beyond the issue of control, the Wrights had to grapple with developing an efficient airfoil shape and solving fundamental problems of structural design. Like the kite, these gliders were biplanes. For control of climb and descent, the gliders had forward-mounted horizontal stabilizers. Neither craft had a tail. The Wrights' home of Dayton, Ohio, did not offer suitable conditions for flying the gliders. An inquiry with the U.S. Weather Bureau identified Kitty Hawk, North Carolina, with its sandy, wide-open spaces and strong, steady winds as an optimal test site. In September 1900, the Wrights made their first trip to the little fishing hamlet that they would make world famous.",
+          "Although the control system worked well and the structural design of the craft was sound, the lift of the gliders was substantially less than the Wrights' earlier calculations had predicted. They began to question seriously the aerodynamic data that they had used. Now at a critical juncture, Wilbur and Orville decided to conduct an extensive series of tests of wing shapes. They built a small wind tunnel in the fall of 1901 to gather a body of accurate aerodynamic data with which to design their next glider. The heart of the Wright wind tunnel was the ingeniously designed pair of test instruments that were mounted inside. These measured coefficients of lift and drag on small model wing shapes, the terms in the equations for calculating lift and drag about which the brothers were in doubt.",
+          "The Wrights' third glider, built in 1902 based on the wind tunnel experiments, was a dramatic success. The lift problems were solved, and with a few refinements to the control system (the key one being a movable vertical tail), they were able to make numerous extended controlled glides. They made between seven hundred and one thousand flights in 1902. The single best one was 191.5 m (622.5 ft) in twenty-six seconds. The brothers were now convinced that they stood at the threshold of realizing mechanical flight.",
+          "During the spring and summer of 1903 they built their first powered airplane. Essentially a larger and sturdier version of the 1902 glider, the only fundamentally new component of the 1903 aircraft was the propulsion system. With the assistance of their bicycle shop mechanic, Charles Taylor, the Wrights built a small, twelve-horsepower gasoline engine. While the engine was a significant enough achievement, the genuinely innovative feature of the propulsion system was the propellers. The brothers conceived the propellers as rotary wings, producing a horizontal thrust force aerodynamically. By turning an airfoil section on its side and spinning it to create an air flow over the surface, the Wrights reasoned that a horizontal \"lift\" force would be generated that would propel the airplane forward. The concept was one of the most original and creative aspects of the Wrights' aeronautical work. The 1903 airplane was fitted with two propellers mounted behind the wings and connected to the engine, centrally located on the bottom wing, via a chain-and-sprocket transmission system.",
+          "By the fall of 1903, the powered airplane was ready for trial. A number of problems with the engine transmission system delayed the first flight attempt until mid-December. After winning the toss of a coin to determine which brother would make the first try, Wilbur took the pilot's position and made an unsuccessful attempt on December 14th, damaging the Flyer slightly. Repairs were completed for a second attempt on December 17. It was now Orville's turn. At 10:35 a.m. the Flyer lifted off the beach at Kitty Hawk for a 12-second flight, traveling 36 m (120 ft). Three more flights were made that morning, the brothers alternating as pilot. The second and third were in the range of two hundred feet. With Wilbur at the controls, the fourth and last flight covered 255.6 m (852 ft) in 59 seconds. With this final long, sustained effort, there was no question the Wrights had flown.",
+          "As the brothers and the others present discussed the long flight, a gust of wind overturned the Wright Flyer and sent it tumbling across the sand. The aircraft was severely damaged and never flown again. But the Wrights had achieved what they had set out to do. They had successfully demonstrated their design for a heavier-than-air flying machine. They built refined versions of the Flyer in 1904 and 1905, bringing the design to practicality. On October 5, 1905, with the brothers' third powered airplane, Wilbur made a spectacular 39-minute flight that covered 39.2 km (24.5 miles) over a closed course.",
+          "After the first powered Flyer of 1903 took its destructive tumble at Kitty Hawk, the Wrights crated it and shipped it back to Dayton where it remained in storage in a shed behind their bicycle shop, untouched for more than a decade. In March 1913, Dayton was hit by a serious flood, during which the boxes containing the Flyer were submerged in water and mud for eleven days. The airplane was uncrated, for the first time since Kitty Hawk, in the summer of 1916, when Orville repaired and reassembled the airplane for brief exhibition at the Massachusetts Institute of Technology. Several other brief displays followed. It was exhibited at the New York Aero Show in 1917, at a Society of Automotive Engineers meeting in Dayton in 1918, at the New York Aero Show in 1919, and at the National Air Races in Dayton in 1924. On each of these occasions the Wright Flyer was prepared and assembled for exhibition by a Wright Company mechanic named Jim Jacobs, working under the supervision of Orville.",
+          "In 1928 the airplane was placed on loan to the Science Museum in London. Before shipping it to Europe, Orville and Jim Jacobs refurbished the Flyer extensively. The fabric covering was replaced completely with new material, although it was of the same type as the original \"Pride of the West\" muslin. The remaining 1903 fabric that was on the airplane when it flew was saved and portions of it still exist in various places. During World War II, the airplane was kept in an underground storage facility near the village of Corsham, approximately 160 km (100 miles) from London, where various British national treasures were secured. The Flyer was not stored in the London subway as has been often asserted. The airplane was returned to the United States in 1948 and formally donated to the Smithsonian Institution in an elaborate ceremony on December 17, the 45th anniversary of the flights, and it has been on public display there ever since.",
+          "The Flyer received some minor repairs and cleaning in 1976 just before being moved into the Smithsonian's then new National Air and Space Museum building. In 1985, the airplane was given its first major treatment since preparing it for loan to the Science Museum in late 1926 and early 1927. It was completely disassembled, the parts thoroughly cleaned and preserved, and all new fabric covering applied. A careful search was made to locate new fabric that matched the original as closely as possible. When the fabric was replaced in 1927, it was sewn on in a slightly different way than originally done by the brothers in 1903. When stitching the new fabric in 1985, a large section of original flown 1903 wing covering was available and used as a pattern, ensuring the accuracy of the 1985 restoration.",
+          "First Successful Powered Airplane with a Pilot Aboard",
+          "Wilbur and Orville Wright spent four years of research and development to create the first successful powered airplane, the 1903 Wright Flyer. It first flew at Kitty Hawk, North Carolina, on December 17, 1903, with Orville at the controls."
+        ]
+      },
+      "image": {
+        "media_id": "media:NASM-NASM2022-00100A-000001",
+        "ids_id": "NASM-NASM2022-00100A-000001",
+        "asset_ark": "http://n2t.net/ark:/65665/gf440857888-67da-452a-a8e0-2f23c905122c",
+        "source_url": "https://ids.si.edu/ids/deliveryService?id=NASM-NASM2022-00100A-000001",
+        "thumbnail_url_from_source": "https://ids.si.edu/ids/deliveryService?id=NASM-NASM2022-00100A-000001",
+        "rights": "CC0",
+        "rights_field": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+        "alt_pt_br": "Biplano com asas claras compridas, dois propulsores e armação de madeira sobre fundo preto.",
+        "verification": {
+          "url": "https://ids.si.edu/ids/deliveryService?id=NASM-NASM2022-00100A-000001&max=640",
+          "status": 200,
+          "mime": "image/jpeg",
+          "width": 639,
+          "height": 343,
+          "bytes": 27637,
+          "access_control_allow_origin": "*",
+          "cache_control": "max-age=3600"
+        }
+      },
+      "model_3d": {
+        "media_id": "3d_package:d8c62e5e-4ebc-11ea-b77f-2e728ce88125",
+        "rights": "CC0",
+        "rights_field": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+        "viewer_url": "https://3d-api.si.edu/voyager/3d_package:d8c62e5e-4ebc-11ea-b77f-2e728ce88125",
+        "viewer_http_status": 200,
+        "file_http_range_status": 206,
+        "file_url": "https://3d-api.si.edu/content/document/3d_package:d8c62e5e-4ebc-11ea-b77f-2e728ce88125/resources/1903WrightFlyer-100k-2048_std_draco.glb",
+        "file_signature": "glTF",
+        "file_size_bytes": 630156,
+        "s3_scene_url": "https://smithsonian-open-access.s3.us-west-2.amazonaws.com/3d/d8c62e5e-4ebc-11ea-b77f-2e728ce88125/scene.svx.json"
+      }
+    },
+    {
+      "record_id": "nasm_A19500082000",
+      "edan_id": "ld1-1643400021979-1643400022336-0",
+      "edan_url": "edanmdm:nasm_A19500082000",
+      "title": "Whittle W.1X Turbojet Engine",
+      "museum": "National Air and Space Museum",
+      "unit_code": "NASM",
+      "category": "Transportes e aviação",
+      "date_display": "1941",
+      "date_fields": [
+        {
+          "label": "Date",
+          "content": "1941"
+        }
+      ],
+      "description_pt_br": "Motor experimental W.1X de Frank Whittle, usado nos testes de solo do Gloster E.28/39.",
+      "selection_reason_pt_br": "Mostra a propulsão a jato como tecnologia distinta e oferece um objeto visualmente detalhado.",
+      "record_url": "https://n2t.net/ark:/65665/nv9bcc8bf75-390a-4bfd-940e-6646aae96ff6",
+      "metadata_rights": "CC0",
+      "source": {
+        "url": "https://smithsonian-open-access.s3.us-west-2.amazonaws.com/metadata/edan/nasm/8e.txt",
+        "byte_offset": 0,
+        "in_statistical_sample": true
+      },
+      "catalog_evidence": {
+        "identifiers": [
+          {
+            "label": "Inventory Number",
+            "content": "A19500082000"
+          }
+        ],
+        "credit_line": [
+          {
+            "label": "Credit Line",
+            "content": "Gift of Power Jets, Ltd."
+          }
+        ],
+        "object_type": [
+          {
+            "label": "Type",
+            "content": "PROPULSION-Turbines (Jet)"
+          }
+        ],
+        "description_original": [
+          "Sir Frank Whittle's jet aircraft engine was patented in 1932, and Power Jets, Ltd. formed in 1936. The Whittle Unit bench test engine first ran on April 12, 1937. In 1939, the British Air Ministry placed a contract for the W.1 engine to be flight tested on the new Gloster E.28/39 aircraft. During taxiing tests, the W.1X non-airworthy engine unofficially became the first British turbojet to be airborne when the E.28/39 made short, straight hops. The W.1 flew officially in the E.28/39 on May 15, 1941.",
+          "The W.1X and drawings of the W.2B production engine were delivered to the General Electric Company on October 1, 1941. GE's improved and uprated version, the IA, powered the first U.S. jet aircraft, the Bell XP-59A Airacomet on October 2, 1942. At the end of its useful life, the W.1X was returned to England. On November 8, 1949, the W.1X was presented to the Smithsonian by Power Jets, Ltd.",
+          "Pioneering Turbojet Engine",
+          "Jet engines enabled aircraft to fly higher, farther, and faster than piston engine aircraft could.",
+          "This is one of the first turbojet engines. British engineer Sir Frank Whittle patented his pioneering design in 1932. The engine first flew on the E.28/39 in 1941 marking the unofficial first flight of a British jet aircraft."
+        ]
+      },
+      "image": {
+        "media_id": "media:NASM-A19500082000_NASM2016-000438",
+        "ids_id": "NASM-A19500082000_NASM2016-000438",
+        "asset_ark": "http://n2t.net/ark:/65665/gf459c265bb-a826-4232-8b6d-7f173f2ae2c4",
+        "source_url": "https://ids.si.edu/ids/deliveryService?id=NASM-A19500082000_NASM2016-000438",
+        "thumbnail_url_from_source": "https://ids.si.edu/ids/deliveryService?id=NASM-A19500082000_NASM2016-000438",
+        "rights": "CC0",
+        "rights_field": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+        "alt_pt_br": "Motor a jato com tubos curvos ao redor de uma abertura circular.",
+        "verification": {
+          "url": "https://ids.si.edu/ids/deliveryService?id=NASM-A19500082000_NASM2016-000438&max=640",
+          "status": 200,
+          "mime": "image/jpeg",
+          "width": 640,
+          "height": 480,
+          "bytes": 37781,
+          "access_control_allow_origin": "*",
+          "cache_control": "max-age=3600"
+        }
+      }
+    },
+    {
+      "record_id": "nasm_A19650240000",
+      "edan_id": "ld1-1643400021979-1643400024178-0",
+      "edan_url": "edanmdm:nasm_A19650240000",
+      "title": "Bell Model 30 Ship 1A Genevieve",
+      "museum": "National Air and Space Museum",
+      "unit_code": "NASM",
+      "category": "Transportes e aviação",
+      "date_display": "Década de 1940, pelo histórico",
+      "date_fields": [],
+      "description_pt_br": "Protótipo de helicóptero da Bell que demonstrou a viabilidade do conceito e deu origem ao Bell Model 47.",
+      "selection_reason_pt_br": "A imagem destaca como a forma do helicóptero se distingue da dos aviões na galeria.",
+      "record_url": "https://n2t.net/ark:/65665/nv945f0c72c-4599-4edd-9737-deae08e8385b",
+      "metadata_rights": "CC0",
+      "source": {
+        "url": "https://smithsonian-open-access.s3.us-west-2.amazonaws.com/metadata/edan/nasm/78.txt",
+        "byte_offset": 0,
+        "in_statistical_sample": true
+      },
+      "catalog_evidence": {
+        "identifiers": [
+          {
+            "label": "Inventory Number",
+            "content": "A19650240000"
+          }
+        ],
+        "credit_line": [
+          {
+            "label": "Credit Line",
+            "content": "Gift of the Franklin Institute"
+          }
+        ],
+        "object_type": [
+          {
+            "label": "Type",
+            "content": "CRAFT-Rotary Wing"
+          }
+        ],
+        "description_original": [
+          "Larry Bell gambled that a thriving market for personal helicopters would develop after World War II. If he could position the Bell Aircraft Corporation to feed this market, the firm might survive the transition from war to peace. Once hostilities ceased, the government would immediately cancel contracts for the firm's military aircraft. The Bell Model 30 Ship 1A proved that a practical personal helicopter was feasible and it led directly to the Bell Model 47. This rotorcraft has remained in worldwide service longer than any other helicopter and many operators around the world continued to fly the Bell 47 in 2001.",
+          "The Model 30 represents the successful gamble by Bell Aircraft Corporation founder Lawrence Bell to enter the nascent helicopter market of the mid-1940s. While this aircraft was only a demonstration prototype, its production variant, the Model 47, has managed to remain in service in one form or another longer than any other helicopter type, and some are still operating at the start of the twenty-first century. A unique pool of talent, brought together by Lawrence Bell included the helicopter pioneer, Arthur Young, and a superb engineer, Bartram Kelley, was responsible for the success of the Model 30 and its descendents.",
+          "Arthur Young’s career as a helicopter pioneer began with an intense intellectual compulsion to address the technical problems of the age. In the late 1920s, he realized that a stable, controllable helicopter was one of the few technological challenges of the time that had not shown signs of significant progress, and set about finding a solution. Young approached the development of a practical helicopter in a methodical and scientific manner that was not common practice among many of his fellow pioneers, who relied on trial and error, using full-scale aircraft. Instead, Young used inexpensive, and easily-constructed, remotely-controlled models to test the validity of his theories. This simple expedient allowed him to refine his designs rapidly, and to become recognized as a leader in solving the technical hurdles that had kept helicopter development stagnant for decades. By 1941, Young was flying 1/6-scale models that demonstrated levels of stability and control that were unprecedented in previous helicopter designs. He effectively incorporated Igor Sikorsky’s tail rotor concept, at a time when most helicopter pioneers viewed it as impractical.",
+          "Young’s most innovative design feature was to incorporate a stabilizer bar on the rotor mast perpendicular to the rotor blades. This counterbalance system caused the rotor to teeter when the airframe of the helicopter moved in response to turbulence, or control inputs, and dampened further oscillation. This feature allowed an unprecedented level of stability. Other designers were still using hinges to create rotor stability, but those designs relied on a significant lag time in rotor response, which Young had revealed in his experiments to be minimal.",
+          "Meanwhile, Lawrence Bell had come to the conclusion that, after the war ended, Americans would begin to rely on personal aircraft for personal and that the helicopter offered the most practical means to achieve it. He realized that the military contracts that had sustained his business thus far would dry up as soon as peace was declared, and that his company’s only hope for continued survival was to find a product for which there would be a great deal of commercial demand. However, Bell had no experience with helicopter design and was looking for someone with a workable concept, when he was introduced to Arthur Young. Bell was immediately impressed with Young’s latest flying model, and they quickly came to an agreement for construction of two full-scale aircraft. The first helicopter was to be a single-seat demonstration aircraft, followed by a two-seat version.",
+          "By June 1942 construction had begun on Young’s first full-scale prototype, known as the Model 30 Ship 1. The rollout was a mere six months later. The airframe consisted of a steel tube structure with a specially manufactured magnesium tail boom. Rotor blades were made of a wooden laminate with a metal spar leading edge and balsa filler in the trailing edge. The 160 hp Franklin motor was mounted vertically, which was an improvement over earlier Sikorsky models that required additional weight-consuming gearing for their horizontally mounted engines. Landing gear initially consisted of four spider-like skids. Larry Bell wanted the flight controls to be more like those of an automobile than an airplane, thus the collective pitch lever moved side to side as a replacement for rudder pedals that were likely to be mishandled by novice private pilots who were used to automobile pedals. This feature was later abandoned when it became apparent that the configuration pioneered by Sikorsky would be the industry standard.",
+          "Shortly after Ship 1’s first flight on December 29, 1942, the tail boom was destroyed in a crash. It was replaced by an open inverted triangular steel-tube truss that would later become a hallmark of the Model 47. The design team then traded the skid landing gear for a conventional tricycle undercarriage. The tail was destroyed for a second time in a September 1943 crash. At this point Ship 2 had been almost completed and took up the testing slack while Ship 1 was repaired. Upon completion of its repairs, a newly designated Ship 1A rolled out of the shop wearing a new magnesium-skin tail, as well as a strengthened rotor system and landing gear. Ship 1A flew in a series of public demonstrations designed to generate public enthusiasm for the new form of aerial transport, while Young and his workers completed a third Model 30 variant. Ship 3 was a three-seat no-frills version that took full advantage of the lessons learned on the two earlier models. On one occasion, this design flew with seven people on board, most of whom were hanging off the side. This demonstration dramatically the improvements that had been made over the Sikorsky R-4 and R-6 series that could barely lift two people.",
+          "By war’s end, Bell was ready to begin production of a new design, designated the Model 42. This luxury sedan of the skies proved to be a dismal failure. While Young and Kelley were working on theoretical studies, Bell’s production engineers, whose experience was limited to airplanes, worked on the design of the Model 42. Their inexperience resulted in an unreliable and under-powered aircraft that was priced well beyond the reach of most private citizens. The only hope for Bell’s future in the helicopter industry was to put the Model 30 Ship 3 into production as a military and commercial utility helicopter. This decision resulted in the Model 47, which became the world’s first commercially certified helicopter on March 8, 1946.",
+          "Ironically, the same military contracts that Larry Bell did not want to depend on in the post-war marketplace were the salvation of the company’s financial success, and established it as a leading helicopter manufacturer. The superb Model 47 did not fare much better than the Model 42 when it first appeared, largely because the value of the helicopter to the business community had not been established by Bell and other manufacturers, who had instead focused their efforts on private users. As the military’s Sikorsky R-6s began to wear out, a search began for a new liaison and light medevac helicopter. The Model 47 was chosen over the similar Hiller Model 360, and a short time later, established a sterling reputation as a flying ambulance in Korea. After the Model 47 gained notoriety in Korea and in demonstrations of industrial applications, the type became an outstanding success, with a total of 5,000 sold to military and commercial users.",
+          "After its useful days had ended, the Model 30 Ship 1 was donated to the Franklin Institute. In 1964, on the 20th Anniversary of the American Helicopter Society, it was given to the Smithsonian Institution along with the Piasecki PV-2 (see NASM collection). The stability and smooth handling of the Model 30 and its successors were qualities that were essential if the helicopter was to establish a niche in the civil market. The unique combination of Arthur Young’s inventive genius and Bell’s marketing skills created a product that quickly transformed an experimental category of aircraft into a safe, and reliable machine with unprecedented utility. After the creation of the Model 30, helicopter development was not left to individual dreamers, but was embraced by many of the giants in the aviation industry as an essential element in maintaining their position in the aviation industry.",
+          "Rotor Diameter: 9.98 m (32 ft 9 in)",
+          "Length: 8.19 m (26 ft 10.5 in)",
+          "Height: 2.62 m (8 ft 7 in)",
+          "Weight: Empty, 521.6 kg (1150 lb)",
+          "Gross, 737.1 kg (1625 lb)",
+          "Engine: Franklin Model O-298, 165 hp (takeoff power)",
+          "155 hp (maximum continuous)"
+        ]
+      },
+      "image": {
+        "media_id": "media:NASM-NASM2020-11296",
+        "ids_id": "NASM-NASM2020-11296",
+        "asset_ark": "http://n2t.net/ark:/65665/gf48444aa1a-14b1-4e59-a192-bcaf6a5272bb",
+        "source_url": "https://ids.si.edu/ids/deliveryService?id=NASM-NASM2020-11296",
+        "thumbnail_url_from_source": "https://ids.si.edu/ids/deliveryService?id=NASM-NASM2020-11296",
+        "rights": "CC0",
+        "rights_field": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+        "alt_pt_br": "Helicóptero amarelo com rotor comprido em um salão do museu.",
+        "verification": {
+          "url": "https://ids.si.edu/ids/deliveryService?id=NASM-NASM2020-11296&max=640",
+          "status": 200,
+          "mime": "image/jpeg",
+          "width": 640,
+          "height": 480,
+          "bytes": 49170,
+          "access_control_allow_origin": "*",
+          "cache_control": "max-age=3600"
+        }
+      }
+    },
+    {
+      "record_id": "nmah_841968",
+      "edan_id": "ld1-1643399486815-1643399503405-0",
+      "edan_url": "edanmdm:nmah_841968",
+      "title": "Steam Locomotive, John Bull",
+      "museum": "National Museum of American History",
+      "unit_code": "NMAH",
+      "category": "Transportes e aviação",
+      "date_display": "1831",
+      "date_fields": [
+        {
+          "label": "Date made",
+          "content": "1831"
+        }
+      ],
+      "description_pt_br": "Locomotiva a vapor britânica adquirida para a Camden and Amboy Railroad, em Nova Jersey.",
+      "selection_reason_pt_br": "Amplia o repertório visual para o transporte ferroviário e permite explorar adaptações de um projeto importado.",
+      "record_url": "https://n2t.net/ark:/65665/ng49ca746b3-4fa3-704b-e053-15f76fa0b4fa",
+      "metadata_rights": "CC0",
+      "source": {
+        "api_query": "https://api.si.edu/openaccess/api/v1.0/search?api_key=DEMO_KEY&q=unit_code%3ANMAH+AND+media_usage%3ACC0+AND+%28microscope+OR+telescope+OR+galvanometer+OR+compass+OR+chronometer+OR+sextant+OR+spectroscope+OR+barometer+OR+stethoscope+OR+vaccine+OR+surgery+OR+anesthesia+OR+telegraph+OR+telephone+OR+computer+OR+calculator+OR+phonograph+OR+dynamo+OR+%22steam+engine%22+OR+%22light+bulb%22+OR+locomotive+OR+%22sewing+machine%22%29&rows=160&row_group=objects",
+        "in_statistical_sample": false
+      },
+      "catalog_evidence": {
+        "identifiers": [
+          {
+            "label": "ID Number",
+            "content": "TR.180001"
+          },
+          {
+            "label": "accession number",
+            "content": "15804"
+          },
+          {
+            "label": "catalog number",
+            "content": "180001"
+          }
+        ],
+        "credit_line": [
+          {
+            "label": "Credit Line",
+            "content": "Pennsylvania Railroad Co."
+          }
+        ],
+        "object_type": [
+          {
+            "label": "Object Name",
+            "content": "locomotive"
+          },
+          {
+            "label": "Object Name",
+            "content": "locomotive, full size"
+          },
+          {
+            "label": "Other Terms",
+            "content": "locomotive, steam; Rail"
+          }
+        ],
+        "description_original": [
+          "Knowing the best locomotives were made in England, Robert Stevens ordered one from Robert Stevenson & Company of New Castle for the Camden and Amboy Railroad which ran across central New Jersey. The \"John Bull,\" named later for the mythical gentleman who symbolized England, was the result.",
+          "The locomotive was built as a standard 0-4-0 Planet class. Never seeing a locomotive before, Isaac Dripps, a young steamboat mechanic, assembled the engine from the parts that arrived in New Jersey in September 1831. It was tested that same month. The locomotive proved vulnerable to derailment. Dripps installed an extra pair of wheels, carried in a frame out front. Stevens called them \"guide wheels\"; they helped to steer the locomotive in curves and over uneven rails. The innovation worked so well that the Camden and Amboy bought 15 American copies of \"John Bull\" with the added wheels. By the end of the 1830s, American manufacturers were building locomotives and exporting to Russia and other countries that had vast terrain much like America.",
+          "The steam locomotive \"John Bull\" ran for 35 years, pulling trains of passengers and cargo between the two largest cities of the time, Philadelphia and New York. A short ferry ride connected Camden with Philadelphia and a longer ferry run connected South Amboy with New York. The locomotive propelled trains at 25 to 30 miles per hour."
+        ]
+      },
+      "image": {
+        "media_id": "media:NMAH-ET2013-16571",
+        "ids_id": "NMAH-ET2013-16571",
+        "asset_ark": "https://n2t.net/ark:/65665/bq99ca783bf-f237-7e84-e053-15f76fa05eb7",
+        "source_url": "https://ids.si.edu/ids/deliveryService?id=NMAH-ET2013-16571",
+        "thumbnail_url_from_source": "https://ids.si.edu/ids/deliveryService?id=NMAH-ET2013-16571&max=150",
+        "rights": "CC0",
+        "rights_field": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+        "alt_pt_br": "Locomotiva preta com rodas grandes, vista de lado na exposição.",
+        "verification": {
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-ET2013-16571&max=640",
+          "status": 200,
+          "mime": "image/jpeg",
+          "width": 640,
+          "height": 466,
+          "bytes": 49788,
+          "access_control_allow_origin": "*",
+          "cache_control": "max-age=3600"
+        }
+      }
+    },
+    {
+      "record_id": "nmah_856140",
+      "edan_id": "ld1-1643398775873-1643398776779-0",
+      "edan_url": "edanmdm:nmah_856140",
+      "title": "Bond Marine Chronometer",
+      "museum": "National Museum of American History",
+      "unit_code": "NMAH",
+      "category": "Navegação e medição do tempo",
+      "date_display": "Cerca de 1812–1815",
+      "date_fields": [
+        {
+          "label": "date made",
+          "content": "ca 1812-1815"
+        }
+      ],
+      "description_pt_br": "Cronômetro marítimo associado ao cálculo da longitude pela diferença entre a hora de referência e a hora local.",
+      "selection_reason_pt_br": "Relaciona uma função precisa à esfera, ao estojo e à história da medição do tempo.",
+      "record_url": "https://n2t.net/ark:/65665/ng49ca746ab-9498-704b-e053-15f76fa0b4fa",
+      "metadata_rights": "CC0",
+      "source": {
+        "api_query": "https://api.si.edu/openaccess/api/v1.0/search?api_key=DEMO_KEY&q=unit_code%3ANMAH+AND+media_usage%3ACC0+AND+%28microscope+OR+telescope+OR+galvanometer+OR+compass+OR+chronometer+OR+sextant+OR+spectroscope+OR+barometer+OR+stethoscope+OR+vaccine+OR+surgery+OR+anesthesia+OR+telegraph+OR+telephone+OR+computer+OR+calculator+OR+phonograph+OR+dynamo+OR+%22steam+engine%22+OR+%22light+bulb%22+OR+locomotive+OR+%22sewing+machine%22%29&rows=160&row_group=objects",
+        "in_statistical_sample": false
+      },
+      "catalog_evidence": {
+        "identifiers": [
+          {
+            "label": "ID Number",
+            "content": "ME.318981"
+          },
+          {
+            "label": "catalog number",
+            "content": "318981"
+          },
+          {
+            "label": "accession number",
+            "content": "230288"
+          }
+        ],
+        "credit_line": [],
+        "object_type": [
+          {
+            "label": "Object Name",
+            "content": "chronometer, marine"
+          },
+          {
+            "label": "Object Name",
+            "content": "chronometer, box"
+          },
+          {
+            "label": "Object Name",
+            "content": "chronometer"
+          }
+        ],
+        "description_original": [
+          "In the 19th century, portable marine timekeepers called chronometers became indispensable instruments for determining longitude at sea. To use a marine chronometer, outbound sailors would set their timepieces to the time of a known port's longitude—say Greenwich, England, or Boston. Once at sea, mariners calculated their position east or west of that place by converting the difference in time on the chronometer and local ship time into distance, 15 degrees of longitude for every hour.",
+          "Tradition says this timekeeper was the first seagoing chronometer made in America. Twenty-three-year-old Boston clockmaker William Cranch Bond constructed it during the War of 1812. When Bond made his instrument, no chronometer industry existed in the United States, and British makers dominated the world market.",
+          "Bond's instrument went to sea only once, on a voyage to Sumatra in 1818 aboard the U.S. Navy vessel Cyrus. Chronometers were uncommon aboard American ships at the time, and the Cyrus's captain warned Bond to read the record of the instrument's performance with a critical eye.",
+          "Invented half a century earlier by John Harrison in England and Pierre LeRoy and Ferdinand Berthoud in France, the chronometer by Bond's time had already assumed standard features. Most of the chronometers ran from the force of an unwinding spring and had a special feature—the detent escapement. Suspended from gimbals in a wooden box, the instrument remained horizontal even on a heaving ship. Bond's timekeeper was different. Unable or unwilling to get British spring steel in wartime, he borrowed an 18th-century Berthoud design and built his timekeeper to run with power from a falling weight.",
+          "William Bond & Son, a family firm begun by William Cranch Bond's father in 1793, became one of America's best-known chronometer dealers. As the business flourished, the younger Bond pursued his passion for astronomy. In 1839 he became the first director of the Harvard College Observatory."
+        ]
+      },
+      "image": {
+        "media_id": "media:NMAH-AHB2012q40680",
+        "ids_id": "NMAH-AHB2012q40680",
+        "asset_ark": "https://n2t.net/ark:/65665/bq99ca746b6-d8b4-704b-e053-15f76fa0b4fa",
+        "source_url": "https://ids.si.edu/ids/deliveryService?id=NMAH-AHB2012q40680",
+        "thumbnail_url_from_source": "https://ids.si.edu/ids/deliveryService?id=NMAH-AHB2012q40680&max=150",
+        "rights": "CC0",
+        "rights_field": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+        "alt_pt_br": "Cronômetro de latão com mostrador redondo fotografado sobre fundo azul.",
+        "verification": {
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-AHB2012q40680&max=640",
+          "status": 200,
+          "mime": "image/jpeg",
+          "width": 640,
+          "height": 480,
+          "bytes": 23317,
+          "access_control_allow_origin": "*",
+          "cache_control": "max-age=3600"
+        }
+      }
+    },
+    {
+      "record_id": "nmah_1167860",
+      "edan_id": "ld1-1643399625297-1643399666405-0",
+      "edan_url": "edanmdm:nmah_1167860",
+      "title": "Solar Compass",
+      "museum": "National Museum of American History",
+      "unit_code": "NMAH",
+      "category": "Navegação e medição do tempo",
+      "date_display": "Década de 1840",
+      "date_fields": [
+        {
+          "label": "date made",
+          "content": "1840s"
+        }
+      ],
+      "description_pt_br": "Modelo de patente da bússola solar de Ralph Reeder, fabricado por Henry Ware.",
+      "selection_reason_pt_br": "A combinação de controles e escalas permite discutir como observações solares complementavam a agulha magnética.",
+      "record_url": "https://n2t.net/ark:/65665/ng49ca746aa-16ec-704b-e053-15f76fa0b4fa",
+      "metadata_rights": "CC0",
+      "source": {
+        "api_query": "https://api.si.edu/openaccess/api/v1.0/search?api_key=DEMO_KEY&q=unit_code%3ANMAH+AND+media_usage%3ACC0+AND+%28microscope+OR+telescope+OR+galvanometer+OR+compass+OR+chronometer+OR+sextant+OR+spectroscope+OR+barometer+OR+stethoscope+OR+vaccine+OR+surgery+OR+anesthesia+OR+telegraph+OR+telephone+OR+computer+OR+calculator+OR+phonograph+OR+dynamo+OR+%22steam+engine%22+OR+%22light+bulb%22+OR+locomotive+OR+%22sewing+machine%22%29&rows=160&row_group=objects",
+        "in_statistical_sample": false
+      },
+      "catalog_evidence": {
+        "identifiers": [
+          {
+            "label": "ID Number",
+            "content": "PH.309345"
+          },
+          {
+            "label": "catalog number",
+            "content": "309345"
+          },
+          {
+            "label": "accession number",
+            "content": "89797"
+          },
+          {
+            "label": "patent number",
+            "content": "4,964"
+          }
+        ],
+        "credit_line": [],
+        "object_type": [
+          {
+            "label": "Object Name",
+            "content": "Nautical Compass"
+          },
+          {
+            "label": "Object Type",
+            "content": "Patent Model"
+          }
+        ],
+        "description_original": [
+          "Patent model for Ralph Reeder, \"Mariner's Time Compass,\" U.S. Patent #4,964 (1847). The inscription reads \"Ralph Reeder Patentee, Cincinnati, Ohio. HENRY WARE, MAKER, CINCINNATI, O.\" Henry Ware (1810-1885) was a leading instrument maker in Cincinnati.",
+          "Scientific American reported that this instrument combines \"three important uses.\" It shows \"the local variation of the magnetic needle with unerring certainty,\" \"the altitude of the sun, and thus enables the mariner readily to compute latitude.\" and \"the true time\" and thus \"by the aid of the chronometer, shows the longitude.\" Despite journal's opinion that Reeder’s instrument \"appears to be a practically useful invention,\" the Mariner’s Time-Compass was not a commercial success.",
+          "Ref: \"Improved Nautical Instrument,\" Scientific American 12 (1856): 4."
+        ]
+      },
+      "image": {
+        "media_id": "media:NMAH-74-8019",
+        "ids_id": "NMAH-74-8019",
+        "asset_ark": "https://n2t.net/ark:/65665/bq99ca746b5-b50e-704b-e053-15f76fa0b4fa",
+        "source_url": "https://ids.si.edu/ids/deliveryService?id=NMAH-74-8019",
+        "thumbnail_url_from_source": "https://ids.si.edu/ids/deliveryService?id=NMAH-74-8019&max=150",
+        "rights": "CC0",
+        "rights_field": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+        "alt_pt_br": "Bússola solar em preto e branco, com anéis graduados e braços metálicos.",
+        "verification": {
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-74-8019&max=640",
+          "status": 200,
+          "mime": "image/jpeg",
+          "width": 636,
+          "height": 640,
+          "bytes": 47067,
+          "access_control_allow_origin": "*",
+          "cache_control": "max-age=3600"
+        }
+      }
+    },
+    {
+      "record_id": "nasm_A19500075025",
+      "edan_id": "ld1-1643400021979-1643400022331-0",
+      "edan_url": "edanmdm:nasm_A19500075025",
+      "title": "Drift Meter, B-3, Boeing B-17D \"Swoose\"",
+      "museum": "National Air and Space Museum",
+      "unit_code": "NASM",
+      "category": "Navegação e medição do tempo",
+      "date_display": "Sem data no campo do registro",
+      "date_fields": [],
+      "description_pt_br": "Medidor de deriva B-3 associado ao B-17D Swoose, usado quando solo ou água eram visíveis.",
+      "selection_reason_pt_br": "Mostra um caso concreto de navegação por referência visual com uma ficha sucinta.",
+      "record_url": "https://n2t.net/ark:/65665/nv99f4db6f0-3c86-4bde-9642-0d559c7de13d",
+      "metadata_rights": "CC0",
+      "source": {
+        "url": "https://smithsonian-open-access.s3.us-west-2.amazonaws.com/metadata/edan/nasm/18.txt",
+        "byte_offset": 63770,
+        "in_statistical_sample": true
+      },
+      "catalog_evidence": {
+        "identifiers": [
+          {
+            "label": "Inventory Number",
+            "content": "A19500075025"
+          }
+        ],
+        "credit_line": [
+          {
+            "label": "Credit Line",
+            "content": "Gift of the City of Los Angeles"
+          }
+        ],
+        "object_type": [
+          {
+            "label": "Type",
+            "content": "INSTRUMENTS-Navigational"
+          }
+        ],
+        "description_original": [
+          "The B-3 was used on bombers and transports when ground or water could be clearly seen. It evolved from the earlier Gatty drift meters."
+        ]
+      },
+      "image": {
+        "media_id": "media:NASM-NASM2012-02109",
+        "ids_id": "NASM-NASM2012-02109",
+        "asset_ark": "http://n2t.net/ark:/65665/gf41a9af8cc-5e61-4fe0-8a79-f1c416318e83",
+        "source_url": "https://ids.si.edu/ids/deliveryService?id=NASM-NASM2012-02109",
+        "thumbnail_url_from_source": "https://ids.si.edu/ids/deliveryService?id=NASM-NASM2012-02109",
+        "rights": "CC0",
+        "rights_field": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+        "alt_pt_br": "Medidor de deriva com tubo óptico em projeção lateral, sobre fundo azul escuro.",
+        "verification": {
+          "url": "https://ids.si.edu/ids/deliveryService?id=NASM-NASM2012-02109&max=640",
+          "status": 200,
+          "mime": "image/jpeg",
+          "width": 498,
+          "height": 640,
+          "bytes": 35871,
+          "access_control_allow_origin": "*",
+          "cache_control": "max-age=3600"
+        }
+      }
+    },
+    {
+      "record_id": "nmah_1287625",
+      "edan_id": "ld1-1643398853934-1643398872502-0",
+      "edan_url": "edanmdm:nmah_1287625",
+      "title": "Edison type \"Z\" direct current dynamo",
+      "museum": "National Museum of American History",
+      "unit_code": "NMAH",
+      "category": "Energia e indústria",
+      "date_display": "Cerca de 1881",
+      "date_fields": [
+        {
+          "label": "Date made",
+          "content": "about 1881"
+        }
+      ],
+      "description_pt_br": "Dínamo Edison do tipo Z, de corrente contínua, especificado para alimentar 60 lâmpadas incandescentes.",
+      "selection_reason_pt_br": "Transforma a lâmpada isolada em parte de uma história de geração e distribuição.",
+      "record_url": "https://n2t.net/ark:/65665/ng49ca746ab-ac45-704b-e053-15f76fa0b4fa",
+      "metadata_rights": "CC0",
+      "source": {
+        "api_query": "https://api.si.edu/openaccess/api/v1.0/search?api_key=DEMO_KEY&q=unit_code%3ANMAH+AND+media_usage%3ACC0+AND+%28microscope+OR+telescope+OR+galvanometer+OR+compass+OR+chronometer+OR+sextant+OR+spectroscope+OR+barometer+OR+stethoscope+OR+vaccine+OR+surgery+OR+anesthesia+OR+telegraph+OR+telephone+OR+computer+OR+calculator+OR+phonograph+OR+dynamo+OR+%22steam+engine%22+OR+%22light+bulb%22+OR+locomotive+OR+%22sewing+machine%22%29&rows=160&row_group=objects",
+        "in_statistical_sample": false
+      },
+      "catalog_evidence": {
+        "identifiers": [
+          {
+            "label": "ID Number",
+            "content": "EM.320572"
+          },
+          {
+            "label": "catalog number",
+            "content": "320572"
+          },
+          {
+            "label": "accession number",
+            "content": "241557"
+          }
+        ],
+        "credit_line": [
+          {
+            "label": "Credit Line",
+            "content": "from the University of Minnesota, thru Paul A. Cartwright"
+          }
+        ],
+        "object_type": [
+          {
+            "label": "Object Name",
+            "content": "generator, direct current"
+          },
+          {
+            "label": "Object Name",
+            "content": "generator"
+          }
+        ],
+        "description_original": [
+          "A redesigned generator proved a key component in Thomas Edison's new lighting system. After succeeding in the lab, Edison's team made several generator types for different sized installations. All produced direct current.",
+          "This unit is an Edison Z-type generator of bi-polar construction, rated for 60 sixteen-candlepower incandescent lamps (52 amps at 110 volts, 5720 watts). Markings: \"D18\" on top block; metal tag: \"4E-107\"; \"No. 861\" stamped on pedestal. \"Edison Machine Works, builders. [Goerck Street] New York. U.S.A. A no 306.\" Colloquially known as a \"Long-legged (or \"Long-waisted\" ) Mary Ann\" dynamo. Base of painted black metal with 2 green cloth-covered coils supporting circuit box. A drum-type armature has two commutator areas on the shaft with a rocker-arm assembly normally holding four strip brushes. One brush is missing. A switch arrangement on a top wooden cross-piece permits the field magnets to be shunted by the armature for self-excitation or the use of a separate exciter. A wheel for belt coupling is provided on the armature shaft. Pedestals support the armature axis."
+        ]
+      },
+      "image": {
+        "media_id": "media:NMAH-JN2026-00329",
+        "ids_id": "NMAH-JN2026-00329",
+        "asset_ark": "https://n2t.net/ark:/65665/bq999ea9d9f-00b6-4378-8135-3450aa15d8ef",
+        "source_url": "https://ids.si.edu/ids/deliveryService?id=NMAH-JN2026-00329",
+        "thumbnail_url_from_source": "https://ids.si.edu/ids/deliveryService?id=NMAH-JN2026-00329&max=150",
+        "rights": "CC0",
+        "rights_field": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+        "alt_pt_br": "Dínamo escuro com estrutura alta sobre base de madeira na exposição.",
+        "verification": {
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-JN2026-00329&max=640",
+          "status": 200,
+          "mime": "image/jpeg",
+          "width": 427,
+          "height": 640,
+          "bytes": 63166,
+          "access_control_allow_origin": "*",
+          "cache_control": "max-age=3600"
+        }
+      }
+    },
+    {
+      "record_id": "nmah_704361",
+      "edan_id": "ld1-1643398853934-1643398870382-0",
+      "edan_url": "edanmdm:nmah_704361",
+      "title": "Edison \"New Year's Eve\" Lamp",
+      "museum": "National Museum of American History",
+      "unit_code": "NMAH",
+      "category": "Energia e indústria",
+      "date_display": "1879",
+      "date_fields": [
+        {
+          "label": "Date made",
+          "content": "1879"
+        },
+        {
+          "label": "used date",
+          "content": "1879-12-31"
+        }
+      ],
+      "description_pt_br": "Lâmpada incandescente de filamento de carbono associada à demonstração pública de Edison em Menlo Park.",
+      "selection_reason_pt_br": "A escala do bulbo e a forma do filamento contrastam visualmente com o dínamo.",
+      "record_url": "https://n2t.net/ark:/65665/ng49ca746a5-3705-704b-e053-15f76fa0b4fa",
+      "metadata_rights": "CC0",
+      "source": {
+        "api_query": "https://api.si.edu/openaccess/api/v1.0/search?api_key=DEMO_KEY&q=unit_code%3ANMAH+AND+media_usage%3ACC0+AND+%28microscope+OR+telescope+OR+galvanometer+OR+compass+OR+chronometer+OR+sextant+OR+spectroscope+OR+barometer+OR+stethoscope+OR+vaccine+OR+surgery+OR+anesthesia+OR+telegraph+OR+telephone+OR+computer+OR+calculator+OR+phonograph+OR+dynamo+OR+%22steam+engine%22+OR+%22light+bulb%22+OR+locomotive+OR+%22sewing+machine%22%29&rows=160&row_group=objects",
+        "in_statistical_sample": false
+      },
+      "catalog_evidence": {
+        "identifiers": [
+          {
+            "label": "ID Number",
+            "content": "EM.181797"
+          },
+          {
+            "label": "catalog number",
+            "content": "181797"
+          },
+          {
+            "label": "accession number",
+            "content": "33407"
+          }
+        ],
+        "credit_line": [
+          {
+            "label": "Credit Line",
+            "content": "from General Electric Co."
+          }
+        ],
+        "object_type": [
+          {
+            "label": "Object Name",
+            "content": "light bulb"
+          },
+          {
+            "label": "Object Name",
+            "content": "incandescent lamp"
+          },
+          {
+            "label": "Other Terms",
+            "content": "light bulb; Lighting Devices; No Base; Horseshoe; Carbon"
+          }
+        ],
+        "description_original": [
+          "Thomas Edison used this carbon-filament bulb in the first public demonstration of his most famous invention, the first practical electric incandescent lamp, which took place at his Menlo Park, New Jersey, laboratory on New Year's Eve, 1879.",
+          "As the quintessential American inventor-hero, Edison personified the ideal of the hardworking self-made man. He received a record 1,093 patents and became a skilled entrepreneur. Though occasionally unsuccessful, Edison and his team developed many practical devices in his \"invention factory,\" and fostered faith in technological progress."
+        ]
+      },
+      "image": {
+        "media_id": "media:NMAH-JN2014-3624",
+        "ids_id": "NMAH-JN2014-3624",
+        "asset_ark": "https://n2t.net/ark:/65665/bq99ca746b9-b096-704b-e053-15f76fa0b4fa",
+        "source_url": "https://ids.si.edu/ids/deliveryService?id=NMAH-JN2014-3624",
+        "thumbnail_url_from_source": "https://ids.si.edu/ids/deliveryService?id=NMAH-JN2014-3624&max=150",
+        "rights": "CC0",
+        "rights_field": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+        "alt_pt_br": "Bulbo de vidro redondo com filamento e terminais finos sobre fundo claro.",
+        "verification": {
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-JN2014-3624&max=640",
+          "status": 200,
+          "mime": "image/jpeg",
+          "width": 480,
+          "height": 640,
+          "bytes": 22313,
+          "access_control_allow_origin": "*",
+          "cache_control": "max-age=3600"
+        }
+      }
+    },
+    {
+      "record_id": "nmah_1071143",
+      "edan_id": "ld1-1643399486815-1643399493088-0",
+      "edan_url": "edanmdm:nmah_1071143",
+      "title": "1843 - George H. Corliss's Patent Model of a Sewing Machine",
+      "museum": "National Museum of American History",
+      "unit_code": "NMAH",
+      "category": "Energia e indústria",
+      "date_display": "1843",
+      "date_fields": [
+        {
+          "label": "model constructed",
+          "content": "before 1843-12-27"
+        },
+        {
+          "label": "patent date",
+          "content": "1843-12-27"
+        }
+      ],
+      "description_pt_br": "Modelo de patente da máquina de costura de George H. Corliss, concebida a partir de problemas na costura de couro.",
+      "selection_reason_pt_br": "Mostra a materialidade de um modelo de patente e aproxima invenção, trabalho e indústria.",
+      "record_url": "https://n2t.net/ark:/65665/ng49ca746a9-33fe-704b-e053-15f76fa0b4fa",
+      "metadata_rights": "CC0",
+      "source": {
+        "api_query": "https://api.si.edu/openaccess/api/v1.0/search?api_key=DEMO_KEY&q=unit_code%3ANMAH+AND+media_usage%3ACC0+AND+%28microscope+OR+telescope+OR+galvanometer+OR+compass+OR+chronometer+OR+sextant+OR+spectroscope+OR+barometer+OR+stethoscope+OR+vaccine+OR+surgery+OR+anesthesia+OR+telegraph+OR+telephone+OR+computer+OR+calculator+OR+phonograph+OR+dynamo+OR+%22steam+engine%22+OR+%22light+bulb%22+OR+locomotive+OR+%22sewing+machine%22%29&rows=160&row_group=objects",
+        "in_statistical_sample": false
+      },
+      "catalog_evidence": {
+        "identifiers": [
+          {
+            "label": "ID Number",
+            "content": "TE.T06110"
+          },
+          {
+            "label": "catalog number",
+            "content": "T06110.000"
+          },
+          {
+            "label": "patent number",
+            "content": "003389"
+          },
+          {
+            "label": "accession number",
+            "content": "89797"
+          }
+        ],
+        "credit_line": [],
+        "object_type": [
+          {
+            "label": "Object Name",
+            "content": "sewing machine patent model"
+          },
+          {
+            "label": "Object Type",
+            "content": "Patent Model"
+          }
+        ],
+        "description_original": [
+          "Sewing Machine Patent Model",
+          "Patent No. 3,389, issued December 27, 1843",
+          "George Henry Corliss of Greenwich, New York",
+          "In 1825, George Corliss’s physician father moved the family to Greenwich, New York, where George, then 8, grew up. The son spent several years as a young man clerking in a country store and in 1838 opened his own country store in Greenwich. While running the store, George received complaints about the stitching of leather boots from a customer. Since all stitching was done by hand, George wondered why a machine had not been invented that would stitch stronger seams.",
+          "He analyzed the saddler’s stitch, which was commonly used to stitch boot seams, and developed the concepts of the mechanisms that would be necessary to reproduce the stitch with a machine. By 1843, he had developed such a machine and received Patent Number 3,389. In his patent specification, he described the operation of the “Sewing Engine” as follows: “Like the common process of sewing by hand, it is provided in this machine that the article under operation be perforated for each stitch, and that the perforation be filled with a thread passed through it from each side. The instruments by which this is affected repeat their operations always at the same point. The article to be sewed is therefore moved at each stitch.” Knight’s Mechanical Dictionary of 1881 indicated that the machine was similar in operation to the Greenough patented in 1842 in the use of the running stitch. In his patent claims, Corliss noted the rectilinear and lateral movements of the awls; the movements of the needles; the combination of levers; the method of forming stitches; and the mechanism that prevents the entanglement of threads.",
+          "Hoping to promote his sewing machine patent, George moved his family to Providence, Rhode Island, in 1844 to gain financial backing and machine shop experience. Associating himself in business with John Barstow and Edwin J. Nightingale to develop and manufacture steam engines, Corliss received many patents relating to steam engines and their associated components. His interest in sewing machines was overtaken by his pursuit of improvements to steam engines, for which he became famous."
+        ]
+      },
+      "image": {
+        "media_id": "media:NMAH-DOR2010-0867-000001",
+        "ids_id": "NMAH-DOR2010-0867-000001",
+        "asset_ark": "https://n2t.net/ark:/65665/bq99ca746b6-8ae1-704b-e053-15f76fa0b4fa",
+        "source_url": "https://ids.si.edu/ids/deliveryService?id=NMAH-DOR2010-0867-000001",
+        "thumbnail_url_from_source": "https://ids.si.edu/ids/deliveryService?id=NMAH-DOR2010-0867-000001&max=150",
+        "rights": "CC0",
+        "rights_field": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+        "alt_pt_br": "Estrutura de madeira e metal do modelo de patente, vista de frente.",
+        "verification": {
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-DOR2010-0867-000001&max=640",
+          "status": 200,
+          "mime": "image/jpeg",
+          "width": 640,
+          "height": 425,
+          "bytes": 23806,
+          "access_control_allow_origin": "*",
+          "cache_control": "max-age=3600"
+        }
+      }
+    }
+  ]
+}

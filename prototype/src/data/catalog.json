@@ -1,0 +1,1018 @@
+[
+  {
+    "id": "nasm_A19830233000",
+    "originalTitle": "Model, 1:5, Hubble Space Telescope",
+    "museum": "NASM",
+    "category": "Astronomia e exploração espacial",
+    "ptDate": "Doado em 1983",
+    "ptSummary": "Modelo em escala 1:5 do módulo de suporte do Hubble, construído pela contratada responsável pelo telescópio de voo.",
+    "record": "https://n2t.net/ark:/65665/nv934b60e0f-1aa6-4246-96ac-cec566f3a069",
+    "credit": [
+      "Gift of Lockheed Missiles and Space Company"
+    ],
+    "catalogTypes": [
+      "MODELS-Uncrewed Spacecraft & Parts"
+    ],
+    "image": {
+      "file": "nasm_A19830233000",
+      "url": "https://ids.si.edu/ids/deliveryService?id=NASM-A19830233000-NASM2018-10111-000001&max=640",
+      "mediaId": "media:NASM-A19830233000-NASM2018-10111-000001",
+      "idsId": "NASM-A19830233000-NASM2018-10111-000001",
+      "rights": "CC0",
+      "rightsField": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+      "altPt": "Modelo do Hubble inclinado, com dois painéis solares retangulares sobre fundo escuro.",
+      "size": [
+        1567,
+        1600
+      ]
+    },
+    "extra": [
+      {
+        "file": "nasm_A19830233000-view2",
+        "url": "https://ids.si.edu/ids/deliveryService?id=NASM-A19830233000-NASM2018-10119-000001&max=640",
+        "mediaId": "media:NASM-A19830233000-NASM2018-10119-000001",
+        "idsId": "NASM-A19830233000-NASM2018-10119-000001",
+        "rights": "CC0",
+        "rightsField": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+        "size": [
+          1010,
+          1100
+        ]
+      },
+      {
+        "file": "nasm_A19830233000-view3",
+        "url": "https://ids.si.edu/ids/deliveryService?id=NASM-A19830233000-NASM2018-10114-000002&max=640",
+        "mediaId": "media:NASM-A19830233000-NASM2018-10114-000002",
+        "idsId": "NASM-A19830233000-NASM2018-10114-000002",
+        "rights": "CC0",
+        "rightsField": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+        "size": [
+          1100,
+          759
+        ]
+      }
+    ],
+    "viewer": null
+  },
+  {
+    "id": "nasm_A20080417000",
+    "originalTitle": "Capsule, Stardust",
+    "museum": "NASM",
+    "category": "Astronomia e exploração espacial",
+    "ptDate": "Missão 1999–2006",
+    "ptSummary": "Cápsula da Stardust que trouxe à Terra amostras do cometa Wild 2 e poeira interestelar.",
+    "record": "https://n2t.net/ark:/65665/nv951424e2f-40b0-4dad-8c23-7fbed6d5b748",
+    "credit": [
+      "Transferred from the National Aeronautics and Space Administration"
+    ],
+    "catalogTypes": [
+      "SPACECRAFT-Uncrewed"
+    ],
+    "image": {
+      "file": "nasm_A20080417000",
+      "url": "https://ids.si.edu/ids/deliveryService?id=NASM-A20080417000-NASM2018-10780&max=640",
+      "mediaId": "media:NASM-A20080417000-NASM2018-10780",
+      "idsId": "NASM-A20080417000-NASM2018-10780",
+      "rights": "CC0",
+      "rightsField": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+      "altPt": "Cápsula aberta com escudo circular e coletor elevado sobre fundo preto.",
+      "size": [
+        1028,
+        1599
+      ]
+    },
+    "extra": [
+      {
+        "file": "nasm_A20080417000-view2",
+        "url": "https://ids.si.edu/ids/deliveryService?id=NASM-A20080417000-NASM2018-10996&max=640",
+        "mediaId": "media:NASM-A20080417000-NASM2018-10996",
+        "idsId": "NASM-A20080417000-NASM2018-10996",
+        "rights": "CC0",
+        "rightsField": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+        "size": [
+          1100,
+          846
+        ]
+      },
+      {
+        "file": "nasm_A20080417000-view3",
+        "url": "https://ids.si.edu/ids/deliveryService?id=NASM-A20080417000cp01&max=640",
+        "mediaId": "media:NASM-A20080417000cp01",
+        "idsId": "NASM-A20080417000cp01",
+        "rights": "CC0",
+        "rightsField": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+        "size": [
+          278,
+          553
+        ]
+      }
+    ],
+    "viewer": null
+  },
+  {
+    "id": "nasm_A20160080000",
+    "originalTitle": "Model, Mars Science Laboratory, Mars Rover Curiosity",
+    "museum": "NASM",
+    "category": "Astronomia e exploração espacial",
+    "ptDate": "Pouso da missão em 2012",
+    "ptSummary": "Modelo em escala natural do rover Curiosity, enviado à cratera Gale para investigar o ambiente marciano.",
+    "record": "https://n2t.net/ark:/65665/nv9715679d6-5fdd-49d2-978b-2f1fcc42e13c",
+    "credit": [
+      "Transferred from the National Aeronautics and Space Administration"
+    ],
+    "catalogTypes": [
+      "MODELS-Uncrewed Spacecraft & Parts"
+    ],
+    "image": {
+      "file": "nasm_A20160080000",
+      "url": "https://ids.si.edu/ids/deliveryService?id=NASM-NASM2022-06443_v1&max=640",
+      "mediaId": "media:NASM-NASM2022-06443_v1",
+      "idsId": "NASM-NASM2022-06443_v1",
+      "rights": "CC0",
+      "rightsField": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+      "altPt": "Rover Curiosity com a câmera elevada e rodas visíveis, diante de uma paisagem marciana cenográfica.",
+      "size": [
+        1100,
+        831
+      ]
+    },
+    "extra": [
+      {
+        "file": "nasm_A20160080000-view2",
+        "url": "https://ids.si.edu/ids/deliveryService?id=NASM-NASM2015-03447&max=640",
+        "mediaId": "media:NASM-NASM2015-03447",
+        "idsId": "NASM-NASM2015-03447",
+        "rights": "CC0",
+        "rightsField": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+        "size": [
+          1099,
+          860
+        ]
+      },
+      {
+        "file": "nasm_A20160080000-view3",
+        "url": "https://ids.si.edu/ids/deliveryService?id=NASM-NASM2025-02159-000001&max=640",
+        "mediaId": "media:NASM-NASM2025-02159-000001",
+        "idsId": "NASM-NASM2025-02159-000001",
+        "rights": "CC0",
+        "rightsField": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+        "size": [
+          1100,
+          788
+        ]
+      }
+    ],
+    "viewer": null
+  },
+  {
+    "id": "nasm_A19750019000",
+    "originalTitle": "Camera, Stereo 35mm, Lunar Surface, Apollo",
+    "museum": "NASM",
+    "category": "Astronomia e exploração espacial",
+    "ptDate": "Transferida ao museu em 1974",
+    "ptSummary": "Câmera Eastman Kodak de 35 mm do tipo usado para produzir pares estereoscópicos de imagens da superfície lunar.",
+    "record": "https://n2t.net/ark:/65665/nv9b31fe9eb-941e-4259-96e9-69e66b78744a",
+    "credit": [
+      "Transferred from the National Aeronautics and Space Administration"
+    ],
+    "catalogTypes": [
+      "EQUIPMENT-Photographic"
+    ],
+    "image": {
+      "file": "nasm_A19750019000",
+      "url": "https://ids.si.edu/ids/deliveryService?id=NASM-A19750019000_PS01&max=640",
+      "mediaId": "media:NASM-A19750019000_PS01",
+      "idsId": "NASM-A19750019000_PS01",
+      "rights": "CC0",
+      "rightsField": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+      "altPt": "Câmera lunar cilíndrica com haste vertical, vista sobre fundo preto.",
+      "size": [
+        679,
+        1100
+      ]
+    },
+    "extra": [
+      {
+        "file": "nasm_A19750019000-view2",
+        "url": "https://ids.si.edu/ids/deliveryService?id=NASM-A19750019000_PS02&max=640",
+        "mediaId": "media:NASM-A19750019000_PS02",
+        "idsId": "NASM-A19750019000_PS02",
+        "rights": "CC0",
+        "rightsField": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+        "size": [
+          734,
+          1100
+        ]
+      },
+      {
+        "file": "nasm_A19750019000-view3",
+        "url": "https://ids.si.edu/ids/deliveryService?id=NASM-A19750019000_PS03&max=640",
+        "mediaId": "media:NASM-A19750019000_PS03",
+        "idsId": "NASM-A19750019000_PS03",
+        "rights": "CC0",
+        "rightsField": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+        "size": [
+          756,
+          1100
+        ]
+      }
+    ],
+    "viewer": null
+  },
+  {
+    "id": "nmah_1814345",
+    "originalTitle": "Spectroscope",
+    "museum": "NMAH",
+    "category": "Física e instrumentos científicos",
+    "ptDate": "Início da década de 1860",
+    "ptSummary": "Espectroscópio de Jules Duboscq usado na Academia Militar dos Estados Unidos, com braços para a fenda, a escala e a observação.",
+    "record": "https://n2t.net/ark:/65665/ng49ca746b3-506b-704b-e053-15f76fa0b4fa",
+    "credit": [
+      "United States Military Academy"
+    ],
+    "catalogTypes": [
+      "spectroscope"
+    ],
+    "image": {
+      "file": "nmah_1814345",
+      "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-AHB2017q129734&max=640",
+      "mediaId": "media:NMAH-AHB2017q129734",
+      "idsId": "NMAH-AHB2017q129734",
+      "rights": "CC0",
+      "rightsField": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+      "altPt": "Espectroscópio de latão com braços horizontais e suporte de três pés.",
+      "size": [
+        1600,
+        1200
+      ]
+    },
+    "extra": [],
+    "viewer": null
+  },
+  {
+    "id": "nmah_1167496",
+    "originalTitle": "Winlock & Huddleston Psychrometer",
+    "museum": "NMAH",
+    "category": "Física e instrumentos científicos",
+    "ptDate": "1873",
+    "ptSummary": "Modelo de patente de psicrômetro com termômetro de bulbo úmido sobre placa de latão. O de bulbo seco está ausente.",
+    "record": "https://n2t.net/ark:/65665/ng49ca746a9-fa48-704b-e053-15f76fa0b4fa",
+    "credit": [],
+    "catalogTypes": [
+      "psychrometer",
+      "Patent Model"
+    ],
+    "image": {
+      "file": "nmah_1167496",
+      "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-AHB2017q050640&max=640",
+      "mediaId": "media:NMAH-AHB2017q050640",
+      "idsId": "NMAH-AHB2017q050640",
+      "rights": "CC0",
+      "rightsField": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+      "altPt": "Psicrômetro com coluna de madeira, escala vertical e termômetro lateral.",
+      "size": [
+        825,
+        1100
+      ]
+    },
+    "extra": [],
+    "viewer": null
+  },
+  {
+    "id": "nmah_994345",
+    "originalTitle": "Microscope",
+    "museum": "NMAH",
+    "category": "Medicina e biologia",
+    "ptDate": "1730–1760",
+    "ptSummary": "Microscópio de bolso de latão com rosca, lentes e lâminas, de um tipo descrito por James Wilson em 1702.",
+    "record": "https://n2t.net/ark:/65665/ng49ca746ab-142a-704b-e053-15f76fa0b4fa",
+    "credit": [
+      "Gift of American Pharmaceutical Association and Bristol-Myers Squibb Company"
+    ],
+    "catalogTypes": [
+      "microscope"
+    ],
+    "image": {
+      "file": "nmah_994345",
+      "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-AHB2009q11409&max=640",
+      "mediaId": "media:NMAH-AHB2009q11409",
+      "idsId": "NMAH-AHB2009q11409",
+      "rights": "CC0",
+      "rightsField": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+      "altPt": "Estojo aberto de bordas vermelhas com peças de latão, lentes e acessórios.",
+      "size": [
+        1010,
+        1100
+      ]
+    },
+    "extra": [],
+    "viewer": null
+  },
+  {
+    "id": "nmah_728052",
+    "originalTitle": "Microscope, Lerebours",
+    "museum": "NMAH",
+    "category": "Medicina e biologia",
+    "ptDate": "1829",
+    "ptSummary": "Microscópio composto monocular de Lerebours, comprado para a Academia Militar dos Estados Unidos em 1829.",
+    "record": "https://n2t.net/ark:/65665/ng49ca746a5-79a7-704b-e053-15f76fa0b4fa",
+    "credit": [
+      "U.S. Military Academy"
+    ],
+    "catalogTypes": [
+      "microscope",
+      "microscope; Medicine"
+    ],
+    "image": {
+      "file": "nmah_728052",
+      "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-AHB2015q009259&max=640",
+      "mediaId": "media:NMAH-AHB2015q009259",
+      "idsId": "NMAH-AHB2015q009259",
+      "rights": "CC0",
+      "rightsField": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+      "altPt": "Microscópio de latão com base em tripé e lente horizontal.",
+      "size": [
+        1100,
+        1067
+      ]
+    },
+    "extra": [],
+    "viewer": null
+  },
+  {
+    "id": "nmah_874829",
+    "originalTitle": "Salk Polio Vaccine, Mahoney Strain",
+    "museum": "NMAH",
+    "category": "Medicina e biologia",
+    "ptDate": "1952",
+    "ptSummary": "Amostra histórica da vacina contra a poliomielite associada aos primeiros testes de Jonas Salk.",
+    "record": "https://n2t.net/ark:/65665/ng49ca746ac-02f3-704b-e053-15f76fa0b4fa",
+    "credit": [
+      "Gift of The National Foundation for Infantile Paralysis"
+    ],
+    "catalogTypes": [
+      "biological",
+      "vaccine, polio"
+    ],
+    "image": {
+      "file": "nmah_874829",
+      "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-99-315&max=640",
+      "mediaId": "media:NMAH-99-315",
+      "idsId": "NMAH-99-315",
+      "rights": "CC0",
+      "rightsField": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+      "altPt": "Três frascos rotulados de vacina, com tampas marrons.",
+      "size": [
+        1100,
+        715
+      ]
+    },
+    "extra": [],
+    "viewer": null
+  },
+  {
+    "id": "nmah_734498",
+    "originalTitle": "Jonas Salk's Syringe",
+    "museum": "NMAH",
+    "category": "Medicina e biologia",
+    "ptDate": "Cerca de 1950",
+    "ptSummary": "Seringa usada por Jonas Salk em testes iniciais da vacina contra a poliomielite.",
+    "record": "https://n2t.net/ark:/65665/ng49ca746a5-866b-704b-e053-15f76fa0b4fa",
+    "credit": [
+      "Gift of The National Foundation for Infantile Paralysis"
+    ],
+    "catalogTypes": [
+      "biological",
+      "syringe, vaccine, polio",
+      "syringe, hypodermic; Hypodermic"
+    ],
+    "image": {
+      "file": "nmah_734498",
+      "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-2005-2469&max=640",
+      "mediaId": "media:NMAH-2005-2469",
+      "idsId": "NMAH-2005-2469",
+      "rights": "CC0",
+      "rightsField": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+      "altPt": "Seringa deitada diante de três frascos rotulados.",
+      "size": [
+        1100,
+        1100
+      ]
+    },
+    "extra": [],
+    "viewer": null
+  },
+  {
+    "id": "nmah_1096762",
+    "originalTitle": "Morse-Vail Telegraph Key",
+    "museum": "NMAH",
+    "category": "Comunicação",
+    "ptDate": "1844",
+    "ptSummary": "Chave telegráfica construída por Alfred Vail e que o museu associa, com ressalva, à primeira linha Baltimore–Washington.",
+    "record": "https://n2t.net/ark:/65665/ng49ca746a9-46b1-704b-e053-15f76fa0b4fa",
+    "credit": [
+      "from Western Union Telegraph Co."
+    ],
+    "catalogTypes": [
+      "telegraph transmitter",
+      "telegraph key"
+    ],
+    "image": {
+      "file": "nmah_1096762",
+      "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-JN2014-3911&max=640",
+      "mediaId": "media:NMAH-JN2014-3911",
+      "idsId": "NMAH-JN2014-3911",
+      "rights": "CC0",
+      "rightsField": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+      "altPt": "Chave de latão com alavanca horizontal sobre base de madeira.",
+      "size": [
+        1600,
+        1050
+      ]
+    },
+    "extra": [],
+    "viewer": "https://3d-api.si.edu/voyager/3d_package:ed99f44d-3c60-4111-b666-e2908e1b64ef"
+  },
+  {
+    "id": "nmah_689864",
+    "originalTitle": "Alexander Graham Bell Experimental Telephone",
+    "museum": "NMAH",
+    "category": "Comunicação",
+    "ptDate": "1876",
+    "ptSummary": "Telefone experimental de Alexander Graham Bell que usava um eletroímã e podia transmitir e receber.",
+    "record": "https://n2t.net/ark:/65665/ng49ca746a5-1e5f-704b-e053-15f76fa0b4fa",
+    "credit": [],
+    "catalogTypes": [
+      "experimental telephone",
+      "telephone"
+    ],
+    "image": {
+      "file": "nmah_689864",
+      "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-JN2014-3618&max=640",
+      "mediaId": "media:NMAH-JN2014-3618",
+      "idsId": "NMAH-JN2014-3618",
+      "rights": "CC0",
+      "rightsField": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+      "altPt": "Telefone experimental sobre base de madeira, com bocal preto em formato de funil.",
+      "size": [
+        1600,
+        1201
+      ]
+    },
+    "extra": [],
+    "viewer": null
+  },
+  {
+    "id": "nmah_855475",
+    "originalTitle": "Edison Tin Foil Phonograph",
+    "museum": "NMAH",
+    "category": "Comunicação",
+    "ptDate": "1878",
+    "ptSummary": "Fonógrafo que registrava e reproduzia vibrações sonoras em folha metálica sobre um cilindro.",
+    "record": "https://n2t.net/ark:/65665/ng49ca746a6-afac-704b-e053-15f76fa0b4fa",
+    "credit": [
+      "Gift of the International Business Machines Corporation"
+    ],
+    "catalogTypes": [
+      "Phonograph",
+      "Phonograph; Mechanical"
+    ],
+    "image": {
+      "file": "nmah_855475",
+      "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-JN2018-01092-000001&max=640",
+      "mediaId": "media:NMAH-JN2018-01092-000001",
+      "idsId": "NMAH-JN2018-01092-000001",
+      "rights": "CC0",
+      "rightsField": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+      "altPt": "Fonógrafo com cilindro e mecanismo entre duas grandes rodas.",
+      "size": [
+        1600,
+        952
+      ]
+    },
+    "extra": [],
+    "viewer": null
+  },
+  {
+    "id": "nmah_705499",
+    "originalTitle": "Submarine telephone cable sample - Martha's Vineyard to Nantucket",
+    "museum": "NMAH",
+    "category": "Comunicação",
+    "ptDate": "1916",
+    "ptSummary": "Trecho cortado do cabo telefônico submarino instalado entre Martha’s Vineyard e Nantucket.",
+    "record": "https://n2t.net/ark:/65665/ng49ca746ab-5c39-704b-e053-15f76fa0b4fa",
+    "credit": [
+      "from the New England Telephone and Telegraph Company"
+    ],
+    "catalogTypes": [
+      "Cable, Telephone",
+      "cable sample",
+      "Cable, Telephone; Cables and Wires; Submarine"
+    ],
+    "image": {
+      "file": "nmah_705499",
+      "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-JN2026-00644-000001&max=640",
+      "mediaId": "media:NMAH-JN2026-00644-000001",
+      "idsId": "NMAH-JN2026-00644-000001",
+      "rights": "CC0",
+      "rightsField": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+      "altPt": "Amostra de um cabo com as camadas expostas, montada em base metálica.",
+      "size": [
+        825,
+        1100
+      ]
+    },
+    "extra": [],
+    "viewer": null
+  },
+  {
+    "id": "nmah_690692",
+    "originalTitle": "Thomas Arithmometer",
+    "museum": "NMAH",
+    "category": "Computação e matemática",
+    "ptDate": "Cerca de 1820",
+    "ptSummary": "Exemplar sobrevivente do tipo de calculadora de tambor escalonado patenteado por Charles Xavier Thomas em 1820.",
+    "record": "https://n2t.net/ark:/65665/ng49ca746a5-0dd5-704b-e053-15f76fa0b4fa",
+    "credit": [],
+    "catalogTypes": [
+      "calculating machine"
+    ],
+    "image": {
+      "file": "nmah_690692",
+      "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-89-13225&max=640",
+      "mediaId": "media:NMAH-89-13225",
+      "idsId": "NMAH-89-13225",
+      "rights": "CC0",
+      "rightsField": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+      "altPt": "Aritmômetro de latão com seletores deslizantes em um estojo aberto.",
+      "size": [
+        960,
+        640
+      ]
+    },
+    "extra": [],
+    "viewer": null
+  },
+  {
+    "id": "nmah_1127592",
+    "originalTitle": "Fuller's Computing Telegraph Circular Slide Rule",
+    "museum": "NMAH",
+    "category": "Computação e matemática",
+    "ptDate": "1861–1865",
+    "ptSummary": "Régua de cálculo circular de John Fuller, com escalas rotativas que permitem calcular intervalos entre datas.",
+    "record": "https://n2t.net/ark:/65665/ng49ca746aa-a800-704b-e053-15f76fa0b4fa",
+    "credit": [],
+    "catalogTypes": [
+      "calculating rule with case",
+      "slide rule with case"
+    ],
+    "image": {
+      "file": "nmah_1127592",
+      "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-87-4844-000001&max=640",
+      "mediaId": "media:NMAH-87-4844-000001",
+      "idsId": "NMAH-87-4844-000001",
+      "rights": "CC0",
+      "rightsField": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+      "altPt": "Régua de cálculo quadrada de bordas vermelhas com escalas circulares.",
+      "size": [
+        1100,
+        733
+      ]
+    },
+    "extra": [],
+    "viewer": null
+  },
+  {
+    "id": "nmah_690752",
+    "originalTitle": "Odhner Arithmometer",
+    "museum": "NMAH",
+    "category": "Computação e matemática",
+    "ptDate": "Cerca de 1896",
+    "ptSummary": "Aritmômetro de W. T. Odhner com mecanismo de rodas de pinos, aperfeiçoado e comercializado no fim do século XIX.",
+    "record": "https://n2t.net/ark:/65665/ng49ca746a5-1cc7-704b-e053-15f76fa0b4fa",
+    "credit": [
+      "Gift of Victor Comptometer Corporation"
+    ],
+    "catalogTypes": [
+      "calculating machine"
+    ],
+    "image": {
+      "file": "nmah_690752",
+      "url": "https://ids.si.edu/ids/deliveryService?id=SIA-2006-950&max=640",
+      "mediaId": "media:SIA-2006-950",
+      "idsId": "SIA-2006-950",
+      "rights": "CC0",
+      "rightsField": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+      "altPt": "Calculadora mecânica com fileira de rodas e manivela, montada em base de madeira.",
+      "size": [
+        1599,
+        1211
+      ]
+    },
+    "extra": [],
+    "viewer": null
+  },
+  {
+    "id": "nasm_A19610048000",
+    "originalTitle": "1903 Wright Flyer",
+    "museum": "NASM",
+    "category": "Transportes e aviação",
+    "ptDate": "1903",
+    "ptSummary": "Biplano dos irmãos Wright que realizou os primeiros voos motorizados bem-sucedidos descritos pelo museu, em Kitty Hawk.",
+    "record": "https://n2t.net/ark:/65665/nv9aa91e7c2-85b2-4904-aff0-d990694b6f1d",
+    "credit": [
+      "Deposited by the Estate of Orville Wright"
+    ],
+    "catalogTypes": [
+      "CRAFT-Aircraft"
+    ],
+    "image": {
+      "file": "nasm_A19610048000",
+      "url": "https://ids.si.edu/ids/deliveryService?id=NASM-NASM2022-00100A-000001&max=640",
+      "mediaId": "media:NASM-NASM2022-00100A-000001",
+      "idsId": "NASM-NASM2022-00100A-000001",
+      "rights": "CC0",
+      "rightsField": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+      "altPt": "Biplano com asas claras compridas, dois propulsores e armação de madeira sobre fundo preto.",
+      "size": [
+        1599,
+        858
+      ]
+    },
+    "extra": [
+      {
+        "file": "nasm_A19610048000-view2",
+        "url": "https://ids.si.edu/ids/deliveryService?id=NASM-NASM2022-05713&max=640",
+        "mediaId": "media:NASM-NASM2022-05713",
+        "idsId": "NASM-NASM2022-05713",
+        "rights": "CC0",
+        "rightsField": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+        "size": [
+          1100,
+          655
+        ]
+      },
+      {
+        "file": "nasm_A19610048000-view3",
+        "url": "https://ids.si.edu/ids/deliveryService?id=NASM-NASM2022-05714&max=640",
+        "mediaId": "media:NASM-NASM2022-05714",
+        "idsId": "NASM-NASM2022-05714",
+        "rights": "CC0",
+        "rightsField": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+        "size": [
+          1100,
+          686
+        ]
+      }
+    ],
+    "viewer": "https://3d-api.si.edu/voyager/3d_package:d8c62e5e-4ebc-11ea-b77f-2e728ce88125"
+  },
+  {
+    "id": "nasm_A19500082000",
+    "originalTitle": "Whittle W.1X Turbojet Engine",
+    "museum": "NASM",
+    "category": "Transportes e aviação",
+    "ptDate": "1941",
+    "ptSummary": "Motor experimental W.1X de Frank Whittle, usado nos testes de solo do Gloster E.28/39.",
+    "record": "https://n2t.net/ark:/65665/nv9bcc8bf75-390a-4bfd-940e-6646aae96ff6",
+    "credit": [
+      "Gift of Power Jets, Ltd."
+    ],
+    "catalogTypes": [
+      "PROPULSION-Turbines (Jet)"
+    ],
+    "image": {
+      "file": "nasm_A19500082000",
+      "url": "https://ids.si.edu/ids/deliveryService?id=NASM-A19500082000_NASM2016-000438&max=640",
+      "mediaId": "media:NASM-A19500082000_NASM2016-000438",
+      "idsId": "NASM-A19500082000_NASM2016-000438",
+      "rights": "CC0",
+      "rightsField": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+      "altPt": "Motor a jato com tubos curvos ao redor de uma abertura circular.",
+      "size": [
+        1100,
+        825
+      ]
+    },
+    "extra": [
+      {
+        "file": "nasm_A19500082000-view2",
+        "url": "https://ids.si.edu/ids/deliveryService?id=NASM-A19500082000_NASM2016-000437&max=640",
+        "mediaId": "media:NASM-A19500082000_NASM2016-000437",
+        "idsId": "NASM-A19500082000_NASM2016-000437",
+        "rights": "CC0",
+        "rightsField": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+        "size": [
+          1100,
+          825
+        ]
+      },
+      {
+        "file": "nasm_A19500082000-view3",
+        "url": "https://ids.si.edu/ids/deliveryService?id=NASM-A19500082000_NASM2016-000434&max=640",
+        "mediaId": "media:NASM-A19500082000_NASM2016-000434",
+        "idsId": "NASM-A19500082000_NASM2016-000434",
+        "rights": "CC0",
+        "rightsField": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+        "size": [
+          1100,
+          825
+        ]
+      }
+    ],
+    "viewer": null
+  },
+  {
+    "id": "nasm_A19650240000",
+    "originalTitle": "Bell Model 30 Ship 1A Genevieve",
+    "museum": "NASM",
+    "category": "Transportes e aviação",
+    "ptDate": "Década de 1940, pelo histórico",
+    "ptSummary": "Protótipo de helicóptero da Bell que demonstrou a viabilidade do conceito e deu origem ao Bell Model 47.",
+    "record": "https://n2t.net/ark:/65665/nv945f0c72c-4599-4edd-9737-deae08e8385b",
+    "credit": [
+      "Gift of the Franklin Institute"
+    ],
+    "catalogTypes": [
+      "CRAFT-Rotary Wing"
+    ],
+    "image": {
+      "file": "nasm_A19650240000",
+      "url": "https://ids.si.edu/ids/deliveryService?id=NASM-NASM2020-11296&max=640",
+      "mediaId": "media:NASM-NASM2020-11296",
+      "idsId": "NASM-NASM2020-11296",
+      "rights": "CC0",
+      "rightsField": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+      "altPt": "Helicóptero amarelo com rotor comprido em um salão do museu.",
+      "size": [
+        1100,
+        825
+      ]
+    },
+    "extra": [
+      {
+        "file": "nasm_A19650240000-view2",
+        "url": "https://ids.si.edu/ids/deliveryService?id=NASM-NASM2020-11297&max=640",
+        "mediaId": "media:NASM-NASM2020-11297",
+        "idsId": "NASM-NASM2020-11297",
+        "rights": "CC0",
+        "rightsField": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+        "size": [
+          1100,
+          825
+        ]
+      },
+      {
+        "file": "nasm_A19650240000-view3",
+        "url": "https://ids.si.edu/ids/deliveryService?id=NASM-NASM2020-11298&max=640",
+        "mediaId": "media:NASM-NASM2020-11298",
+        "idsId": "NASM-NASM2020-11298",
+        "rights": "CC0",
+        "rightsField": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+        "size": [
+          825,
+          1100
+        ]
+      }
+    ],
+    "viewer": null
+  },
+  {
+    "id": "nmah_841968",
+    "originalTitle": "Steam Locomotive, John Bull",
+    "museum": "NMAH",
+    "category": "Transportes e aviação",
+    "ptDate": "1831",
+    "ptSummary": "Locomotiva a vapor britânica adquirida para a Camden and Amboy Railroad, em Nova Jersey.",
+    "record": "https://n2t.net/ark:/65665/ng49ca746b3-4fa3-704b-e053-15f76fa0b4fa",
+    "credit": [
+      "Pennsylvania Railroad Co."
+    ],
+    "catalogTypes": [
+      "locomotive",
+      "locomotive, full size",
+      "locomotive, steam; Rail"
+    ],
+    "image": {
+      "file": "nmah_841968",
+      "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-ET2013-16571&max=640",
+      "mediaId": "media:NMAH-ET2013-16571",
+      "idsId": "NMAH-ET2013-16571",
+      "rights": "CC0",
+      "rightsField": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+      "altPt": "Locomotiva preta com rodas grandes, vista de lado na exposição.",
+      "size": [
+        1099,
+        800
+      ]
+    },
+    "extra": [],
+    "viewer": null
+  },
+  {
+    "id": "nmah_856140",
+    "originalTitle": "Bond Marine Chronometer",
+    "museum": "NMAH",
+    "category": "Navegação e medição do tempo",
+    "ptDate": "Cerca de 1812–1815",
+    "ptSummary": "Cronômetro marítimo associado ao cálculo da longitude pela diferença entre a hora de referência e a hora local.",
+    "record": "https://n2t.net/ark:/65665/ng49ca746ab-9498-704b-e053-15f76fa0b4fa",
+    "credit": [],
+    "catalogTypes": [
+      "chronometer, marine",
+      "chronometer, box",
+      "chronometer"
+    ],
+    "image": {
+      "file": "nmah_856140",
+      "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-AHB2012q40680&max=640",
+      "mediaId": "media:NMAH-AHB2012q40680",
+      "idsId": "NMAH-AHB2012q40680",
+      "rights": "CC0",
+      "rightsField": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+      "altPt": "Cronômetro de latão com mostrador redondo fotografado sobre fundo azul.",
+      "size": [
+        1600,
+        1200
+      ]
+    },
+    "extra": [],
+    "viewer": null
+  },
+  {
+    "id": "nmah_1167860",
+    "originalTitle": "Solar Compass",
+    "museum": "NMAH",
+    "category": "Navegação e medição do tempo",
+    "ptDate": "Década de 1840",
+    "ptSummary": "Modelo de patente da bússola solar de Ralph Reeder, fabricado por Henry Ware.",
+    "record": "https://n2t.net/ark:/65665/ng49ca746aa-16ec-704b-e053-15f76fa0b4fa",
+    "credit": [],
+    "catalogTypes": [
+      "Nautical Compass",
+      "Patent Model"
+    ],
+    "image": {
+      "file": "nmah_1167860",
+      "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-74-8019&max=640",
+      "mediaId": "media:NMAH-74-8019",
+      "idsId": "NMAH-74-8019",
+      "rights": "CC0",
+      "rightsField": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+      "altPt": "Bússola solar em preto e branco, com anéis graduados e braços metálicos.",
+      "size": [
+        1272,
+        1280
+      ]
+    },
+    "extra": [],
+    "viewer": null
+  },
+  {
+    "id": "nasm_A19500075025",
+    "originalTitle": "Drift Meter, B-3, Boeing B-17D \"Swoose\"",
+    "museum": "NASM",
+    "category": "Navegação e medição do tempo",
+    "ptDate": "Sem data no campo do registro",
+    "ptSummary": "Medidor de deriva B-3 associado ao B-17D Swoose, usado quando solo ou água eram visíveis.",
+    "record": "https://n2t.net/ark:/65665/nv99f4db6f0-3c86-4bde-9642-0d559c7de13d",
+    "credit": [
+      "Gift of the City of Los Angeles"
+    ],
+    "catalogTypes": [
+      "INSTRUMENTS-Navigational"
+    ],
+    "image": {
+      "file": "nasm_A19500075025",
+      "url": "https://ids.si.edu/ids/deliveryService?id=NASM-NASM2012-02109&max=640",
+      "mediaId": "media:NASM-NASM2012-02109",
+      "idsId": "NASM-NASM2012-02109",
+      "rights": "CC0",
+      "rightsField": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+      "altPt": "Medidor de deriva com tubo óptico em projeção lateral, sobre fundo azul escuro.",
+      "size": [
+        855,
+        1099
+      ]
+    },
+    "extra": [
+      {
+        "file": "nasm_A19500075025-view2",
+        "url": "https://ids.si.edu/ids/deliveryService?id=NASM-A19500075025_PS01&max=640",
+        "mediaId": "media:NASM-A19500075025_PS01",
+        "idsId": "NASM-A19500075025_PS01",
+        "rights": "CC0",
+        "rightsField": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+        "size": [
+          940,
+          1100
+        ]
+      },
+      {
+        "file": "nasm_A19500075025-view3",
+        "url": "https://ids.si.edu/ids/deliveryService?id=NASM-A19500075025_PS02&max=640",
+        "mediaId": "media:NASM-A19500075025_PS02",
+        "idsId": "NASM-A19500075025_PS02",
+        "rights": "CC0",
+        "rightsField": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+        "size": [
+          805,
+          1099
+        ]
+      }
+    ],
+    "viewer": null
+  },
+  {
+    "id": "nmah_1287625",
+    "originalTitle": "Edison type \"Z\" direct current dynamo",
+    "museum": "NMAH",
+    "category": "Energia e indústria",
+    "ptDate": "Cerca de 1881",
+    "ptSummary": "Dínamo Edison do tipo Z, de corrente contínua, especificado para alimentar 60 lâmpadas incandescentes.",
+    "record": "https://n2t.net/ark:/65665/ng49ca746ab-ac45-704b-e053-15f76fa0b4fa",
+    "credit": [
+      "from the University of Minnesota, thru Paul A. Cartwright"
+    ],
+    "catalogTypes": [
+      "generator, direct current",
+      "generator"
+    ],
+    "image": {
+      "file": "nmah_1287625",
+      "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-JN2026-00329&max=640",
+      "mediaId": "media:NMAH-JN2026-00329",
+      "idsId": "NMAH-JN2026-00329",
+      "rights": "CC0",
+      "rightsField": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+      "altPt": "Dínamo escuro com estrutura alta sobre base de madeira na exposição.",
+      "size": [
+        1067,
+        1599
+      ]
+    },
+    "extra": [],
+    "viewer": null
+  },
+  {
+    "id": "nmah_704361",
+    "originalTitle": "Edison \"New Year's Eve\" Lamp",
+    "museum": "NMAH",
+    "category": "Energia e indústria",
+    "ptDate": "1879",
+    "ptSummary": "Lâmpada incandescente de filamento de carbono associada à demonstração pública de Edison em Menlo Park.",
+    "record": "https://n2t.net/ark:/65665/ng49ca746a5-3705-704b-e053-15f76fa0b4fa",
+    "credit": [
+      "from General Electric Co."
+    ],
+    "catalogTypes": [
+      "light bulb",
+      "incandescent lamp",
+      "light bulb; Lighting Devices; No Base; Horseshoe; Carbon"
+    ],
+    "image": {
+      "file": "nmah_704361",
+      "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-JN2014-3624&max=640",
+      "mediaId": "media:NMAH-JN2014-3624",
+      "idsId": "NMAH-JN2014-3624",
+      "rights": "CC0",
+      "rightsField": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+      "altPt": "Bulbo de vidro redondo com filamento e terminais finos sobre fundo claro.",
+      "size": [
+        825,
+        1100
+      ]
+    },
+    "extra": [],
+    "viewer": null
+  },
+  {
+    "id": "nmah_1071143",
+    "originalTitle": "1843 - George H. Corliss's Patent Model of a Sewing Machine",
+    "museum": "NMAH",
+    "category": "Energia e indústria",
+    "ptDate": "1843",
+    "ptSummary": "Modelo de patente da máquina de costura de George H. Corliss, concebida a partir de problemas na costura de couro.",
+    "record": "https://n2t.net/ark:/65665/ng49ca746a9-33fe-704b-e053-15f76fa0b4fa",
+    "credit": [],
+    "catalogTypes": [
+      "sewing machine patent model",
+      "Patent Model"
+    ],
+    "image": {
+      "file": "nmah_1071143",
+      "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-DOR2010-0867-000001&max=640",
+      "mediaId": "media:NMAH-DOR2010-0867-000001",
+      "idsId": "NMAH-DOR2010-0867-000001",
+      "rights": "CC0",
+      "rightsField": "content.descriptiveNonRepeating.online_media.media[].usage.access",
+      "altPt": "Estrutura de madeira e metal do modelo de patente, vista de frente.",
+      "size": [
+        1100,
+        731
+      ]
+    },
+    "extra": [],
+    "viewer": null
+  }
+]
