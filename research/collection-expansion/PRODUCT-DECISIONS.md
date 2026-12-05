@@ -1,17 +1,17 @@
-# MuseumLens AI — Decisões de produto para o acervo
+# MuseumLens AI — Collection product decisions
 
-## Fontes e escala
+## Sources and scale
 
-- O Smithsonian e o Deutsches Museum serão as duas fontes principais.
-- Durante o desenvolvimento, o acervo terá aproximadamente **2.000 objetos ilustrados**.
-- O objetivo inicial para o lançamento é de **5.000 objetos ilustrados**, condicionado à qualidade da seleção.
-- Fichas sem imagem poderão ser usadas como fontes textuais complementares. Elas ficam fora da contagem de objetos ilustrados.
+- The Smithsonian and Deutsches Museum will be the two primary sources.
+- During development, the collection will contain approximately **2,000 illustrated objects**.
+- The initial launch target is **5,000 illustrated objects**, subject to the quality of the selection.
+- Records without images may serve as supplementary text sources. They are excluded from the illustrated object count.
 
-## Idiomas e evidências
+## Languages and evidence
 
-- Toda a experiência do visitante deverá estar disponível no idioma selecionado, entre **inglês, italiano e português brasileiro**.
-- Os títulos, as descrições resumidas e os campos essenciais de apresentação deverão ser traduzidos antecipadamente para os três idiomas. O texto existente no idioma original poderá ser reaproveitado na apresentação nesse mesmo idioma.
-- Os registros originais em inglês e alemão serão preservados para recuperação semântica, fundamentação das respostas e citações. As versões de apresentação manterão o vínculo com o registro original.
-- As traduções e adaptações deverão respeitar as licenças de origem, preservando a atribuição, os links de licença e a indicação de alterações quando exigidos. As obrigações de compartilhamento pela mesma licença serão observadas quando aplicáveis.
+- The full visitor experience must be available in the selected language, with **English, Italian, and Brazilian Portuguese** as options.
+- Titles, short descriptions, and essential display fields must be translated into all three languages in advance. Existing original-language text may be reused for presentation in that same language.
+- Preserve the original English and German records for semantic retrieval, answer grounding, and citations. Presentation versions retain their link to the original record.
+- Translations and adaptations must respect the source licenses, including attribution, license links, and disclosure of changes where required. Observe ShareAlike obligations where applicable.
 
-Estas decisões consolidam a aprovação das investigações de [dimensionamento](../collection-sizing/REPORT.md) e [ampliação](REPORT.md).
+These decisions record the approval of the collection sizing and expansion studies. [Collection sizing](../collection-sizing/REPORT.md) · [Collection expansion](REPORT.md)

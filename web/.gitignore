@@ -1,7 +1,7 @@
-# Build, exportação estática e declarações geradas pelo Next.js
+# Next.js build output, static export, and generated type declarations
 /.next/
 /out/
 /next-env.d.ts
 
-# Variantes de fotos em lote para pré-visualização local
+# Batch-generated photo variants for local previews
 /public/photos/generated/

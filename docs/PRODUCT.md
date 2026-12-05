@@ -1,71 +1,71 @@
-# MuseumLens AI — Produto
+# MuseumLens AI — Product
 
-**Etapa 5 · 5 de dezembro de 2026 · Planejamento aprovado pelo proprietário**
+**Stage 5 · December 5, 2026 · Plan approved by the owner**
 
-O MuseumLens AI é um museu digital público de história da ciência, das descobertas, da tecnologia e das invenções. A visita começa pela curiosidade, com fotografias, objetos reais e percursos editoriais. Quando uma pergunta pede interpretação, a descoberta inteligente mostra o que as fichas permitem explicar e quais registros sustentam a explicação. O projeto demonstra frontend, Next.js, TypeScript, LangChain e RAG multilíngue a partir dessa experiência de visita.
+MuseumLens AI is a public digital museum of the history of science, discoveries, technology, and inventions. Curiosity leads the visit through photographs, real objects, and editorial tours. When a question calls for interpretation, intelligent discovery shows what the records can explain and which records support that explanation. Through this visitor experience, the project demonstrates frontend development, Next.js, TypeScript, LangChain, and multilingual RAG.
 
-O escopo e a direção visual consolidam as decisões de produto e o protótipo da base `0b644843bd84275597e4cafc6fc2b5774b5a0681`. As decisões técnicas aprovadas e as validações pendentes estão na [arquitetura](ARCHITECTURE.md). O [roadmap](ROADMAP.md) organiza as entregas para que o proprietário possa experimentar os fluxos completos assim que estiverem disponíveis.
+The scope and visual direction consolidate the product decisions and the prototype at baseline commit `0b644843bd84275597e4cafc6fc2b5774b5a0681`. The architecture records approved technical decisions and pending validation. The roadmap organizes delivery so the owner can try complete workflows as soon as they are available. [Architecture](ARCHITECTURE.md) · [Roadmap](ROADMAP.md)
 
-## Identidade e navegação
+## Identity and navigation
 
-- **Identidade Científica Imersiva.** Preservar a fotografia como elemento central, a paleta azul profundo, dourado e bronze, a tipografia Montserrat, Inter e IBM Plex Mono e o contraste entre os elementos editoriais e as ações. O tema escuro é padrão. O claro tem superfícies, bordas, legibilidade e tratamento das fotos próprios. A preferência persiste no navegador.
-- **Referência de implementação.** Usar o protótipo aprovado para hierarquia, comportamento e estados em desktop e celular. Os cinco mockups orientam as composições de início, exploração, ficha, catálogo de exposições e visita. A revisão visual cobre as telas escuras, a ficha no tema claro, o sumário e o progresso da visita e a composição móvel. [Protótipo aprovado](../prototype/README.md) · [Capturas](../prototype/screenshots/) · [Cinco mockups](../research/design-references/)
-- **Movimento.** Usar transições suaves, animações discretas, profundidade moderada e gradientes dourados contidos. Exibir o efeito de fotos sobrepostas em perspectiva no máximo uma vez por página, quando pertinente. Em `prefers-reduced-motion`, manter conteúdo, progresso e navegação acessíveis com deslocamento direto e sem animação decorativa.
-- **Idiomas.** Inglês como padrão, com italiano e português brasileiro disponíveis nas mesmas telas e estados. Usar as bandeiras retangulares estáticas dos Estados Unidos, Itália e Brasil. Preservar o grupo de seleção no desktop e o seletor nativo sobre a bandeira ativa no celular. Dar nome acessível às opções, indicar a seleção e guardar a preferência. A troca conserva a entidade em visita e os filtros aplicáveis. [Comportamento aprovado](../prototype/src/ui.tsx)
-- **Controles de visita.** Usar teclado, foco visível, nomes acessíveis e contraste em ambos os temas. A ampliação de fotos deve permitir fechar com `Esc` e devolver o foco. Filtros, carregamento, vazios e erros devem funcionar em telas estreitas. A interface de descoberta apresenta resultados e uma explicação contextual à galeria. A informação técnica fica recolhida por padrão.
+- **Immersive scientific identity.** Keep photography central. Preserve the deep blue, gold, and bronze palette, the Montserrat, Inter, and IBM Plex Mono typography, and the contrast between editorial content and actions. Dark is the default theme. The light theme has its own surfaces, borders, readability treatment, and photo treatment. The browser remembers the preference.
+- **Implementation reference.** Use the approved prototype for hierarchy, behavior, and states on desktop and mobile. The five mockups guide the layout of Home, Explore, object detail, the exhibition catalog, and the tour. Visual review covers the dark screens, the object detail page in light mode, the tour outline and progress, and the mobile layout. [Approved prototype](../prototype/README.md) · [Screenshots](../prototype/screenshots/) · [Five mockups](../research/design-references/)
+- **Motion.** Use smooth transitions, subtle animations, moderate depth, and restrained gold gradients. Use the layered photo perspective effect at most once per page, where appropriate. Under `prefers-reduced-motion`, keep content, progress, and navigation accessible through immediate scrolling and omit decorative animation.
+- **Languages.** English is the default. Italian and Brazilian Portuguese are available on the same screens and in the same states. Use static rectangular flags for the United States, Italy, and Brazil. Keep the desktop selection group and the native mobile selector over the active flag. Give options accessible names, indicate the current selection, and remember the preference. Switching languages keeps the current item and applicable filters. [Approved behavior](../prototype/src/ui.tsx)
+- **Visitor controls.** Support keyboard access, visible focus, accessible names, and contrast in both themes. Enlarged photos must close with `Esc` and restore focus. Filters, loading, empty results, and errors must work on narrow screens. The discovery interface shows results and an explanation in the context of the gallery. Technical information is collapsed by default.
 
-## Experiência do visitante
+## Visitor experience
 
-| Área | Comportamento e critérios de produto |
+| Area | Behavior and product criteria |
 | --- | --- |
-| Início | Apresentação fotográfica, propósito breve, pesquisa em linguagem natural, sugestões executáveis, objetos e exposições em destaque e exploração pelas oito áreas. O texto informa o foco em ciência e tecnologia e convida à formulação livre. Clicar numa sugestão abre o mesmo fluxo da pesquisa livre. |
-| Explorar | Galeria paginada de objetos visitáveis, busca livre com recuperação semântica, correspondências exatas para nomes, modelos e identificadores, filtros por tema, instituição, período e tipo ou natureza quando catalogados. Oferecer descoberta aleatória dentro dos filtros ativos, objetos relacionados e ação para transformar uma descoberta em exposição. Indicar quando a pesquisa usa apenas o catálogo e permitir ajustar filtros vazios. |
-| Ficha | Exibir fotografia principal, ampliação e vistas adicionais verificadas. Mostrar título e apresentação no idioma selecionado, contexto histórico e técnico quando sustentado, metadados úteis, natureza da peça, instituição, créditos e licenças de texto e mídia. Incluir registro original, relacionados e visualizador 3D externo quando o próprio recurso estiver verificado. |
-| Descoberta inteligente | Exibir os objetos recuperados como cartões de museu. Acrescentar explicação breve quando a intenção e a evidência justificarem, com citações ligadas às afirmações e consultáveis na origem. Em ambiguidades materiais, oferecer refinamentos. Em escopo incompatível ou evidência escassa, informar a limitação e preservar caminhos úteis de exploração. Texto generativo fica reservado a sínteses que o justificam. |
-| Exposições | Catálogo de visitas editoriais por tema e criação personalizada por tema livre, sugestão ou conversão de uma descoberta com seus filtros. O percurso tem introdução, etapas sequenciais com fotografia e narrativa, conexões fundamentadas, referências e indicador de progresso. O padrão da visita personalizada é de quatro a oito objetos distintos. Uma narrativa curta pode ter menos etapas se houver conexão sustentada. Com evidência aquém de um percurso, oferecer a seleção visual ou a reformulação do tema. |
-| Institucional | About apresenta o projeto e a independência em relação às instituições. Architecture explica a recuperação, o grounding, o uso medido de IA e os limites. Privacidade explica o tratamento das consultas, as preferências, a proteção contra abuso e os provedores. Fontes, créditos e licenciamento informa as coleções, os materiais adaptados, as atribuições e as condições de reutilização. Todas têm versão nos três idiomas. |
+| Home | A photographic introduction, a brief statement of purpose, natural-language search, actionable suggestions, featured objects and exhibitions, and browsing across the eight subject areas. The copy states the focus on science and technology and invites visitors to ask in their own words. Selecting a suggestion opens the same flow as free-form search. |
+| Explore | A paginated gallery of browsable objects, free-form search with semantic retrieval, and exact matches for names, models, and identifiers. Filter by subject, institution, period, and cataloged type or object nature. Offer random discovery within active filters, related objects, and an action to turn a discovery into an exhibition. Indicate catalog-only searches and allow adjustments when filters return empty results. |
+| Object detail | Show the main photograph, an enlarged view, and verified additional views. Show the title and presentation in the selected language, supported historical and technical context, useful metadata, object nature, institution, credits, and licenses for text and media. Include the original record, related objects, and an external 3D viewer when the resource itself has been verified. |
+| Intelligent discovery | Show retrieved objects as museum cards. Add a brief explanation when the intent and evidence justify it, with citations tied to claims and available at the source. Offer refinements for material ambiguities. If the topic is out of scope or evidence is scarce, explain the limitation and keep useful paths for exploration available. Reserve generated text for synthesis that warrants it. |
+| Exhibitions | A topic-based catalog of editorial tours and a custom exhibition flow starting from a free-form topic, a suggestion, or a discovery with its filters. A tour has an introduction, sequential steps with photographs and narrative, grounded connections, references, and a progress indicator. A custom tour normally includes four to eight distinct objects. A shorter narrative may use fewer steps when the connection is supported. When evidence cannot support a tour, offer the visual selection or a way to reframe the topic. |
+| Institutional pages | About introduces the project and its independence from the institutions. Architecture explains retrieval, grounding, measured AI use, and limits. Privacy explains how queries and preferences are handled, abuse protection, and providers. Sources, Credits, and Licensing covers the collections, adapted materials, attributions, and conditions for reuse. Every page is available in all three languages. |
 
-Uma ficha com metadados breves pode ser boa para visitação. Quando o catálogo distingue original, réplica, modelo, protótipo ou reprodução, conservar o tipo e seu contexto. Em casos inconclusivos, usar o tipo literal ou a indicação localizada de natureza indeterminada. Designações industriais como “Model 47” e o tipo histórico *patent model* precisam de interpretação catalográfica própria. Datas mantêm o papel documentado, como fabricação, patente ou evento. [Identidade e natureza no Smithsonian](../research/smithsonian/REPORT.md) · [Normalização entre instituições](../research/collection-expansion/REPORT.md)
+A record with brief metadata can still be worthwhile for visitors. When a catalog distinguishes an original, replica, model, prototype, or reproduction, preserve the type and its context. When the evidence is inconclusive, use the literal type or a localized indication that the object's nature is undetermined. Industrial names such as “Model 47” and the historical type *patent model* require catalog-specific interpretation. Dates retain their documented role, such as manufacture, patent, or event. [Smithsonian identity and object nature](../research/smithsonian/REPORT.md) · [Normalization across institutions](../research/collection-expansion/REPORT.md)
 
-### Estados da descoberta
+### Discovery states
 
-| Situação | Resultado apresentado |
+| Situation | Result shown |
 | --- | --- |
-| Navegação, filtros ou pedido simples com correspondência exata suficiente | Resultados do catálogo. Fornecer a ficha, a lista ou a faceta pertinente e registrar a estratégia efetivamente usada. |
-| Consulta aberta sobre objetos | Resultados semânticos quando o serviço está disponível, com correspondências exatas identificadas quando pertinentes. O visitante pode seguir para a ficha ou montar uma exposição. |
-| Pergunta histórica, técnica ou comparativa com evidência | Explicação localizada dentro da experiência de exploração, com citações próximas às afirmações. Evidências complementares aparecem nas referências, mantendo as fichas visuais como destino da visita. |
-| Referência ambígua, tema fora do acervo ou sustentação insuficiente | Refinamentos ou mensagem contextual localizada. Preservar os objetos realmente pertinentes e as alternativas de navegação. Uma comparação precisa indicar a qual peça pertence cada fato. |
-| Limite atingido, IA desativada ou indisponibilidade | Manter catálogo, fichas, filtros e exposições editoriais. Servir resultados válidos em cache quando houver. Explicar a interrupção temporária com linguagem de visita e oferecer a pesquisa convencional. |
+| Browsing, filtering, or a simple request with a sufficient exact match | Catalog results. Show the relevant record, list, or facet and record the strategy actually used. |
+| Open-ended query about objects | Semantic results when the service is available, with exact matches identified where relevant. The visitor can open an object record or assemble an exhibition. |
+| Historical, technical, or comparative question with evidence | A localized explanation in the Explore experience, with citations close to the claims. Supplementary evidence appears in the references, while the illustrated records remain the destination for the visit. |
+| Ambiguous reference, topic outside the collection, or insufficient support | Offer refinements or a localized contextual message. Keep genuinely relevant objects and alternative navigation available. A comparison must identify which object each fact describes. |
+| Limit reached, AI disabled, or service unavailable | Keep the catalog, object details, filters, and editorial exhibitions available. Serve valid cached results when available. Explain the temporary interruption in visitor-friendly language and offer conventional search. |
 
-Os resultados preparados, recuperados do cache, gerados agora ou editoriais têm identificação fiel à sua origem. O painel técnico, compacto e expansível, pode mostrar modelos executados, dimensões, estratégia e filtros, IDs recuperados por finalidade, evidências usadas, latências, tokens disponíveis, cache e resultado da validação de referências. Uma consulta de catálogo ou um resultado reaproveitado indica somente as etapas realizadas nessa visita. [Decisões de recuperação](../research/retrieval-evaluation/PRODUCT-DECISIONS.md)
+Accurately label results as prepared, cached, generated on demand, or editorial. A compact, expandable technical panel can show the models used, dimensions, strategy and filters, IDs retrieved for each purpose, evidence used, latencies, available token counts, cache information, and the reference validation outcome. A catalog query or reused result shows only the steps performed for that visit. [Retrieval decisions](../research/retrieval-evaluation/PRODUCT-DECISIONS.md)
 
-## Acervo e apresentação localizada
+## Collection and localized presentation
 
-O Smithsonian Open Access, especialmente NMAH e NASM, e o Deutsches Museum formam o acervo principal. A seleção preserva diversidade temática, institucional e histórica, incluindo séries e exemplares distintos quando acrescentam valor. As áreas de visitação são:
+Smithsonian Open Access, particularly NMAH and NASM, and the Deutsches Museum form the core collection. The selection preserves diversity across subjects, institutions, and periods, including distinct series and specimens when they add value. The visitor subject areas are as follows.
 
-1. Astronomia e exploração espacial.
-2. Física e instrumentos científicos.
-3. Medicina e biologia.
-4. Comunicação.
-5. Computação e matemática.
-6. Transportes e aviação.
-7. Navegação e medição do tempo.
-8. Energia e indústria.
+1. Astronomy and space exploration.
+2. Physics and scientific instruments.
+3. Medicine and biology.
+4. Communication.
+5. Computing and mathematics.
+6. Transport and aviation.
+7. Navigation and timekeeping.
+8. Energy and industry.
 
-Uma amostra pequena e representativa libera o desenvolvimento das telas. A meta durante o desenvolvimento é de aproximadamente 2.000 objetos ilustrados. A meta de lançamento é de aproximadamente 5.000, condicionada à qualidade visual, informativa e jurídica. Fontes complementares sustentam explicações e visitas sem entrar na contagem de objetos visitáveis. A curadoria só publica fichas com identidade, direitos, imagem e apresentação verificados, preservando a diversidade acima mesmo quando a quantidade final ficar abaixo da meta. [Regras de seleção](../research/collection-sizing/selection-rules.json) · [Decisões do acervo](../research/collection-expansion/PRODUCT-DECISIONS.md) · [Manifesto inicial](../research/retrieval-evaluation/corpus-manifest.jsonl)
+A small, representative sample unblocks screen development. The development target is approximately 2,000 illustrated objects. The launch target is approximately 5,000, subject to visual quality, information quality, and rights clearance. Supplementary sources support explanations and tours and are excluded from the count of browsable objects. Curators publish records only when identity, rights, image, and presentation have been verified, preserving the diversity above even if the final count falls below the target. [Selection rules](../research/collection-sizing/selection-rules.json) · [Collection decisions](../research/collection-expansion/PRODUCT-DECISIONS.md) · [Initial manifest](../research/retrieval-evaluation/corpus-manifest.jsonl)
 
-Preparar títulos, resumos, campos históricos e técnicos essenciais, categorias e textos alternativos sustentados nos três idiomas. Preservar nomes próprios, identificadores, créditos e literais relevantes. O texto inglês original pode servir à apresentação em inglês quando adequado. Mostrar o idioma e o vínculo dos originais em inglês e alemão nas referências. O texto integral das fontes complementares permanece no idioma de origem. Registrar licenças e adaptações na apresentação, incluindo traduções de material CC BY-SA 4.0. [Fontes e licenças](../research/collection-expansion/sources-and-licenses.json)
+Prepare titles, summaries, essential historical and technical fields, categories, and evidence-based alternative text in all three languages. Preserve proper names, identifiers, credits, and relevant verbatim text. Where appropriate, reuse original English text for the English presentation. Show the language and link to the English and German originals in the references. The full text of supplementary sources remains in the source language. Record licenses and adaptations in the presentation, including translations of CC BY-SA 4.0 material. [Sources and licenses](../research/collection-expansion/sources-and-licenses.json)
 
-## Acesso e limites aprovados
+## Access and approved limits
 
-O acesso é público e anônimo. A navegação convencional e as exposições editoriais funcionam independentemente do orçamento de IA. Os limites de uso são configuráveis. A proteção geral de frequência se aplica também às respostas em cache.
+Access is public and anonymous. Conventional browsing and editorial exhibitions work independently of the AI budget. Usage limits are configurable. General rate limiting also applies to cached responses.
 
-| Limite | Valor inicial aprovado |
+| Limit | Approved initial value |
 | --- | --- |
-| Orçamento global de IA | US$ 5,00 por mês e US$ 0,50 por dia |
-| Alerta mensal | 80%, equivalente a US$ 4,00 |
-| Perguntas com IA | 10 por visitante por dia |
-| Exposições personalizadas | 3 por visitante por dia |
-| Reutilização de resultado válido em cache | Sem débito na franquia individual de IA |
+| Global AI budget | US$5.00 per month and US$0.50 per day |
+| Monthly alert | 80%, equivalent to US$4.00 |
+| AI questions | 10 per visitor per day |
+| Custom exhibitions | 3 per visitor per day |
+| Reuse of a valid cached result | No charge against the visitor's individual AI allowance |
 
-O lançamento exclui contas, convites, aprovações individuais ou via Telegram, favoritos persistentes, histórico pessoal, memória conversacional, uploads e renderizador 3D próprio. O orçamento público cobre a operação do museu. A preparação do acervo e a avaliação paga têm autorizações e tetos próprios. [Arquitetura e controle de consumo](ARCHITECTURE.md#5-controle-de-consumo-e-privacidade)
+Launch scope excludes accounts, invitations, individual or Telegram-based approvals, persistent favorites, personal history, conversation memory, uploads, and a custom 3D renderer. The public budget covers museum operations. Collection preparation and paid evaluation have separate authorizations and spending caps. [Architecture and usage controls](ARCHITECTURE.md#5-usage-controls-and-privacy)

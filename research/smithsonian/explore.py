@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Amostragem limitada do S3 público do Smithsonian e estatísticas locais."""
+"""Bounded sampling of the Smithsonian's public S3 export and local statistics."""
 
 import argparse
 from collections import Counter
@@ -60,10 +60,10 @@ def fetch(url, byte_range=None, limit=WINDOW + 1):
         try:
             with urlopen(Request(url, headers=headers), timeout=30) as response:
                 if byte_range and response.status != 206:
-                    raise RuntimeError(f"S3 ignorou Range: {url}")
+                    raise RuntimeError(f"S3 ignored the Range header: {url}")
                 body = response.read(limit + 1)
                 if len(body) > limit:
-                    raise RuntimeError(f"Limite de bytes excedido: {url}")
+                    raise RuntimeError(f"Byte limit exceeded: {url}")
                 return body, response.headers
         except (URLError, TimeoutError) as error:
             if attempt == 2 or (isinstance(error, HTTPError) and error.code not in {429, 500, 502, 503, 504}):
@@ -76,7 +76,7 @@ def shard_plan(unit, randomizer):
     body, _ = fetch(BUCKET + "?" + urlencode({"list-type": 2, "prefix": prefix}))
     root = ElementTree.fromstring(body)
     if root.findtext("{*}IsTruncated") == "true":
-        raise RuntimeError(f"Listagem S3 truncada: {prefix}")
+        raise RuntimeError(f"S3 listing truncated: {prefix}")
     shards = [
         {"key": entry.findtext("{*}Key"), "bytes": int(entry.findtext("{*}Size")),
          "modified": entry.findtext("{*}LastModified")}
@@ -103,9 +103,9 @@ def read_window(window):
     entire = start == 0 and end == window["bytes"] - 1
     body, headers = fetch(url, None if entire else (start, end))
     if len(body) != end - start + 1:
-        raise RuntimeError(f"Tamanho do shard mudou durante a coleta: {url}")
+        raise RuntimeError(f"Shard size changed during collection: {url}")
     if not entire and headers.get("Content-Range") != f"bytes {start}-{end}/{window['bytes']}":
-        raise RuntimeError(f"Intervalo recebido diverge do planejado: {url}")
+        raise RuntimeError(f"Received byte range differs from the planned range: {url}")
     offset = start
     records = []
     for index, line in enumerate(body.splitlines(keepends=True)):
@@ -376,9 +376,9 @@ def write_json(path, data):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=Path(__file__).with_name("sample-records.json"))
-    parser.add_argument("--capture", type=Path, help="Cache opcional e local dos candidatos e intervalos")
-    parser.add_argument("--analyze-only", action="store_true", help="Calcula estatísticas do JSON já salvo")
-    parser.add_argument("--sample-only", action="store_true", help="Dispensa tiktoken durante a coleta")
+    parser.add_argument("--capture", type=Path, help="Optional local cache for candidates and byte ranges")
+    parser.add_argument("--analyze-only", action="store_true", help="Calculate statistics from the saved JSON")
+    parser.add_argument("--sample-only", action="store_true", help="Collect the sample without tiktoken")
     args = parser.parse_args()
     if args.analyze_only:
         data = json.loads(args.out.read_text(encoding="utf-8"))

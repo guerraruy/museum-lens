@@ -1,234 +1,233 @@
-# MuseumLens AI — Dimensionamento e seleção do acervo
+# MuseumLens AI — Collection sizing and selection
 
-Investigação de 5 de dezembro de 2026. Snapshot das duas unidades publicado em 30 de novembro de 2026.
+Investigation conducted on December 5, 2026. The snapshot for both units was published on November 30, 2026.
 
-O censo integral encontrou **114.722 fichas potencialmente relevantes** em **1.319.832 registros únicos**. Destas, **2.679** passam pela triagem visual A, **1.892** têm foto CC0 e evidência textual B e **677** são candidatas prioritárias C. Outras **24.040 fichas B** podem servir como fontes complementares sem foto.
+The full census found **114,722 potentially relevant records** among **1,319,832 unique records**. Of these, **2,679** pass visual screening tier A, **1,892** have both a CC0 photo and tier B textual evidence, and **677** are priority tier C candidates. Another **24,040 tier B records** can serve as supplementary sources without photos.
 
-O acervo público recomendado começa com **cerca de 1.000 objetos ilustrados**, com expansão seletiva para **1.500 a 1.800**. Os volumes de 5.000, 10.000 e 25.000 são sustentados apenas como acervo misto com fontes sem foto. Nem 5.000 vitrines ilustradas, nem 50.000 ou 100.000 registros que atendam aos critérios desta investigação estão sustentados pelo snapshot. Dos candidatos temáticos, aproximadamente 68% não têm narrativa e só 2,45% têm mídia ilustrativa CC0.
+The recommended public collection starts with **around 1,000 illustrated objects** and expands selectively to **1,500–1,800**. The snapshot supports 5,000, 10,000, and 25,000 only as a mixed collection that includes sources without photos. It supports neither 5,000 illustrated displays nor 50,000 or 100,000 records that meet this investigation's criteria. Approximately 68% of thematic candidates have no narrative, and only 2.45% have CC0 illustrative media.
 
-## Fonte e processamento integral
+## Source and full processing
 
-O S3 público do Smithsonian lista 256 arquivos de metadados para cada unidade. O NMAH tinha 2.510.188.041 bytes e o NASM, 11.625.695 bytes. Cinco arquivos do NASM estavam vazios. O total de 2.521.813.736 bytes (2,522 GB decimais) exclui os índices, a listagem e as respostas auxiliares. A listagem apresenta o mesmo tamanho encontrado na investigação inicial. Cada shard foi conferido por tamanho e MD5 contra o ETag do snapshot. O script validou todas as linhas não vazias como JSON e confrontou cada código de unidade. [Registro AWS](https://registry.opendata.aws/smithsonian-open-access/) · [Índice Smithsonian](https://smithsonian-open-access.s3.us-west-2.amazonaws.com/metadata/edan/index.txt)
+The Smithsonian public S3 listing has 256 metadata files per unit. NMAH had 2,510,188,041 bytes and NASM had 11,625,695 bytes. Five NASM files were empty. The total of 2,521,813,736 bytes (2.522 decimal GB) excludes indexes, the listing, and auxiliary responses. The listing shows the same size as the initial investigation. Each shard was checked against the snapshot ETag for size and MD5. The script validated every nonempty line as JSON and checked each unit code. [AWS Registry](https://registry.opendata.aws/smithsonian-open-access/) · [Smithsonian index](https://smithsonian-open-access.s3.us-west-2.amazonaws.com/metadata/edan/index.txt)
 
-Antes da coleta, o plano reservou aproximadamente 4 GB de disco para os arquivos, o SQLite e a projeção de candidatos. A previsão de memória foi de até algumas centenas de MB no censo, com quatro trabalhadores, até oito shards por lote, arquivos de no máximo 10.200.027 bytes e cache SQLite de 32 MiB no processo principal. O custo de memória depende dos objetos expandidos e da serialização, e a sumarização armazena em memória a projeção das fichas A/B para ordenar cenários. A máquina apresentava 101 GiB livres na verificação prévia. A coleta anônima usou até dez transferências simultâneas e salvou os arquivos em cache. Cada shard foi processado linha a linha e confirmado em uma transação SQLite. O censo levou cerca de cinco minutos nesta execução. O cache de trabalho ocupou aproximadamente 3,5 GB, incluindo os brutos e os resultados intermediários. O cache permite retomar a transferência e o processamento por shard. Se um arquivo local falhar na validação de tamanho ou MD5, descarte somente a cópia desse shard e execute novamente a coleta antes de retomar a análise. O processamento posterior lê resultados locais e pode ser repetido sem buscar novamente o snapshot.
+Before collection, the plan reserved approximately 4 GB of disk for the files, SQLite, and the candidate projection. Estimated census memory was up to a few hundred MB, with four workers, up to eight shards per batch, files no larger than 10,200,027 bytes, and a 32 MiB SQLite cache in the main process. Memory use depends on expanded objects and serialization, and summarization keeps the projection of A/B records in memory to rank the scenarios. The preflight check found 101 GiB free. Anonymous collection used up to ten concurrent transfers and cached the files. Each shard was processed line by line and committed in a SQLite transaction. The census took about five minutes in this run. The working cache occupied approximately 3.5 GB including raw data and intermediate results. The cache allows transfer and processing to resume by shard. If a local file fails size or MD5 validation, discard only that shard's copy and rerun collection before resuming analysis. Later processing reads local results and can be repeated without fetching the snapshot again.
 
-O identificador de deduplicação é a unidade e o `record_ID` em caixa normalizada, com alternativas para registros sem ID nativo. O lote também confrontou ARKs normalizados entre registros diferentes e manteve o localizador S3 com deslocamento em bytes. A contagem representa fichas de catálogo, que por vezes descrevem um conjunto físico. Os totais temáticos são multilabel. Registros sem tema entram no denominador bruto por museu, por isso uma linha temática só tem denominador de fichas classificadas.
+Deduplication uses the unit and case-normalized `record_ID`, with fallbacks for records lacking a native ID. The batch also compared normalized ARKs across different records and retained the S3 locator with byte offset. The count represents catalog records, which sometimes describe a set of physical items. Subject totals are multilabel. Records without subjects count toward the raw denominators for each museum, so a thematic row's denominator includes only classified records.
 
-## Classificação e critérios de qualidade
+## Classification and quality criteria
 
-O vocabulário de [selection-rules.json](selection-rules.json) liga expressões a subtemas. Título e tipo podem dar evidência direta, assim como uma subcoleção exata dedicada. Assuntos, palavras-chave, coleções contextuais, fabricantes e inventores podem corroborar, e o início da descrição entra como evidência complementar. Por exemplo, a regra para óptica reconhece instrumentos como microscópio, espectrômetro e interferômetro. Um termo amplo como `optics` depende de outro campo. Os termos encontrados são registrados por subtema e campo. Não foram usados classificadores treinados. O piloto de oito prefixos fixos por unidade detectou retratos, efêmera e subcoleções amplas que podiam gerar relevância incidental. Uma revisão final da projeção retirou atribuições baseadas apenas em rótulos como `Computers & Business Machines` e `Measuring & Mapping`, além de alguns padrões documentais e associações lexicais específicas. Fichas de interesse tecnológico documental ainda podem exigir exceção editorial.
+The selection vocabulary maps phrases to subtopics. Titles and types can provide direct evidence, as can an exact match to a dedicated subcollection. Subjects, keywords, contextual collections, manufacturers, and inventors can corroborate that evidence, and the beginning of the description provides supplementary evidence. For example, the optics rule recognizes instruments such as microscopes, spectrometers, and interferometers. A broad term like `optics` needs corroboration from another field. The system records matched terms by subtopic and field. The analysis used no trained classifiers. The pilot with eight fixed prefixes per unit detected portraits, ephemera, and broad subcollections that could yield incidental relevance. A final review of the projection removed assignments based solely on labels such as `Computers & Business Machines` and `Measuring & Mapping`, as well as some documentary patterns and particular lexical associations. Records of documentary interest to technology may still warrant editorial exceptions. [selection-rules.json](selection-rules.json)
 
-As notas narrativas aproveitam rótulos descritivos, históricos e de exposição, com normalização HTML, remoção de blocos administrativos conhecidos e deduplicação de parágrafos exatos na ficha. O texto preserva os rótulos de origem. Descrição física e campos estruturados ficam separados. As buscas por indícios de história, uso, funcionamento e pessoas são heurísticas. Os campos podem sustentar perguntas pontuais mesmo com poucas palavras e o volume de texto pode crescer com referências bibliográficas, repetições ou catálogos de série. Datas úteis têm ano, intervalo ou século interpretável em um campo que não tem papel explicitamente administrativo. Datas facetadas sem equivalente no campo livre e campos não interpretados têm indicadores próprios. Nenhuma regra converte datas de inscrição, projeto, patente e fabricação em uma única data do objeto. O contador de fabricante/inventor exige nome informativo em papel explícito, incluindo papéis próximos como fabricante, projetista e titular de patente.
+Narrative notes use descriptive, historical, and exhibition labels, with HTML normalization, removal of known administrative blocks, and exact paragraph deduplication within each record. The text retains source labels. Physical descriptions and structured fields remain separate. Searches for signs of history, use, operation, and people are heuristic. Fields can support specific questions with few words, and text volume can grow through bibliographic references, repetitions, or series catalogs. Useful dates have an interpretable year, range, or century in a field without an explicitly administrative role. Faceted dates without a free-text equivalent and uninterpreted fields have dedicated indicators. The rules keep inscription, design, patent, and manufacture dates distinct. The manufacturer/inventor count requires an informative name with an explicit role, including related roles such as manufacturer, designer, and patent holder.
 
-A licença dos metadados vem de `metadata_usage.access`. Para a coluna **foto CC0**, foi exigido um item `Images` com `usage.access=CC0` e URL HTTP(S) no conteúdo, recurso ou miniatura. Dentro da ficha, ativos iguais são contados uma vez. Sinais explícitos de renderização, diagrama ou placeholder em título, legenda ou descrição de mídia ficam separados. Esse procedimento mede **candidatos a fotografia**. Algumas digitalizações e vistas de inventário são indistinguíveis de fotos de objeto pelo esquema. Uma variante declarada exige duas URLs de recursos com rótulos ou dimensões distintos no mesmo ativo licenciado. Um pacote digital 3D exige tipo de mídia 3D, URL e licença própria. O tipo de modelo físico é inferido do título e tipo catalogado e pode coexistir com a presença de um pacote 3D. A política do Smithsonian permite reutilizar conteúdo CC0 e recomenda atribuição. Direitos de mídia, privacidade e outros direitos aplicáveis são camadas distintas. [FAQ Open Access](https://www.si.edu/openaccess/faq) · [Esquema EDAN](https://github.com/Smithsonian/edan-schemas) · [Termos de uso](https://www.si.edu/termsofuse)
+The metadata license comes from `metadata_usage.access`. The **CC0 photo** column requires an `Images` item with `usage.access=CC0` and an HTTP(S) URL in the content, resource, or thumbnail. Identical assets count once per record. Explicit signs of renders, diagrams, or placeholders in media titles, captions, or descriptions are tracked separately. This procedure measures **photo candidates**. The schema cannot distinguish some scans or inventory views from object photos. A declared variant requires two resource URLs with different labels or dimensions on the same licensed asset. A digital 3D package requires a 3D media type, a URL, and its own license. Physical model type is inferred from the catalog title and type and may coexist with a 3D package. Smithsonian policy allows CC0 content reuse and recommends attribution. Media rights, privacy, and other applicable rights are separate layers. [Open Access FAQ](https://www.si.edu/openaccess/faq) · [EDAN schema](https://github.com/Smithsonian/edan-schemas) · [Terms of use](https://www.si.edu/termsofuse)
 
-| Grupo | Regra operacional de triagem | Papel no produto |
+| Group | Operational screening rule | Product role |
 | --- | --- | --- |
-| A | Identidade verificável, metadados CC0, foto CC0, título informativo e pelo menos um sinal de apresentação. | Galeria, filtros, exploração e relações entre objetos. |
-| B | Identidade, metadados CC0 e título informativo. Exige narrativa de ≥40 palavras com indício adicional de evidência, ou 15–39 palavras com uso, técnica ou história e data ou agente identificado. Componentes sem contexto ficam fora. | Evidência para afirmações específicas, com e sem fotografia. |
-| C | A e B, ≥120 palavras, indício narrativo e dois entre data útil, fabricante, assunto e descrição física. | Triagem para destaques e exposições, sujeita à revisão de foto, narrativa e pertinência. |
+| A | Verifiable identity, CC0 metadata, CC0 photo, informative title, and at least one presentation signal. | Gallery, filters, exploration, and relationships between objects. |
+| B | Identity, CC0 metadata, and informative title. Requires a narrative of ≥40 words with an additional evidence signal, or 15–39 words covering use, technique, or history with an identified date or agent. Excludes components without context. | Evidence for specific claims, with or without a photograph. |
+| C | A and B, ≥120 words, a narrative signal, and two of useful date, manufacturer, subject, and physical description. | Screening for highlights and exhibitions, subject to review of the photo, narrative, and relevance. |
 
-A/B/C são propriedades da mesma ficha. É possível melhorar a apresentação, classificar a evidência e limitar a repetição sem replicar acervos ou decidir agora se haverá representações de busca diferentes. Um item B com imagem ainda pode ficar fora de A se a regra de apresentação falhar. Os limiares permitem comparar cenários e conduzir revisão editorial.
+A/B/C are properties of the same record. Presentation can be improved, evidence classified, and repetition limited within one collection while the decision on separate retrieval representations remains open. A B item with an image can still fall outside A if it fails the presentation rule. The thresholds support scenario comparison and editorial review.
 
-## Contagens e interseções
+## Counts and intersections
 
-| Recorte | Registros | Metadados CC0 | Foto CC0 | ≥2 fotos CC0 | 3D CC0 | Narrativa | Data útil | Fabricante / inventor |
+| Subset | Records | CC0 metadata | CC0 photo | ≥2 CC0 photos | CC0 3D | Narrative | Useful date | Manufacturer / inventor |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| NMAH · bruto | 1.318.820 | 1.318.820 | 12.348 | 4.787 | 32 | 175.434 | 521.677 | 437.745 |
-| NMAH · relevante | 114.012 | 114.012 | 2.119 | 971 | 6 | 35.789 | 40.264 | 46.325 |
-| NASM · bruto | 1.012 | 1.012 | 996 | 954 | 4 | 476 | 400 | 839 |
-| NASM · relevante | 710 | 710 | 694 | 664 | 4 | 425 | 342 | 621 |
-| Total único · bruto | 1.319.832 | 1.319.832 | 13.344 | 5.741 | 36 | 175.910 | 522.077 | 438.584 |
-| Total único · relevante | 114.722 | 114.722 | 2.813 | 1.635 | 10 | 36.214 | 40.606 | 46.946 |
+| NMAH · raw | 1,318,820 | 1,318,820 | 12,348 | 4,787 | 32 | 175,434 | 521,677 | 437,745 |
+| NMAH · relevant | 114,012 | 114,012 | 2,119 | 971 | 6 | 35,789 | 40,264 | 46,325 |
+| NASM · raw | 1,012 | 1,012 | 996 | 954 | 4 | 476 | 400 | 839 |
+| NASM · relevant | 710 | 710 | 694 | 664 | 4 | 425 | 342 | 621 |
+| Unique total · raw | 1,319,832 | 1,319,832 | 13,344 | 5,741 | 36 | 175,910 | 522,077 | 438,584 |
+| Unique total · relevant | 114,722 | 114,722 | 2,813 | 1,635 | 10 | 36,214 | 40,606 | 46,946 |
 
-Todos os candidatos ilustrados têm variantes declaradas e acesso além da miniatura. Em **2.801** a menor dimensão declarada de pelo menos uma foto alcança 640 px. Dois registros brutos falham na identidade verificável. Antes do agrupamento por ficha, foram contadas 30.406 entradas de imagem CC0 e 38 entradas de pacote 3D CC0. Dos **36 registros brutos com 3D**, **10** passam na relevância temática.
+All illustrated candidates have declared variants and access beyond the thumbnail. In **2,801**, the smaller declared dimension of at least one photo reaches 640 px. Two raw records fail the verifiable identity check. Before grouping by record, the census counted 30,406 CC0 image entries and 38 CC0 digital 3D package entries. Of the **36 raw records with 3D**, **10** pass thematic relevance screening.
 
-| Distribuição da narrativa | Sem | 1–39 | 40–119 | 120–299 | ≥300 |
+| Narrative length | None | 1–39 | 40–119 | 120–299 | ≥300 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| NMAH · bruto | 1.143.386 | 62.214 | 74.312 | 27.259 | 11.649 |
-| NMAH · relevante | 78.223 | 10.814 | 15.200 | 7.532 | 2.243 |
-| NASM · bruto | 536 | 28 | 65 | 192 | 191 |
-| NASM · relevante | 285 | 20 | 48 | 173 | 184 |
-| Total único · bruto | 1.143.922 | 62.242 | 74.377 | 27.451 | 11.840 |
-| Total único · relevante | 78.508 | 10.834 | 15.248 | 7.705 | 2.427 |
+| NMAH · raw | 1,143,386 | 62,214 | 74,312 | 27,259 | 11,649 |
+| NMAH · relevant | 78,223 | 10,814 | 15,200 | 7,532 | 2,243 |
+| NASM · raw | 536 | 28 | 65 | 192 | 191 |
+| NASM · relevant | 285 | 20 | 48 | 173 | 184 |
+| Unique total · raw | 1,143,922 | 62,242 | 74,377 | 27,451 | 11,840 |
+| Unique total · relevant | 78,508 | 10,834 | 15,248 | 7,705 | 2,427 |
 
-| Candidatos por museu | Foto + narrativa | Foto + ≥40 | Foto + ≥120 | A | B com foto | B sem foto | C |
+| Candidates by museum | Photo + narrative | Photo + ≥40 | Photo + ≥120 | A | B with photo | B without photo | C |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| NMAH | 1.846 | 1.511 | 509 | 1.985 | 1.501 | 24.024 | 389 |
+| NMAH | 1,846 | 1,511 | 509 | 1,985 | 1,501 | 24,024 | 389 |
 | NASM | 409 | 389 | 341 | 694 | 391 | 16 | 288 |
-| Total único | 2.255 | 1.900 | 850 | 2.679 | 1.892 | 24.040 | 677 |
+| Unique total | 2,255 | 1,900 | 850 | 2,679 | 1,892 | 24,040 | 677 |
 
-Todos os registros com foto e narrativa de ≥40 ou ≥120 palavras têm identidade e metadados CC0. São 25.932 fichas B. Os indicadores extraídos de narrativa marcam história em 5.707 candidatos, finalidade em 6.223, técnica ou funcionamento em 6.914 e relações em 5.706. São pistas independentes, que podem se sobrepor. Nas datas, 2.104 candidatas têm campo livre sem data útil pela regra e 126 têm apenas faceta cronológica interpretável. Para descoberta, 787 fichas A ficam fora do grupo B com foto.
+All records with a photo and a narrative of ≥40 or ≥120 words have identity and CC0 metadata. There are 25,932 B records. Narrative indicators mark history for 5,707 candidates, purpose for 6,223, technique or operation for 6,914, and relationships for 5,706. These are independent signals and can overlap. For dates, 2,104 candidates have a free-text field without a useful date under the rule and 126 have only an interpretable chronological facet. For discovery, 787 A records fall outside the B group with photos.
 
-| Tema | Relevantes | Foto CC0 | Narrativa | Foto + ≥40 | Foto + ≥120 | A | B sem foto | C |
+| Subject | Relevant | CC0 photo | Narrative | Photo + ≥40 | Photo + ≥120 | A | B without photo | C |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Astronomia e espaço | 679 | 134 | 401 | 127 | 106 | 134 | 209 | 87 |
-| Física e instrumentos | 11.843 | 242 | 5.810 | 132 | 49 | 242 | 3.893 | 36 |
-| Medicina e biologia | 59.848 | 1.046 | 14.491 | 690 | 93 | 926 | 8.060 | 49 |
-| Comunicação | 12.685 | 298 | 3.023 | 217 | 65 | 298 | 2.373 | 54 |
-| Computação e matemática | 12.455 | 353 | 9.400 | 270 | 148 | 353 | 7.452 | 122 |
-| Transportes e aviação | 7.319 | 357 | 1.558 | 259 | 223 | 343 | 1.183 | 203 |
-| Navegação e tempo | 4.546 | 209 | 624 | 35 | 21 | 209 | 529 | 15 |
-| Energia e indústria | 9.981 | 435 | 3.370 | 364 | 244 | 435 | 2.135 | 190 |
+| Astronomy and space | 679 | 134 | 401 | 127 | 106 | 134 | 209 | 87 |
+| Physics and instruments | 11,843 | 242 | 5,810 | 132 | 49 | 242 | 3,893 | 36 |
+| Medicine and biology | 59,848 | 1,046 | 14,491 | 690 | 93 | 926 | 8,060 | 49 |
+| Communication | 12,685 | 298 | 3,023 | 217 | 65 | 298 | 2,373 | 54 |
+| Computing and mathematics | 12,455 | 353 | 9,400 | 270 | 148 | 353 | 7,452 | 122 |
+| Transport and aviation | 7,319 | 357 | 1,558 | 259 | 223 | 343 | 1,183 | 203 |
+| Navigation and timekeeping | 4,546 | 209 | 624 | 35 | 21 | 209 | 529 | 15 |
+| Energy and industry | 9,981 | 435 | 3,370 | 364 | 244 | 435 | 2,135 | 190 |
 
-São **119.356 atribuições aos oito temas** para **114.722 fichas únicas**. Há 4.438 fichas com dois temas e 98 com três.
+There are **119,356 assignments across the eight subjects** for **114,722 unique records**. A total of 4,438 records have two subjects and 98 have three.
 
-| Tema | NMAH relevantes | NMAH foto | NMAH foto + ≥120 | NASM relevantes | NASM foto | NASM foto + ≥120 |
+| Subject | NMAH relevant | NMAH photo | NMAH photo + ≥120 | NASM relevant | NASM photo | NASM photo + ≥120 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Astronomia e espaço | 576 | 36 | 35 | 103 | 98 | 71 |
-| Física e instrumentos | 11.763 | 162 | 37 | 80 | 80 | 12 |
-| Medicina e biologia | 59.848 | 1.046 | 93 | 0 | 0 | 0 |
-| Comunicação | 12.652 | 266 | 50 | 33 | 32 | 15 |
-| Computação e matemática | 12.441 | 339 | 142 | 14 | 14 | 6 |
-| Transportes e aviação | 7.044 | 93 | 34 | 275 | 264 | 189 |
-| Navegação e tempo | 4.371 | 34 | 18 | 175 | 175 | 3 |
-| Energia e indústria | 9.881 | 335 | 160 | 100 | 100 | 84 |
+| Astronomy and space | 576 | 36 | 35 | 103 | 98 | 71 |
+| Physics and instruments | 11,763 | 162 | 37 | 80 | 80 | 12 |
+| Medicine and biology | 59,848 | 1,046 | 93 | 0 | 0 | 0 |
+| Communication | 12,652 | 266 | 50 | 33 | 32 | 15 |
+| Computing and mathematics | 12,441 | 339 | 142 | 14 | 14 | 6 |
+| Transport and aviation | 7,044 | 93 | 34 | 275 | 264 | 189 |
+| Navigation and timekeeping | 4,371 | 34 | 18 | 175 | 175 | 3 |
+| Energy and industry | 9,881 | 335 | 160 | 100 | 100 | 84 |
 
-O [JSON de estatísticas](statistics.json) contém os demais indicadores para cada museu, tema e subtema. A base favorece **aviação, propulsão e modelos de patente industriais** para evidência e imagem. **Medicina e biologia** lidera a oferta visual bruta, com concentração em farmácia e recipientes. **Cálculo e modelos matemáticos** respondem por quase todos os destaques em Computação e matemática. **Astronomia e espaço** têm oferta menor, com alto aproveitamento textual e modelos 3D. **Navegação e tempo** têm 209 A e 15 C, com peso de instrumentos de voo. **Comunicação** é mais forte em transmissão e registro de sinais do que em fotografia.
+The statistics JSON contains the other indicators by museum, subject, and subtopic. The dataset favors **aviation, propulsion, and industrial patent models** for evidence and images. **Medicine and biology** leads raw visual supply, concentrated in pharmacy and containers. **Calculation and mathematical models** account for nearly all highlights in Computing and Mathematics. **Astronomy and space** have a smaller supply with strong text usability and 3D models. **Navigation and timekeeping** have 209 A and 15 C, with many flight instruments. **Communication** is stronger in signal transmission and recording than in photography. [Statistics JSON](statistics.json)
 
-| Subtemas e recortes diagnósticos | Relevantes | A | B com foto | B sem foto | C |
+| Subtopics and diagnostic subsets | Relevant | A | B with photo | B without photo | C |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Observação astronômica | 436 | 42 | 41 | 186 | 38 |
-| Exploração espacial | 247 | 96 | 90 | 23 | 52 |
-| Óptica e microscopia | 1.198 | 25 | 22 | 413 | 3 |
-| Instrumentos de medição | 9.063 | 229 | 122 | 2.921 | 35 |
-| Eletricidade e magnetismo | 1.373 | 61 | 3 | 252 | 1 |
-| Instrumentação médica | 11.185 | 37 | 24 | 2.103 | 3 |
-| Transmissão e registro de sinais | 9.227 | 271 | 200 | 2.139 | 46 |
-| Fotografia | 3.513 | 27 | 24 | 243 | 8 |
-| História da computação | 6.607 | 16 | 9 | 3.011 | 4 |
-| Cálculo e matemática | 6.421 | 339 | 265 | 4.956 | 120 |
-| Computação digital | 1.636 | 0 | 0 | 953 | 0 |
-| Propulsão e motores | 946 | 192 | 190 | 284 | 137 |
-| Relógios e cronômetros civis | 3.737 | 17 | 11 | 210 | 5 |
-| Automação industrial | 12 | 1 | 1 | 0 | 1 |
+| Astronomical observation | 436 | 42 | 41 | 186 | 38 |
+| Space exploration | 247 | 96 | 90 | 23 | 52 |
+| Optics and microscopy | 1,198 | 25 | 22 | 413 | 3 |
+| Measuring instruments | 9,063 | 229 | 122 | 2,921 | 35 |
+| Electricity and magnetism | 1,373 | 61 | 3 | 252 | 1 |
+| Medical instrumentation | 11,185 | 37 | 24 | 2,103 | 3 |
+| Signal transmission and recording | 9,227 | 271 | 200 | 2,139 | 46 |
+| Photography | 3,513 | 27 | 24 | 243 | 8 |
+| History of computing | 6,607 | 16 | 9 | 3,011 | 4 |
+| Calculation and mathematics | 6,421 | 339 | 265 | 4,956 | 120 |
+| Digital computing | 1,636 | 0 | 0 | 953 | 0 |
+| Propulsion and engines | 946 | 192 | 190 | 284 | 137 |
+| Civilian clocks and chronometers | 3,737 | 17 | 11 | 210 | 5 |
+| Industrial automation | 12 | 1 | 1 | 0 | 1 |
 
-Eletricidade e magnetismo, computação digital, relógios e cronômetros civis e automação industrial foram medidos por uma regra diagnóstica adicional sobre título e tipo. O zero em computação digital significa que nenhum registro passou simultaneamente pela triagem A e por esse recorte lexical.
+Electricity and magnetism, digital computing, civilian clocks and chronometers, and industrial automation were measured by an additional diagnostic rule on title and type. Zero in digital computing means that no record met both A screening and this lexical subset.
 
+## Concentration and diversity
 
-## Concentração e diversidade
+The census found no duplicate catalog IDs or ARKs shared across records. Among candidates, **54,555** records belong to repeated normalized-title groups. Among A, **669** records fall into **158** groups. **2,921 records** share normalized titles and narratives. The Bell Laboratories X‑66744 schematic series is one example, with **155 records** sharing the same title and text. **101 image identifiers** occur in more than one candidate, totaling 272 record–image associations. This measures repeated references without comparing pixels across media with different IDs.
 
-O censo não encontrou IDs de catálogo duplicados nem ARKs compartilhados entre fichas. Entre os candidatos, **54.555** fichas pertencem a grupos de título normalizado repetido. Entre A, são **669** fichas em **158** grupos. Há **2.921 fichas** com título e narrativa normalizados compartilhados. Um exemplo é a série de esquemas Bell Laboratories X‑66744 com **155 fichas** com o mesmo título e texto. **101 identificadores de imagem** aparecem em mais de uma candidata, somando 272 associações ficha–imagem. Isso mede referências repetidas, sem comparar os pixels de mídias com IDs diferentes.
+The two Florentine Bottle records in the sample have distinct IDs and photos and share the same 32-word description. Group A includes **573** apothecary-family markers, **230** mathematical models, **187** printing patent models, and **75** aircraft indicators. These are examples of series with partial coverage. A also has markers for **508** patent models, **298** physical models, **67** components, **5** prototypes, **3** reproductions, and **2** replicas. Markers can overlap. An absent marker leaves originality unconfirmed.
 
-As duas fichas Florentine Bottle da amostra têm IDs e fotos distintos com a mesma descrição de 32 palavras. As fichas do grupo A incluem **573** marcadores da família boticária, **230** modelos matemáticos, **187** modelos de patente da impressão e **75** indicadores aeronáuticos. São exemplos de séries, com cobertura parcial. Também foram marcados em A **508** modelos de patente, **298** modelos físicos, **67** componentes, **5** protótipos, **3** reproduções e **2** réplicas. Marcadores podem se sobrepor. A ausência de marcador não permite afirmar originalidade.
+Preserve distinct IDs for different specimens. Group by series, object type, and manufacturer, and use shared image references as an additional signal. In a general gallery, start with one representative per family on the first screen and offer deeper exploration of the series through a related collection. In search results, retain variants that answer an explicit comparison or show verifiable differences in mechanism, period, maker, or application. Two models of the same machines can show different technical stages. Keep a batch of bottles sharing a description from displacing distinct techniques, periods, and instruments.
 
-Preserve IDs distintos quando representam exemplares diferentes. Agrupe por série, tipo de objeto e fabricante, e use a mesma imagem compartilhada como um sinal adicional. Em uma galeria geral, comece com um representante por família na primeira tela e permita aprofundar a série numa coleção relacionada. Num resultado de busca, mantenha variantes quando respondem a uma comparação explícita ou quando trazem diferença verificável de mecanismo, período, fabricante ou aplicação. Dois modelos das mesmas máquinas podem mostrar etapas técnicas diferentes. Um lote de frascos com a mesma descrição não deve tomar espaço de técnicas, períodos e instrumentos distintos.
+## Qualitative validation and differences between sources
 
-## Validação qualitativa e diferenças entre fontes
+I reviewed **25 records** covering the eight subjects, tiers A/B/C, series, and exclusions. I checked **13 IDS URLs from 11 records**. All returned HTTP 200 and a decodable image. Two assets were measured in derivatives of approximately 150 and 640 px. I also tested **11 record URLs**. The NASM Wright Flyer catalog page returned 200 with the record identifier. In direct requests, NMAH addresses returned 403 intermittently. The arithmometer and compass records could be checked through indexed official pages. [Thomas Arithmometer](https://www.si.edu/object/thomas-arithmometer%3Anmah_690692) · [Geologist’s Compass](https://collections.si.edu/search/detail/edanmdm%3Anmah_762333?print=yes)
 
-Revisei **25 fichas** com exemplos dos oito temas, dos níveis A, B e C, de séries e exclusões. Foram conferidas **13 URLs IDS de 11 fichas**, todas com HTTP 200 e imagem decodificável. Dois ativos foram medidos em derivadas de aproximadamente 150 e 640 px. Também foram testadas **11 URLs de ficha**. O catálogo NASM do Wright Flyer respondeu 200 com o identificador da ficha. Nas tentativas diretas, os endereços NMAH retornaram 403 de forma intermitente. As fichas do aritmômetro e da bússola puderam ser conferidas por meio de páginas oficiais indexadas. [Thomas Arithmometer](https://www.si.edu/object/thomas-arithmometer%3Anmah_690692) · [Geologist’s Compass](https://collections.si.edu/search/detail/edanmdm%3Anmah_762333?print=yes)
-
-| Unidade | S3 registros | API total | S3 foto CC0 | API mídia CC0 | API facetas imagem e CC0 |
+| Unit | S3 records | API total | S3 CC0 photo | API CC0 media | API image and CC0 facets |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| NMAH | 1.318.820 | 1.318.816 | 12.348 | 12.354 | 12.348 |
-| NASM | 1.012 | 1.012 | 996 | 996 | 996 |
+| NMAH | 1,318,820 | 1,318,816 | 12,348 | 12,354 | 12,348 |
+| NASM | 1,012 | 1,012 | 996 | 996 | 996 |
 
-A diferença é de quatro fichas no total do NMAH. O recorte direcionado de busca retornou 141 correspondências para telégrafo, microscópio ou calculadora no NMAH e 413 para satélite, aeronave ou telescópio no NASM. As 24 fichas retornadas nesses dois recortes estavam presentes no S3 e continham mídia CC0 pela regra automatizada. As buscas auxiliares não demonstraram uma reserva de fotos inéditas na API. O fichário de revistas técnicas de OCR retornado pela busca geral ilustra uma lacuna editorial: está no S3, mas a regra o deixa de fora da galeria. A ficha descreve tecnologias de reconhecimento e pode ser fonte para uma exposição sobre automação. A igualdade de totais não prova igualdade de conjuntos. Cinco tentativas de confirmação pelo endpoint individual retornaram HTTP 429 com a chave pública de demonstração. As contagens de busca válidas e a leitura por mídia das respostas estão no JSON. [API Smithsonian](https://edan.si.edu/openaccess/apidocs/) · [Developer Tools](https://www.si.edu/openaccess/devtools)
+NMAH totals differ by four records. The targeted searches returned 141 matches for telegraphs, microscopes, or calculators at NMAH and 413 for satellites, aircraft, or telescopes at NASM. The 24 records returned in those two subsets were present in S3 and contained CC0 media under the automated rule. Supplementary searches did not establish a reserve of new photos in the API. The OCR technical magazine file returned by general search illustrates an editorial gap. It is in S3, but the rule excludes it from the gallery. The record describes recognition technology and could support an exhibition on automation. Equal totals do not establish equal sets. Five verification attempts through the individual record endpoint returned HTTP 429 with the public demonstration key. The JSON contains valid search counts and the media breakdown of responses. [Smithsonian API](https://edan.si.edu/openaccess/apidocs/) · [Developer Tools](https://www.si.edu/openaccess/devtools)
 
-A inspeção combinou referências conhecidas do protótipo, candidatos com texto curto, registros sem mídia e exemplos de exclusão ou repetição. Ela testa comportamentos da heurística e não permite extrapolar a precisão da seleção. Os direitos das mídias vêm dos marcadores do snapshot e, onde houve resposta, da API. O código HTTP e a decodificação confirmam entrega do arquivo. O exame visual confere o que a fotografia mostra e quão bem o objeto pode ser apresentado.
+The inspection combined known prototype references, candidates with brief text, records without media, and examples of exclusion or duplication. It tests how the heuristic behaves and does not support extrapolating selection precision. Media rights come from snapshot markers and, where a response was obtained, the API. HTTP status and decoding confirm that a file was delivered. Visual inspection checks what the photo depicts and how well the object can be presented.
 
-- O Wright Flyer combina narrativa extensa, vistas contextualizadas e pacote digital 3D. O modelo Hubble em escala 1:5 tem boa leitura visual e uma narrativa de 109 palavras que identifica o modelo físico. [Wright Flyer](https://airandspace.si.edu/collection-objects/1903-wrightflyer/nasm_A19610048000) · [Modelo Hubble](https://www.si.edu/object/nasm_A19830233000)
-- A primeira vista do indicador de flape enquadra bem o objeto, mas o mostrador ocupa pouca área e a ficha não tem narrativa. A seringa de Salk aparece em uma fotografia de conjunto com frascos. A legenda e o posicionamento precisam deixar claro qual peça é descrita. A miniatura da chave Morse-Vail é nítida e o aumento de resolução ajuda a ver a base e os contatos. [Indicador de flape](https://www.si.edu/object/nasm_A19602834000) · [Seringa](https://www.si.edu/object/nmah_734498) · [Chave Morse-Vail](https://www.si.edu/object/nmah_1096762)
-- O quadrante pendular explica em 31 palavras que foi projetado para determinar latitudes no mar. Sua foto mostra a forma, com uma etiqueta de inventário na borda. A ficha entrou em Física e perdeu a atribuição ampla de navegação na regra final, um caso de cobertura temática incompleta. O modelo Wheeler de triângulos esféricos rende uma descrição curta e documenta uma divergência entre a data do campo e a inscrição a lápis. [Quadrante pendular](https://www.si.edu/object/nmah_1167871) · [Modelo Wheeler](https://www.si.edu/object/nmah_1066637)
-- O telescópio de leitura ilustra um rótulo temático amplo, pois a ficha descreve seu uso com escalas de instrumentos e espelhos. A bússola de geólogo descreve graduação, escala de variação e aplicação topográfica sem uma imagem CC0 no snapshot. O microfone de carbono explica o propósito da suspensão elástica em 68 palavras e também não tem foto no lote. Ambos mostram como B pode sustentar uma explicação sobre um objeto relacionado exibido na galeria. A afirmação deve citar a fonte da qual foi extraída. [Bússola](https://collections.si.edu/search/detail/edanmdm%3Anmah_762333?print=yes) · [Microfone](https://www.si.edu/object/nmah_713167)
-- A ficha `Child walking` foi excluída e o arquivo IDS mostrou tiras de estudo de movimento digitalizadas. A série é um caso limítrofe para uma exposição sobre fotografia científica. O título isolado e a ausência de narrativa tornam a atribuição automática insuficiente. Já o bordado de marinheiro foi um falso positivo no piloto por relações marítimas. A regra final o excluiu. [Estudo de movimento](https://americanhistory.si.edu/collections/object/nmah_1855544) · [Bordado](https://www.si.edu/object/nmah_633610)
+- The Wright Flyer combines a long narrative, contextual views, and a digital 3D package. The 1:5 Hubble model is visually legible and has a 109-word narrative identifying the physical model. [Wright Flyer](https://airandspace.si.edu/collection-objects/1903-wrightflyer/nasm_A19610048000) · [Hubble model](https://www.si.edu/object/nasm_A19830233000)
+- The first view of the flap indicator frames the object well, but the dial occupies little space and the record has no narrative. Salk's syringe appears in a group photo with vials. The caption and placement need to make clear which object is described. The Morse-Vail key thumbnail is sharp, and higher resolution makes the base and contacts easier to see. [Flap indicator](https://www.si.edu/object/nasm_A19602834000) · [Syringe](https://www.si.edu/object/nmah_734498) · [Morse-Vail key](https://www.si.edu/object/nmah_1096762)
+- The pendulum quadrant explains in 31 words that it was designed to determine latitude at sea. Its photo shows the form and an inventory label at the edge. The record entered Physics and lost its broad navigation assignment under the final rule, an example of incomplete subject coverage. The Wheeler model of spherical triangles supports a short description and documents a discrepancy between the date field and a pencil inscription. [Pendulum quadrant](https://www.si.edu/object/nmah_1167871) · [Wheeler model](https://www.si.edu/object/nmah_1066637)
+- The reading telescope illustrates a broad subject label because the record describes use with instrument scales and mirrors. The geologist's compass describes graduation, a variation scale, and surveying use and has no CC0 image in the snapshot. The carbon microphone explains the purpose of its elastic suspension in 68 words and also has no photo in the batch. Both show how B can support an explanation about a related object displayed in the gallery. Cite the source of each claim. [Compass](https://collections.si.edu/search/detail/edanmdm%3Anmah_762333?print=yes) · [Microphone](https://www.si.edu/object/nmah_713167)
+- The `Child walking` record was excluded and its IDS file showed digitized motion-study strips. The series is borderline for an exhibition on scientific photography. A standalone title and no narrative give too little for automatic assignment. The sailor's embroidery was a pilot false positive because of maritime associations. The final rule excluded it. [Motion study](https://americanhistory.si.edu/collections/object/nmah_1855544) · [Embroidery](https://www.si.edu/object/nmah_633610)
 
-## Cenários e preparação textual
+## Scenarios and text preparation
 
-A simulação prioriza A, seguida de B sem foto. Em cada grupo, alterna os oito temas primários e prioriza C, evidência, mídia e metadados. O tema primário de uma ficha multilabel é o de menor oferta naquele conjunto, apenas para dimensionamento. A galeria de 1.000 também aplica limites de cinco fichas por título normalizado e 80 por série recorrente identificada. Testados sobre todos os A, esses dois limites deixam **1.809 candidatos**. Os três cenários mistos preservam todos os 2.679 registros A e não assumem revisão editorial integral.
+The simulation prioritizes A, then B without photos. Within each group, it rotates the eight primary subjects and prioritizes C, evidence, media, and metadata. The primary subject of a multilabel record is the least supplied in that set, for sizing only. The 1,000-object gallery also caps each normalized title at five records and each identified recurring series at 80. Applied to all A records, these limits leave **1,809 candidates**. All three mixed scenarios retain all 2,679 A records and assume no full editorial review.
 
-| Cenário | Cobertura visual | B | C | Sem narrativa | 1–39 | 40–119 | 120–299 | ≥300 | Títulos distintos |
+| Scenario | Visual coverage | B | C | No narrative | 1–39 | 40–119 | 120–299 | ≥300 | Distinct titles |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1.000 · galeria | 100,0% | 894 | 545 | 92 | 15 | 255 | 389 | 249 | 902 |
-| 5.000 · misto | 53,6% | 4.213 | 677 | 470 | 351 | 1.237 | 1.477 | 1.465 | 3.872 |
-| 10.000 · misto | 26,8% | 9.213 | 677 | 470 | 368 | 3.151 | 3.946 | 2.065 | 7.762 |
-| 25.000 · misto | 10,7% | 24.213 | 677 | 470 | 900 | 13.518 | 7.689 | 2.423 | 18.915 |
+| 1,000 · gallery | 100.0% | 894 | 545 | 92 | 15 | 255 | 389 | 249 | 902 |
+| 5,000 · mixed | 53.6% | 4,213 | 677 | 470 | 351 | 1,237 | 1,477 | 1,465 | 3,872 |
+| 10,000 · mixed | 26.8% | 9,213 | 677 | 470 | 368 | 3,151 | 3,946 | 2,065 | 7,762 |
+| 25,000 · mixed | 10.7% | 24,213 | 677 | 470 | 900 | 13,518 | 7,689 | 2,423 | 18,915 |
 
-| Tema primário | 1.000 · galeria | 5.000 · misto | 10.000 · misto | 25.000 · misto |
+| Primary subject | 1,000 · gallery | 5,000 · mixed | 10,000 · mixed | 25,000 · mixed |
 | --- | ---: | ---: | ---: | ---: |
-| Astronomia e espaço | 112 | 343 | 343 | 343 |
-| Física e instrumentos | 127 | 523 | 1.319 | 3.558 |
-| Medicina e biologia | 127 | 1.211 | 2.007 | 7.332 |
-| Comunicação | 127 | 583 | 1.379 | 2.435 |
-| Computação e matemática | 127 | 609 | 1.404 | 6.729 |
-| Transportes e aviação | 127 | 618 | 1.413 | 1.492 |
-| Navegação e tempo | 126 | 507 | 733 | 733 |
-| Energia e indústria | 127 | 606 | 1.402 | 2.378 |
+| Astronomy and space | 112 | 343 | 343 | 343 |
+| Physics and instruments | 127 | 523 | 1,319 | 3,558 |
+| Medicine and biology | 127 | 1,211 | 2,007 | 7,332 |
+| Communication | 127 | 583 | 1,379 | 2,435 |
+| Computing and mathematics | 127 | 609 | 1,404 | 6,729 |
+| Transport and aviation | 127 | 618 | 1,413 | 1,492 |
+| Navigation and timekeeping | 126 | 507 | 733 | 733 |
+| Energy and industry | 127 | 606 | 1,402 | 2,378 |
 
-No cenário de 25.000, Medicina e biologia e Computação e matemática somam 14.061 fichas primárias, mais de 56% do cenário. Há 1.337 marcadores de modelos matemáticos nesse volume, comparados com 61 na galeria de 1.000. A perda de cobertura visual e a concentração no corpus misto reduzem o retorno de promover esse volume como acervo de visitação. Com cerca de 26,7 mil fichas na união simulada, faltam **23.281** fichas para **50.000** e **73.281** para **100.000**, mesmo no modo misto.
+In the 25,000-record scenario, Medicine and Biology and Computing and Mathematics total 14,061 primary records, more than 56% of the scenario. This volume contains 1,337 mathematical model markers, compared with 61 in the 1,000-object gallery. Lower visual coverage and concentration in the mixed corpus reduce the benefit of promoting it as a visitor collection. With about 26,700 records in the simulated union, the shortfall is **23,281** records for **50,000** and **73,281** for **100,000**, even in mixed mode.
 
-| Cenário | JSONL normalizado (MB) | Texto de ficha (MB) | Tokens por ficha, mediana | Tokens por ficha, p90 |
+| Scenario | Normalized JSONL (MB) | Record text (MB) | Median tokens per record | p90 tokens per record |
 | --- | ---: | ---: | ---: | ---: |
-| 1.000 · galeria | 4,59 | 2,28 | 345 | 1.324 |
-| 5.000 · misto | 16,17 | 9,16 | 359 | 779 |
-| 10.000 · misto | 26,25 | 16,36 | 321 | 696 |
-| 25.000 · misto | 49,78 | 31,60 | 259 | 545 |
+| 1,000 · gallery | 4.59 | 2.28 | 345 | 1,324 |
+| 5,000 · mixed | 16.17 | 9.16 | 359 | 779 |
+| 10,000 · mixed | 26.25 | 16.36 | 321 | 696 |
+| 25,000 · mixed | 49.78 | 31.60 | 259 | 545 |
 
-| Cenário | Representação | Vetores | Tokens | US$ small | US$ large |
+| Scenario | Representation | Vectors | Tokens | US$ small | US$ large |
 | --- | --- | ---: | ---: | ---: | ---: |
-| 1.000 · galeria | Uma ficha | 1.000 | 545.840 | 0,011 | 0,071 |
-| 1.000 · galeria | Divisão seletiva | 1.582 | 562.989 | 0,011 | 0,073 |
-| 1.000 · galeria | Descoberta + evidência | 2.476 | 601.633 | 0,012 | 0,078 |
-| 5.000 · misto | Uma ficha | 5.000 | 2.221.727 | 0,044 | 0,289 |
-| 5.000 · misto | Divisão seletiva | 6.830 | 2.214.242 | 0,044 | 0,288 |
-| 5.000 · misto | Descoberta + evidência | 11.043 | 2.397.027 | 0,048 | 0,312 |
-| 10.000 · misto | Uma ficha | 10.000 | 4.030.216 | 0,081 | 0,524 |
-| 10.000 · misto | Divisão seletiva | 12.459 | 4.010.094 | 0,080 | 0,521 |
-| 10.000 · misto | Descoberta + evidência | 21.672 | 4.310.465 | 0,086 | 0,560 |
-| 25.000 · misto | Uma ficha | 25.000 | 7.994.846 | 0,160 | 1,039 |
-| 25.000 · misto | Divisão seletiva | 27.757 | 7.972.636 | 0,159 | 1,036 |
-| 25.000 · misto | Descoberta + evidência | 51.972 | 8.471.002 | 0,169 | 1,101 |
+| 1,000 · gallery | One record | 1,000 | 545,840 | 0.011 | 0.071 |
+| 1,000 · gallery | Selective splitting | 1,582 | 562,989 | 0.011 | 0.073 |
+| 1,000 · gallery | Discovery + evidence | 2,476 | 601,633 | 0.012 | 0.078 |
+| 5,000 · mixed | One record | 5,000 | 2,221,727 | 0.044 | 0.289 |
+| 5,000 · mixed | Selective splitting | 6,830 | 2,214,242 | 0.044 | 0.288 |
+| 5,000 · mixed | Discovery + evidence | 11,043 | 2,397,027 | 0.048 | 0.312 |
+| 10,000 · mixed | One record | 10,000 | 4,030,216 | 0.081 | 0.524 |
+| 10,000 · mixed | Selective splitting | 12,459 | 4,010,094 | 0.080 | 0.521 |
+| 10,000 · mixed | Discovery + evidence | 21,672 | 4,310,465 | 0.086 | 0.560 |
+| 25,000 · mixed | One record | 25,000 | 7,994,846 | 0.160 | 1.039 |
+| 25,000 · mixed | Selective splitting | 27,757 | 7,972,636 | 0.159 | 1.036 |
+| 25,000 · mixed | Discovery + evidence | 51,972 | 8,471,002 | 0.169 | 1.101 |
 
-O custo pode cair na divisão seletiva quando a economia com campos estruturados omitidos dos trechos longos compensa a sobreposição. A omissão desses campos muda o contexto disponível e precisa ser avaliada na recuperação.
+Selective splitting can reduce cost when omitting structured fields from long chunks saves more than the overlap costs. Omitting these fields changes the available context and needs retrieval evaluation.
 
-| Float32 bruto em MB | Representação | 256 | 512 | 768 | 1.024 | 1.536 |
+| Raw Float32 in MB | Representation | 256 | 512 | 768 | 1,024 | 1,536 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| 1.000 · galeria | Uma ficha | 1,02 | 2,05 | 3,07 | 4,10 | 6,14 |
-| 1.000 · galeria | Divisão seletiva | 1,62 | 3,24 | 4,86 | 6,48 | 9,72 |
-| 1.000 · galeria | Descoberta + evidência | 2,54 | 5,07 | 7,61 | 10,14 | 15,21 |
-| 5.000 · misto | Uma ficha | 5,12 | 10,24 | 15,36 | 20,48 | 30,72 |
-| 5.000 · misto | Divisão seletiva | 6,99 | 13,99 | 20,98 | 27,98 | 41,96 |
-| 5.000 · misto | Descoberta + evidência | 11,31 | 22,62 | 33,92 | 45,23 | 67,85 |
-| 10.000 · misto | Uma ficha | 10,24 | 20,48 | 30,72 | 40,96 | 61,44 |
-| 10.000 · misto | Divisão seletiva | 12,76 | 25,52 | 38,27 | 51,03 | 76,55 |
-| 10.000 · misto | Descoberta + evidência | 22,19 | 44,38 | 66,58 | 88,77 | 133,15 |
-| 25.000 · misto | Uma ficha | 25,60 | 51,20 | 76,80 | 102,40 | 153,60 |
-| 25.000 · misto | Divisão seletiva | 28,42 | 56,85 | 85,27 | 113,69 | 170,54 |
-| 25.000 · misto | Descoberta + evidência | 53,22 | 106,44 | 159,66 | 212,88 | 319,32 |
+| 1,000 · gallery | One record | 1.02 | 2.05 | 3.07 | 4.10 | 6.14 |
+| 1,000 · gallery | Selective splitting | 1.62 | 3.24 | 4.86 | 6.48 | 9.72 |
+| 1,000 · gallery | Discovery + evidence | 2.54 | 5.07 | 7.61 | 10.14 | 15.21 |
+| 5,000 · mixed | One record | 5.12 | 10.24 | 15.36 | 20.48 | 30.72 |
+| 5,000 · mixed | Selective splitting | 6.99 | 13.99 | 20.98 | 27.98 | 41.96 |
+| 5,000 · mixed | Discovery + evidence | 11.31 | 22.62 | 33.92 | 45.23 | 67.85 |
+| 10,000 · mixed | One record | 10.24 | 20.48 | 30.72 | 40.96 | 61.44 |
+| 10,000 · mixed | Selective splitting | 12.76 | 25.52 | 38.27 | 51.03 | 76.55 |
+| 10,000 · mixed | Discovery + evidence | 22.19 | 44.38 | 66.58 | 88.77 | 133.15 |
+| 25,000 · mixed | One record | 25.60 | 51.20 | 76.80 | 102.40 | 153.60 |
+| 25,000 · mixed | Selective splitting | 28.42 | 56.85 | 85.27 | 113.69 | 170.54 |
+| 25,000 · mixed | Discovery + evidence | 53.22 | 106.44 | 159.66 | 212.88 | 319.32 |
 
-Em float16, cada valor bruto é 50% do float32. Em int8, é 25%. Por exemplo, a galeria de 1.000 usa **6,14 / 3,07 / 1,54 MB** a 1.536 dimensões com um vetor por objeto. O cenário misto de 25.000 com descoberta e evidência usa **319,32 / 159,66 / 79,83 MB** na mesma dimensão. O efeito de menor precisão na recuperação está em aberto.
+With float16, each raw size is 50% of float32. With int8, it is 25%. For example, with one vector per object at 1,536 dimensions, the 1,000-object gallery uses **6.14 / 3.07 / 1.54 MB**. The 25,000-record mixed scenario with discovery and evidence representations uses **319.32 / 159.66 / 79.83 MB** at the same dimension. The retrieval impact of lower precision remains open.
 
-Cada cenário usa medidas locais de texto em inglês tal como publicado, com `cl100k_base`. Um documento reúne título, tipo, datas com papel, pessoas e instituições, locais, assuntos, descrição física e narrativa. O payload normalizado é JSONL UTF‑8 com IDs e URLs de fonte, metadados, licença, grupos, até três fotos e um pacote 3D por item. Os bytes medidos não incluem mídia, conteúdo bruto, armazenamento do motor, versões nem duplicação de payload por trecho. A cobertura de foto é a da heurística de mídia.
+Each scenario uses local measurements of English text as published, with `cl100k_base`. A document combines title, type, dates with roles, people and institutions, places, subjects, physical description, and narrative. The normalized payload is UTF‑8 JSONL with source IDs and URLs, metadata, license, groups, up to three photos, and one 3D package per item. Measured bytes exclude media, raw content, engine storage, versions, and payload duplication across chunks. Photo coverage follows the media heuristic.
 
-- **Um vetor por ficha.** É a referência simples para descoberta. Mistura aspectos do mesmo objeto em fichas longas, com potencial de empobrecer a recuperação de uma frase específica. Uma resposta ainda pode citar o trecho no original se o sistema conservar rótulo, ordem e offsets. A simulação limita cada entrada a 8.191 tokens e registra a distribuição anterior ao corte.
-- **Divisão seletiva.** Mantém a ficha em um documento até 512 tokens. Quando há narrativa longa o suficiente para múltiplos trechos, usa janelas de 448 tokens com sobreposição de 64 e título como prefixo. As janelas são uma aproximação de volume. Num protótipo de recuperação, divisões por seção ou parágrafo oferecem citações mais legíveis e devem manter ID, rótulo do campo e offsets. Múltiplos resultados do mesmo objeto precisam ser colapsados na apresentação.
-- **Descoberta e evidência em representações distintas.** Um resumo estruturado de até 256 tokens para descoberta e trechos de narrativa em B. Uma ficha curta B tem um único trecho de evidência além da representação de descoberta. Isso pode melhorar a precisão de evidência de uma afirmação e aumenta a contagem de vetores, o volume de tokens e a complexidade de combinar e calibrar resultados. As duas representações podem compartilhar os IDs e dados estruturados. A decisão depende de medir recuperação e citações em consultas reais.
+- **One vector per record.** The simple discovery baseline. It mixes aspects of the same object in long records, which may weaken retrieval of a specific sentence. An answer can still cite the original passage if the system retains labels, order, and offsets. The simulation caps each input at 8,191 tokens and records the distribution before truncation.
+- **Selective splitting.** Keep a record in one document up to 512 tokens. When the narrative supports multiple chunks, use 448-token windows with 64-token overlap and the title as a prefix. Windows approximate volume. In a retrieval prototype, splitting by section or paragraph makes citations easier to read and should preserve ID, field label, and offsets. Collapse multiple results for the same object in the presentation.
+- **Separate representations for discovery and evidence.** Use a structured discovery summary of up to 256 tokens and narrative passages for B. A short B record has one evidence passage in addition to its discovery representation. This may improve evidence precision for a claim and increases vector count, token volume, and the complexity of combining and calibrating results. Both representations can share IDs and structured data. The decision depends on measuring retrieval and citations with real queries.
 
-O tamanho vetorial bruto é a quantidade de vetores multiplicada por dimensões e bytes por coordenada. Float32 usa quatro, float16 usa dois e int8 usa um, antes de escalas de quantização e outros dados auxiliares. A ocupação total inclui espaço separado para índice, estruturas do motor, chaves, payloads, logs, réplicas e backups. Sem implementação escolhida, somar os bytes brutos dos vetores e do JSONL dá apenas uma referência de dados, não uma previsão de armazenamento total. Os valores por precisão e dimensão estão no [JSON de estatísticas](statistics.json).
+Raw vector size is the number of vectors multiplied by dimensions and bytes per coordinate. Float32 uses four, float16 two, and int8 one, before quantization scales and other ancillary data. Total storage includes separate space for the index, engine structures, keys, payloads, logs, replicas, and backups. Without a chosen implementation, adding the raw vector and JSONL bytes gives only a data-size reference. Values by precision and dimension are in the statistics JSON. [Statistics JSON](statistics.json)
 
-Os preços regulares conferidos em 5 de dezembro de 2026 são **US$ 0,02 por milhão de tokens de entrada** para `text-embedding-3-small` e **US$ 0,13** para `text-embedding-3-large`. Ambos seguem listados. Os preços são multiplicados pelos totais medidos para a carga inicial e não incluem geração de respostas, embeddings de consultas, novas versões, armazenamento, indexação, tráfego, hospedagem ou impostos. Nenhuma chamada de embeddings foi feita. Dimensão, precisão e eventual desconto Batch permanecem decisões posteriores. [Modelo small](https://developers.openai.com/api/docs/models/text-embedding-3-small) · [Modelo large](https://developers.openai.com/api/docs/models/text-embedding-3-large) · [Guia de embeddings](https://developers.openai.com/api/docs/guides/embeddings)
+The regular prices checked on December 5, 2026 were **US$0.02 per million input tokens** for `text-embedding-3-small` and **US$0.13** for `text-embedding-3-large`. Both remained listed. Prices are multiplied by measured totals for the initial load and exclude answer generation, query embeddings, new versions, storage, indexing, traffic, hosting, and taxes. The investigation made no embedding calls. Dimensions, precision, and potential Batch discounts are decisions for later. [Small model](https://developers.openai.com/api/docs/models/text-embedding-3-small) · [Large model](https://developers.openai.com/api/docs/models/text-embedding-3-large) · [Embedding guide](https://developers.openai.com/api/docs/guides/embeddings)
 
-## Lacunas e expansão seletiva
+## Gaps and selective expansion
 
-Priorize preencher lacunas onde há poucas opções de qualidade, sem transformar a expansão numa busca de volume.
+Prioritize gaps with few quality options and let those gaps guide the scale of expansion.
 
-- **National Postal Museum.** A consulta retornou 129 correspondências e trouxe uma placa da máquina de triagem Transorma, duas fotografias de trabalhadores e um broche sem relação com automação. O museu documenta separação mecânica de correspondências e reconhecimento óptico de caracteres. É o primeiro candidato a um complemento pontual de automação industrial. [Mail Processing Machines](https://postalmuseum.si.edu/research-article/machines-or-bust/mail-processing-machines)
-- **Smithsonian Libraries and Archives.** A consulta retornou 114 correspondências e as quatro fichas conferidas não expunham imagem CC0 pela regra de mídia. A Dibner Library documenta astronomia, matemática, física e instrumentos. Priorize obras ou páginas identificáveis como evidência histórica, verificando a licença do ativo individual. [Dibner Library](https://library.si.edu/libraries/dibner) · [Política de reutilização](https://library.si.edu/copyright)
-- **National Museum of Natural History.** A consulta de meteoritos retornou 7.570 correspondências. Os quatro retornos amostrados eram fichas de espécime com imagem CC0, incluindo variantes de numeração próxima. Só vale incorporar uma seleção pequena se houver uma exposição sobre descoberta, coleta ou análise científica de meteoritos. [Coleções de mineralogia](https://naturalhistory.si.edu/research/mineral-sciences/collections-overview)
+- **National Postal Museum.** The query returned 129 matches and yielded a plate from a Transorma sorting machine, two photographs of workers, and a pin unrelated to automation. The museum documents mechanical mail sorting and optical character recognition. It is the first candidate for a targeted industrial automation supplement. [Mail Processing Machines](https://postalmuseum.si.edu/research-article/machines-or-bust/mail-processing-machines)
+- **Smithsonian Libraries and Archives.** The query returned 114 matches, and the four checked records exposed no CC0 image under the media rule. The Dibner Library documents astronomy, mathematics, physics, and instruments. Prioritize identifiable works or pages for historical evidence, checking the license of each asset. [Dibner Library](https://library.si.edu/libraries/dibner) · [Reuse policy](https://library.si.edu/copyright)
+- **National Museum of Natural History.** The meteorite query returned 7,570 matches. The four sampled results were specimen records with CC0 images, including variants with similar numbers. Incorporate a small selection only if an exhibition covers the discovery, collection, or scientific analysis of meteorites. [Mineralogy collections](https://naturalhistory.si.edu/research/mineral-sciences/collections-overview)
 
-O primeiro lançamento cabe nas duas unidades principais. Uma expansão restrita ao Smithsonian faz sentido para automação industrial e para fontes históricas especializadas quando houver exposições que precisem delas. As três buscas foram sondagens da API. Seus totais não entram no censo de elegibilidade.
+The first launch fits within the two main units. Selective expansion within the Smithsonian makes sense for industrial automation and specialized historical sources when exhibitions need them. The three searches were API probes. Their totals are excluded from the eligibility census.
 
-## Recomendação
+## Recommendation
 
-1. **Lançar com cerca de 1.000 objetos visuais.** A simulação produz 545 candidatos C, 894 fichas A com evidência B e representação primária dos oito temas. Escolha primeiro os C mais distintos e complemente a galeria com fichas A de subtemas e funções que os destaques já selecionados não cobrem.
-2. **Ampliar para 1.500 a 1.800 conforme a revisão editorial.** Entre fichas curtas, aceite as que identificam bem o objeto e sua finalidade, material ou contexto. Um objeto com pouco texto pode ser explorado visualmente e entrar em exposições quando uma afirmação a seu respeito estiver apoiada por fonte identificada. Apresente explicitamente a natureza do objeto quando for original confirmado, protótipo, modelo físico, modelo de patente, réplica, reprodução ou componente.
-3. **Usar B sem foto como fonte complementar.** Incorpore um recorte direcionado por cobertura e conexão com a galeria. A coleção pública pode exigir foto CC0 enquanto a camada de evidência cita uma ficha sem foto pelo seu ID, fonte e trecho. A exibição não deve atribuir à peça ilustrada as propriedades de outro exemplar.
-4. **Controlar séries nos resultados e exposições.** Diversifique por tipo, fabricante, época, mecanismo e imagem compartilhada. Mantenha variantes úteis acessíveis por busca explícita ou página de série.
-5. **Reservar as decisões de recuperação para o experimento multilíngue.** Compare busca por ficha e por trecho, modelo pequeno e grande, dimensões, precisão numérica e necessidade de representações distintas em inglês, italiano e português brasileiro. Meça cobertura dos temas raros, precisão das citações, variedade nos primeiros resultados e efeito de fichas B sem foto. Escolha banco, índice, armazenamento total e infraestrutura depois dessa avaliação.
+1. **Launch with around 1,000 illustrated objects.** The simulation yields 545 C candidates, 894 A records with B evidence, and primary representation across all eight subjects. Select the most distinct C candidates first and fill the gallery with A records covering subtopics and functions absent from the chosen highlights.
+2. **Expand to 1,500–1,800 following editorial review.** Accept brief records that identify the object and its purpose, material, or context well. An object with little text can be explored visually and used in exhibitions when a specific claim about it is supported by an identified source. Explicitly label the nature of the object when it is a confirmed original, prototype, physical model, patent model, replica, reproduction, or component.
+3. **Use B records without photos as supplementary sources.** Include a subset selected for coverage and connection to the gallery. The public collection can require CC0 photos while the evidence layer cites a record without a photo by ID, source, and passage. Keep the properties of each specimen tied to that specimen in the presentation.
+4. **Control series concentration in results and exhibitions.** Diversify by type, manufacturer, period, mechanism, and shared image. Keep useful variants accessible by explicit search or a series page.
+5. **Leave retrieval decisions to the multilingual experiment.** Compare search by record and by passage, small and large models, dimensions, numeric precision, and the need for distinct representations in English, Italian, and Brazilian Portuguese. Measure coverage of rare subjects, citation precision, diversity in top results, and the effect of B records without photos. Choose the database, index, total storage, and infrastructure after that evaluation.
 
-## Reprodução
+## Reproduction
 
-Na raiz do repositório, com Python 3.13 disponível, use os comandos abaixo. `orjson` acelera a leitura e o script tem fallback para a biblioteca padrão. `tiktoken` baixa, na primeira execução, apenas o vocabulário público necessário para a contagem local. Pillow é usado na verificação de fotos. O mesmo ETag por shard recria a mesma leitura enquanto os arquivos estiverem disponíveis no S3 ou guardados localmente. Para pesquisar uma publicação posterior, use um cache novo. O manifesto da execução fica replicado nas estatísticas com chaves, bytes, linhas e ETags.
+Run these commands from the repository root with Python 3.13 available. `orjson` speeds up reads, and the script falls back to the standard library. On its first run, `tiktoken` downloads only the public vocabulary needed for the local count. Pillow is used to verify photos. Using the same ETag for each shard reproduces the same read as long as files remain in S3 or are stored locally. To investigate a later publication, use a fresh cache. The statistics replicate the run manifest with keys, bytes, lines, and ETags.
 
 ```bash
 cd research/collection-sizing
@@ -242,7 +241,6 @@ uv run --no-project --python 3.13 python verify.py --api --extra
 uv run --no-project --python 3.13 python summarize.py
 ```
 
-O cache ignorado pelo Git contém `snapshot.json`, arquivos `raw/<unidade>/<prefixo>-<etag>.txt`, o checkpoint `analysis.sqlite`, os JSONs auxiliares da API e `candidates.jsonl`. Este último tem uma ficha candidata por linha, com ID, museu, fonte e deslocamento S3, evidências por campo, mídia e licença, narrativa original, datas, marcadores de natureza e grupos de qualidade. O SQLite também guarda uma pequena seleção determinística de fichas excluídas para comparação. `analyze.py --pilot` cria um banco separado com oito prefixos fixos por unidade. `summarize.py --counts-only` regenera os agregados locais sem recalcular os cenários. Para reproduzir as verificações de URL, passe os trios `[id, finalidade, URL]` de `direct_urls` em [statistics.json](statistics.json) como lista JSON no argumento `verify.py --checks`. A seleção e as observações da leitura humana estão em [representative-records.json](representative-records.json).
+The Git-ignored cache contains `snapshot.json`, `raw/<unit>/<prefix>-<etag>.txt` files, the `analysis.sqlite` checkpoint, auxiliary API JSON, and `candidates.jsonl`. The last has one candidate record per line with ID, museum, S3 source and offset, evidence by field, media and license, original narrative, dates, object-nature markers, and quality groups. SQLite also holds a small deterministic selection of excluded records for comparison. `analyze.py --pilot` creates a separate database with eight fixed prefixes per unit. `summarize.py --counts-only` regenerates local aggregates without recalculating the scenarios. To reproduce URL checks, pass the `[id, purpose, URL]` triples from `direct_urls` as a JSON list to `verify.py --checks`. The selection and human review observations are in a separate file. [statistics.json](statistics.json) · [representative-records.json](representative-records.json)
 
-As verificações de integridade reconciliaram tamanho, MD5, IDs, total de linhas, ausência de falhas de parsing, cinco faixas textuais, as interseções A/B/C e a soma de categorias multilabel. A conclusão é condicionada ao snapshot aberto dessas unidades e às regras exploratórias. Ausência no lote pode refletir publicação, digitalização ou direitos. A inspeção direta teve cobertura deliberadamente limitada, especialmente para qualidade de vista, condições do catálogo e falsos negativos.
-
+Integrity checks reconciled size, MD5, IDs, total lines, absence of parsing failures, the five text bands, A/B/C intersections, and the sum of multilabel category counts. The conclusion depends on the open snapshot of these units and the exploratory rules. Absence from the export may reflect publication, digitization, or rights. Direct inspection had deliberately limited coverage, particularly for view quality, catalog conditions, and false negatives.

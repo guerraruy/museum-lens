@@ -1,10 +1,10 @@
-# Node.js, React e TypeScript
+# Node.js, React, and TypeScript
 node_modules/
 .npm/
 .vite/
 *.tsbuildinfo
 
-# Vitest, Playwright e cobertura
+# Vitest, Playwright, and coverage
 .vitest/
 coverage/
 test-results/
@@ -22,10 +22,10 @@ __pycache__/
 .ruff_cache/
 *.egg-info/
 
-# Vercel local
+# Local Vercel configuration
 .vercel/
 
-# Variáveis de ambiente e credenciais locais
+# Environment variables and local credentials
 .env
 .env.*
 !.env*.example
@@ -44,12 +44,12 @@ pgpass.conf
 *.p12
 *.pfx
 
-# Cache de ferramentas e dados de trabalho do acervo
-# Inclui downloads brutos, embeddings, traduções, fotografias e intermediários
-# da pesquisa e da preparação do acervo guardados em .cache/.
+# Tool caches and collection working data
+# Covers raw downloads, embeddings, translations, photographs, and intermediate
+# research and collection preparation files stored in .cache/.
 .cache/
 
-# Dumps e backups locais do PostgreSQL
+# Local PostgreSQL dumps and backups
 /db/backups/
 /db/dumps/
 *.dump
@@ -57,7 +57,7 @@ pgpass.conf
 *.sql.gz
 *.sql.zst
 
-# Logs, temporários e arquivos do sistema operacional
+# Logs, temporary files, and operating system files
 *.log
 *.tmp
 *.temp

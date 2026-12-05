@@ -1,12 +1,12 @@
 # MuseumLens AI
 
-Museu digital independente de história da ciência, da tecnologia e das invenções. A fundação oferece a primeira tela do museu, navegação em três idiomas e uma amostra do Smithsonian Open Access com crédito e licença.
+An independent digital museum of the history of science, technology, and inventions. The foundation includes the museum's home page, navigation in three languages, and a sample from Smithsonian Open Access with credit and license information.
 
-## Execução local
+## Running locally
 
-Use Node.js 24 LTS (veja `.nvmrc`), npm e Docker com Docker Compose v2 ativo. A interface da fundação funciona mesmo com o banco parado.
+Use Node.js 24 LTS (see `.nvmrc`), npm, and Docker with Docker Compose v2 running. The foundation's interface also works while the database is stopped.
 
-Na raiz do repositório, execute:
+Run these commands from the repository root.
 
 ```sh
 cd web
@@ -18,27 +18,27 @@ npm run db:fixture
 npm run dev
 ```
 
-Abra [http://127.0.0.1:3000/](http://127.0.0.1:3000/). O primeiro acesso usa inglês e tema escuro. O seletor salva o idioma em um cookie, e o tema fica no armazenamento local do navegador.
+Open [http://127.0.0.1:3000/](http://127.0.0.1:3000/). The first visit uses English and the dark theme. The language selector saves the language in a cookie, and the theme is saved in browser local storage.
 
-Para interromper, pressione `Ctrl+C` no terminal do Next.js e rode `npm run db:stop` em `web/`. O volume do banco persiste entre execuções. Depois da primeira configuração, use `npm run db:start` e `npm run dev` para voltar. Para executar o build de produção, rode `npm run build` seguido de `npm start`.
+To stop, press `Ctrl+C` in the Next.js terminal and run `npm run db:stop` in `web/`. The database volume persists between runs. After initial setup, use `npm run db:start` and `npm run dev` to restart. To run the production build, use `npm run build` followed by `npm start`.
 
-## Banco, migrações e configuração
+## Database, migrations, and configuration
 
-`npm run db:setup` gera as duas credenciais locais e preserva arquivos existentes. O PostgreSQL 17 com pgvector 0.8.7 aceita conexões em `127.0.0.1:55432`. Para usar outra porta na primeira configuração, execute `MUSEUMLENS_DB_PORT=<porta> npm run db:setup`. Com um volume existente, mantenha as senhas usadas na inicialização.
+`npm run db:setup` generates both local credentials and preserves existing files. PostgreSQL 17 with pgvector 0.8.7 accepts connections at `127.0.0.1:55432`. To use another port during initial setup, run `MUSEUMLENS_DB_PORT=<port> npm run db:setup`. When using an existing volume, keep the passwords set at initialization.
 
-| Arquivo local, ignorado pelo Git | Variáveis |
+| Local file ignored by Git | Variables |
 | --- | --- |
-| `web/.env.local` | `DATABASE_URL` para a conta de leitura da aplicação |
-| `db/local/.env` | `POSTGRES_PASSWORD`, `CATALOG_READER_PASSWORD`, `MUSEUMLENS_DB_PORT` e `MIGRATION_DATABASE_URL` para o banco local e as operações privilegiadas |
-| `.env.local` da raiz | Configuração independente da pesquisa offline. O Next.js carrega a configuração a partir de `web/`. |
+| `web/.env.local` | `DATABASE_URL` for the application's read-only account |
+| `db/local/.env` | `POSTGRES_PASSWORD`, `CATALOG_READER_PASSWORD`, `MUSEUMLENS_DB_PORT`, and `MIGRATION_DATABASE_URL` for the local database and privileged operations |
+| Root `.env.local` | Separate configuration for offline research. Next.js loads its configuration from `web/`. |
 
-O pool usa `pg` com consultas parametrizadas e configuração exclusiva do servidor. Cada ambiente usa banco e credenciais próprios. As migrações numeradas em `db/migrations/` são aplicadas em ordem, com uma transação e um lock mantido pelo `node-pg-migrate`. O histórico fica em um schema separado. Execute `npm run db:migrate` após mudanças de schema. Reexecutar esse comando aplica somente migrações pendentes.
+The pool uses `pg` with parameterized queries and server-only configuration. Each environment uses its own database and credentials. `node-pg-migrate` applies the numbered migrations in `db/migrations/` in order, within a transaction and under a lock. Migration history lives in a separate schema. Run `npm run db:migrate` after schema changes. Rerunning the command applies only pending migrations.
 
-`npm run db:fixture` carrega uma ficha CC0 do modelo do Hubble, com três apresentações e duas variantes da foto. O comando aceita conexão local e pode ser repetido. A fixture preserva um ponteiro ativo já existente. As telas da fundação usam uma amostra estática da mesma peça, disponível antes da carga do banco.
+`npm run db:fixture` loads a CC0 record for the Hubble model with three localized presentations and two photo variants. The command accepts a local connection and can be rerun. The fixture preserves any existing active release pointer. The foundation's screens use a static sample of the same object, available before loading the database.
 
-## Verificações essenciais
+## Essential checks
 
-Em `web/`:
+Run these commands in `web/`.
 
 ```sh
 npm run typecheck
@@ -47,13 +47,13 @@ npm run build
 npm run db:check
 ```
 
-O último comando usa a conta de leitura para verificar PostgreSQL, pgvector, privilégios e integridade da amostra ativa. O GitHub Actions repete as verificações em um checkout limpo, aplica as migrações e a fixture duas vezes em um banco descartável e consulta a amostra.
+The last command uses the read-only account to verify PostgreSQL, pgvector, privileges, and the integrity of the active sample. GitHub Actions repeats the checks in a clean checkout, applies the migrations and fixture twice in a disposable database, and queries the sample.
 
-## Estrutura
+## Structure
 
-- `web/src/app/`, `ui/` e `i18n/` contêm as rotas, a interface e as mensagens.
-- `web/src/config/` e `data/` guardam a validação de ambiente e o acesso ao PostgreSQL.
-- `db/` contém migrações, configuração local e a fixture.
-- `prototype/` e `research/` guardam as referências aprovadas.
+- `web/src/app/`, `ui/`, and `i18n/` contain the routes, UI, and messages.
+- `web/src/config/` and `data/` contain environment validation and PostgreSQL access.
+- `db/` contains migrations, local configuration, and the fixture.
+- `prototype/` and `research/` contain the approved references.
 
-[Produto](docs/PRODUCT.md) · [Arquitetura](docs/ARCHITECTURE.md) · [Roadmap](docs/ROADMAP.md)
+[Product](docs/PRODUCT.md) · [Architecture](docs/ARCHITECTURE.md) · [Roadmap](docs/ROADMAP.md)

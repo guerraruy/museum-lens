@@ -118,7 +118,7 @@ def key_from_file():
         if match:
             matches.append(match[1].strip().strip("'\""))
     if len(matches) != 1 or not re.fullmatch(r"sk-[A-Za-z0-9_-]+", matches[0]):
-        raise SystemExit("OPENAI_API_KEY ausente, duplicada ou inválida em .env.local.")
+        raise SystemExit("OPENAI_API_KEY is missing, duplicated, or invalid in .env.local.")
     return matches[0]
 
 
@@ -177,7 +177,7 @@ class Cache:
             spent = sum(used * RATES[name] for name, used in rows)
             # Charge a small separate local safety margin at every reservation.
             if spent + count * RATES[model] > CAP * 0.99:
-                raise SystemExit("O próximo lote excederia o orçamento disponível.")
+                raise SystemExit("The next batch would exceed the available budget.")
             cursor = self.db.execute(
                 "INSERT INTO requests VALUES (NULL,?,?,datetime('now'),?,NULL,'pending',NULL)",
                 (model, dim, count))
@@ -226,9 +226,9 @@ class Cache:
                     self.db.execute("UPDATE requests SET status=?,request_id=? WHERE id=?",
                                     (f"http_{error.code}" + ("_" + code if code else ""),
                                      error.headers.get("x-request-id"), attempt))
-            raise SystemExit(f"Embeddings retornou HTTP {error.code} {code}. Lotes concluídos estão no cache.")
+            raise SystemExit(f"The embedding API returned HTTP {error.code} {code}. Completed batches are cached.")
         except (URLError, TimeoutError, ValueError, OSError):
-            raise SystemExit("Resposta da API indisponível. Lote reservado como incerto e conclusões anteriores em cache.")
+            raise SystemExit("No API response is available. The batch reservation remains pending and earlier results are cached.")
         cost_tokens = data["usage"]["prompt_tokens"]
         items = sorted(data["data"], key=lambda row: row["index"])
         if [item["index"] for item in items] != list(range(len(batch))):
@@ -242,7 +242,7 @@ class Cache:
                                 [(model, dim, sha, vector) for (sha, _), vector in zip(batch, vectors)])
             self.db.execute("UPDATE requests SET status='ok',api_tokens=?,request_id=? WHERE id=?",
                             (cost_tokens, request_id, attempt))
-        print(f"{model} {dim} / lote {attempt} / {len(batch)} vetores / {cost_tokens} tokens da API", flush=True)
+        print(f"{model} {dim} / batch {attempt} / {len(batch)} vectors / {cost_tokens} API tokens", flush=True)
 
     def derive(self, model, values, from_dim=1536, to_dim=512):
         cached = self.vectors(model, from_dim, "api")
@@ -318,9 +318,9 @@ def initial():
     estimate = json_read(HERE / "cost-plan.json")
     for filename, key in (("queries.json", "queries_sha256"), ("corpus-manifest.jsonl", "manifest_sha256")):
         if digest((HERE / filename).read_text(encoding="utf-8")) != estimate[key]:
-            raise SystemExit("Consultas ou manifesto alterados depois da estimativa.")
+            raise SystemExit("Queries or the manifest changed after the estimate.")
     if estimate["worst_plan_four_direct_usd"] > 0.99:
-        raise SystemExit("Recalcule o plano com espaço para a alternativa de quatro passagens.")
+        raise SystemExit("Recalculate the plan with room for the four-pass alternative.")
     manifest, visual, _, queries, _ = load_inputs()
     all_text = texts(visual) + list(queries.values())
     sample = sample_texts(manifest, visual, queries)
@@ -369,13 +369,13 @@ if __name__ == "__main__":
         print(json.dumps(Cache().ledger(), indent=2))
     else:
         if args.stage == "supplemental" and not args.config:
-            parser.error("supplemental requer --config")
+            parser.error("supplemental requires --config")
         CACHE.mkdir(exist_ok=True)
         with (CACHE / "paid-run.lock").open("a") as lock:
             try:
                 fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
             except BlockingIOError:
-                raise SystemExit("Já existe uma execução paga usando este cache.")
+                raise SystemExit("A paid run is already using this cache.")
             if args.stage == "initial":
                 initial()
             else:

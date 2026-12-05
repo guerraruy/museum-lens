@@ -1,8 +1,8 @@
 # MuseumLens AI
 
-O proprietário aprovou este protótipo como referência visual e funcional para a futura aplicação MuseumLens AI. A [investigação do Smithsonian](../research/smithsonian/REPORT.md) e os [mockups aprovados](../research/design-references/) fazem parte da referência.
+The owner approved this prototype as the visual and functional reference for the future MuseumLens AI application. The Smithsonian research and approved mockups are part of that reference. [Smithsonian research](../research/smithsonian/REPORT.md) · [Approved mockups](../research/design-references/)
 
-Protótipo local em React, TypeScript e Vite. Requer Node.js 20 ou superior.
+The local prototype uses React, TypeScript, and Vite. It requires Node.js 20 or later.
 
 ```sh
 cd prototype
@@ -10,10 +10,10 @@ npm ci
 npm run dev
 ```
 
-Abra [http://127.0.0.1:5173/](http://127.0.0.1:5173/). A interface oferece inglês, italiano e português brasileiro, com seletor de bandeiras em SVG e temas claro e escuro. O tema escuro e o inglês são os padrões. As preferências ficam salvas no navegador.
+Open [http://127.0.0.1:5173/](http://127.0.0.1:5173/). The interface offers English, Italian, and Brazilian Portuguese with an SVG flag selector and light and dark themes. English and the dark theme are the defaults. The browser stores preferences.
 
-A busca é lexical e funciona sobre 27 registros locais. As exposições editoriais estão prontas para visita. A criação personalizada monta um percurso com os objetos encontrados e os resumos já existentes. Ao sair dos resultados de busca para a criação de uma exposição, o percurso reaproveita a consulta e os filtros selecionados. Os exemplos de resposta são notas editoriais.
+Lexical search runs against 27 local records. The editorial exhibitions are ready to visit. The custom exhibition flow assembles a tour from the objects found and their existing summaries. When a visitor proceeds from search results to exhibition creation, the tour reuses the query and selected filters. The sample answers are editorial notes.
 
-Os dados e as traduções estão em `src/data/` e `src/i18n.ts`. As fotos em WebP vêm dos derivados IDS da curadoria e de mídias CC0 verificadas na amostra original. Os identificadores e a evidência CC0 ficam em `src/data/catalog.json`. As fotos e fontes tipográficas vêm com o protótipo. Os links externos para registros, imagens e visualizadores 3D dependem de internet.
+Data and translations are in `src/data/` and `src/i18n.ts`. The WebP photos come from the IDS derivatives used in curation and from CC0 media verified in the original sample. Identifiers and CC0 evidence are in `src/data/catalog.json`. The prototype bundles the photos and fonts. External links to records, images, and 3D viewers require an internet connection.
 
-Use `npm run build` para verificar o TypeScript e compilar. As capturas estão em `screenshots/`.
+Use `npm run build` to check TypeScript and compile. Screenshots are in `screenshots/`.

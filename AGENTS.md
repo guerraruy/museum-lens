@@ -1,9 +1,17 @@
-# MuseumLens AI — Instruções do repositório
+# MuseumLens AI — Repository instructions
 
-- Trabalhe em entregas incrementais e coerentes. Agrupe tarefas do mesmo fluxo, avance com autonomia dentro do escopo autorizado e envolva o proprietário somente para decisões relevantes, autorizações externas ou financeiras, ou bloqueios reais.
-- Priorize fluxos completos e visualmente utilizáveis. Use uma pequena amostra curada de dados reais para desenvolver a interface cedo e permita que o proprietário experimente os fluxos ao final dos marcos relevantes.
-- Adote a solução mais simples que satisfaça os requisitos. Justifique ampliações de escopo, esforço e complexidade pelo benefício para a visita, a qualidade, a segurança, o custo ou a manutenção.
-- Implemente e verifique na mesma sessão sempre que possível. Faça testes focados nos comportamentos essenciais e proporcionais aos riscos. Preserve as verificações de segurança, integridade de dados e controle financeiro. Evite metas artificiais de cobertura, baterias repetidas, sessões de revisão redundante e prolongar marcos com aceitação já cumprida.
-- Mantenha a aplicação em `web/` e preserve o protótipo aprovado, os caches de pesquisa e as credenciais locais. Reutilize os dados e vetores elegíveis. Obtenha autorização antes de gerar custos de preparação ou avaliação e antes de provisionar ou publicar quando o acesso ainda não estiver concedido.
+## Mandatory language policy
 
-Consulte as decisões e os critérios de aceitação nos documentos aprovados. [Produto](docs/PRODUCT.md) · [Arquitetura](docs/ARCHITECTURE.md) · [Roadmap](docs/ROADMAP.md)
+English is the canonical language for project documentation, source code and identifiers, and engineering communication. Use English for comments, docstrings, diagrams, tests, CLI help, configuration, technical logs and errors, internal AI prompts, and commit messages. Write internal prompts in English and explicitly instruct the model to produce visitor-facing content in the requested language.
+
+Preserve deliberate localization, original museum records, quotations, official credits, proper names, source identifiers, multilingual evaluation inputs, historical evidence, language-specific fixtures, approved prototype content and design references, and attribution and licensing requirements. Preserve frozen research artifacts and existing identifiers where renaming would break compatibility.
+
+## Development
+
+- Deliver coherent increments. Group work from the same workflow, proceed independently within the authorized scope, and involve the owner only for consequential decisions, external or financial authorization, or genuine blockers.
+- Prioritize complete, visually usable workflows. Use a small curated sample of real data to develop the interface early and let the owner try the workflows at the end of relevant milestones.
+- Choose the simplest solution that satisfies the requirements. Justify increases in scope, effort, or complexity by their benefit to the visit, quality, security, cost, or maintenance.
+- Implement and verify in the same session whenever possible. Focus tests on essential behavior and scale them to risk. Preserve security, data integrity, and financial controls. Avoid artificial coverage targets, repeated test suites, redundant review sessions, and extending milestones that already meet their acceptance criteria.
+- Keep the application in `web/` and preserve the approved prototype, research caches, and local credentials. Reuse eligible data and vectors. Obtain authorization before incurring preparation or evaluation costs, and before provisioning or publishing where access has yet to be granted.
+
+Consult the approved decisions and acceptance criteria. [Product](docs/PRODUCT.md) · [Architecture](docs/ARCHITECTURE.md) · [Roadmap](docs/ROADMAP.md)
