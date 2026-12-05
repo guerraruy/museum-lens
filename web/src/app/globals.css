@@ -227,16 +227,14 @@ button, select, summary { cursor: pointer; }
 }
 
 .hero-inner {
-  position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   align-items: center;
+  gap: clamp(1.25rem, 3vw, 2.75rem);
   min-height: clamp(32rem, calc(80svh - var(--header-height)), 46rem);
 }
 
 .hero-copy {
-  position: relative;
-  z-index: 1;
-  width: fit-content;
   padding-block: 4rem;
   color: var(--hero-ink);
 }
@@ -285,39 +283,17 @@ button, select, summary { cursor: pointer; }
 .hero-copy .button-primary { margin-top: 1.5rem; }
 
 .hero-figure {
-  position: absolute;
-  inset: 0 0 0 auto;
-  width: 61%;
+  margin-block: 1.5rem;
   overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--hero-background);
 }
 
-.hero-photo {
-  position: absolute;
-  inset: 0;
-  background:
-    repeating-linear-gradient(90deg, #8eafbe19 0 1px, transparent 1px 46px),
-    repeating-linear-gradient(0deg, #8eafbe19 0 1px, transparent 1px 46px);
-  mask-image: radial-gradient(ellipse closest-side at 60% 48%, #000 65%, transparent 155%);
-}
+.hero-photo picture { display: block; }
+.hero-photo img { width: 100%; height: auto; }
 
-.hero-photo picture { display: flex; justify-content: flex-end; height: 100%; }
-
-.hero-photo img {
-  width: auto;
-  height: 100%;
-  object-fit: contain;
-  object-position: right center;
-  filter: brightness(1.08) contrast(1.03);
-  mask-image: linear-gradient(90deg, transparent, #000 19% 94%, transparent),
-    linear-gradient(0deg, transparent, #000 13% 88%, transparent);
-  mask-composite: intersect;
-}
-
-[data-theme="light"] .hero-photo img { filter: brightness(1.04) contrast(0.94); }
 .hero-caption {
-  position: absolute;
-  right: 0;
-  bottom: 1.25rem;
   color: var(--hero-ink);
   text-align: right;
   font-size: 0.83rem;
@@ -327,10 +303,9 @@ button, select, summary { cursor: pointer; }
 .hero-caption a {
   display: grid;
   padding: 0.45rem 0.6rem;
-  border-radius: 0.35rem;
-  background: color-mix(in srgb, var(--hero-background) 92%, transparent);
 }
 
+.hero-caption a:focus-visible { outline-offset: -3px; }
 .hero-caption a:hover span { text-decoration: underline; }
 .hero-caption span::before {
   content: "";
@@ -474,15 +449,14 @@ button, select, summary { cursor: pointer; }
   .theme-toggle { width: 3.25rem; }
 
   .home-hero { background: radial-gradient(ellipse at 80% 42%, var(--hero-glow), var(--hero-background) 80%); }
-  .hero-inner { display: flex; flex-direction: column-reverse; align-items: stretch; min-height: 0; }
-  .hero-figure { position: relative; width: 100%; height: clamp(11.5rem, 54vw, 22rem); }
-  .hero-photo {
-    mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 76%);
+  .hero-inner { display: flex; flex-direction: column-reverse; align-items: stretch; min-height: 0; gap: 1rem; }
+  .hero-figure {
+    align-self: center;
+    width: min(100%, clamp(12.5rem, 60vw, 22rem));
+    margin-block: 1rem 0;
   }
-  .hero-photo picture { justify-content: center; }
-  .hero-photo img { object-position: center; }
 
-  .hero-caption { top: 0.6rem; bottom: auto; font-size: 0.7rem; }
+  .hero-caption { font-size: 0.7rem; }
   .hero-caption small { font-size: 0.65rem; }
   .hero-copy { padding-block: 0 2.65rem; }
   .hero-copy h1 { font-size: clamp(2.25rem, 8.6vw, 3.5rem); }

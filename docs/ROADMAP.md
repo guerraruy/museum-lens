@@ -2,7 +2,7 @@
 
 **Etapa 5 · 5 de dezembro de 2026 · Planejamento aprovado pelo proprietário**
 
-O protótipo e as investigações têm como referência o commit `0b644843bd84275597e4cafc6fc2b5774b5a0681`. A aprovação da Etapa 5 encerra o planejamento. O M0 começa em uma sessão de implementação autorizada. A fundação e os incrementos de visita são experimentáveis localmente, com a IA desativada por padrão. [Produto](PRODUCT.md) · [Arquitetura](ARCHITECTURE.md)
+O protótipo e as investigações têm como referência o commit `0b644843bd84275597e4cafc6fc2b5774b5a0681`. A aprovação da Etapa 5 encerra o planejamento. A fundação e os incrementos de visita são experimentáveis localmente, com a IA desativada por padrão. [Produto](PRODUCT.md) · [Arquitetura](ARCHITECTURE.md)
 
 ## Diretrizes de desenvolvimento
 
@@ -32,7 +32,7 @@ As faixas em dias-pessoa são referências de esforço para implementação, rev
 
 ## M0 — Foundation
 
-**Estado.** Concluído tecnicamente. A revisão visual pelo proprietário está pendente. [Execução local](../README.md)
+**Estado.** Concluído e aprovado integralmente pelo proprietário, incluindo a aceitação visual da homepage com a fotografia do Hubble nos temas claro e escuro. [Execução local](../README.md)
 
 **Objetivo e dependências.** Inicializar o monólito local quando houver autorização para começar M0, usando a interface e os estudos da base aprovada como referência.
 
@@ -42,7 +42,7 @@ As faixas em dias-pessoa são referências de esforço para implementação, rev
 
 **Resultados.** Instalação limpa, tipos, lint e build passaram com Node.js 24. O Chromium confirmou a navegação nos três idiomas, a persistência de idioma e tema e a apresentação em desktop e celular, com movimento reduzido e sem transbordamento a 320 px. Em um PostgreSQL 17.11 descartável com pgvector 0.8.7, a primeira execução aplicou duas migrações e a segunda aplicou zero. A fixture CC0 do Hubble pôde ser carregada duas vezes e consultada pela conta de leitura com as três apresentações e as duas variantes da fotografia. O Next.js ignorou a variável de teste inserida na raiz. A verificação do bundle público e do histórico não encontrou credenciais, e o protótipo e a pesquisa foram preservados.
 
-**Decisões de implementação.** TypeScript 6.0.3 em modo strict atende à faixa suportada pelo lint. A navegação serve uma amostra estática do Hubble. As migrações estabelecem o catálogo versionado, a mídia e o armazenamento vetorial. O schema de exposições e os contratos de cache e consumo entram com seus respectivos módulos.
+**Decisões de implementação.** TypeScript 6.0.3 em modo strict atende à faixa suportada pelo lint. A navegação serve uma amostra estática do Hubble. A página Explorar é provisória e será substituída pela galeria definitiva no M2. As migrações estabelecem o catálogo versionado, a mídia e o armazenamento vetorial. O schema de exposições e os contratos de cache e consumo entram com seus respectivos módulos.
 
 **Autorizações.** O início do M0 depende de solicitação do proprietário. A etapa pode ser concluída com dependências públicas e PostgreSQL local. Acesso à Neon, vinculação ao GitHub, criação de remoto, publicação, DNS e gasto de API ficam para os marcos correspondentes. Usar ferramentas locais já disponíveis e solicitar acesso ao sistema quando uma instalação necessária o exigir.
 

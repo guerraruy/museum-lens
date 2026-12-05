@@ -41,16 +41,19 @@ flowchart LR
     I -. chamadas autorizadas em projeto separado .-> O
 ```
 
-**Baseline proposta.** Versões estáveis selecionadas por metadados de dependências em 5/12/2026, com instalação, peer dependencies, checagem de segurança e build a verificar em M0. Fixar versões resolvidas no `package-lock.json` e confirmar as dependências adicionadas em milestones posteriores antes de instalá-las.
+**Versões adotadas no M0.** As versões das dependências JavaScript estão fixadas no lockfile. A linha do Node.js está registrada em `.nvmrc` e a imagem do banco local está definida no Compose. [Lockfile](../web/package-lock.json) · [Compose](../compose.yaml)
 
-| Grupo | Baseline |
+| Grupo | Versões adotadas |
 | --- | --- |
-| Runtime e framework | Node.js 24 LTS, Next.js `16.5.0`, React e React DOM `19.3.1`, TypeScript `7.0.2` em modo strict |
-| Interface e contratos | Tailwind CSS `4.3.5` com o plugin PostCSS da mesma linha, next-intl `4.16.3`, Zod `4.6.7` |
-| Banco e IA | PostgreSQL 17 como linha comum local e hospedada, pg `8.23.1`, pgvector JS `0.3.1`, extensão PostgreSQL `vector` com versão registrada por ambiente, `@langchain/core` `1.5.2` e `@langchain/openai` `1.8.6` |
-| Verificação | Vitest `5.1.2`, React Testing Library `16.3.3` e Playwright `1.65.2`, acrescentados nos milestones que os usam |
+| Runtime e framework | Node.js `24.x` LTS, Next.js `16.5.0`, React e React DOM `19.3.1`, TypeScript `6.0.3` em modo strict, `server-only` `0.0.1` |
+| Tipos | `@types/node` `24.19.4`, `@types/react` `19.3.3`, `@types/react-dom` `19.3.0`, `@types/pg` `8.23.1` |
+| Interface e contratos | Tailwind CSS e `@tailwindcss/postcss` `4.3.5`, PostCSS `8.5.34`, next-intl `4.16.3`, Zod `4.6.7`, Lucide React `1.88.0` |
+| Banco local e migrações | PostgreSQL 17 (`17.11` validado), extensão pgvector `0.8.7`, `pg` `8.23.1`, `node-pg-migrate` `9.0.1` |
+| Lint | ESLint `10.16.0`, `@eslint/js` `10.0.1`, `@next/eslint-plugin-next` `16.5.0`, `eslint-plugin-react-hooks` `7.1.1`, `typescript-eslint` `8.74.0`, `globals` `17.15.0` |
 
-Verificar `tsc --noEmit`, lint separado do build, tipos React da série 19 e uma única resolução de `@langchain/core` e Zod. A seleção de patches pode acompanhar correções compatíveis antes de congelar o lockfile, com registro de qualquer desvio necessário. [Next.js 16](https://nextjs.org/docs/app/guides/upgrading/version-16) · [Node.js 24 na Vercel](https://vercel.com/changelog/node-js-24-lts-is-now-generally-available-for-builds-and-functions) · [Registro npm](https://registry.npmjs.org/) · [Integração OpenAI no LangChain](https://docs.langchain.com/oss/javascript/integrations/chat/openai)
+O TypeScript 6.0.3 foi escolhido pela compatibilidade com o lint. O M0 validou a instalação pelo lockfile, a checagem de tipos com `tsc --noEmit`, o lint separado do build e o uso dos tipos da série 19 do React. [Verificações do M0](ROADMAP.md#m0--foundation)
+
+As versões do cliente JavaScript do pgvector, de `@langchain/core`, de `@langchain/openai`, de Vitest, de React Testing Library e de Playwright serão confirmadas quando esses pacotes entrarem no projeto. Na integração com LangChain, verificar uma única resolução de `@langchain/core` e Zod. [Integração OpenAI no LangChain](https://docs.langchain.com/oss/javascript/integrations/chat/openai)
 
 ### Rotas, renderização e localização
 
@@ -66,7 +69,7 @@ Verificar `tsc --noEmit`, lint separado do build, tipos React da série 19 e uma
 
 No runtime Node.js da Vercel, reutilizar um pool pequeno por instância, criado no escopo do módulo com URL agrupada da Neon e TLS. Usar `attachDatabasePool` no Fluid Compute para liberar conexões ociosas ao suspender a instância. Configurar tempos limite de conexão e de consulta e limitar o total estimado de conexões sob concorrência. Uma transação usa o mesmo cliente até `COMMIT` ou `ROLLBACK`, devolve-o em `finally` e termina antes de chamadas externas. As consultas agrupadas devem funcionar independentemente de estado de sessão mantido entre transações. A conexão direta e credenciais separadas ficam para migrações e importações. Confirmar no M7 a reutilização e a devolução das conexões em sucesso e erro, com uma checagem curta sob concorrência representativa. [Pool na Vercel](https://vercel.com/kb/guide/connection-pooling-with-functions) · [Pooling da Neon](https://neon.com/docs/connect/connection-pooling) · [pgvector](https://github.com/pgvector/pgvector)
 
-Migrações SQL numeradas e versionadas, com `CREATE EXTENSION IF NOT EXISTS vector` e execução transacional por um migrador único com histórico e lock, por exemplo `node-pg-migrate` `9.0.1`. Validar banco vazio em CI com PostgreSQL e pgvector nas mesmas linhas. Aplicar produção por job protegido antes do deploy, independente do build e de requisições. Alterações incompatíveis usam migrações em etapas com leitura dos formatos necessários durante a transição. O processo web tem leitura no catálogo e escrita restrita a cache e consumo, sem DDL. Registrar versão da extensão, versão do schema e versão ativa para diagnóstico. [Extensões da Neon](https://neon.com/docs/extensions/pg-extensions)
+Migrações SQL numeradas e versionadas, com `CREATE EXTENSION IF NOT EXISTS vector` e execução transacional com histórico e lock pelo `node-pg-migrate` `9.0.1`. O CI verifica as migrações em um banco vazio usando a mesma imagem do ambiente local. Aplicar produção por job protegido antes do deploy, independente do build e de requisições. Alterações incompatíveis usam migrações em etapas com leitura dos formatos necessários durante a transição. O processo web tem leitura no catálogo e escrita restrita a cache e consumo, sem DDL. Registrar versão da extensão, versão do schema e versão ativa para diagnóstico. [Extensões da Neon](https://neon.com/docs/extensions/pg-extensions)
 
 ### Modelo relacional inicial
 
