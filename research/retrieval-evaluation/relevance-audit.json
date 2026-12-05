@@ -1,0 +1,641 @@
+{
+  "protocol_pt_br": "Por intenção, união deduplicada dos primeiros lugares das oito variantes nos três idiomas, excluídos os IDs fixados antes da recuperação. A seleção de intenções e a união foram definidas no código. Julgamento por leitura da ficha, com IDs mas sem nomes de sistemas, posições ou pontuações. Apenas relevant amplia a referência; partial mantém contexto sem atender a condição da consulta. Controles preservam sua classificação.",
+  "judgments": [
+    {
+      "intent": "ambiguous-bell",
+      "id": "si:nmah_690844",
+      "role": "visual",
+      "grade": "irrelevant",
+      "judgment_pt_br": "Modelo de cálculo de Barbour.",
+      "evidence": []
+    },
+    {
+      "intent": "ambiguous-bell",
+      "id": "si:nmah_826481",
+      "role": "visual",
+      "grade": "irrelevant",
+      "judgment_pt_br": "Máquina tipográfica de Mergenthaler.",
+      "evidence": []
+    },
+    {
+      "intent": "ambiguous-bell",
+      "id": "si:nmah_1940657",
+      "role": "text",
+      "grade": "partial",
+      "judgment_pt_br": "Bell Laboratories é uma terceira leitura plausível, mas Williams e Stibitz projetaram a máquina em época posterior.",
+      "evidence": []
+    },
+    {
+      "intent": "ambiguous-bell",
+      "id": "si:nmah_1070425",
+      "role": "visual",
+      "grade": "irrelevant",
+      "judgment_pt_br": "Máquina de costura de Charles Miller.",
+      "evidence": []
+    },
+    {
+      "intent": "early-computers",
+      "id": "si:nasm_A20120154000",
+      "role": "visual",
+      "grade": "irrelevant",
+      "judgment_pt_br": "Instrumento de navegação Weems, sem evidência de computação eletrônica a válvulas.",
+      "evidence": []
+    },
+    {
+      "intent": "early-computers",
+      "id": "si:nmah_1287485",
+      "role": "text",
+      "grade": "partial",
+      "judgment_pt_br": "Tubos compatíveis usados na exposição, fabricados após a operação do ENIAC.",
+      "evidence": []
+    },
+    {
+      "intent": "early-computers",
+      "id": "si:nmah_713285",
+      "role": "visual",
+      "grade": "irrelevant",
+      "judgment_pt_br": "Voltímetro, não computador.",
+      "evidence": []
+    },
+    {
+      "intent": "early-computers",
+      "id": "si:nasm_A19880565000",
+      "role": "visual",
+      "grade": "irrelevant",
+      "judgment_pt_br": "CPU do Cray-1, geração muito posterior.",
+      "evidence": []
+    },
+    {
+      "intent": "early-computers",
+      "id": "dm:575794",
+      "role": "visual",
+      "grade": "irrelevant",
+      "judgment_pt_br": "IBM System/360, geração e tecnologia distintas.",
+      "evidence": []
+    },
+    {
+      "intent": "early-computers",
+      "id": "si:nmah_334397",
+      "role": "text",
+      "grade": "irrelevant",
+      "judgment_pt_br": "Componente de memória de um IBM/360.",
+      "evidence": []
+    },
+    {
+      "intent": "engineering-changes",
+      "id": "dm:569813",
+      "role": "visual",
+      "grade": "irrelevant",
+      "judgment_pt_br": "Lista de componentes de dirigível, sem causa de uma substituição.",
+      "evidence": []
+    },
+    {
+      "intent": "engineering-changes",
+      "id": "dm:688300",
+      "role": "visual",
+      "grade": "partial",
+      "judgment_pt_br": "Explica a integração de comandos do BMW 801, sem identificar um componente anterior trocado.",
+      "evidence": []
+    },
+    {
+      "intent": "engineering-changes",
+      "id": "si:nasm_A19640016000",
+      "role": "visual",
+      "grade": "partial",
+      "judgment_pt_br": "Descreve cilindros maiores e revisão do motor, sem indicar substituição em operação.",
+      "evidence": []
+    },
+    {
+      "intent": "engineering-changes",
+      "id": "si:nasm_A19800226000",
+      "role": "visual",
+      "grade": "irrelevant",
+      "judgment_pt_br": "Perfil de um motor para aviação amadora, sem modificação documentada.",
+      "evidence": []
+    },
+    {
+      "intent": "engineering-changes",
+      "id": "si:nasm_A19740506000",
+      "role": "visual",
+      "grade": "partial",
+      "judgment_pt_br": "Descreve mudança de linha de desenvolvimento, não uma troca de componente determinada.",
+      "evidence": []
+    },
+    {
+      "intent": "engineering-changes",
+      "id": "dm:721524",
+      "role": "visual",
+      "grade": "partial",
+      "judgment_pt_br": "Trata de colisão com aves e ensaios, sem documentar troca por vibração ou redesign de um objeto inicial.",
+      "evidence": []
+    },
+    {
+      "intent": "engineering-changes",
+      "id": "si:nasm_A19640001000",
+      "role": "visual",
+      "grade": "irrelevant",
+      "judgment_pt_br": "Histórico do engenheiro, sem caso de substituição na ficha.",
+      "evidence": []
+    },
+    {
+      "intent": "engineering-changes",
+      "id": "dm:703546",
+      "role": "visual",
+      "grade": "irrelevant",
+      "judgment_pt_br": "Motor de aeromodelo, sem troca documentada.",
+      "evidence": []
+    },
+    {
+      "intent": "insufficient-eniac",
+      "id": "si:nmah_713285",
+      "role": "visual",
+      "grade": "irrelevant",
+      "judgment_pt_br": "Voltímetro a válvula de outro fabricante, sem vínculo documentado com o ENIAC.",
+      "evidence": []
+    },
+    {
+      "intent": "insufficient-eniac",
+      "id": "si:nasm_A19602143000",
+      "role": "visual",
+      "grade": "irrelevant",
+      "judgment_pt_br": "Válvula seccionada de sistema de voo.",
+      "evidence": []
+    },
+    {
+      "intent": "insufficient-eniac",
+      "id": "dm:854017",
+      "role": "visual",
+      "grade": "irrelevant",
+      "judgment_pt_br": "Válvulas de gás comprimido.",
+      "evidence": []
+    },
+    {
+      "intent": "insufficient-eniac",
+      "id": "si:nasm_A19791774000",
+      "role": "visual",
+      "grade": "irrelevant",
+      "judgment_pt_br": "Capuz de comunicação Apollo.",
+      "evidence": []
+    },
+    {
+      "intent": "insufficient-eniac",
+      "id": "si:nmah_705033",
+      "role": "visual",
+      "grade": "irrelevant",
+      "judgment_pt_br": "Lâmpada de demonstração de Edison.",
+      "evidence": []
+    },
+    {
+      "intent": "insufficient-eniac",
+      "id": "dm:708401",
+      "role": "visual",
+      "grade": "irrelevant",
+      "judgment_pt_br": "Equipamento de teste de klystron de 1975.",
+      "evidence": []
+    },
+    {
+      "intent": "insufficient-eniac",
+      "id": "dm:711842",
+      "role": "visual",
+      "grade": "irrelevant",
+      "judgment_pt_br": "Conversor eletropneumático sem relação explicitada com o ENIAC.",
+      "evidence": []
+    },
+    {
+      "intent": "insufficient-eniac",
+      "id": "dm:612754",
+      "role": "visual",
+      "grade": "irrelevant",
+      "judgment_pt_br": "Réplica de aparato de espectroscopia.",
+      "evidence": []
+    },
+    {
+      "intent": "insufficient-eniac",
+      "id": "si:nasm_A19710814000",
+      "role": "visual",
+      "grade": "irrelevant",
+      "judgment_pt_br": "Recipiente de amostras lunares recuperado pelo sentido de vácuo.",
+      "evidence": []
+    },
+    {
+      "intent": "insufficient-eniac",
+      "id": "dm:669281",
+      "role": "visual",
+      "grade": "irrelevant",
+      "judgment_pt_br": "Válvula retificadora de alta potência, sem vínculo com o ENIAC.",
+      "evidence": []
+    },
+    {
+      "intent": "longitude",
+      "id": "si:nmah_1087634",
+      "role": "visual",
+      "grade": "irrelevant",
+      "judgment_pt_br": "Calcula velocidades relativas entre navios.",
+      "evidence": []
+    },
+    {
+      "intent": "longitude",
+      "id": "si:nmah_1167860",
+      "role": "visual",
+      "grade": "relevant",
+      "judgment_pt_br": "O modelo de patente Reeder fornece a hora verdadeira para comparar com o cronômetro e estabelecer longitude.",
+      "evidence": [
+        {
+          "facet": "longitude",
+          "literal": "by the aid of the chronometer, shows the longitude"
+        }
+      ]
+    },
+    {
+      "intent": "longitude",
+      "id": "dm:599074",
+      "role": "visual",
+      "grade": "partial",
+      "judgment_pt_br": "Mostra hora solar local, mas sem aplicação histórica documentada à longitude em navegação marítima.",
+      "evidence": []
+    },
+    {
+      "intent": "longitude",
+      "id": "si:nasm_A19690236000",
+      "role": "visual",
+      "grade": "irrelevant",
+      "judgment_pt_br": "Modelo de sonda de pouso lunar.",
+      "evidence": []
+    },
+    {
+      "intent": "longitude",
+      "id": "dm:880245",
+      "role": "visual",
+      "grade": "irrelevant",
+      "judgment_pt_br": "Hardware de medição de radiação do projeto Artemis.",
+      "evidence": []
+    },
+    {
+      "intent": "longitude",
+      "id": "si:nmah_1167871",
+      "role": "visual",
+      "grade": "irrelevant",
+      "judgment_pt_br": "Quadrante projetado para latitude, uma coordenada diferente.",
+      "evidence": []
+    },
+    {
+      "intent": "longitude",
+      "id": "si:nmah_852072",
+      "role": "visual",
+      "grade": "partial",
+      "judgment_pt_br": "Documenta longitude em levantamentos por telégrafo, não a bordo.",
+      "evidence": []
+    },
+    {
+      "intent": "longitude",
+      "id": "si:nmah_1072912",
+      "role": "visual",
+      "grade": "partial",
+      "judgment_pt_br": "Relógio de bolso de Fleming documenta fusos e longitude no contexto de padronização terrestre.",
+      "evidence": []
+    },
+    {
+      "intent": "microscope-evolution",
+      "id": "si:nmah_1167331",
+      "role": "visual",
+      "grade": "irrelevant",
+      "judgment_pt_br": "Elementos de banco óptico, não microscópio.",
+      "evidence": []
+    },
+    {
+      "intent": "microscope-evolution",
+      "id": "si:nmah_994346",
+      "role": "visual",
+      "grade": "relevant",
+      "judgment_pt_br": "Conjunto de seis microscópios de mão com estojo, datado da primeira metade do século XIX na descrição.",
+      "evidence": [
+        {
+          "facet": "bolso",
+          "literal": "Six graduated hand-held microscopes"
+        }
+      ]
+    },
+    {
+      "intent": "microscope-evolution",
+      "id": "si:nmah_1765",
+      "role": "visual",
+      "grade": "irrelevant",
+      "judgment_pt_br": "Campânula de laboratório de Priestley.",
+      "evidence": []
+    },
+    {
+      "intent": "microscope-evolution",
+      "id": "si:nmah_994343",
+      "role": "visual",
+      "grade": "relevant",
+      "judgment_pt_br": "Microscópio de bancada do tipo Culpeper, com foco pelo movimento do tubo.",
+      "evidence": [
+        {
+          "facet": "bancada",
+          "literal": "Focusing is achieved by moving the tube up and down"
+        }
+      ]
+    },
+    {
+      "intent": "morse-bell",
+      "id": "dm:599098",
+      "role": "visual",
+      "grade": "partial",
+      "judgment_pt_br": "Telégrafo eletromagnético de Steinheil, inventor distinto de Morse.",
+      "evidence": []
+    },
+    {
+      "intent": "morse-bell",
+      "id": "si:nmah_1192941",
+      "role": "visual",
+      "grade": "relevant",
+      "judgment_pt_br": "Protótipo transmissor de Morse que documenta o circuito entre bateria e receptor.",
+      "evidence": [
+        {
+          "facet": "telegrafo",
+          "literal": "The cups were connected to a battery and to an electromagnet on the receiver."
+        }
+      ]
+    },
+    {
+      "intent": "morse-bell",
+      "id": "si:nmah_1765",
+      "role": "visual",
+      "grade": "irrelevant",
+      "judgment_pt_br": "Campânula de Priestley, associação lexical com Bell.",
+      "evidence": []
+    },
+    {
+      "intent": "morse-bell",
+      "id": "si:nmah_855751",
+      "role": "visual",
+      "grade": "partial",
+      "judgment_pt_br": "Gravação acústica do laboratório Volta, não transmissão pelo telefone experimental.",
+      "evidence": []
+    },
+    {
+      "intent": "out-paintings",
+      "id": "dm:583505",
+      "role": "visual",
+      "grade": "irrelevant",
+      "judgment_pt_br": "Fac-símiles de outros autores da missão Spacelab.",
+      "evidence": []
+    },
+    {
+      "intent": "out-paintings",
+      "id": "si:nmah_1341005",
+      "role": "visual",
+      "grade": "irrelevant",
+      "judgment_pt_br": "Pintura de painel de carro de bombeiros, não uma obra de Leonardo.",
+      "evidence": []
+    },
+    {
+      "intent": "out-paintings",
+      "id": "dm:847043",
+      "role": "visual",
+      "grade": "irrelevant",
+      "judgment_pt_br": "Vidro pintado de lanterna mágica.",
+      "evidence": []
+    },
+    {
+      "intent": "pacing",
+      "id": "si:nmah_1377253",
+      "role": "visual",
+      "grade": "irrelevant",
+      "judgment_pt_br": "Modelo de caldeira.",
+      "evidence": []
+    },
+    {
+      "intent": "pacing",
+      "id": "si:nmah_1073387",
+      "role": "visual",
+      "grade": "irrelevant",
+      "judgment_pt_br": "Modelo geométrico.",
+      "evidence": []
+    },
+    {
+      "intent": "pacing",
+      "id": "si:nasm_A19710893000",
+      "role": "visual",
+      "grade": "irrelevant",
+      "judgment_pt_br": "Motor a diesel aeronáutico.",
+      "evidence": []
+    },
+    {
+      "intent": "pacing",
+      "id": "si:nmah_734498",
+      "role": "visual",
+      "grade": "irrelevant",
+      "judgment_pt_br": "Seringa dos testes de Salk, sem relação com marcapassos.",
+      "evidence": []
+    },
+    {
+      "intent": "relay",
+      "id": "si:nmah_766775",
+      "role": "visual",
+      "grade": "irrelevant",
+      "judgment_pt_br": "Modelo de patente de máquina de costura.",
+      "evidence": []
+    },
+    {
+      "intent": "relay",
+      "id": "si:nmah_1193926",
+      "role": "text",
+      "grade": "relevant",
+      "judgment_pt_br": "Descreve detecção de pulsos enfraquecidos e a retransmissão com alimentação local.",
+      "evidence": [
+        {
+          "facet": "retransmissao",
+          "literal": "down the line using a local power source"
+        }
+      ]
+    },
+    {
+      "intent": "relay",
+      "id": "dm:664626",
+      "role": "visual",
+      "grade": "partial",
+      "judgment_pt_br": "Cabo de telefonia, sem relé nem retransmissão telegráfica.",
+      "evidence": []
+    },
+    {
+      "intent": "relay",
+      "id": "si:nmah_706628",
+      "role": "visual",
+      "grade": "relevant",
+      "judgment_pt_br": "Modelo de trabalho de Gray que documenta regeneração do sinal por alimentação local.",
+      "evidence": [
+        {
+          "facet": "retransmissao",
+          "literal": "using a local power source to re-energize and re-transmit the signal down the line"
+        }
+      ]
+    },
+    {
+      "intent": "relay",
+      "id": "si:nmah_706268",
+      "role": "visual",
+      "grade": "relevant",
+      "judgment_pt_br": "Modelo de patente de Gray com a descrição do reforço do pulso por bateria.",
+      "evidence": [
+        {
+          "facet": "retransmissao",
+          "literal": "used a battery to strengthen the signal"
+        }
+      ]
+    },
+    {
+      "intent": "relay",
+      "id": "si:nmah_712407",
+      "role": "visual",
+      "grade": "relevant",
+      "judgment_pt_br": "O modelo de telégrafo duplex inclui relé e a ficha documenta a função deste tipo de circuito.",
+      "evidence": [
+        {
+          "facet": "retransmissao",
+          "literal": "used a battery to strengthen the signal"
+        }
+      ]
+    },
+    {
+      "intent": "telescopes",
+      "id": "si:nasm_A20010307000",
+      "role": "visual",
+      "grade": "relevant",
+      "judgment_pt_br": "Telescópio Hopkins que voou em duas missões e registrou fontes astronômicas no ultravioleta.",
+      "evidence": [
+        {
+          "facet": "espaco",
+          "literal": "flew on the Shuttle twice"
+        }
+      ]
+    },
+    {
+      "intent": "telescopes",
+      "id": "si:nasm_A19880242000",
+      "role": "visual",
+      "grade": "relevant",
+      "judgment_pt_br": "Modelo do observatório orbital Astro-1, com instrumentos de observação identificados.",
+      "evidence": [
+        {
+          "facet": "espaco",
+          "literal": "wooden scale model (1:20) of the Astro-1 observatory"
+        }
+      ]
+    },
+    {
+      "intent": "telescopes",
+      "id": "si:nasm_A20040287020",
+      "role": "visual",
+      "grade": "irrelevant",
+      "judgment_pt_br": "Relógio de navegação associado a Lindbergh, sem função de observação do céu para essa consulta.",
+      "evidence": []
+    },
+    {
+      "intent": "telescopes",
+      "id": "si:nasm_A19840615000",
+      "role": "visual",
+      "grade": "irrelevant",
+      "judgment_pt_br": "Indicador de atitude de voo.",
+      "evidence": []
+    },
+    {
+      "intent": "telescopes",
+      "id": "dm:638652",
+      "role": "visual",
+      "grade": "partial",
+      "judgment_pt_br": "Modelo planetário para representar órbitas, não instrumento para observar o céu.",
+      "evidence": []
+    },
+    {
+      "intent": "telescopes",
+      "id": "si:nasm_A20200014000",
+      "role": "visual",
+      "grade": "relevant",
+      "judgment_pt_br": "Radiômetro de Princeton para medir a radiação cósmica de fundo no solo.",
+      "evidence": [
+        {
+          "facet": "solo",
+          "literal": "detect and measure the cosmic background microwave radiation in the sky"
+        }
+      ]
+    },
+    {
+      "intent": "telescopes",
+      "id": "dm:648078",
+      "role": "visual",
+      "grade": "irrelevant",
+      "judgment_pt_br": "Amostra de terra medicinal em frasco.",
+      "evidence": []
+    },
+    {
+      "intent": "telescopes",
+      "id": "si:nasm_A19500075025",
+      "role": "visual",
+      "grade": "irrelevant",
+      "judgment_pt_br": "Medidor de deriva que observa solo ou água.",
+      "evidence": []
+    },
+    {
+      "intent": "telescopes",
+      "id": "dm:781585",
+      "role": "visual",
+      "grade": "relevant",
+      "judgment_pt_br": "Unidade funcional de espectrógrafo de desenho idêntico ao de Cassini, sem atribuir a viagem a este exemplar.",
+      "evidence": [
+        {
+          "facet": "espaco",
+          "literal": "funktionsfähige, baugleiche Version des Instrumentes"
+        }
+      ]
+    },
+    {
+      "intent": "telescopes",
+      "id": "si:nmah_1121282",
+      "role": "text",
+      "grade": "irrelevant",
+      "judgment_pt_br": "Telescópio de leitura para observar instrumentos com espelho.",
+      "evidence": []
+    },
+    {
+      "intent": "telescopes",
+      "id": "dm:583505",
+      "role": "visual",
+      "grade": "irrelevant",
+      "judgment_pt_br": "Fac-símiles que viajaram ao espaço, sem função de observação.",
+      "evidence": []
+    },
+    {
+      "intent": "z3-relay",
+      "id": "dm:680808",
+      "role": "visual",
+      "grade": "partial",
+      "judgment_pt_br": "Z4 contém histórico sobre o Z3, sem documentar o relé de telefonia do Z3.",
+      "evidence": []
+    },
+    {
+      "intent": "z3-relay",
+      "id": "dm:708320",
+      "role": "visual",
+      "grade": "irrelevant",
+      "judgment_pt_br": "Conversor de frequência demonstrativo, sem elo com Z3.",
+      "evidence": []
+    },
+    {
+      "intent": "z3-relay",
+      "id": "si:nmah_712407",
+      "role": "visual",
+      "grade": "partial",
+      "judgment_pt_br": "Relé de telégrafo duplex, sem relação documentada com o Z3.",
+      "evidence": []
+    },
+    {
+      "intent": "z3-relay",
+      "id": "dm:572993",
+      "role": "visual",
+      "grade": "partial",
+      "judgment_pt_br": "Zuse Z22 histórico, sem a evidência sobre o Z3.",
+      "evidence": []
+    }
+  ]
+}

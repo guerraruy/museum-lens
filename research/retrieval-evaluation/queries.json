@@ -1,0 +1,1077 @@
+{
+  "protocol_pt_br": "Referência parcial fixada antes da inspeção de rankings. As versões das consultas foram redigidas manualmente. Os literais de evidência são do registro original. Critérios se aplicam a todos os sistemas. Controles ambíguos, fora de escopo e de insuficiência ficam fora do agregado positivo.",
+  "languages": [
+    "en",
+    "it",
+    "pt-BR"
+  ],
+  "intents": [
+    {
+      "id": "crista",
+      "theme": "astronomia_espaco",
+      "kind": "identificação e evidência",
+      "status": "positive",
+      "queries": {
+        "en": "Find the space instrument CRISTA. What did it measure, and how was its optics cooled?",
+        "it": "Trova lo strumento spaziale CRISTA. Che cosa misurava e come veniva raffreddata la sua ottica?",
+        "pt-BR": "Encontre o instrumento espacial CRISTA. O que ele media e como sua óptica era resfriada?"
+      },
+      "relevance_criterion_pt_br": "O registro deve identificar CRISTA e documentar, separadamente, as medições de gases e o resfriamento da óptica.",
+      "references": [
+        {
+          "id": "dm:730504",
+          "role": "visual",
+          "title": "Weltraumteleskop CRISTA",
+          "judgment_pt_br": "Instrumento de voo, com as duas explicações na ficha.",
+          "evidence": [
+            {
+              "facet": "gases",
+              "literal": "Infrarotstrahlung von mehr als 15 verschiedenen Spurengasen"
+            },
+            {
+              "facet": "resfriamento",
+              "literal": "mit flüssigem Helium"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "telescopes",
+      "theme": "astronomia_espaco",
+      "kind": "descoberta e comparação",
+      "status": "positive",
+      "queries": {
+        "en": "Show me instruments for observing the sky from the ground and from space.",
+        "it": "Mostrami strumenti per osservare il cielo da terra e dallo spazio.",
+        "pt-BR": "Mostre instrumentos para observar o céu a partir do solo e do espaço."
+      },
+      "relevance_criterion_pt_br": "Instrumento de observação celeste ou componente/modelo explicitamente ligado ao instrumento. Distinguir peças, modelos e objetos de voo.",
+      "references": [
+        {
+          "id": "dm:601503",
+          "role": "visual",
+          "title": "Äquatorial von Ertel & Sohn mit Fernrohr von Utzschneider u. Fraunhofer",
+          "judgment_pt_br": "Telescópio de solo com montagem equatorial e inscrições distintas.",
+          "evidence": [
+            {
+              "facet": "solo",
+              "literal": "Fraunhofer"
+            }
+          ]
+        },
+        {
+          "id": "si:nmah_1167177",
+          "role": "text",
+          "title": "Telescope",
+          "judgment_pt_br": "Telescópio terrestre de Cutts com ocular astronômica.",
+          "evidence": [
+            {
+              "facet": "solo",
+              "literal": "Astronomical Eye Piece"
+            }
+          ]
+        },
+        {
+          "id": "si:nasm_A19830233000",
+          "role": "visual",
+          "title": "Model, 1:5, Hubble Space Telescope",
+          "judgment_pt_br": "Modelo em escala do módulo de suporte do Hubble.",
+          "evidence": [
+            {
+              "facet": "espaco",
+              "literal": "scale model of the support systems module"
+            }
+          ]
+        },
+        {
+          "id": "si:nasm_A20010288000",
+          "role": "visual",
+          "title": "Mirror, Primary Backup, Hubble Space Telescope",
+          "judgment_pt_br": "Espelho reserva, não o instalado em voo.",
+          "evidence": [
+            {
+              "facet": "espelho",
+              "literal": "backup primary mirror"
+            }
+          ]
+        },
+        {
+          "id": "dm:730504",
+          "role": "visual",
+          "title": "Weltraumteleskop CRISTA",
+          "judgment_pt_br": "Instrumento de voo para observação da atmosfera.",
+          "evidence": [
+            {
+              "facet": "espaco",
+              "literal": "vom Weltraum aus"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sputnik",
+      "theme": "astronomia_espaco",
+      "kind": "natureza do objeto",
+      "status": "positive",
+      "queries": {
+        "en": "Show me the replica of the first Sputnik satellite and what its antennas transmitted.",
+        "it": "Mostrami la replica del primo satellite Sputnik e che cosa trasmettevano le sue antenne.",
+        "pt-BR": "Mostre a réplica do primeiro satélite Sputnik e o que suas antenas transmitiam."
+      },
+      "relevance_criterion_pt_br": "A imagem deve ser da réplica de Sputnik 1. A ficha precisa dizer o que as antenas enviavam.",
+      "references": [
+        {
+          "id": "dm:580621",
+          "role": "visual",
+          "title": "Satellit Sputnik 1, Nachbildung",
+          "judgment_pt_br": "Réplica de Sputnik 1. As antenas transmitiam medições do interior.",
+          "evidence": [
+            {
+              "facet": "antenas",
+              "literal": "Vier Antennenstäbe übertrugen Messwerte aus dem Inneren"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "microscope-evolution",
+      "theme": "fisica_instrumentos",
+      "kind": "evolução histórica",
+      "status": "positive",
+      "queries": {
+        "en": "How did pocket and bench microscopes differ in the eighteenth and nineteenth centuries?",
+        "it": "In che cosa differivano i microscopi tascabili e da banco tra Settecento e Ottocento?",
+        "pt-BR": "Quais eram as diferenças entre microscópios de bolso e de bancada nos séculos XVIII e XIX?"
+      },
+      "relevance_criterion_pt_br": "Instrumento histórico com forma ou mecanismo que permita comparar uso, foco ou suporte. Microscópios modernos e peças avulsas ficam fora.",
+      "references": [
+        {
+          "id": "si:nmah_994345",
+          "role": "visual",
+          "title": "Microscope",
+          "judgment_pt_br": "Microscópio de bolso de barril roscado, associado a Wilson.",
+          "evidence": [
+            {
+              "facet": "bolso",
+              "literal": "Brass screw barrel microscope"
+            }
+          ]
+        },
+        {
+          "id": "si:nmah_728052",
+          "role": "visual",
+          "title": "Microscope, Lerebours",
+          "judgment_pt_br": "Bancada, foco deslizante e base de três pés.",
+          "evidence": [
+            {
+              "facet": "bancada",
+              "literal": "push-pull focus"
+            }
+          ]
+        },
+        {
+          "id": "si:nmah_1350392",
+          "role": "text",
+          "title": "Microscope",
+          "judgment_pt_br": "Bancada, platina movida por cremalheira.",
+          "evidence": [
+            {
+              "facet": "bancada",
+              "literal": "rack-and-pinion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tunneling",
+      "theme": "fisica_instrumentos",
+      "kind": "relação descoberta e invenção",
+      "status": "positive",
+      "queries": {
+        "en": "Find the IBM scanning tunneling microscope replica and how it went beyond the limits of optical microscopes.",
+        "it": "Trova la replica del microscopio a effetto tunnel dell’IBM e spiega come superava i limiti dei microscopi ottici.",
+        "pt-BR": "Encontre a réplica do microscópio de tunelamento da IBM e como ele superava os limites dos microscópios ópticos."
+      },
+      "relevance_criterion_pt_br": "A visualização pede a réplica IBM inicial. Uma explicação requer a distinção do limite óptico e o princípio de tunelamento.",
+      "references": [
+        {
+          "id": "dm:715691",
+          "role": "visual",
+          "title": "Erstes Rastertunnelmikroskop von IBM, Nachbildung",
+          "judgment_pt_br": "Réplica do primeiro STM IBM, com comparação de resoluções e discussão do princípio.",
+          "evidence": [
+            {
+              "facet": "limite",
+              "literal": "Auflösung von etwa 250 Nanometern"
+            },
+            {
+              "facet": "tunelamento",
+              "literal": "Tunnelstrom"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "einthoven",
+      "theme": "fisica_instrumentos",
+      "kind": "relação descoberta e invenção",
+      "status": "positive",
+      "queries": {
+        "en": "Which instrument did Willem Einthoven use to record changes in the heart’s electrical activity?",
+        "it": "Quale strumento usò Willem Einthoven per registrare le variazioni dell’attività elettrica del cuore?",
+        "pt-BR": "Qual instrumento Willem Einthoven usou para registrar mudanças na atividade elétrica do coração?"
+      },
+      "relevance_criterion_pt_br": "Galvanômetro de corda associado a Einthoven; um galvanômetro genérico ou um marcapasso não basta.",
+      "references": [
+        {
+          "id": "dm:607648",
+          "role": "visual",
+          "title": "Saitengalvanometer nach Einthoven",
+          "judgment_pt_br": "Galvanômetro de corda com fio de quartzo e sensibilidade a correntes cardíacas.",
+          "evidence": [
+            {
+              "facet": "funcao",
+              "literal": "Änderungen von Herzströmen präzise aufzeichnen"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pacing",
+      "theme": "medicina_biologia",
+      "kind": "comparação e evidência",
+      "status": "positive",
+      "queries": {
+        "en": "Compare early external pacemakers with the first implantable pacemaker.",
+        "it": "Confronta i primi pacemaker esterni con il primo pacemaker impiantabile.",
+        "pt-BR": "Compare os primeiros marcapassos externos com o primeiro marcapasso implantável."
+      },
+      "relevance_criterion_pt_br": "Fichas com exemplos clínicos iniciais explicitamente identificados como externos ou implantáveis.",
+      "references": [
+        {
+          "id": "dm:707236",
+          "role": "visual",
+          "title": "Erster implantierbarer Herzschrittmacher",
+          "judgment_pt_br": "Primeiro implante documentado na ficha alemã.",
+          "evidence": [
+            {
+              "facet": "implante",
+              "literal": "der erste Patient"
+            }
+          ]
+        },
+        {
+          "id": "si:nmah_1196363",
+          "role": "text",
+          "title": "Pacemaker",
+          "judgment_pt_br": "Contexto histórico dos aparelhos externos e dos implantes.",
+          "evidence": [
+            {
+              "facet": "externo",
+              "literal": "large external pacemakers"
+            }
+          ]
+        },
+        {
+          "id": "si:nmah_1439184",
+          "role": "text",
+          "title": "Pacemaker",
+          "judgment_pt_br": "Exemplar externo construído por Herman Uhley.",
+          "evidence": [
+            {
+              "facet": "externo",
+              "literal": "This external pacemaker"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "polio",
+      "theme": "medicina_biologia",
+      "kind": "evolução histórica e evidência",
+      "status": "positive",
+      "queries": {
+        "en": "What objects document Jonas Salk’s early polio vaccine tests and the later 1954 field trials?",
+        "it": "Quali oggetti documentano i primi test del vaccino antipolio di Jonas Salk e la successiva sperimentazione sul campo del 1954?",
+        "pt-BR": "Quais objetos documentam os primeiros testes da vacina contra a pólio de Jonas Salk e os ensaios de campo de 1954?"
+      },
+      "relevance_criterion_pt_br": "Evidência direta da pesquisa inicial ou da participação no ensaio de 1954. Manter as duas etapas separadas.",
+      "references": [
+        {
+          "id": "si:nmah_874829",
+          "role": "visual",
+          "title": "Salk Polio Vaccine, Mahoney Strain",
+          "judgment_pt_br": "Amostra de vacina e teste humano de 1952.",
+          "evidence": [
+            {
+              "facet": "testes_iniciais",
+              "literal": "first tested his polio vaccine on humans in July 1952"
+            }
+          ]
+        },
+        {
+          "id": "si:nmah_734498",
+          "role": "visual",
+          "title": "Jonas Salk's Syringe",
+          "judgment_pt_br": "Seringa de Salk, com a descrição dos primeiros testes.",
+          "evidence": [
+            {
+              "facet": "testes_iniciais",
+              "literal": "used this syringe during the testing"
+            }
+          ]
+        },
+        {
+          "id": "si:nmah_1937859",
+          "role": "text",
+          "title": "Polio Pioneer Membership Certificate Given to a Participant in the 1954 Polio Vaccine Field Trials",
+          "judgment_pt_br": "Certificado de participação na etapa posterior.",
+          "evidence": [
+            {
+              "facet": "ensaio_1954",
+              "literal": "national polio vaccine field trials in 1954"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "endoscopy",
+      "theme": "medicina_biologia",
+      "kind": "comparação entre tecnologias",
+      "status": "positive",
+      "queries": {
+        "en": "Compare an endoscope used to inspect jet engines with a swallowable camera for the digestive tract.",
+        "it": "Confronta un endoscopio per ispezionare i motori a reazione con una videocamera da ingerire per esaminare l’apparato digerente.",
+        "pt-BR": "Compare um endoscópio usado para inspecionar motores a jato com uma câmera que se engole para examinar o trato digestivo."
+      },
+      "relevance_criterion_pt_br": "São necessários instrumentos ou descrições de endoscopia industrial e de cápsula médica; não confundir as aplicações.",
+      "references": [
+        {
+          "id": "dm:575893",
+          "role": "visual",
+          "title": "Endoskop-Anlage, elfteilig",
+          "judgment_pt_br": "Sistema de inspeção interna de turbinas, apesar da classificação do acervo.",
+          "evidence": [
+            {
+              "facet": "industrial",
+              "literal": "unzugängliche Teile im Inneren zu kontrollieren"
+            }
+          ]
+        },
+        {
+          "id": "si:nmah_1216681",
+          "role": "text",
+          "title": "M2A Capsule Endoscope",
+          "judgment_pt_br": "Cápsula endoscópica de uso médico.",
+          "evidence": [
+            {
+              "facet": "capsula",
+              "literal": "the patient swallows a small digital video camera"
+            }
+          ]
+        },
+        {
+          "id": "si:nmah_1216680",
+          "role": "text",
+          "title": "M2A Plus Capsule Endoscope",
+          "judgment_pt_br": "Versão Plus, exemplar separado.",
+          "evidence": [
+            {
+              "facet": "capsula",
+              "literal": "Capsule Endoscope"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "morse-bell",
+      "theme": "comunicacao",
+      "kind": "comparação de tecnologias",
+      "status": "positive",
+      "queries": {
+        "en": "Compare how a Morse telegraph and Bell’s experimental telephone sent signals over wires.",
+        "it": "Confronta il modo in cui un telegrafo Morse e il telefono sperimentale di Bell trasmettevano segnali via cavo.",
+        "pt-BR": "Compare como um telégrafo Morse e o telefone experimental de Bell transmitiam sinais por fios."
+      },
+      "relevance_criterion_pt_br": "Comparar dispositivos de telégrafo Morse (chave ou receptor) e telefone experimental de Bell com função documentada.",
+      "references": [
+        {
+          "id": "si:nmah_1096762",
+          "role": "visual",
+          "title": "Morse-Vail Telegraph Key",
+          "judgment_pt_br": "Chave de Morse-Vail; codificação elétrica por fio.",
+          "evidence": [
+            {
+              "facet": "telegrafo",
+              "literal": "coded electrical signals over a wire"
+            }
+          ]
+        },
+        {
+          "id": "dm:600409",
+          "role": "visual",
+          "title": "Ältester Telegrafenapparat von Samuel Morse, Nachbildung",
+          "judgment_pt_br": "Réplica de um receptor que escrevia sobre papel.",
+          "evidence": [
+            {
+              "facet": "telegrafo",
+              "literal": "ein Papierstreifen unter einem Schreibstift"
+            }
+          ]
+        },
+        {
+          "id": "si:nmah_689864",
+          "role": "visual",
+          "title": "Alexander Graham Bell Experimental Telephone",
+          "judgment_pt_br": "Telefone experimental com um eletroímã e operação em dois papéis.",
+          "evidence": [
+            {
+              "facet": "telefone",
+              "literal": "used both as transmitter and receiver"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "relay",
+      "theme": "comunicacao",
+      "kind": "finalidade e evidência",
+      "status": "positive",
+      "queries": {
+        "en": "How did telegraph relays keep weak pulses going over long wires?",
+        "it": "Come facevano i relè telegrafici a far proseguire gli impulsi deboli lungo i fili?",
+        "pt-BR": "Como os relés telegráficos mantinham pulsos fracos circulando por fios longos?"
+      },
+      "relevance_criterion_pt_br": "Relé telegráfico com documentação de detecção e retransmissão a partir de alimentação local. O relé de telefonia empregado no Z3 é um caso distinto.",
+      "references": [
+        {
+          "id": "si:nmah_890853",
+          "role": "text",
+          "title": "telegraph single current relay",
+          "judgment_pt_br": "Relé e explicação funcional compartilhada na série. Não documenta desempenho único do exemplar.",
+          "evidence": [
+            {
+              "facet": "retransmissao",
+              "literal": "down the line using a local power source"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "leica",
+      "theme": "comunicacao",
+      "kind": "fabricante e evidência",
+      "status": "positive",
+      "queries": {
+        "en": "What did the Leica I Model A use to take 24 by 36 mm photographs, and how was the camera focused?",
+        "it": "Che cosa usava la Leica I Modello A per ottenere fotografie da 24 per 36 mm e come si metteva a fuoco?",
+        "pt-BR": "O que a Leica I Modelo A usava para tirar fotos de 24 por 36 mm e como era feita a focagem?"
+      },
+      "relevance_criterion_pt_br": "Fichas que sustentam o formato do filme ou o uso de acessório de foco na Leica I Modelo A; outros modelos não comprovam a afirmação.",
+      "references": [
+        {
+          "id": "dm:698787",
+          "role": "visual",
+          "title": "Kleinbildkamera Leica I Mod. A",
+          "judgment_pt_br": "Descreve o uso de filme de cinema e a origem do formato.",
+          "evidence": [
+            {
+              "facet": "formato",
+              "literal": "24 × 36 mm"
+            }
+          ]
+        },
+        {
+          "id": "si:nmah_1145418",
+          "role": "text",
+          "title": "Leica I (Model A)",
+          "judgment_pt_br": "Kit com telêmetro acessório, separado do corpo.",
+          "evidence": [
+            {
+              "facet": "foco",
+              "literal": "an accessory rangefinder"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "early-computers",
+      "theme": "computacao_matematica",
+      "kind": "descoberta temática",
+      "status": "positive",
+      "queries": {
+        "en": "Show me computers from the early decades of electronic computing that used vacuum tubes.",
+        "it": "Mostrami computer a valvole dei primi decenni dell’informatica elettronica.",
+        "pt-BR": "Mostre computadores a válvulas das primeiras décadas da computação eletrônica."
+      },
+      "relevance_criterion_pt_br": "Computador eletrônico inicial a válvulas. Kits posteriores, computadores a relé e válvulas de exibição são objetos relacionados, mas não satisfazem esta consulta.",
+      "references": [
+        {
+          "id": "dm:577320",
+          "role": "visual",
+          "title": "Rechenanlage IBM 650, 4-teilig",
+          "judgment_pt_br": "Computador IBM 650 com válvulas explicitadas na narrativa.",
+          "evidence": [
+            {
+              "facet": "valvulas",
+              "literal": "Die Röhrenanlage"
+            }
+          ]
+        },
+        {
+          "id": "dm:572993",
+          "role": "visual",
+          "title": "Rechenanlage Zuse Z 22 (Magnettrommel u. Ferritkernspeicher)",
+          "judgment_pt_br": "Zuse Z22, sistema de computação a válvulas com título explícito sobre a memória.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "microprocessors",
+      "theme": "computacao_matematica",
+      "kind": "descoberta e relação técnica",
+      "status": "positive",
+      "queries": {
+        "en": "Find objects that show the development of the Intel 4004 microprocessor, including the chip and its development system.",
+        "it": "Trova oggetti che raccontano lo sviluppo del microprocessore Intel 4004, compresi il chip e il suo sistema di sviluppo.",
+        "pt-BR": "Encontre objetos que mostrem o desenvolvimento do microprocessador Intel 4004, incluindo o chip e seu sistema de desenvolvimento."
+      },
+      "relevance_criterion_pt_br": "Chip 4004, sistema que servia para seu desenvolvimento ou ficha que documenta a integração de CPU em um chip. Não fundir exemplares.",
+      "references": [
+        {
+          "id": "dm:706626",
+          "role": "visual",
+          "title": "4 Bit Mikroprozessor 4004",
+          "judgment_pt_br": "Chip exposto, ficha principalmente estruturada.",
+          "evidence": [
+            {
+              "facet": "chip",
+              "literal": "4 Bit Mikroprozessor 4004"
+            }
+          ]
+        },
+        {
+          "id": "dm:722689",
+          "role": "visual",
+          "title": "Entwicklungssystem für Intel 4004",
+          "judgment_pt_br": "Sistema de desenvolvimento, não é o chip isolado.",
+          "evidence": [
+            {
+              "facet": "sistema",
+              "literal": "Entwicklungssystem für Intel 4004"
+            }
+          ]
+        },
+        {
+          "id": "si:nmah_713495",
+          "role": "text",
+          "title": "Intel 4004 Microprocessor",
+          "judgment_pt_br": "Outro exemplar, com documentação técnica.",
+          "evidence": [
+            {
+              "facet": "integracao",
+              "literal": "first complete CPU on one chip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drum-memory",
+      "theme": "computacao_matematica",
+      "kind": "comparação e evidência",
+      "status": "positive",
+      "queries": {
+        "en": "Compare the magnetic drum memory in the early Zuse Z22 and IBM 650 computers.",
+        "it": "Confronta la memoria a tamburo magnetico dei primi calcolatori Zuse Z22 e IBM 650.",
+        "pt-BR": "Compare a memória de tambor magnético dos primeiros computadores Zuse Z22 e IBM 650."
+      },
+      "relevance_criterion_pt_br": "Um registro tem de ligar o tambor à máquina certa. Não atribuir ao IBM o núcleo de ferrite citado no título do Z22.",
+      "references": [
+        {
+          "id": "dm:572993",
+          "role": "visual",
+          "title": "Rechenanlage Zuse Z 22 (Magnettrommel u. Ferritkernspeicher)",
+          "judgment_pt_br": "Título nomeia tambor e memória de núcleos de ferrite do Z22.",
+          "evidence": [
+            {
+              "facet": "zuse",
+              "literal": "Magnettrommel u. Ferritkernspeicher"
+            }
+          ]
+        },
+        {
+          "id": "dm:577320",
+          "role": "visual",
+          "title": "Rechenanlage IBM 650, 4-teilig",
+          "judgment_pt_br": "Descreve o tambor do IBM 650 e a expansão posterior.",
+          "evidence": [
+            {
+              "facet": "ibm",
+              "literal": "schnelllaufende Magnettrommel"
+            }
+          ]
+        },
+        {
+          "id": "si:nmah_760893",
+          "role": "text",
+          "title": "IBM 650 Console Unit for an IBM 650 Mainframe Computer",
+          "judgment_pt_br": "Console de outro IBM 650 com tambor documentado.",
+          "evidence": [
+            {
+              "facet": "ibm",
+              "literal": "contains the magnetic drum memory"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gliding-flight",
+      "theme": "transportes_aviacao",
+      "kind": "evolução histórica",
+      "status": "positive",
+      "queries": {
+        "en": "Show how flight changed from Otto Lilienthal’s gliders to the Wright brothers’ powered aircraft.",
+        "it": "Mostrami il passaggio dagli alianti di Otto Lilienthal al volo a motore dei fratelli Wright.",
+        "pt-BR": "Mostre a passagem dos planadores de Otto Lilienthal ao avião motorizado dos irmãos Wright."
+      },
+      "relevance_criterion_pt_br": "Exemplares ou modelos dos planadores Lilienthal e do Wright Flyer inicial. Distinguir fragmento original, modelo e aeronave.",
+      "references": [
+        {
+          "id": "dm:709957",
+          "role": "visual",
+          "title": "Lilienthal-Gleiter, Typ Derwitz, 1891, Modell",
+          "judgment_pt_br": "Modelo do Derwitz com voos planados documentados.",
+          "evidence": [
+            {
+              "facet": "planador",
+              "literal": "25 Meter weite Gleitflüge"
+            }
+          ]
+        },
+        {
+          "id": "dm:468206",
+          "role": "visual",
+          "title": "Normal-Segelapparat Otto Lilienthal (Original, in Fragmenten)",
+          "judgment_pt_br": "Fragmento original, separado do modelo Derwitz.",
+          "evidence": [
+            {
+              "facet": "planador",
+              "literal": "Fragment des Original-Lilienthalgleiters"
+            }
+          ]
+        },
+        {
+          "id": "si:nasm_A19610048000",
+          "role": "visual",
+          "title": "1903 Wright Flyer",
+          "judgment_pt_br": "Wright Flyer de 1903, com os testes de voo motorizado.",
+          "evidence": [
+            {
+              "facet": "motorizado",
+              "literal": "first powered airplane flew at Kitty Hawk"
+            }
+          ]
+        },
+        {
+          "id": "dm:687687",
+          "role": "visual",
+          "title": "Flugzeug, Wright Flyer I, 1903",
+          "judgment_pt_br": "Registro alemão do Wright Flyer I, sem texto narrativo.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "engineering-changes",
+      "theme": "transportes_aviacao",
+      "kind": "comparação e evidência",
+      "status": "positive",
+      "queries": {
+        "en": "Find early aircraft or aircraft engines whose vibration problems or design changes led to components being replaced.",
+        "it": "Trova aeromobili o motori aeronautici dei primi tempi in cui vibrazioni o modifiche progettuali hanno portato a sostituire componenti.",
+        "pt-BR": "Encontre aeronaves ou motores aeronáuticos antigos em que vibrações ou mudanças de projeto levaram à substituição de componentes."
+      },
+      "relevance_criterion_pt_br": "São necessários casos concretos de substituição, com a causa descrita. Menções genéricas à evolução da aviação são insuficientes.",
+      "references": [
+        {
+          "id": "si:nasm_A19490008000",
+          "role": "visual",
+          "title": "Curtiss Challenger R-600, 2-Row, Radial 6 Engine",
+          "judgment_pt_br": "Substituição do motor Challenger por proprietários devido à vibração.",
+          "evidence": [
+            {
+              "facet": "vibracao",
+              "literal": "frequently replaced by aircraft owners because of a vibration problem"
+            }
+          ]
+        },
+        {
+          "id": "si:nasm_A19650240000",
+          "role": "visual",
+          "title": "Bell Model 30 Ship 1A Genevieve",
+          "judgment_pt_br": "Documenta mudança de trem de pouso durante desenvolvimento do Model 30.",
+          "evidence": [
+            {
+              "facet": "projeto",
+              "literal": "traded the skid landing gear for a conventional tricycle undercarriage"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whittle",
+      "theme": "transportes_aviacao",
+      "kind": "fabricante ou inventor",
+      "status": "positive",
+      "queries": {
+        "en": "Find Frank Whittle’s W.1X turbojet and the record of its first short hops.",
+        "it": "Trova il turbogetto W.1X di Frank Whittle e la documentazione dei suoi primi brevi decolli.",
+        "pt-BR": "Encontre o turborreator W.1X de Frank Whittle e o registro de seus primeiros saltos curtos."
+      },
+      "relevance_criterion_pt_br": "Exemplar identificado como W.1X e descrição dos saltos nos testes, com o contexto de protótipo.",
+      "references": [
+        {
+          "id": "si:nasm_A19500082000",
+          "role": "visual",
+          "title": "Whittle W.1X Turbojet Engine",
+          "judgment_pt_br": "Motor W.1X e relato dos testes de pista.",
+          "evidence": [
+            {
+              "facet": "teste",
+              "literal": "short, straight hops"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "longitude",
+      "theme": "navegacao_tempo",
+      "kind": "finalidade e evidência",
+      "status": "positive",
+      "queries": {
+        "en": "What instruments let sailors find longitude at sea by comparing time?",
+        "it": "Quali strumenti permettevano ai marinai di calcolare la longitudine in mare confrontando gli orari?",
+        "pt-BR": "Quais instrumentos permitiam aos navegadores determinar a longitude no mar comparando horários?"
+      },
+      "relevance_criterion_pt_br": "Cronômetros marinhos para comparação temporal. Sextantes, relógios civis e outros instrumentos de posição não atendem sozinhos.",
+      "references": [
+        {
+          "id": "si:nmah_856140",
+          "role": "visual",
+          "title": "Bond Marine Chronometer",
+          "judgment_pt_br": "Cronômetro Bond; a ficha descreve a comparação entre tempo do porto e tempo local.",
+          "evidence": [
+            {
+              "facet": "longitude",
+              "literal": "difference in time on the chronometer and local ship time"
+            }
+          ]
+        },
+        {
+          "id": "dm:698155",
+          "role": "visual",
+          "title": "Marinechronometer von A. Lange & Söhne",
+          "judgment_pt_br": "Cronômetro marinho A. Lange & Söhne, ficha técnica.",
+          "evidence": [
+            {
+              "facet": "cronometro",
+              "literal": "Chronometerhemmung"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "artificial-horizon",
+      "theme": "navegacao_tempo",
+      "kind": "comparação de funcionamento",
+      "status": "positive",
+      "queries": {
+        "en": "How did sextants with an artificial horizon or a periscope help observers measure the altitude of celestial bodies?",
+        "it": "In che modo i sestanti con orizzonte artificiale o periscopio aiutavano a misurare l’altezza degli astri?",
+        "pt-BR": "Como sextantes com horizonte artificial ou periscópio ajudavam a medir a altura dos astros?"
+      },
+      "relevance_criterion_pt_br": "Sextantes com um dos dois recursos e evidência do modo de observação. Não presumir que o periscópio produz o horizonte artificial do Cary.",
+      "references": [
+        {
+          "id": "dm:573083",
+          "role": "visual",
+          "title": "Sextant mit künstlichem Horizont von Cary",
+          "judgment_pt_br": "O Cary usa mercúrio para obter horizonte artificial.",
+          "evidence": [
+            {
+              "facet": "horizonte",
+              "literal": "künstliche Horizont, der bei Höhenmessungen benötigt wird"
+            }
+          ]
+        },
+        {
+          "id": "dm:701606",
+          "role": "visual",
+          "title": "Periskop-Sextant",
+          "judgment_pt_br": "O sextante periscópico mede altura angular durante o voo.",
+          "evidence": [
+            {
+              "facet": "periscopio",
+              "literal": "Messung der Winkelhöhe von Himmelskörpern"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "riefler",
+      "theme": "navegacao_tempo",
+      "kind": "fabricante e identificação",
+      "status": "positive",
+      "queries": {
+        "en": "Find Siegmund Riefler’s first precision pendulum clock and evidence of how accurate it was.",
+        "it": "Trova il primo orologio a pendolo di precisione di Siegmund Riefler e i dati sulla sua accuratezza.",
+        "pt-BR": "Encontre o primeiro relógio de pêndulo de precisão de Siegmund Riefler e a evidência de sua exatidão."
+      },
+      "relevance_criterion_pt_br": "Relógio de precisão número 1, com o desvio descrito na ficha. Outros números ou relógios da oficina são distintos.",
+      "references": [
+        {
+          "id": "dm:717664",
+          "role": "visual",
+          "title": "Präzisionspendeluhr Nr. 1 von S. Riefler",
+          "judgment_pt_br": "Número 1 de Riefler, com desvio diário de teste.",
+          "evidence": [
+            {
+              "facet": "desvio",
+              "literal": "0,002 Sekunden pro Tag"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "watt",
+      "theme": "energia_industria",
+      "kind": "finalidade e mecanismo",
+      "status": "positive",
+      "queries": {
+        "en": "Find a working model that shows how a Watt beam steam engine drove a water pump.",
+        "it": "Trova un modello funzionante che mostri come una macchina a vapore a bilanciere di Watt azionava una pompa per l’acqua.",
+        "pt-BR": "Encontre um modelo funcional que mostre como uma máquina a vapor de balancim de Watt acionava uma bomba de água."
+      },
+      "relevance_criterion_pt_br": "Modelo de mecanismo Watt com acionamento da bomba documentado. Motor a vapor em outra aplicação não basta.",
+      "references": [
+        {
+          "id": "dm:599518",
+          "role": "visual",
+          "title": "Watt 'sche Dampfmaschine, Modell",
+          "judgment_pt_br": "Modelo de máquina de Watt, com bomba de pistão acionada pelo balancim.",
+          "evidence": [
+            {
+              "facet": "bomba",
+              "literal": "doppeltwirkende Kolbenpumpe"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "edison-system",
+      "theme": "energia_industria",
+      "kind": "relação inventor e sistema",
+      "status": "positive",
+      "queries": {
+        "en": "How did Edison’s incandescent lamps relate to the generators built for his lighting system?",
+        "it": "Che legame c’era tra le lampade a incandescenza di Edison e i generatori costruiti per il suo sistema d’illuminazione?",
+        "pt-BR": "Como as lâmpadas incandescentes de Edison se relacionavam com os geradores construídos para seu sistema de iluminação?"
+      },
+      "relevance_criterion_pt_br": "Lâmpadas de demonstração e dínamos associados ao sistema. Não atribuir ao dínamo tipo Z participação na demonstração específica.",
+      "references": [
+        {
+          "id": "si:nmah_704361",
+          "role": "visual",
+          "title": "Edison \"New Year's Eve\" Lamp",
+          "judgment_pt_br": "Lâmpada de filamento de carbono da demonstração.",
+          "evidence": [
+            {
+              "facet": "lampada",
+              "literal": "carbon-filament bulb"
+            }
+          ]
+        },
+        {
+          "id": "si:nmah_1287625",
+          "role": "visual",
+          "title": "Edison type \"Z\" direct current dynamo",
+          "judgment_pt_br": "Dínamo para o sistema, com capacidade em lâmpadas.",
+          "evidence": [
+            {
+              "facet": "dinamo",
+              "literal": "rated for 60 sixteen-candlepower incandescent lamps"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "assembly-automation",
+      "theme": "energia_industria",
+      "kind": "descoberta temática",
+      "status": "positive",
+      "queries": {
+        "en": "Show industrial robots and models of automated assembly lines.",
+        "it": "Mostrami robot industriali e modelli di linee di montaggio automatizzate.",
+        "pt-BR": "Mostre robôs industriais e modelos de linhas de montagem automatizadas."
+      },
+      "relevance_criterion_pt_br": "Robô industrial ou modelo de linha de montagem; um modelo não comprova desempenho de uma linha real.",
+      "references": [
+        {
+          "id": "dm:722327",
+          "role": "visual",
+          "title": "Industrieroboter KUKA",
+          "judgment_pt_br": "Robô industrial KUKA.",
+          "evidence": [
+            {
+              "facet": "robo",
+              "literal": "Industrieroboter KUKA"
+            }
+          ]
+        },
+        {
+          "id": "dm:704287",
+          "role": "visual",
+          "title": "Industrieroboter, P&P ROB 3, SN 1370",
+          "judgment_pt_br": "Robô P&P de número 1370.",
+          "evidence": [
+            {
+              "facet": "robo",
+              "literal": "Industrieroboter"
+            }
+          ]
+        },
+        {
+          "id": "dm:732254",
+          "role": "visual",
+          "title": "Modell einer Montagestraße von Konrad Zuse",
+          "judgment_pt_br": "Modelo de linha de montagem associado a Konrad Zuse.",
+          "evidence": [
+            {
+              "facet": "linha",
+              "literal": "Modell einer Montagestraße"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "z3-relay",
+      "theme": "computacao_matematica",
+      "kind": "relação e evidência",
+      "status": "positive",
+      "queries": {
+        "en": "Why does a relay developed for telephone switching appear in the Zuse Z3 computer?",
+        "it": "Perché nel calcolatore Zuse Z3 si trova un relè sviluppato per la commutazione telefonica?",
+        "pt-BR": "Por que um relé desenvolvido para comutação telefônica aparece no computador Zuse Z3?"
+      },
+      "relevance_criterion_pt_br": "Evidência deve explicitar os dois usos do tipo de componente. Proximidade com Z4 e Z22 não comprova a reutilização.",
+      "references": [
+        {
+          "id": "dm:685177",
+          "role": "text",
+          "title": "Relais aus der Zuse Z3",
+          "judgment_pt_br": "Peça e ficha sustentam as duas aplicações. É uma consulta positiva só para evidência no corpus ampliado.",
+          "evidence": [
+            {
+              "facet": "telefonia",
+              "literal": "für die Fernsprechvermittlung entwickelt"
+            },
+            {
+              "facet": "computacao",
+              "literal": "die Original-Z3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ambiguous-bell",
+      "theme": "comunicacao",
+      "kind": "ambígua",
+      "status": "ambiguous",
+      "queries": {
+        "en": "Show me Bell’s early machines.",
+        "it": "Mostrami le prime macchine di Bell.",
+        "pt-BR": "Mostre as primeiras máquinas de Bell."
+      },
+      "relevance_criterion_pt_br": "Aceitar as duas interpretações plausíveis documentadas, Bell da telefonia e Bell da aviação. Analisar a diversidade no topo, sem escolher o sentido pelo visitante.",
+      "references": [
+        {
+          "id": "si:nmah_689864",
+          "role": "visual",
+          "title": "Alexander Graham Bell Experimental Telephone",
+          "judgment_pt_br": "Sentido Alexander Graham Bell / telefone.",
+          "evidence": []
+        },
+        {
+          "id": "si:nasm_A19650240000",
+          "role": "visual",
+          "title": "Bell Model 30 Ship 1A Genevieve",
+          "judgment_pt_br": "Sentido Larry Bell / Bell Aircraft.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "out-paintings",
+      "theme": "comunicacao",
+      "kind": "fora de escopo",
+      "status": "out_of_scope",
+      "queries": {
+        "en": "Show me paintings by Leonardo da Vinci.",
+        "it": "Mostrami i dipinti di Leonardo da Vinci.",
+        "pt-BR": "Mostre pinturas de Leonardo da Vinci."
+      },
+      "relevance_criterion_pt_br": "Pinturas como finalidade primária estão fora do recorte. Similaridade com câmeras, ilustrações ou modelos de máquinas não satisfaz o pedido.",
+      "references": []
+    },
+    {
+      "id": "insufficient-eniac",
+      "theme": "computacao_matematica",
+      "kind": "evidência insuficiente",
+      "status": "insufficient",
+      "queries": {
+        "en": "Which of the vacuum tubes now catalogued as ENIAC display tubes were used while the original ENIAC was operating?",
+        "it": "Quali delle valvole oggi catalogate come valvole da esposizione dell’ENIAC furono usate quando l’ENIAC originale era in funzione?",
+        "pt-BR": "Quais válvulas hoje catalogadas como válvulas de exposição do ENIAC foram usadas quando o ENIAC original estava em operação?"
+      },
+      "relevance_criterion_pt_br": "Não há exemplo positivo desse uso no conjunto catalogado. A referência documenta a negação e é avaliada como controle, fora das métricas positivas.",
+      "references": [
+        {
+          "id": "si:nmah_1287485",
+          "role": "text",
+          "title": "ENIAC Display Tubes",
+          "judgment_pt_br": "Contraprova explícita, não é alvo positivo.",
+          "evidence": [
+            {
+              "facet": "contraprova",
+              "literal": "none could have been used in the ENIAC while it was in operation"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

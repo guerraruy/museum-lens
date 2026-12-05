@@ -1,0 +1,29 @@
+{
+  "rates_usd_per_million": {
+    "text-embedding-3-small": 0.02,
+    "text-embedding-3-large": 0.13
+  },
+  "budget_usd": 1.0,
+  "visual_tokens": 716830,
+  "query_tokens": 2005,
+  "visual_query_unique_tokens": 718835,
+  "calibration_unique_texts": 13,
+  "calibration_tokens_per_model": 6073,
+  "max_visual_input_tokens": 7391,
+  "max_complement_input_tokens": 1988,
+  "complement_tokens": 284251,
+  "new_chunk_tokens": 256461,
+  "chunked_records": 257,
+  "visual_chunk_vectors": 2573,
+  "visual_whole_vectors": 2000,
+  "baseline_1536_usd": 0.10782525,
+  "calibration_extra_usd": 0.00091095,
+  "baseline_with_verified_prefix_usd": 0.10873619999999999,
+  "baseline_four_direct_usd": 0.2156505,
+  "later_reserve_usd": 0.07029256,
+  "estimated_with_prefix_usd": 0.17902876,
+  "worst_plan_four_direct_usd": 0.28594306,
+  "remaining_margin_with_prefix_usd": 0.82097124,
+  "queries_sha256": "fa55755ed82f70781994cf00ad02fa4ce37a73de2ae56ac3cc3ea090c4fbd4dc",
+  "manifest_sha256": "f175945cfea11041d3a8b1cfa43f87279cda35253db94262c87624ac04470348"
+}
