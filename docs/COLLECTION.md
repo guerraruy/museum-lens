@@ -1,6 +1,6 @@
 # Local collection and expansion estimate
 
-## Prepare and activate the sample
+## Prepare and activate the collection
 
 Run from the repository root with Node.js 24 LTS, PostgreSQL from Compose, and a Python environment with Pillow. The M0 fixture stays available to clean checkouts and CI. The sample uses the local research projections, curated records, and read-only SQLite cache already assembled for this project.
 
@@ -16,21 +16,41 @@ python3 -m venv .venv
 npm --prefix web run collection -- import
 npm --prefix web run collection -- validate
 npm --prefix web run collection -- activate
+
+.venv/bin/python scripts/collection/prepare_sample.py --development --fetch-media
+npm --prefix web run collection -- import ../scripts/collection/.cache/development.json
+npm --prefix web run collection -- activate ../scripts/collection/.cache/development.json
 npm --prefix web run collection -- inspect
 
 npm --prefix web run build
 npm --prefix web run start
 ```
 
-With `--fetch-media`, the preparation command fetches only the ten selected Deutsches Museum IIIF photographs missing from the collection's local cache. Omit the option for offline preparation. It uses cached full-size files when present and falls back to the verified research previews when those files have yet to be fetched. The Smithsonian images come from the approved prototype. Proportional WebP variants retain the frame and are served locally. The manifest includes source and review decisions, per-resource rights and credits, source revisions, variant dimensions, sizes and checksums, and exact vector eligibility. The original source fields and notes remain in the database with a shard and byte offset or a DOI and archive member. The original material and evaluation caches are consumed in place.
+With `--fetch-media`, the preparation command fetches only the selected Deutsches Museum IIIF photographs missing from the collection's local cache. `--development` includes the eight reviewed illustrated additions and twelve complementary records and writes `development.json`. The unmodified 36-object sample still writes `candidate.json`. Omit the option for offline preparation. It uses cached full-size files when present and falls back to the verified research previews when those files have yet to be fetched. The Smithsonian images come from the approved prototype. Proportional WebP variants retain the frame and are served locally. The manifest includes source and review decisions, per-resource rights and credits, source revisions, variant dimensions, sizes and checksums, and exact vector eligibility. The original source fields and notes remain in the database with a shard and byte offset or a DOI and archive member. The original material and evaluation caches are consumed in place.
 
 The package is written atomically to `scripts/collection/.cache/candidate.json`. Its SHA-256 determines the release ID. The package, image downloads, and generated `web/public/catalog-media/` files are ignored by Git. Keep the candidate package under a separate local filename when retaining a prior release. An interrupted preparation reuses completed downloads and existing matching derivatives. Import runs in one transaction. Repeating an unchanged import preserves the release and its stable record and media associations. An authorized update to a presentation or photograph creates a new candidate ID while stable record IDs continue to resolve.
 
 Validation checks the candidate's persisted roles, IDs, revisions, field coverage, rights, image files and hashes, alternative text, verified external viewer evidence, and eligible vectors. Activation checks the same contract and updates the active release pointer transactionally. To return to a previous sample release, pass its retained candidate path to `npm --prefix web run collection -- activate <candidate.json>`. Keep the referenced files available. Revoked releases are ineligible for activation.
 
-The visitor app reads the active release with its read-only PostgreSQL account. Explore uses shareable filter and pagination URLs. Conventional searches send the text in a POST body and keep it in memory during the search flow. The UI supports search across the localized title, summary and catalog terms, with exact matches ranked first. Complementary records retain their original language and are outside the illustrated gallery and object routes.
+The visitor app reads the active release with its read-only PostgreSQL account. Explore uses shareable filter and pagination URLs. Conventional searches send the text in a POST body and keep it in memory during the search flow. The UI supports search across the localized title, summary and catalog terms, with exact matches ranked first. Random discovery uses the same filtered set and can pick from any page of the results. Complementary records retain their original language and are outside the illustrated gallery and object routes.
 
-## Local release coverage
+## Development release coverage
+
+Release `local-79b989f25d06e4d8` retains each approved sample record, photo, and presentation unchanged. It adds eight Deutsches Museum objects from the verified research selection and twelve complementary records from the frozen evaluation corpus.
+
+| Institution | Illustrated | Complementary | Illustrated vectors | Complementary vectors |
+| --- | ---: | ---: | ---: | ---: |
+| Smithsonian | 26 | 11 | 22 | 11 |
+| Deutsches Museum | 18 | 7 | 15 | 7 |
+| **Total** | **44** | **18** | **37** | **18** |
+
+All 44 illustrated objects have English, Italian, and Brazilian Portuguese presentations. The release contains 44 covers, 16 alternate views, 180 localized photo descriptions, 120 WebP derivatives totaling 8.98 MB, and the same two verified external 3D links. The A. Lange & Söhne marine chronometer uses the verified research preview because the IIIF service rejected the larger size. Its supplied photo credit, license and derivative URL are retained.
+
+The additional vector gaps are the Deprez–d’Arsonval galvanometer (`dm:615761`), Carl Zeiss Ultraphot camera microscope (`dm:699168`), and the gear-cutting machine for sextants (`dm:713843`). The gap records remain navigable in the catalog. All twelve new evidence records had exact cached vectors.
+
+The release was activated, rolled back to the 36-object sample, verified through the visitor gallery, and reactivated. Both release packages and their local photos were retained.
+
+## Approved sample coverage
 
 | Primary theme | Smithsonian illustrated | Deutsches Museum illustrated | Complementary, both |
 | --- | ---: | ---: | ---: |
@@ -54,19 +74,19 @@ The cache supplied 32 of 36 whole-record illustrated vectors and all six complem
 
 The frozen research has 34,904 preliminarily eligible illustrated candidates, with 29,327 Deutsches Museum and 2,513 Smithsonian candidates after exploratory diversity limits. Within that pool, the frozen evaluation already has 2,000 illustrated candidates, 1,000 per institution. All 2,000 have matching model, dimension, Float32 byte length, API origin, and canonical SHA-256 in the local cache. Each candidate still needs its photo, rights, identity, presentation, and suitability checked before activation. [Collection supply](../research/collection-expansion/REPORT.md#expansion-scenarios) · [Evaluation corpus](../research/retrieval-evaluation/REPORT.md)
 
-Use the frozen split as a cost baseline. Retaining the 36-object sample within 2,000 keeps 32 overlapping records and replaces four frozen Smithsonian slots with the remaining sample objects. That leaves approximately 1,964 records to prepare, comprising 974 Smithsonian and 990 Deutsches Museum objects. The 108 sample presentations are ready to carry forward when their evidence stays unchanged. Allow for 5,892 remaining localized presentations, with original English titles or fields reused when suitable. Budget for 1,996 reusable illustrated vectors and four gaps if the retained hashes stay unchanged. Allow for 2,371 embedding tokens for those gaps. The full frozen illustrated corpus totals 716,830 embedding tokens if all vectors ever need regeneration.
+Use the frozen split as a cost baseline. Retaining all 44 approved development objects within 2,000 keeps 37 overlapping records and replaces seven frozen slots with the other local objects. That leaves approximately 1,956 records to prepare, comprising 974 Smithsonian and 982 Deutsches Museum objects. The 132 local presentations are ready to carry forward when their evidence stays unchanged. Allow for 5,868 remaining localized presentations, with original English titles or fields reused when suitable. Budget for 1,993 reusable illustrated vectors and seven gaps if the retained hashes stay unchanged. Allow for 2,553 embedding tokens for those gaps. The full frozen illustrated corpus totals 716,830 embedding tokens if all vectors ever need regeneration.
 
 | Estimate | Basis | Approximate cost |
 | --- | --- | ---: |
-| Translation input | 697,000 source tokens plus 250 per record for instructions, output schema and photo observations, about **1.19M input tokens** | US$0.12 Standard |
+| Translation input | 694,000 source tokens plus 250 per record for instructions, output schema and photo observations, about **1.18M input tokens** | US$0.12 Standard |
 | Translation output | **0.50–0.67M tokens**, based on the sample's localized title, short summary, date and alt text plus structured field references and headroom | US$0.25–0.34 Standard |
-| Embedding gaps | **2,371 input tokens**, one vector for each unmatched canonical record | US$0.00031 Standard |
+| Embedding gaps | **2,553 input tokens**, one vector for each unmatched canonical record | US$0.00033 Standard |
 | Expected API total | Luna Standard translation, plus the embedding gaps | **US$0.37–0.46** |
 | Expected API total with Batch translation | Luna Batch translation, plus Standard embedding of the gaps | **US$0.18–0.23** |
 
 The token counts use the frozen tokenizer as a planning proxy. Official rates checked December 5, 2026 are US$0.10 input and US$0.50 output per million short-context tokens for GPT-6 Luna Standard, with half those rates for Batch. The Standard embedding rate is US$0.13 per million tokens for `text-embedding-3-large`. A 25% translation contingency brings Batch to approximately US$0.23–0.29, before any substitution work. If 10% of records require replacements with uncached text at the frozen mean length, plan for roughly 72,000 additional embedding input tokens, or about US$0.01 Standard. Estimates exclude editorial labor, photo storage and transfer, regional pricing uplifts, and any tax. [GPT-6 Luna pricing](https://developers.openai.com/api/docs/models/gpt-6-luna) · [Embedding pricing](https://developers.openai.com/api/docs/models/text-embedding-3-large)
 
-The 36 sample covers use 5.58 MB across two variants per photo. The full sample including 16 alternate views uses 7.60 MB. At the observed mean, 2,000 covers project to **310 MB** in local WebP derivatives, or **422 MB** at the sample's rate of alternate photography. Allow roughly **0.5–0.65 GB** for public-ready variants depending on the selected images. Source downloads and archived release copies require separate working storage. Vector payloads for 2,000 records occupy about 12.3 MB before PostgreSQL overhead.
+The 44 development covers use 6.97 MB across two variants per photo. The full development release, including 16 alternate views, uses 8.98 MB. At the observed mean, 2,000 covers project to **317 MB** in local WebP derivatives, or **408 MB** at the development release's rate of alternate photography. Allow roughly **0.5–0.65 GB** for public-ready variants depending on the selected images. Source downloads and archived release copies require separate working storage. Vector payloads for 2,000 records occupy about 12.3 MB before PostgreSQL overhead.
 
 At scale, verify the photo is the correct specimen and view, remove unsuitable duplicates, preserve qualified dates and object nature, and retain asset-specific credits and licenses. Include ShareAlike and attribution review of the German adaptations, any relevant database rights and media service conditions, and independent approval where third-party material appears. Sparse records can use concise presentations based on verified metadata. Complementary evidence remains outside the translation estimate. [Rights inventory](../research/collection-expansion/sources-and-licenses.json)
 
@@ -74,6 +94,20 @@ At scale, verify the photo is the correct specimen and view, remove unsuitable d
 
 Use eight already reviewed objects, one per theme and four per source language. Use Hubble, Morse–Vail, Wright Flyer, and the Bond chronometer from the Smithsonian. Use the IBM scanning tunneling microscope replica, pacemaker replica, Zuse Z 22, and KUKA robot from the Deutsches Museum. These exercise long and sparse records, technical terms, qualified events, names and identifiers, and CC0 and CC BY-SA attribution.
 
-Reserve up to **US$0.02** in the separate offline preparation project for one Standard GPT-6 Luna request per object, with reasoning disabled and no tools. The working maximum is 12,000 input and 4,000 output tokens overall, or about US$0.0032 at the published rates. Give the model real source fields and vetted descriptions of visible photographic details. The English instructions should request visitor copy specifically in English, Italian, and Brazilian Portuguese, preserve uncertainty and catalog roles, and require a source field for supported claims. Use the candidate's presentation fields and keep the photographic alt text tied to the selected asset. Record request IDs, model, input hash, prompt and schema versions, reserved amount, and reported usage in the offline ledger. Reconcile uncertain attempts before any retry.
+Reserve up to **US$0.02** in the separate offline preparation project for one Standard GPT-6 Luna request per object, with reasoning disabled and no tools. The initial token forecast was 12,000 input and 4,000 output tokens overall, or about US$0.0032 at the published rates. The implemented byte-based reservation for all eight exact pilot payloads is US$0.008342, including the output ceilings and provider framing margin. Give the model real source fields and vetted descriptions of visible photographic details. The English instructions should request visitor copy specifically in English, Italian, and Brazilian Portuguese, preserve uncertainty and catalog roles, and require a source field for supported claims. Use the candidate's presentation fields and keep the photographic alt text tied to the selected asset. Record request IDs, model, input hash, prompt and schema versions, reserved amount, and reported usage in the offline ledger. Reconcile uncertain attempts before any retry.
 
-Compare all outputs against the original evidence and manual reference presentations. Stop for a material error in specimen identity, nature, dates, source attribution or visible details, or exhausted pilot allowance. Use measured output and human review from the pilot to authorize any Batch submission. The pilot requires explicit owner authorization.
+Compare all outputs against the original evidence and manual reference presentations. Stop for a material error in specimen identity, nature, dates, source attribution or visible details, or exhausted pilot allowance. Use the measured output and review to check the existing ceiling before continuing with Standard translation. The pilot and expansion amounts require explicit owner authorization. No authorization was recorded for this delivery. The pilot therefore has no provider output or quality result, and calculated API expenditure and pending reservations are both US$0.00.
+
+### Offline ledger and guarded commands
+
+From the repository root, `plan` and `inspect` run without an API credential. Use the same ignored `preparation-ledger.sqlite` across restarts. It tracks exact request payload hashes, reservations, settled input and output tokens, billed estimates, and provider IDs. Cached responses can be read without contacting the provider. Requests with uncertain outcomes retain their reservations until reconciled against provider records. Rejected outputs retain settled usage. The command does not automatically retry either case.
+
+```sh
+python3 scripts/collection/paid_prepare.py plan --candidate scripts/collection/.cache/development.json
+python3 scripts/collection/paid_prepare.py inspect
+python3 -m unittest discover -s scripts/collection -p test_paid_prepare.py
+```
+
+Once spending is explicitly authorized, set `MUSEUMLENS_PREPARATION_API_KEY` for the offline project or use the existing offline key from the repository root's ignored `.env.local`. Run `paid_prepare.py pilot --ceiling-usd <authorized-total>`. It applies a maximum US$0.02 pilot sublimit and exports the results for review with the eight request hashes. Review each result across all three locales, including the cited evidence and photograph observations. Store the accepted review as an ignored `pilot-review.json` mapping each of the eight request hashes to `"accepted"`.
+
+After the pilot passes, `translate --ceiling-usd <authorized-total> --facts <reviewed-facts.json>` accepts a JSON array with the same fact fields used by the pilot. Preserve the deterministic identity, date role and attribution when adding reviewed presentations to the release. `embed --ceiling-usd <authorized-total> --candidate <candidate.json> --output-candidate <new-candidate.json>` attaches only missing, reconciled Float32 vectors to a separate candidate. Both commands require the eight accepted pilot results in the ledger. The balance applies to the whole offline project, including prior settled charges and pending reservations. The public application's budget and provider access are independent.

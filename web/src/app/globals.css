@@ -488,13 +488,15 @@ button, select, summary { cursor: pointer; }
 .search-form {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.35rem 0.35rem 0.35rem 0.85rem;
+  gap: 0.2rem;
+  padding: 0.35rem 0.4rem 0.35rem 0.85rem;
   border: 1px solid var(--border);
   border-radius: 0.55rem;
   color: var(--gold);
   background: var(--panel);
 }
+
+.search-form:focus-within { outline: 2px solid var(--gold); outline-offset: 3px; }
 
 .search-form input {
   flex: 1;
@@ -502,16 +504,50 @@ button, select, summary { cursor: pointer; }
   min-height: 2.65rem;
   color: var(--ink);
   font-size: 0.93rem;
-  outline-offset: -2px;
+  padding-inline: 0.55rem 0.35rem;
+  appearance: none;
+  outline: none;
 }
+
+.search-form input::-webkit-search-cancel-button { display: none; }
+.search-clear {
+  display: grid;
+  place-items: center;
+  flex: 0 0 2.75rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.4rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+.search-clear:disabled { visibility: hidden; }
+.search-clear:hover { color: var(--ink); background: var(--surface); }
+.search-clear:focus-visible, .search-form .button-primary:focus-visible { outline-offset: -3px; }
 
 .search-form input::placeholder { color: var(--muted); opacity: 1; }
 .search-form .button-primary { min-height: 2.55rem; }
-.search-suggestions, .filter-actions, .detail-actions, .photo-credit {
+.search-suggestions, .filter-actions, .detail-actions, .photo-credit, .home-actions, .results-actions {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 0.55rem;
+}
+.home-actions { margin-top: 1.5rem; }
+.hero-copy .home-actions .button-primary { margin-top: 0; }
+.results-actions { gap: 0.75rem; }
+.random-action { position: relative; }
+.random-action button:disabled { opacity: 0.7; }
+.random-action p[role="status"] {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 100%;
+  inset-inline-end: 0;
+  width: min(14rem, 75vw);
+  padding: 0.4rem 0.6rem;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  font-size: 0.85rem;
 }
 .search-suggestions { margin-top: 0.7rem; }
 .museum-chip, .museum-button {

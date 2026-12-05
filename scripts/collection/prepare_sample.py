@@ -12,6 +12,7 @@ import sqlite3
 import struct
 import sys
 import unicodedata
+from urllib.error import HTTPError
 from urllib.parse import urlparse
 from urllib.request import urlopen
 
@@ -135,7 +136,7 @@ def embedding(cache, text_sha):
     return vector
 
 
-def normalize(museum, row, reviewed, record_key, trial, curated):
+def normalize(museum, row, reviewed, record_key, trial, curated, evidence):
     german = museum == "dm"
     institution_id = "deutsches-museum" if german else f"smithsonian:{row['unit'].lower()}"
     record_id = f"{institution_id.split(':')[0]}:{row['id']}"
@@ -182,7 +183,7 @@ def normalize(museum, row, reviewed, record_key, trial, curated):
                  feature_rank=reviewed.get("feature") if reviewed else None)
     return {
         "source_key": record_key,
-        "reason": EVIDENCE[record_key] if not reviewed else
+        "reason": evidence if not reviewed else
                   "Reviewed Deutsches Museum selection" if german else "Approved Smithsonian prototype selection",
         "record": dict(id=record_id, institution_id=institution_id, source_record_id=row["id"],
                        inventory_id=inventory, persistent_url=source_url),
@@ -307,13 +308,19 @@ def german_media(item, row, reviewed, candidate, fetch_media):
     download_url = image["url"].replace("!760,680", "!1600,1600")
     download = WORK / "downloads" / f"{digest(download_url)}.jpg"
     if fetch_media and not download.exists():
-        with urlopen(download_url, timeout=20) as response:
-            require(licensed_url(response.url, {"media.deutsches-museum.de"}), "Unexpected image redirect.")
-            data = response.read(12_000_001)
-        require(len(data) <= 12_000_000, f"Image response too large: {download_url}")
-        with Image.open(io.BytesIO(data)) as photo:
-            photo.load()
-        write(download, data)
+        try:
+            with urlopen(download_url, timeout=20) as response:
+                require(licensed_url(response.url, {"media.deutsches-museum.de"}), "Unexpected image redirect.")
+                data = response.read(12_000_001)
+        except HTTPError as error:
+            if error.code not in (400, 404) or not preview.is_file():
+                raise
+            print(f"IIIF returned HTTP {error.code} for {row['inventory']}. Using its verified research preview.")
+        else:
+            require(len(data) <= 12_000_000, f"Image response too large: {download_url}")
+            with Image.open(io.BytesIO(data)) as photo:
+                photo.load()
+            write(download, data)
     path, input_url = (download, download_url) if download.exists() else (preview, image["url"])
     data = path.read_bytes()
     variants = []
@@ -335,17 +342,21 @@ def german_media(item, row, reviewed, candidate, fetch_media):
     )]
 
 
-def prepare(fetch_media):
+def prepare(fetch_media, development):
     si_input = read(HERE / "smithsonian-presentations.json")
     dm_input = read(HERE / "deutsches-museum-presentations.json")
+    evidence = dict(EVIDENCE)
+    if development:
+        dm_input.update(read(HERE / "development-presentations.json"))
+        evidence.update(read(HERE / "development-evidence.json"))
     prototype = {row["id"]: row for row in read(PROTOTYPE / "src/data/catalog.json")}
     si_curated = {row["record_id"]: row for row in read(SMITHSONIAN / "curated-objects.json")["objects"]}
     dm_curated = {row["original_id"]: row for row in read(EXPANSION / "curated-objects.json")["records"]
                   if row["id"].startswith("dm:")}
     trial = {row["id"]: row for row in json_lines(EVALUATION / "corpus-manifest.jsonl")}
     sources = {
-        "si": selected_sources("si", set(si_input["objects"]) | {key[3:] for key in EVIDENCE if key.startswith("si:")}),
-        "dm": selected_sources("dm", set(dm_input) | {key[3:] for key in EVIDENCE if key.startswith("dm:")}),
+        "si": selected_sources("si", set(si_input["objects"]) | {key[3:] for key in evidence if key.startswith("si:")}),
+        "dm": selected_sources("dm", set(dm_input) | {key[3:] for key in evidence if key.startswith("dm:")}),
     }
     items = []
     vectors = {}
@@ -357,7 +368,7 @@ def prepare(fetch_media):
                 reviewed = (localized_dm(row, dm_input[source_id]) if source_id in dm_input else
                             si_input["objects"].get(source_id))
                 curated = si_curated.get(source_id, {}) if museum == "si" else {}
-                item = normalize(museum, row, reviewed, key, trial.get(key), curated)
+                item = normalize(museum, row, reviewed, key, trial.get(key), curated, evidence.get(key))
                 items.append(item)
                 text_sha = item["revision"]["text_sha256"]
                 vector = embedding(cache, text_sha)
@@ -378,14 +389,15 @@ def prepare(fetch_media):
     require(set(item["entry"]["primary_category_id"] for item in visual) == set(THEMES.values()),
             "The sample must cover all eight primary categories.")
     package = {
-        "snapshots": SNAPSHOTS, "rules_version": RULES_VERSION, "projection_version": PROJECTION_VERSION,
+        "snapshots": SNAPSHOTS, "rules_version": "local-development-v1" if development else RULES_VERSION,
+        "projection_version": PROJECTION_VERSION,
         "embedding": {"model": MODEL, "dimensions": DIMENSIONS, "dtype": "float32", "distance": "cosine",
                       "text_version": TEXT_VERSION, "origin": "api"},
         "institutions": [dict(zip(("id", "code", "official_name", "parent_id", "url"), institution))
                          for institution in INSTITUTIONS],
         "categories": si_input["categories"], "records": items, "vectors": vectors, "exclusions": EXCLUSIONS,
     }
-    path = WORK / "candidate.json"
+    path = WORK / ("development.json" if development else "candidate.json")
     payload = (encode(package) + "\n").encode()
     write(path, payload)
     counts = Counter((item["entry"]["role"], "reused" if item["embedding_reused"] else "missing") for item in items)
@@ -401,4 +413,6 @@ def prepare(fetch_media):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fetch-media", action="store_true", help="Fetch only selected German IIIF photos missing from the local cache.")
-    prepare(parser.parse_args().fetch_media)
+    parser.add_argument("--development", action="store_true", help="Include the reviewed development additions alongside the unchanged sample.")
+    args = parser.parse_args()
+    prepare(args.fetch_media, args.development)

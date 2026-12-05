@@ -10,7 +10,11 @@
     "lightTheme": "Light theme",
     "skip": "Skip to content",
     "independent": "An independent museum of science and technology.",
-    "sources": "Sources and credits"
+    "sources": "Sources and credits",
+    "newTab": "(opens in a new tab)",
+    "architecture": "Architecture",
+    "privacy": "Privacy",
+    "footerNavigation": "About this museum"
   },
   "Home": {
     "scope": "Science, technology and inventions",
@@ -111,6 +115,40 @@
       "unknown": "Undetermined",
       "en": "English",
       "de": "German"
+    },
+    "random": "Surprise me"
+  },
+  "Institutional": {
+    "navigation": "About this museum",
+    "architecture": {
+      "title": "How the museum works",
+      "intro": "The catalog brings together original museum records, localized presentations, and photographs with documented rights.",
+      "firstTitle": "Catalog search",
+      "first": "The museum reads the active collection release from PostgreSQL. Conventional search matches catalog terms, titles, and descriptions. Filters apply to both search results and random discovery.",
+      "secondTitle": "Retrieval research",
+      "second": "Offline research evaluated multilingual retrieval with exact cosine similarity and one vector per complete record. The collection reuses cached vectors where the source text and model settings match. Visitor search currently uses the catalog database and makes zero model calls.",
+      "thirdTitle": "Sources and limits",
+      "third": "Records vary in detail. Object pages link to the original evidence and distinguish the photographed object from a model, replica, or prototype when the catalog supports that distinction."
+    },
+    "privacy": {
+      "title": "Privacy",
+      "intro": "You can visit the museum and browse the catalog without signing in.",
+      "firstTitle": "Language and theme",
+      "first": "A first-party cookie saves your language. Your browser's local storage saves your theme. Clearing the museum's site data resets those preferences.",
+      "secondTitle": "Catalog queries",
+      "second": "Search text is sent in the request body to MuseumLens and used to match records in PostgreSQL. This application does not store a search history or send visitor queries to an AI provider. Gallery filters and page numbers are included in shareable URLs.",
+      "thirdTitle": "External sites",
+      "third": "Sources, license pages, and 3D viewers open on their providers’ sites. Those sites apply their own privacy policies. MuseumLens opens these links without sending a referrer."
+    },
+    "sources": {
+      "title": "Sources, credits and licensing",
+      "intro": "MuseumLens AI is independent of the collecting institutions. Each object page distinguishes the original catalog record, the MuseumLens presentation, and its individual photographs or 3D resources.",
+      "firstTitle": "Smithsonian Open Access",
+      "first": "The collection uses records and resources explicitly designated CC0 by the Smithsonian. Object pages retain the source institution, original record, and available credits. Individual 3D resources have their own rights information.",
+      "secondTitle": "Deutsches Museum",
+      "second": "The 2026Q2 collection edition provides original German metadata. The catalog retains photographic credits and links to the edition. MuseumLens presentations adapted from these records are shared under CC BY-SA 4.0.",
+      "thirdTitle": "Reusing material",
+      "third": "Follow the license shown for the specific item. When required, carry forward its attribution and license link, indicate your changes, and use the same license for an adaptation. MuseumLens photo variants are resized for display."
     }
   }
 }

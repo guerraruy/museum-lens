@@ -1,3 +1,4 @@
+import { ExternalLink } from "@/ui/external-link";
 import { ArrowUpRight, Box, CalendarDays, Landmark, Tag } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -52,9 +53,9 @@ export default async function ObjectPage({ params }: PageProps<"/[locale]/object
             {object.inventory && <div><dt>{t("inventory")}</dt><dd>{object.inventory}</dd></div>}
           </dl>
           <div className="detail-actions">
-            <a className="button-primary" href={object.sourceUrl}>{t("original")}<ArrowUpRight size={17} aria-hidden /></a>
+            <ExternalLink className="button-primary" href={object.sourceUrl}>{t("original")}<ArrowUpRight size={17} aria-hidden /></ExternalLink>
             {object.viewers.map((viewer) => (
-              <a className="museum-button" href={viewer.url} key={viewer.url}><Box size={17} aria-hidden />{t("open3d")}<ArrowUpRight size={15} aria-hidden /></a>
+              <ExternalLink className="museum-button" href={viewer.url} key={viewer.url}><Box size={17} aria-hidden />{t("open3d")}<ArrowUpRight size={15} aria-hidden /></ExternalLink>
             ))}
           </div>
         </header>
@@ -63,14 +64,14 @@ export default async function ObjectPage({ params }: PageProps<"/[locale]/object
         <h2>{site("sources")}</h2>
         <p>
           {recordCredit} ·{" "}
-          <a className="text-link" href={object.sourceLicenseUrl}>{object.sourceLicense}</a>
+          <ExternalLink className="text-link" href={object.sourceLicenseUrl}>{object.sourceLicense}</ExternalLink>
         </p>
         <p>{t("adaptation", { license: object.sourceLicense })}</p>
         {object.sourceLanguage === "de" && (
-          <a className="text-link" href={object.sourceSnapshot}>Deutsches Museum Object Collection Metadata · 2026Q2 <ArrowUpRight size={15} aria-hidden /></a>
+          <ExternalLink className="text-link" href={object.sourceSnapshot}>Deutsches Museum Object Collection Metadata · 2026Q2 <ArrowUpRight size={15} aria-hidden /></ExternalLink>
         )}
         {object.viewers.map((viewer) => (
-          <p key={viewer.url}>{viewer.credit} · <a className="text-link" href={viewer.licenseUrl}>{viewer.license}</a></p>
+          <p key={viewer.url}>{viewer.credit} · <ExternalLink className="text-link" href={viewer.licenseUrl}>{viewer.license}</ExternalLink></p>
         ))}
         <details className="original-metadata">
           <summary>{t("originalMetadata")}</summary>

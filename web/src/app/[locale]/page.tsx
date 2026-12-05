@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { setLocaleFromParams } from "@/i18n/set-locale";
 import { CatalogPhoto } from "@/ui/catalog-photo";
 import { CatalogSearch } from "@/ui/catalog-search";
+import { RandomObject } from "@/ui/random-object";
 import { ObjectCard, objectHref } from "@/ui/object-card";
 
 export const dynamic = "force-dynamic";
@@ -30,9 +31,12 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             <h1>{t("heading")}<br /><em>{t("emphasis")}</em></h1>
             <p className="hero-intro">{t("intro")}</p>
             {hero && <CatalogSearch suggestions={[t("suggestion1"), t("suggestion2"), t("suggestion3")]} />}
-            <Link href="/explore" className="button-primary">
-              {t("explore")} <ArrowRight size={18} aria-hidden />
-            </Link>
+            <div className="home-actions">
+              <Link href="/explore" className="button-primary">
+                {t("explore")} <ArrowRight size={18} aria-hidden />
+              </Link>
+              {hero && <RandomObject />}
+            </div>
           </div>
           {hero && (
             <figure className="hero-figure">
@@ -51,7 +55,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       </section>
       <div className="collection-bar">
         <div className="wrap collection-bar-inner">
-          <Link className="text-link" href="/about#credits"><BookOpen size={17} aria-hidden />{t("sources")}</Link>
+          <Link className="text-link" href="/sources"><BookOpen size={17} aria-hidden />{t("sources")}</Link>
           {collection && collection.total > 0 && <span className="object-meta">{catalog("count", { count: collection.total })}</span>}
           {spotlight && <a className="text-link" href="#featured" aria-label={t("featured")}><ArrowDown size={18} aria-hidden /></a>}
         </div>

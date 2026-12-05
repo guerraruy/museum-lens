@@ -1,7 +1,8 @@
 "use client";
 
-import { Search } from "lucide-react";
+import { Search, X } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useRef, useState } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { queryLimit } from "@/catalog/filters";
 
@@ -24,14 +25,29 @@ export function carryCatalogQuery() {
 }
 
 export function CatalogSearch({
-  initial = "", onSearch, suggestions = [],
+  value, onChange, onSearch, suggestions = [],
 }: {
-  initial?: string;
+  value?: string;
+  onChange?: (value: string) => void;
   onSearch?: (query: string) => void;
   suggestions?: string[];
 }) {
   const t = useTranslations("Catalog");
   const router = useRouter();
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [draft, setDraft] = useState("");
+  const text = value ?? draft;
+
+  function change(next: string) {
+    if (onChange) onChange(next);
+    else setDraft(next);
+  }
+
+  function clear() {
+    change("");
+    onSearch?.("");
+    inputRef.current?.focus();
+  }
 
   function submit(query: string) {
     if (onSearch) {
@@ -46,12 +62,20 @@ export function CatalogSearch({
     <div className="catalog-search">
       <form className="search-form" role="search" onSubmit={(event) => {
         event.preventDefault();
-        const value = new FormData(event.currentTarget).get("catalog");
-        if (typeof value === "string") submit(value.trim().slice(0, queryLimit));
+        submit(text.trim().slice(0, queryLimit));
       }}>
         <Search size={20} aria-hidden />
-        <input name="catalog" type="search" aria-label={t("searchLabel")} defaultValue={initial}
-          placeholder={t("searchPlaceholder")} maxLength={queryLimit} autoComplete="off" />
+        <input ref={inputRef} name="catalog" type="search" aria-label={t("searchLabel")} value={text}
+          placeholder={t("searchPlaceholder")} maxLength={queryLimit} autoComplete="off"
+          onChange={(event) => change(event.currentTarget.value)}
+          onKeyDown={(event) => {
+            if (event.key === "Escape" && text) {
+              event.preventDefault();
+              clear();
+            }
+          }} />
+        <button type="button" className="search-clear" disabled={!text}
+          aria-label={t("clearSearch")} onClick={clear}><X size={18} aria-hidden /></button>
         <button type="submit" className="button-primary">{t("search")}</button>
       </form>
       {suggestions.length > 0 && (

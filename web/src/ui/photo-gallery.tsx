@@ -1,5 +1,6 @@
 "use client";
 
+import { ExternalLink } from "@/ui/external-link";
 import { Maximize2, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useRef, useState } from "react";
@@ -39,8 +40,8 @@ export function PhotoGallery({ photos, title }: { photos: Photo[]; title: string
         </div>
       )}
       <figcaption className="photo-credit">
-        <span>{credit}<a href={photo.licenseUrl}>{photo.license}</a></span>
-        <a href={photo.source}>{t("imageSource")}</a>
+        <span>{credit}<ExternalLink href={photo.licenseUrl}>{photo.license}</ExternalLink></span>
+        <ExternalLink href={photo.source}>{t("imageSource")}</ExternalLink>
         <span>{t("imageChanges")}</span>
       </figcaption>
       <dialog className="photo-dialog" ref={dialog} aria-label={title} onClose={() => {

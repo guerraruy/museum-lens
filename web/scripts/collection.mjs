@@ -140,7 +140,7 @@ async function validateRelease(client, release) {
     assert.equal(row.text_sha256, item.revision.text_sha256, id);
     assert.deepEqual(row.categories, item.categories.toSorted(), id);
     const expectedVector = release.vectors[row.text_sha256];
-    assert.equal(Boolean(expectedVector), item.embedding_reused, id);
+    assert.equal(Boolean(expectedVector), item.embedding_reused || item.embedding_origin === "generated", id);
     if (expectedVector) assert.deepEqual(JSON.parse(row.vector).map(Math.fround), expectedVector, id);
     // Shared vector storage may already contain the exact eligible hash from an earlier release.
     if (row.role === "evidence_only") {

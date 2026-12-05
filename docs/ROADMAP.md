@@ -48,7 +48,7 @@ The person-day ranges estimate implementation, focused review, and expected adju
 
 ## M1 — Collection Pipeline
 
-**Status.** The initial 36-object sample and six complementary records are prepared, validated, and active in local PostgreSQL. All illustrated records have three presentations and licensed local photos. The release includes 38 eligible cached vectors, two verified external 3D viewers, and four documented vector gaps. The approximately 2,000-object expansion and translation pilot are pending owner authorization for paid preparation. Hosted delivery remains pending. [Local commands, coverage, and expansion estimate](COLLECTION.md)
+**Status.** The local development release has 44 illustrated objects and 18 complementary records, preserves all 36 approved sample objects, and has passed an activation and rollback rehearsal. All illustrated records have three presentations and licensed local photos. The release includes 55 eligible cached vectors, two verified external 3D viewers, and seven documented illustrated vector gaps. The offline spending ledger and pilot request contract are implemented. The paid pilot and the approximately 2,000-object expansion remain pending explicit offline API authorization and successful pilot review. Hosted storage validation is deferred. [Local commands, coverage, and expansion estimate](COLLECTION.md)
 
 **Goal and dependencies.** Turn local materials into importable releases and publish an initial representative sample locally. The import uses the M0 data contract. Reading and projecting the inputs can begin once that contract is defined.
 
@@ -60,7 +60,7 @@ The person-day ranges estimate implementation, focused review, and expected adju
 
 ## M2 — Digital Museum
 
-**Status.** The initial visitor flow is available locally against the M1 database. The approved Hubble homepage treatment leads into real highlights, eight themes, a paginated gallery with conventional search and four filters, and localized object pages with photo enlargement, related records, credits, and supported external 3D links. Random discovery and the remaining institutional pages are pending under M2. Exhibition tours remain in M4. [Try the local sample](../README.md#running-locally)
+**Status.** The local M2 visitor workflow satisfies the catalog acceptance criteria. The approved Hubble homepage leads into highlights, eight themes, and a paginated gallery. Conventional search and random discovery use the active filters. Localized object pages include photo enlargement, related records, credits, and verified external 3D links. About, Architecture, Privacy, and Sources, Credits, and Licensing are available in all three languages. The two owner-requested usability corrections passed desktop and mobile checks in both themes. Exhibition tours remain in M4. [Try the local museum](../README.md#running-locally)
 
 **Goal and dependencies.** Deliver a complete museum visit using the M0 foundation and the initial M1 sample. Collection expansion continues while the screens are built.
 

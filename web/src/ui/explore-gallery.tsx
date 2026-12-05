@@ -8,6 +8,7 @@ import type { GalleryResults } from "@/catalog/types";
 import { getPathname, Link, usePathname, useRouter } from "@/i18n/navigation";
 import { CatalogSearch, rememberCatalogQuery, takeCatalogQuery } from "./catalog-search";
 import { ObjectCard } from "./object-card";
+import { RandomObject } from "./random-object";
 
 const choices = { category: subjects, museum: museums, period: periods, nature: natures };
 
@@ -18,6 +19,7 @@ export function ExploreGallery({ initial, filters }: { initial: GalleryResults |
   const pathname = usePathname();
   const filterUrl = filterPath(filters);
   const [query, setQuery] = useState("");
+  const [draft, setDraft] = useState("");
   const [response, setResponse] = useState<{ key: string; result: GalleryResults | null }>();
   const requestKey = JSON.stringify([locale, filterUrl, query]);
   const searching = Boolean(query);
@@ -29,6 +31,7 @@ export function ExploreGallery({ initial, filters }: { initial: GalleryResults |
       const term = takeCatalogQuery();
       rememberCatalogQuery(term);
       setQuery(term);
+      setDraft(term);
     });
     return () => cancelAnimationFrame(frame);
   }, []);
@@ -55,6 +58,7 @@ export function ExploreGallery({ initial, filters }: { initial: GalleryResults |
 
   function search(term: string) {
     setQuery(term);
+    setDraft(term);
     rememberCatalogQuery(term);
     if (filters.page > 1) router.replace(filterPath({ ...filters, page: 1 }), { scroll: false });
   }
@@ -67,7 +71,7 @@ export function ExploreGallery({ initial, filters }: { initial: GalleryResults |
     <>
       <div className="explore-toolbar">
         <div className="wrap">
-          <CatalogSearch key={query} initial={query} onSearch={search} />
+          <CatalogSearch value={draft} onChange={setDraft} onSearch={search} />
           <p>{t("searchHelp")}</p>
         </div>
       </div>
@@ -102,9 +106,11 @@ export function ExploreGallery({ initial, filters }: { initial: GalleryResults |
           <div className="results-heading">
             <div>
               <h2 id="results-title">{searching ? t("searchResults") : t("collection")}</h2>
-              {searching && <button className="text-link" onClick={() => search("")}>{t("clearSearch")}</button>}
             </div>
-            <p className="object-meta" role="status">{pending ? t("loading") : results && t("count", { count: results.total })}</p>
+            <div className="results-actions">
+              <p className="object-meta" role="status">{pending ? t("loading") : results && t("count", { count: results.total })}</p>
+              {results && results.total > 0 && <RandomObject key={requestKey} filters={filters} query={query} />}
+            </div>
           </div>
           {results === null && <p className="empty-gallery" role="status">{t("unavailable")}</p>}
           {results && (results.objects.length ? (

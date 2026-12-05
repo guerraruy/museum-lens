@@ -112,22 +112,40 @@ const lexicalMatches = `
   ), matches AS (
     SELECT *, CASE WHEN $3 <> '' THEN ts_rank(keywords, plainto_tsquery('simple', $3)) ELSE 0 END AS rank
     FROM catalog
-    WHERE ($3 = '' AND NOT $10::boolean) OR exact OR keywords @@ plainto_tsquery('simple', $3)
-  )
+    WHERE ($3 = '' AND NOT $8::boolean) OR exact OR keywords @@ plainto_tsquery('simple', $3)
+  )`;
+
+function matchParameters(release: string, locale: Locale, filters: Filters, query: string) {
+  const normalized = normalizeQuery(query);
+  return [
+    release, locale, normalized, filters.category, filters.museum, filters.period, filters.nature,
+    Boolean(query.trim() && !normalized),
+  ];
+}
+
+const pagedMatches = `${lexicalMatches}
   SELECT (SELECT count(*) FROM matches)::int AS total, ARRAY(
     SELECT record_id FROM matches ORDER BY exact DESC, rank DESC, feature_rank NULLS LAST, title, record_id
-    LIMIT $8 OFFSET $9
+    LIMIT $9 OFFSET $10
   ) AS ids`;
 
 export async function searchCatalog(locale: Locale, filters: Filters, query = ""): Promise<GalleryResults> {
   const release = await activeRelease();
   if (!release) return { objects: [], total: 0, pageSize };
-  const normalized = normalizeQuery(query);
-  const { rows: [match] } = await getPool().query<{ total: number; ids: string[] }>(lexicalMatches, [
-    release, locale, normalized, filters.category, filters.museum, filters.period, filters.nature,
-    pageSize, (filters.page - 1) * pageSize, Boolean(query.trim() && !normalized),
+  const { rows: [match] } = await getPool().query<{ total: number; ids: string[] }>(pagedMatches, [
+    ...matchParameters(release, locale, filters, query), pageSize, (filters.page - 1) * pageSize,
   ]);
   return { objects: await objectsById(release, locale, match.ids), total: match.total, pageSize };
+}
+
+export async function getRandomObject(locale: Locale, filters: Filters, query: string) {
+  const release = await activeRelease();
+  if (!release) return { slug: null };
+  const { rows } = await getPool().query<{ record_id: string }>(
+    `${lexicalMatches} SELECT record_id FROM matches ORDER BY random() LIMIT 1`,
+    matchParameters(release, locale, filters, query),
+  );
+  return { slug: rows[0] ? objectSlug(rows[0].record_id) : null };
 }
 
 export const getObject = cache(async (locale: Locale, slug: string): Promise<ObjectDetails | undefined> => {

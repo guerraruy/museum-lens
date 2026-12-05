@@ -10,7 +10,11 @@
     "lightTheme": "Tema claro",
     "skip": "Ir ao conteúdo",
     "independent": "Um museu independente de ciência e tecnologia.",
-    "sources": "Fontes e créditos"
+    "sources": "Fontes e créditos",
+    "newTab": "(abre em uma nova aba)",
+    "architecture": "Arquitetura",
+    "privacy": "Privacidade",
+    "footerNavigation": "Sobre o museu"
   },
   "Home": {
     "scope": "Ciência, tecnologia e invenções",
@@ -111,6 +115,40 @@
       "unknown": "Indeterminada",
       "en": "Inglês",
       "de": "Alemão"
+    },
+    "random": "Surpreenda-me"
+  },
+  "Institutional": {
+    "navigation": "Sobre o museu",
+    "architecture": {
+      "title": "Como o museu funciona",
+      "intro": "O catálogo reúne registros originais dos museus, apresentações localizadas e fotografias com direitos documentados.",
+      "firstTitle": "Busca no catálogo",
+      "first": "O museu lê do PostgreSQL a versão ativa da coleção. A busca encontra correspondências nos termos do catálogo, nos títulos e nas descrições. Os filtros valem tanto para os resultados quanto para a descoberta aleatória.",
+      "secondTitle": "Pesquisa sobre recuperação de informações",
+      "second": "A pesquisa offline avaliou a recuperação multilíngue com similaridade de cosseno exata e um vetor por registro completo. A coleção reaproveita vetores em cache quando o texto de origem e os parâmetros do modelo coincidem. A busca dos visitantes usa atualmente o banco de dados do catálogo, sem chamadas a modelos.",
+      "thirdTitle": "Fontes e limites",
+      "third": "Os registros variam em nível de detalhe. As fichas remetem às fontes e identificam quando a peça fotografada é um modelo, uma réplica ou um protótipo, conforme o catálogo."
+    },
+    "privacy": {
+      "title": "Privacidade",
+      "intro": "Você pode visitar o museu e navegar pelo catálogo sem entrar em uma conta.",
+      "firstTitle": "Idioma e tema",
+      "first": "Um cookie do museu guarda o idioma. O armazenamento local do navegador guarda o tema. Ao limpar os dados do site do museu, as preferências voltam aos valores iniciais.",
+      "secondTitle": "Consultas ao catálogo",
+      "second": "O texto da busca segue no corpo da solicitação ao MuseumLens e é usado para encontrar registros no PostgreSQL. O aplicativo não guarda um histórico de buscas nem envia consultas dos visitantes a provedores de IA. Filtros e números de página aparecem nos endereços compartilháveis.",
+      "thirdTitle": "Sites externos",
+      "third": "As fontes, as páginas de licença e os visualizadores 3D abrem nos sites dos respectivos provedores. Esses sites seguem suas próprias políticas de privacidade. O MuseumLens abre os links sem enviar o endereço da página de origem."
+    },
+    "sources": {
+      "title": "Fontes, créditos e licenças",
+      "intro": "O MuseumLens AI é independente das instituições que mantêm os acervos. Cada ficha distingue o registro original, a apresentação do MuseumLens e as fotografias ou os recursos 3D associados.",
+      "firstTitle": "Smithsonian Open Access",
+      "first": "A coleção usa registros e recursos identificados explicitamente como CC0 pelo Smithsonian. As fichas preservam a instituição de origem, o registro original e os créditos disponíveis. Cada recurso 3D informa seus próprios direitos.",
+      "secondTitle": "Deutsches Museum",
+      "second": "A edição 2026Q2 do acervo fornece os metadados originais em alemão. O catálogo preserva os créditos das fotografias e inclui um link para a edição. As apresentações adaptadas pelo MuseumLens são compartilhadas sob CC BY-SA 4.0.",
+      "thirdTitle": "Reutilização de materiais",
+      "third": "Siga a licença exibida para o item específico. Quando exigido, mantenha a atribuição e o link da licença, indique as alterações e use a mesma licença para uma adaptação. As fotografias do MuseumLens são redimensionadas para exibição."
     }
   }
 }
