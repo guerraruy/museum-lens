@@ -70,3 +70,6 @@ pgpass.conf
 ._*
 Thumbs.db
 Desktop.ini
+
+# Local collection photo derivatives
+/web/public/catalog-media/

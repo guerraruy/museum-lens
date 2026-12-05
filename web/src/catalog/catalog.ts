@@ -1,0 +1,178 @@
+import "server-only";
+import { cache } from "react";
+import { getPool } from "@/data/pool";
+import type { Locale } from "@/i18n/routing";
+import { subjects, type Filters, type Subject } from "./filters";
+import type { CatalogObject, GalleryResults, ObjectDetails, Photo, SubjectCover } from "./types";
+
+const pageSize = 12;
+const activeRelease = cache(async () => {
+  const { rows } = await getPool().query<{ release_id: string }>("SELECT release_id FROM active_release");
+  return rows[0]?.release_id;
+});
+
+function objectSlug(id: string) {
+  return id.startsWith("deutsches-museum:") ? id.replace("deutsches-museum:", "dm-") : id.split(":")[1];
+}
+
+function recordId(slug: string) {
+  if (/^dm-\d+$/.test(slug)) return slug.replace("dm-", "deutsches-museum:");
+  if (/^(nmah|nasm)_[A-Za-z0-9._-]+$/.test(slug)) return `smithsonian:${slug}`;
+  return null;
+}
+
+function normalizeQuery(value: string) {
+  return value.normalize("NFKD").toLowerCase().replace(/\p{M}/gu, "")
+    .replace(/[^a-z0-9]+/g, " ").trim();
+}
+
+function mapObject(row: Omit<CatalogObject, "slug">): CatalogObject {
+  return { ...row, slug: objectSlug(row.id) };
+}
+
+const photoSql = `jsonb_build_object(
+  'id', a.id, 'alt', alt.alt_text, 'credit', a.credit, 'license', a.license_code,
+  'licenseUrl', a.license_url, 'source', coalesce(a.license_evidence->>'input_url', a.original_url)
+) || (SELECT jsonb_object_agg(v.variant, jsonb_build_object(
+  'url', '/' || v.public_key, 'width', v.width, 'height', v.height
+)) FROM media_variants v WHERE v.asset_id = a.id)`;
+
+const objectsSql = `
+  SELECT e.record_id AS id, p.title, p.summary, p.technical_fields->>'date' AS date, e.nature,
+         i.official_name AS museum, i.code AS "museumCode", ct.name AS "categoryName",
+         e.primary_category_id AS category, photo.value AS photo
+  FROM release_entries e
+  JOIN presentations p USING (release_id, record_id)
+  JOIN records r ON r.id = e.record_id
+  JOIN institutions i ON i.id = r.institution_id
+  JOIN category_translations ct ON ct.category_id = e.primary_category_id AND ct.locale = p.locale
+  JOIN LATERAL (
+    SELECT ${photoSql} AS value
+    FROM entry_media em JOIN media_assets a ON a.id = em.asset_id
+    JOIN media_alts alt USING (release_id, record_id, asset_id)
+    WHERE em.release_id = e.release_id AND em.record_id = e.record_id AND em.is_cover AND alt.locale = p.locale
+  ) photo ON true
+  WHERE e.release_id = $1 AND p.locale = $2 AND e.role = 'visual' AND e.record_id = ANY($3::text[])
+  ORDER BY array_position($3::text[], e.record_id)`;
+
+async function objectsById(release: string, locale: Locale, ids: string[]) {
+  if (!ids.length) return [];
+  const { rows } = await getPool().query<Omit<CatalogObject, "slug">>(objectsSql, [release, locale, ids]);
+  return rows.map(mapObject);
+}
+
+export async function getHomeCollection(locale: Locale) {
+  const release = await activeRelease();
+  if (!release) return { featured: [], themes: [], total: 0 };
+  const { rows } = await getPool().query<{ id: string; category: Subject; feature_rank: number | null }>(
+    `SELECT record_id AS id, primary_category_id AS category, feature_rank
+     FROM release_entries WHERE release_id = $1 AND role = 'visual'
+     ORDER BY feature_rank NULLS LAST, record_id`, [release],
+  );
+  const featureIds = rows.filter((row) => row.feature_rank !== null).map((row) => row.id);
+  if (!featureIds.length && rows[0]) featureIds.push(rows[0].id);
+  const themeIds = subjects.flatMap((id) => {
+    const cover = rows.find((row) => row.category === id);
+    return cover ? [cover.id] : [];
+  });
+  const objects = await objectsById(release, locale, [...new Set([...featureIds, ...themeIds])]);
+  const featured = featureIds.flatMap((id) => objects.find((object) => object.id === id) ?? []);
+  const themes = themeIds.flatMap((id): SubjectCover[] => {
+    const cover = objects.find((object) => object.id === id);
+    return cover ? [{ id: cover.category, name: cover.categoryName, photo: cover.photo }] : [];
+  });
+  return { featured, themes, total: rows.length };
+}
+
+const lexicalMatches = `
+  WITH catalog AS (
+    SELECT e.record_id, e.feature_rank, p.title,
+           EXISTS (SELECT 1 FROM record_terms rt
+                  WHERE rt.release_id = e.release_id AND rt.record_id = e.record_id
+                    AND (rt.locale IS NULL OR rt.locale = p.locale) AND rt.normalized_term = $3) AS exact,
+           CASE WHEN $3 <> '' THEN to_tsvector(
+             'simple', translate(lower(concat_ws(' ', p.title, p.summary, p.historical_context, terms.words)),
+               'àáâãäèéêëìíîïòóôõöùúûüçñ', 'aaaaaeeeeiiiiooooouuuucn')
+           ) END AS keywords
+    FROM release_entries e JOIN presentations p USING (release_id, record_id)
+    JOIN records r ON r.id = e.record_id JOIN institutions i ON i.id = r.institution_id
+    LEFT JOIN LATERAL (
+      SELECT string_agg(rt.normalized_term, ' ') AS words FROM record_terms rt
+      WHERE $3 <> '' AND rt.release_id = e.release_id AND rt.record_id = e.record_id
+        AND (rt.locale IS NULL OR rt.locale = p.locale)
+    ) terms ON true
+    WHERE e.release_id = $1 AND p.locale = $2 AND e.role = 'visual'
+      AND ($4::text IS NULL OR EXISTS (SELECT 1 FROM entry_categories c
+        WHERE c.release_id = e.release_id AND c.record_id = e.record_id AND c.category_id = $4))
+      AND ($5::text IS NULL OR coalesce(i.parent_id, i.id) = $5)
+      AND ($6::text IS NULL OR
+        CASE WHEN $6 = 'undated' THEN e.period_start_year IS NULL
+             ELSE e.period_start_year <= $6::int + 99 AND e.period_end_year >= $6::int END)
+      AND ($7::text IS NULL OR coalesce(e.nature, 'unknown') = $7)
+  ), matches AS (
+    SELECT *, CASE WHEN $3 <> '' THEN ts_rank(keywords, plainto_tsquery('simple', $3)) ELSE 0 END AS rank
+    FROM catalog
+    WHERE ($3 = '' AND NOT $10::boolean) OR exact OR keywords @@ plainto_tsquery('simple', $3)
+  )
+  SELECT (SELECT count(*) FROM matches)::int AS total, ARRAY(
+    SELECT record_id FROM matches ORDER BY exact DESC, rank DESC, feature_rank NULLS LAST, title, record_id
+    LIMIT $8 OFFSET $9
+  ) AS ids`;
+
+export async function searchCatalog(locale: Locale, filters: Filters, query = ""): Promise<GalleryResults> {
+  const release = await activeRelease();
+  if (!release) return { objects: [], total: 0, pageSize };
+  const normalized = normalizeQuery(query);
+  const { rows: [match] } = await getPool().query<{ total: number; ids: string[] }>(lexicalMatches, [
+    release, locale, normalized, filters.category, filters.museum, filters.period, filters.nature,
+    pageSize, (filters.page - 1) * pageSize, Boolean(query.trim() && !normalized),
+  ]);
+  return { objects: await objectsById(release, locale, match.ids), total: match.total, pageSize };
+}
+
+export const getObject = cache(async (locale: Locale, slug: string): Promise<ObjectDetails | undefined> => {
+  const id = recordId(slug);
+  if (!id) return;
+  const release = await activeRelease();
+  if (!release) return;
+  const [object] = await objectsById(release, locale, [id]);
+  if (!object) return;
+  const { rows: [details] } = await getPool().query<Omit<ObjectDetails, keyof CatalogObject>>(
+    `SELECT r.inventory_id AS inventory, r.source_record_id AS "sourceId",
+            s.original_fields->'projection'->>'title' AS "sourceTitle", e.source_type AS "sourceType",
+            s.original_language AS "sourceLanguage", s.citation_url AS "sourceUrl", s.credit AS "sourceCredit",
+            s.license_code AS "sourceLicense", s.license_url AS "sourceLicenseUrl", s.source_snapshot AS "sourceSnapshot",
+            ARRAY(SELECT ${photoSql} FROM entry_media em JOIN media_assets a ON a.id = em.asset_id
+                  JOIN media_alts alt USING (release_id, record_id, asset_id)
+                  WHERE em.release_id = e.release_id AND em.record_id = e.record_id
+                    AND alt.locale = $2 AND a.kind = 'image' ORDER BY em.position) AS photos,
+            ARRAY(SELECT jsonb_build_object('url', a.original_url, 'credit', a.credit,
+                   'license', a.license_code, 'licenseUrl', a.license_url)
+                  FROM entry_media em JOIN media_assets a ON a.id = em.asset_id
+                  WHERE em.release_id = e.release_id AND em.record_id = e.record_id
+                    AND a.kind = 'external_3d' ORDER BY em.position) AS viewers
+     FROM release_entries e JOIN records r ON r.id = e.record_id
+     JOIN source_revisions s ON s.id = e.source_revision_id
+     WHERE e.release_id = $1 AND e.record_id = $3 AND e.role = 'visual'`, [release, locale, id],
+  );
+  return { ...object, ...details };
+});
+
+export async function getRelatedObjects(locale: Locale, object: CatalogObject) {
+  const release = await activeRelease();
+  if (!release) return [];
+  const { rows } = await getPool().query<{ record_id: string }>(
+    `SELECT e.record_id FROM release_entries e
+     WHERE e.release_id = $1 AND e.role = 'visual' AND e.primary_category_id = $2 AND e.record_id <> $3
+     ORDER BY e.feature_rank NULLS LAST, e.record_id LIMIT 3`, [release, object.category, object.id],
+  );
+  return objectsById(release, locale, rows.map((row) => row.record_id));
+}
+
+export function reportCatalogError(error: unknown) {
+  const code = error instanceof Error && "code" in error ? error.code : "unknown";
+  console.error("Catalog read failed.", code);
+  return null;
+}
+
+export type { Photo };

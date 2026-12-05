@@ -48,6 +48,8 @@ The person-day ranges estimate implementation, focused review, and expected adju
 
 ## M1 — Collection Pipeline
 
+**Status.** The initial 36-object sample and six complementary records are prepared, validated, and active in local PostgreSQL. All illustrated records have three presentations and licensed local photos. The release includes 38 eligible cached vectors, two verified external 3D viewers, and four documented vector gaps. The approximately 2,000-object expansion and translation pilot are pending owner authorization for paid preparation. Hosted delivery remains pending. [Local commands, coverage, and expansion estimate](COLLECTION.md)
+
 **Goal and dependencies.** Turn local materials into importable releases and publish an initial representative sample locally. The import uses the M0 data contract. Reading and projecting the inputs can begin once that contract is defined.
 
 **Deliverables and tasks.** Select approximately 24–40 objects across the eight subjects, institutions, eras, object natures, and levels of evidence, plus a small supplementary set. Reuse authorized photos, presentations, and examples already available in the prototype when they cover the selection. Manually complete the pilot's minimum localized fields where necessary, retaining attribution. Implement incremental import, screening, per-asset rights verification, responsive photos, translation, vector reuse, and staging import. Trial delivery with local photos and, when authorized, with a small free Neon bucket. Pilot translation in all three languages before using Batch, then scale in batches to approximately 2,000 approved illustrated objects.
@@ -57,6 +59,8 @@ The person-day ranges estimate implementation, focused review, and expected adju
 **Authorizations.** Access to the Neon account for practical validation of the separate free database and media projects when used. For paid offline API use, obtain a spending cap for the pilot and for subsequent batches, which depend on pilot results. Present the model, volume, estimated tokens, reusable vectors, margin, and stopping criteria. Confirm availability and applicable terms for the sources and assets in use. Record reservations before submission and reconcile usage before retrying attempts with uncertain charges.
 
 ## M2 — Digital Museum
+
+**Status.** The initial visitor flow is available locally against the M1 database. The approved Hubble homepage treatment leads into real highlights, eight themes, a paginated gallery with conventional search and four filters, and localized object pages with photo enlargement, related records, credits, and supported external 3D links. Random discovery and the remaining institutional pages are pending under M2. Exhibition tours remain in M4. [Try the local sample](../README.md#running-locally)
 
 **Goal and dependencies.** Deliver a complete museum visit using the M0 foundation and the initial M1 sample. Collection expansion continues while the screens are built.
 

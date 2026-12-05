@@ -1,0 +1,818 @@
+{
+  "categories": {
+    "space": {
+      "en": "Astronomy & space exploration",
+      "it": "Astronomia ed esplorazione spaziale",
+      "pt-br": "Astronomia e exploração espacial"
+    },
+    "physics": {
+      "en": "Physics & scientific instruments",
+      "it": "Fisica e strumenti scientifici",
+      "pt-br": "Física e instrumentos científicos"
+    },
+    "medicine": {
+      "en": "Medicine & biology",
+      "it": "Medicina e biologia",
+      "pt-br": "Medicina e biologia"
+    },
+    "communication": {
+      "en": "Communication",
+      "it": "Comunicazione",
+      "pt-br": "Comunicação"
+    },
+    "computing": {
+      "en": "Computing & mathematics",
+      "it": "Informatica e matematica",
+      "pt-br": "Computação e matemática"
+    },
+    "transport": {
+      "en": "Transport & aviation",
+      "it": "Trasporti e aviazione",
+      "pt-br": "Transportes e aviação"
+    },
+    "navigation": {
+      "en": "Navigation & timekeeping",
+      "it": "Navigazione e misurazione del tempo",
+      "pt-br": "Navegação e medição do tempo"
+    },
+    "energy": {
+      "en": "Energy & industry",
+      "it": "Energia e industria",
+      "pt-br": "Energia e indústria"
+    }
+  },
+  "objects": {
+    "nasm_A19830233000": {
+      "category": "space",
+      "nature": "model",
+      "period": null,
+      "feature": 1,
+      "aliases": "telescope telescopio observatory orbit orbita optical optics lens lenti lentes",
+      "presentations": {
+        "en": {
+          "title": "Hubble Space Telescope model",
+          "summary": "A 1:5 model of Hubble’s support systems module, made by the contractor that built the flight spacecraft.",
+          "date": "Donated in 1983",
+          "alt": "Tilted Hubble model with two rectangular solar arrays on a dark background."
+        },
+        "it": {
+          "title": "Modello del telescopio spaziale Hubble",
+          "summary": "Modello in scala 1:5 del modulo di supporto di Hubble, realizzato dall’impresa che costruì il telescopio di volo.",
+          "date": "Donato nel 1983",
+          "alt": "Modello di Hubble inclinato con due pannelli solari rettangolari su fondo scuro."
+        },
+        "pt-br": {
+          "title": "Modelo do Telescópio Espacial Hubble",
+          "summary": "Modelo em escala 1:5 do módulo de suporte do Hubble, construído pela contratada responsável pelo telescópio de voo.",
+          "date": "Doado em 1983",
+          "alt": "Modelo do Hubble inclinado, com dois painéis solares retangulares sobre fundo escuro."
+        }
+      }
+    },
+    "nasm_A20080417000": {
+      "category": "space",
+      "nature": "original",
+      "period": [
+        1999,
+        2006,
+        "mission"
+      ],
+      "aliases": "space astronomy comet cometa espaco spazio nasa missione missão",
+      "presentations": {
+        "en": {
+          "title": "Stardust sample capsule",
+          "summary": "The Stardust capsule returned samples of comet Wild 2 and interstellar dust to Earth.",
+          "date": "Mission 1999–2006",
+          "alt": "Open capsule with a round heat shield and a raised collector on black."
+        },
+        "it": {
+          "title": "Capsula Stardust",
+          "summary": "La capsula Stardust riportò sulla Terra campioni della cometa Wild 2 e polvere interstellare.",
+          "date": "Missione 1999–2006",
+          "alt": "Capsula aperta con scudo circolare e collettore sollevato su fondo nero."
+        },
+        "pt-br": {
+          "title": "Cápsula Stardust",
+          "summary": "Cápsula da Stardust que trouxe à Terra amostras do cometa Wild 2 e poeira interestelar.",
+          "date": "Missão 1999–2006",
+          "alt": "Cápsula aberta com escudo circular e coletor elevado sobre fundo preto."
+        }
+      }
+    },
+    "nasm_A20160080000": {
+      "category": "space",
+      "nature": "model",
+      "period": [
+        2012,
+        2012,
+        "mission_event"
+      ],
+      "aliases": "space astronomy martian mars marte nasa robô robot",
+      "presentations": {
+        "en": {
+          "title": "Curiosity Mars rover model",
+          "summary": "A full-size model of the Curiosity rover sent to Gale Crater to investigate the Martian environment.",
+          "date": "Mission landing in 2012",
+          "alt": "Curiosity rover with a raised camera and visible wheels in a staged Martian landscape."
+        },
+        "it": {
+          "title": "Modello del rover marziano Curiosity",
+          "summary": "Modello a grandezza naturale del rover Curiosity, inviato al cratere Gale per studiare l’ambiente marziano.",
+          "date": "Atterraggio della missione nel 2012",
+          "alt": "Rover Curiosity con telecamera sollevata e ruote visibili davanti a un paesaggio marziano scenografico."
+        },
+        "pt-br": {
+          "title": "Modelo do rover marciano Curiosity",
+          "summary": "Modelo em escala natural do rover Curiosity, enviado à cratera Gale para investigar o ambiente marciano.",
+          "date": "Pouso da missão em 2012",
+          "alt": "Rover Curiosity com a câmera elevada e rodas visíveis, diante de uma paisagem marciana cenográfica."
+        }
+      }
+    },
+    "nasm_A19750019000": {
+      "category": "space",
+      "nature": null,
+      "period": null,
+      "aliases": "moon fotografia photographie photograph luna lua nasa space",
+      "presentations": {
+        "en": {
+          "title": "Apollo lunar stereo camera",
+          "summary": "A 35 mm Eastman Kodak camera of the type used to take stereo pairs on the lunar surface.",
+          "date": "Transferred to the museum in 1974",
+          "alt": "Cylindrical lunar camera with a vertical rod on a black background."
+        },
+        "it": {
+          "title": "Fotocamera stereoscopica lunare Apollo",
+          "summary": "Fotocamera Eastman Kodak da 35 mm del tipo usato per fotografare coppie stereoscopiche sulla superficie lunare.",
+          "date": "Trasferita al museo nel 1974",
+          "alt": "Fotocamera lunare cilindrica con asta verticale su fondo nero."
+        },
+        "pt-br": {
+          "title": "Câmera estereoscópica lunar Apollo",
+          "summary": "Câmera Eastman Kodak de 35 mm do tipo usado para produzir pares estereoscópicos de imagens da superfície lunar.",
+          "date": "Transferida ao museu em 1974",
+          "alt": "Câmera lunar cilíndrica com haste vertical, vista sobre fundo preto."
+        }
+      }
+    },
+    "nmah_1814345": {
+      "category": "physics",
+      "nature": null,
+      "period": [
+        1860,
+        1863,
+        "production"
+      ],
+      "feature": 2,
+      "aliases": "light luce luz prism prisma spectrum spettro espectro kirchhoff bunsen optics lens lenti lentes",
+      "presentations": {
+        "en": {
+          "title": "Duboscq spectroscope",
+          "summary": "A spectroscope used at the U.S. Military Academy. Jules Duboscq’s design has arms for the slit, the scale and the viewing telescope.",
+          "date": "Early 1860s",
+          "alt": "Brass spectroscope with horizontal arms and a three-legged stand."
+        },
+        "it": {
+          "title": "Spettroscopio di Duboscq",
+          "summary": "Spettroscopio usato all’Accademia militare degli Stati Uniti, con bracci per la fenditura, la scala e il cannocchiale.",
+          "date": "Inizio degli anni 1860",
+          "alt": "Spettroscopio di ottone con bracci orizzontali e base a tre piedi."
+        },
+        "pt-br": {
+          "title": "Espectroscópio de Duboscq",
+          "summary": "Espectroscópio de Jules Duboscq usado na Academia Militar dos Estados Unidos, com braços para a fenda, a escala e a observação.",
+          "date": "Início da década de 1860",
+          "alt": "Espectroscópio de latão com braços horizontais e suporte de três pés."
+        }
+      }
+    },
+    "nmah_1167496": {
+      "category": "physics",
+      "nature": "patent_model",
+      "period": [
+        1873,
+        1873,
+        "production"
+      ],
+      "aliases": "humidity thermometer umidita umidade termometro clima weather",
+      "presentations": {
+        "en": {
+          "title": "Winlock & Huddleston psychrometer",
+          "summary": "This patent model has a wet-bulb thermometer on a brass plate. The dry-bulb thermometer is missing.",
+          "date": "1873",
+          "alt": "Psychrometer with a wooden column, vertical scale and side thermometer."
+        },
+        "it": {
+          "title": "Psicrometro di Winlock e Huddleston",
+          "summary": "Il modello di brevetto ha un termometro a bulbo umido su una lastra di ottone. Il termometro a bulbo secco manca.",
+          "date": "1873",
+          "alt": "Psicrometro con colonna di legno, scala verticale e termometro laterale."
+        },
+        "pt-br": {
+          "title": "Psicrômetro de Winlock e Huddleston",
+          "summary": "Modelo de patente de psicrômetro com termômetro de bulbo úmido sobre placa de latão. O de bulbo seco está ausente.",
+          "date": "1873",
+          "alt": "Psicrômetro com coluna de madeira, escala vertical e termômetro lateral."
+        }
+      }
+    },
+    "nmah_994345": {
+      "category": "medicine",
+      "nature": null,
+      "period": [
+        1730,
+        1760,
+        "production"
+      ],
+      "aliases": "microscopes microscopi microscopios magnification optics lente ingrandimento ampliação",
+      "presentations": {
+        "en": {
+          "title": "Pocket microscope",
+          "summary": "A brass screw-barrel microscope with lenses and slides, of a type described by James Wilson in 1702.",
+          "date": "1730–1760",
+          "alt": "Open red-edged case with brass pieces, lenses and accessories."
+        },
+        "it": {
+          "title": "Microscopio tascabile",
+          "summary": "Microscopio tascabile in ottone con vite, lenti e vetrini, del tipo descritto da James Wilson nel 1702.",
+          "date": "1730–1760",
+          "alt": "Custodia aperta dal bordo rosso con pezzi in ottone, lenti e accessori."
+        },
+        "pt-br": {
+          "title": "Microscópio de bolso",
+          "summary": "Microscópio de bolso de latão com rosca, lentes e lâminas, de um tipo descrito por James Wilson em 1702.",
+          "date": "1730–1760",
+          "alt": "Estojo aberto de bordas vermelhas com peças de latão, lentes e acessórios."
+        }
+      }
+    },
+    "nmah_728052": {
+      "category": "medicine",
+      "nature": null,
+      "period": [
+        1829,
+        1829,
+        "production"
+      ],
+      "aliases": "microscopes microscopi microscopios magnification optics lente ingrandimento ampliação",
+      "presentations": {
+        "en": {
+          "title": "Lerebours compound microscope",
+          "summary": "A monocular compound microscope by Lerebours purchased for the U.S. Military Academy in 1829.",
+          "date": "1829",
+          "alt": "Brass microscope with a three-legged base and a horizontal lens."
+        },
+        "it": {
+          "title": "Microscopio composto di Lerebours",
+          "summary": "Microscopio composto monoculare di Lerebours, acquistato nel 1829 per l’Accademia militare degli Stati Uniti.",
+          "date": "1829",
+          "alt": "Microscopio di ottone con base a tre piedi e lente orizzontale."
+        },
+        "pt-br": {
+          "title": "Microscópio composto de Lerebours",
+          "summary": "Microscópio composto monocular de Lerebours, comprado para a Academia Militar dos Estados Unidos em 1829.",
+          "date": "1829",
+          "alt": "Microscópio de latão com base em tripé e lente horizontal."
+        }
+      }
+    },
+    "nmah_874829": {
+      "category": "medicine",
+      "nature": null,
+      "period": [
+        1952,
+        1952,
+        "production"
+      ],
+      "aliases": "vacina vaccino vaccine vaccination poliomyelitis polio saúde salute health",
+      "presentations": {
+        "en": {
+          "title": "Salk polio vaccine",
+          "summary": "A historic polio vaccine sample associated with Jonas Salk’s early tests.",
+          "date": "1952",
+          "alt": "Three labelled vaccine vials with brown caps."
+        },
+        "it": {
+          "title": "Vaccino antipolio di Salk",
+          "summary": "Campione storico del vaccino antipolio legato ai primi test di Jonas Salk.",
+          "date": "1952",
+          "alt": "Tre flaconi di vaccino con etichette e tappi marroni."
+        },
+        "pt-br": {
+          "title": "Vacina de Salk contra a poliomielite",
+          "summary": "Amostra histórica da vacina contra a poliomielite associada aos primeiros testes de Jonas Salk.",
+          "date": "1952",
+          "alt": "Três frascos rotulados de vacina, com tampas marrons."
+        }
+      }
+    },
+    "nmah_1096762": {
+      "category": "communication",
+      "nature": null,
+      "period": [
+        1844,
+        1844,
+        "production"
+      ],
+      "feature": 4,
+      "aliases": "telegraph telegraphs telegrafo telegrafi telegrafos morse messages messaggi mensagens coded electrical signal codice codigo",
+      "presentations": {
+        "en": {
+          "title": "Morse–Vail telegraph key",
+          "summary": "Alfred Vail made this key. The museum believes it may be from the first Baltimore–Washington telegraph line.",
+          "date": "1844",
+          "alt": "Brass key with a horizontal lever on a wooden base."
+        },
+        "it": {
+          "title": "Tasto telegrafico Morse–Vail",
+          "summary": "Alfred Vail costruì questo tasto, che secondo il museo potrebbe provenire dalla prima linea telegrafica Baltimora–Washington.",
+          "date": "1844",
+          "alt": "Tasto in ottone con leva orizzontale su base di legno."
+        },
+        "pt-br": {
+          "title": "Chave telegráfica Morse–Vail",
+          "summary": "Chave telegráfica construída por Alfred Vail e que o museu associa, com ressalva, à primeira linha Baltimore–Washington.",
+          "date": "1844",
+          "alt": "Chave de latão com alavanca horizontal sobre base de madeira."
+        }
+      }
+    },
+    "nmah_689864": {
+      "category": "communication",
+      "nature": "prototype",
+      "period": [
+        1876,
+        1876,
+        "production"
+      ],
+      "aliases": "telephone telephones telefono telefoni telefone telefones voice voce voz messages messaggi mensagens electrical signal",
+      "presentations": {
+        "en": {
+          "title": "Bell’s experimental telephone",
+          "summary": "Alexander Graham Bell’s experimental telephone used an electromagnet and could both transmit and receive sound.",
+          "date": "1876",
+          "alt": "Experimental telephone on a wooden base with a black funnel-shaped mouthpiece."
+        },
+        "it": {
+          "title": "Telefono sperimentale di Bell",
+          "summary": "Il telefono sperimentale di Alexander Graham Bell usava un elettromagnete e poteva trasmettere e ricevere suoni.",
+          "date": "1876",
+          "alt": "Telefono sperimentale su base di legno con imboccatura nera a imbuto."
+        },
+        "pt-br": {
+          "title": "Telefone experimental de Bell",
+          "summary": "Telefone experimental de Alexander Graham Bell que usava um eletroímã e podia transmitir e receber.",
+          "date": "1876",
+          "alt": "Telefone experimental sobre base de madeira, com bocal preto em formato de funil."
+        }
+      }
+    },
+    "nmah_855475": {
+      "category": "communication",
+      "nature": null,
+      "period": [
+        1878,
+        1878,
+        "production"
+      ],
+      "aliases": "phonograph fonografo audio recording sound voce voice voz som suono gravacao registrazione",
+      "presentations": {
+        "en": {
+          "title": "Edison tinfoil phonograph",
+          "summary": "A phonograph that recorded and reproduced sound vibrations on foil wrapped around a cylinder.",
+          "date": "1878",
+          "alt": "Phonograph with a cylinder and mechanism between two large wheels."
+        },
+        "it": {
+          "title": "Fonografo a stagnola di Edison",
+          "summary": "Fonografo che registrava e riproduceva le vibrazioni sonore su un foglio di stagnola avvolto attorno a un cilindro.",
+          "date": "1878",
+          "alt": "Fonografo con cilindro e meccanismo tra due grandi ruote."
+        },
+        "pt-br": {
+          "title": "Fonógrafo de folha metálica de Edison",
+          "summary": "Fonógrafo que registrava e reproduzia vibrações sonoras em folha metálica sobre um cilindro.",
+          "date": "1878",
+          "alt": "Fonógrafo com cilindro e mecanismo entre duas grandes rodas."
+        }
+      }
+    },
+    "nmah_705499": {
+      "category": "communication",
+      "nature": null,
+      "period": [
+        1916,
+        1916,
+        "production"
+      ],
+      "aliases": "telephone telefone telefono undersea cable cabos cavi submarine communications",
+      "presentations": {
+        "en": {
+          "title": "Submarine telephone cable sample",
+          "summary": "A cross-section of the submarine telephone cable installed between Martha’s Vineyard and Nantucket.",
+          "date": "1916",
+          "alt": "Cable sample with exposed layers on a metal base."
+        },
+        "it": {
+          "title": "Campione di cavo telefonico sottomarino",
+          "summary": "Sezione del cavo telefonico sottomarino installato tra Martha’s Vineyard e Nantucket.",
+          "date": "1916",
+          "alt": "Campione di cavo con strati esposti su base metallica."
+        },
+        "pt-br": {
+          "title": "Amostra de cabo telefônico submarino",
+          "summary": "Trecho cortado do cabo telefônico submarino instalado entre Martha’s Vineyard e Nantucket.",
+          "date": "1916",
+          "alt": "Amostra de um cabo com as camadas expostas, montada em base metálica."
+        }
+      }
+    },
+    "nmah_690692": {
+      "category": "computing",
+      "nature": null,
+      "period": [
+        1820,
+        1820,
+        "production"
+      ],
+      "aliases": "calculator calculators calcolatrici calcolatrice calculadora calculadoras mechanical arithmetic",
+      "presentations": {
+        "en": {
+          "title": "Thomas arithmometer",
+          "summary": "A surviving example of the stepped-drum calculator patented by Charles Xavier Thomas in 1820.",
+          "date": "About 1820",
+          "alt": "Brass arithmometer with sliding selectors in an open case."
+        },
+        "it": {
+          "title": "Aritmometro di Thomas",
+          "summary": "Esemplare superstite della calcolatrice a tamburo a gradini brevettata da Charles Xavier Thomas nel 1820.",
+          "date": "Circa 1820",
+          "alt": "Aritmometro in ottone con selettori scorrevoli in una custodia aperta."
+        },
+        "pt-br": {
+          "title": "Aritmômetro de Thomas",
+          "summary": "Exemplar sobrevivente do tipo de calculadora de tambor escalonado patenteado por Charles Xavier Thomas em 1820.",
+          "date": "Cerca de 1820",
+          "alt": "Aritmômetro de latão com seletores deslizantes em um estojo aberto."
+        }
+      }
+    },
+    "nmah_1127592": {
+      "category": "computing",
+      "nature": null,
+      "period": [
+        1861,
+        1865,
+        "production"
+      ],
+      "aliases": "calculator calculators calcolatrici calcolatrice calculadora calculadoras mechanical calendar calendario arithmetic",
+      "presentations": {
+        "en": {
+          "title": "Fuller’s circular slide rule",
+          "summary": "John Fuller’s circular slide rule uses rotating scales that can calculate intervals between dates.",
+          "date": "1861–1865",
+          "alt": "Square red-edged slide rule with circular scales."
+        },
+        "it": {
+          "title": "Regolo calcolatore circolare di Fuller",
+          "summary": "Il regolo circolare di John Fuller usa scale rotanti per calcolare anche gli intervalli tra date.",
+          "date": "1861–1865",
+          "alt": "Regolo quadrato con bordi rossi e scale circolari."
+        },
+        "pt-br": {
+          "title": "Régua de cálculo circular de Fuller",
+          "summary": "Régua de cálculo circular de John Fuller, com escalas rotativas que permitem calcular intervalos entre datas.",
+          "date": "1861–1865",
+          "alt": "Régua de cálculo quadrada de bordas vermelhas com escalas circulares."
+        }
+      }
+    },
+    "nmah_690752": {
+      "category": "computing",
+      "nature": null,
+      "period": [
+        1896,
+        1896,
+        "production"
+      ],
+      "aliases": "calculator calculators calcolatrici calcolatrice calculadora calculadoras mechanical arithmetic",
+      "presentations": {
+        "en": {
+          "title": "Odhner arithmometer",
+          "summary": "W. T. Odhner’s pinwheel arithmometer was refined and marketed in the late 19th century.",
+          "date": "About 1896",
+          "alt": "Mechanical calculator with a row of wheels and a crank on a wooden base."
+        },
+        "it": {
+          "title": "Aritmometro di Odhner",
+          "summary": "L’aritmometro a ruote dentate mobili di W. T. Odhner fu perfezionato e commercializzato alla fine del XIX secolo.",
+          "date": "Circa 1896",
+          "alt": "Calcolatrice meccanica con ruote e manovella su base di legno."
+        },
+        "pt-br": {
+          "title": "Aritmômetro de Odhner",
+          "summary": "Aritmômetro de W. T. Odhner com mecanismo de rodas de pinos, aperfeiçoado e comercializado no fim do século XIX.",
+          "date": "Cerca de 1896",
+          "alt": "Calculadora mecânica com fileira de rodas e manivela, montada em base de madeira."
+        }
+      }
+    },
+    "nasm_A19610048000": {
+      "category": "transport",
+      "nature": "original",
+      "period": [
+        1903,
+        1903,
+        "production"
+      ],
+      "feature": 3,
+      "aliases": "flight flying aeroplane airplane airplanes aereo aeroplano aviao voo volo aviation brother",
+      "presentations": {
+        "en": {
+          "title": "1903 Wright Flyer",
+          "summary": "The Wright brothers’ biplane made its successful powered flights at Kitty Hawk, as documented by the museum.",
+          "date": "1903",
+          "alt": "Biplane with long light-colored wings, two propellers and a wooden frame on black."
+        },
+        "it": {
+          "title": "Wright Flyer del 1903",
+          "summary": "Il biplano dei fratelli Wright compì a Kitty Hawk i voli a motore documentati dal museo.",
+          "date": "1903",
+          "alt": "Biplano con lunghe ali chiare, due eliche e telaio in legno su fondo nero."
+        },
+        "pt-br": {
+          "title": "Wright Flyer de 1903",
+          "summary": "Biplano dos irmãos Wright que realizou os primeiros voos motorizados bem-sucedidos descritos pelo museu, em Kitty Hawk.",
+          "date": "1903",
+          "alt": "Biplano com asas claras compridas, dois propulsores e armação de madeira sobre fundo preto."
+        }
+      }
+    },
+    "nasm_A19500082000": {
+      "category": "transport",
+      "nature": "prototype",
+      "period": [
+        1941,
+        1941,
+        "production"
+      ],
+      "aliases": "flight flying turbojet engine motore motor jato jet propulsion",
+      "presentations": {
+        "en": {
+          "title": "Whittle W.1X turbojet",
+          "summary": "Frank Whittle’s experimental W.1X engine was used in ground tests of the Gloster E.28/39.",
+          "date": "1941",
+          "alt": "Jet engine with curved pipes around a circular opening."
+        },
+        "it": {
+          "title": "Turbogetto Whittle W.1X",
+          "summary": "Il motore sperimentale W.1X di Frank Whittle fu usato nelle prove a terra del Gloster E.28/39.",
+          "date": "1941",
+          "alt": "Motore a reazione con tubi curvi attorno a un’apertura circolare."
+        },
+        "pt-br": {
+          "title": "Turbojato Whittle W.1X",
+          "summary": "Motor experimental W.1X de Frank Whittle, usado nos testes de solo do Gloster E.28/39.",
+          "date": "1941",
+          "alt": "Motor a jato com tubos curvos ao redor de uma abertura circular."
+        }
+      }
+    },
+    "nasm_A19650240000": {
+      "category": "transport",
+      "nature": "prototype",
+      "period": [
+        1940,
+        1949,
+        "history"
+      ],
+      "aliases": "flight flying helicopter elicottero helicoptero aeronave volo voo",
+      "presentations": {
+        "en": {
+          "title": "Bell Model 30 “Genevieve”",
+          "summary": "A Bell helicopter prototype that demonstrated the concept’s viability and led to the Bell Model 47.",
+          "date": "1940s, from the history",
+          "alt": "Yellow helicopter with a long rotor in a museum hall."
+        },
+        "it": {
+          "title": "Bell Model 30 «Genevieve»",
+          "summary": "Prototipo di elicottero Bell che dimostrò la fattibilità del concetto e portò al Bell Model 47.",
+          "date": "Anni 1940, dalla storia dell’oggetto",
+          "alt": "Elicottero giallo con rotore lungo in una sala del museo."
+        },
+        "pt-br": {
+          "title": "Bell Model 30 “Genevieve”",
+          "summary": "Protótipo de helicóptero da Bell que demonstrou a viabilidade do conceito e deu origem ao Bell Model 47.",
+          "date": "Década de 1940, pelo histórico",
+          "alt": "Helicóptero amarelo com rotor comprido em um salão do museu."
+        }
+      }
+    },
+    "nmah_841968": {
+      "category": "transport",
+      "nature": null,
+      "period": [
+        1831,
+        1831,
+        "production"
+      ],
+      "aliases": "rail railroad ferrovia railway train treno trem steam vapor vapore",
+      "presentations": {
+        "en": {
+          "title": "John Bull steam locomotive",
+          "summary": "A British steam locomotive acquired for the Camden and Amboy Railroad in New Jersey.",
+          "date": "1831",
+          "alt": "Black locomotive with large wheels seen from the side in a gallery."
+        },
+        "it": {
+          "title": "Locomotiva a vapore John Bull",
+          "summary": "Locomotiva a vapore britannica acquistata per la Camden and Amboy Railroad nel New Jersey.",
+          "date": "1831",
+          "alt": "Locomotiva nera con grandi ruote, vista di lato in una sala espositiva."
+        },
+        "pt-br": {
+          "title": "Locomotiva a vapor John Bull",
+          "summary": "Locomotiva a vapor britânica adquirida para a Camden and Amboy Railroad, em Nova Jersey.",
+          "date": "1831",
+          "alt": "Locomotiva preta com rodas grandes, vista de lado na exposição."
+        }
+      }
+    },
+    "nmah_856140": {
+      "category": "navigation",
+      "nature": null,
+      "period": [
+        1812,
+        1815,
+        "production"
+      ],
+      "aliases": "navigation navigate navigavano navegar longitude longitudine shipping clock relógio orologio tempo time",
+      "presentations": {
+        "en": {
+          "title": "Bond marine chronometer",
+          "summary": "A marine chronometer associated with finding longitude from the difference between reference time and local time.",
+          "date": "About 1812–1815",
+          "alt": "Brass chronometer with a round dial on a blue background."
+        },
+        "it": {
+          "title": "Cronometro marino di Bond",
+          "summary": "Cronometro marino legato al calcolo della longitudine dalla differenza fra l’ora di riferimento e quella locale.",
+          "date": "Circa 1812–1815",
+          "alt": "Cronometro in ottone con quadrante rotondo su fondo blu."
+        },
+        "pt-br": {
+          "title": "Cronômetro marítimo de Bond",
+          "summary": "Cronômetro marítimo associado ao cálculo da longitude pela diferença entre a hora de referência e a hora local.",
+          "date": "Cerca de 1812–1815",
+          "alt": "Cronômetro de latão com mostrador redondo fotografado sobre fundo azul."
+        }
+      }
+    },
+    "nmah_1167860": {
+      "category": "navigation",
+      "nature": "patent_model",
+      "period": [
+        1840,
+        1849,
+        "production"
+      ],
+      "aliases": "navigation navigate navigavano navegar longitude latitude latitudine meridian time compass",
+      "presentations": {
+        "en": {
+          "title": "Solar compass",
+          "summary": "A patent model of Ralph Reeder’s solar compass, made by Henry Ware.",
+          "date": "1840s",
+          "alt": "Black-and-white photo of a solar compass with graduated rings and metal arms."
+        },
+        "it": {
+          "title": "Bussola solare",
+          "summary": "Modello di brevetto della bussola solare di Ralph Reeder, fabbricato da Henry Ware.",
+          "date": "Anni 1840",
+          "alt": "Foto in bianco e nero di una bussola solare con anelli graduati e bracci metallici."
+        },
+        "pt-br": {
+          "title": "Bússola solar",
+          "summary": "Modelo de patente da bússola solar de Ralph Reeder, fabricado por Henry Ware.",
+          "date": "Década de 1840",
+          "alt": "Bússola solar em preto e branco, com anéis graduados e braços metálicos."
+        }
+      }
+    },
+    "nasm_A19500075025": {
+      "category": "navigation",
+      "nature": null,
+      "period": null,
+      "aliases": "navigation navigate navigavano navegar avião aereo flight aircraft",
+      "presentations": {
+        "en": {
+          "title": "B-3 drift meter",
+          "summary": "This B-3 drift meter associated with the B-17D Swoose was used when the ground or water was visible.",
+          "date": "Undated in the record",
+          "alt": "Drift meter with a side-projecting optical tube on a dark blue background."
+        },
+        "it": {
+          "title": "Misuratore di deriva B-3",
+          "summary": "Questo misuratore di deriva B-3, associato al B-17D Swoose, si usava con terra o acqua visibili.",
+          "date": "Senza data nella scheda",
+          "alt": "Misuratore di deriva con tubo ottico laterale su fondo blu scuro."
+        },
+        "pt-br": {
+          "title": "Medidor de deriva B-3",
+          "summary": "Medidor de deriva B-3 associado ao B-17D Swoose, usado quando solo ou água eram visíveis.",
+          "date": "Sem data no campo do registro",
+          "alt": "Medidor de deriva com tubo óptico em projeção lateral, sobre fundo azul escuro."
+        }
+      }
+    },
+    "nmah_1287625": {
+      "category": "energy",
+      "nature": null,
+      "period": [
+        1881,
+        1881,
+        "production"
+      ],
+      "aliases": "electricity eletricidade elettricità energy energia generator lighting illuminazione iluminacao",
+      "presentations": {
+        "en": {
+          "title": "Edison Type Z dynamo",
+          "summary": "Edison’s Type Z direct-current dynamo was rated to power 60 incandescent lamps.",
+          "date": "About 1881",
+          "alt": "Tall dark dynamo on a wooden base in a gallery."
+        },
+        "it": {
+          "title": "Dinamo Edison di tipo Z",
+          "summary": "La dinamo Edison di tipo Z a corrente continua era dimensionata per alimentare 60 lampade a incandescenza.",
+          "date": "Circa 1881",
+          "alt": "Dinamo scura dalla struttura alta su base di legno in una sala espositiva."
+        },
+        "pt-br": {
+          "title": "Dínamo Edison do tipo Z",
+          "summary": "Dínamo Edison do tipo Z, de corrente contínua, especificado para alimentar 60 lâmpadas incandescentes.",
+          "date": "Cerca de 1881",
+          "alt": "Dínamo escuro com estrutura alta sobre base de madeira na exposição."
+        }
+      }
+    },
+    "nmah_704361": {
+      "category": "energy",
+      "nature": null,
+      "period": [
+        1879,
+        1879,
+        "production"
+      ],
+      "aliases": "electricity eletricidade elettricità energy energia lamp light bulb lighting illuminazione iluminacao",
+      "presentations": {
+        "en": {
+          "title": "Edison “New Year’s Eve” lamp",
+          "summary": "This carbon-filament incandescent lamp is associated with Edison’s public demonstration at Menlo Park.",
+          "date": "1879",
+          "alt": "Round glass bulb with a filament and narrow terminals on a light background."
+        },
+        "it": {
+          "title": "Lampada di Capodanno di Edison",
+          "summary": "Questa lampada a incandescenza con filamento di carbonio è legata alla dimostrazione pubblica di Edison a Menlo Park.",
+          "date": "1879",
+          "alt": "Bulbo rotondo in vetro con filamento e terminali sottili su fondo chiaro."
+        },
+        "pt-br": {
+          "title": "Lâmpada de Ano-Novo de Edison",
+          "summary": "Lâmpada incandescente de filamento de carbono associada à demonstração pública de Edison em Menlo Park.",
+          "date": "1879",
+          "alt": "Bulbo de vidro redondo com filamento e terminais finos sobre fundo claro."
+        }
+      }
+    },
+    "nmah_1071143": {
+      "category": "energy",
+      "nature": "patent_model",
+      "period": [
+        1843,
+        1843,
+        "patent"
+      ],
+      "aliases": "sewing leather industrial industry industria costura cucire couro cuoio",
+      "presentations": {
+        "en": {
+          "title": "Corliss sewing machine model",
+          "summary": "A patent model of George H. Corliss’s sewing machine, developed in response to problems sewing leather.",
+          "date": "Patent granted in 1843",
+          "alt": "Front view of the wooden and metal frame of the patent model."
+        },
+        "it": {
+          "title": "Modello di macchina da cucire di Corliss",
+          "summary": "Modello di brevetto della macchina ideata da George H. Corliss per affrontare le difficoltà nella cucitura del cuoio.",
+          "date": "Brevetto concesso nel 1843",
+          "alt": "Vista frontale del telaio di legno e metallo del modello di brevetto."
+        },
+        "pt-br": {
+          "title": "Modelo da máquina de costura de Corliss",
+          "summary": "Modelo de patente da máquina de costura de George H. Corliss, concebida a partir de problemas na costura de couro.",
+          "date": "Patente concedida em 1843",
+          "alt": "Estrutura de madeira e metal do modelo de patente, vista de frente."
+        }
+      }
+    }
+  }
+}

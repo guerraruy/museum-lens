@@ -1,0 +1,68 @@
+{
+  "572993": {
+    "category": "computing",
+    "feature": 6,
+    "aliases": "Zuse Z22 computer computer storico computador computador antigo Magnettrommel ferrite",
+    "en": ["Zuse Z 22 computer", "A Zuse Z 22 installation with a magnetic drum and ferrite-core memory.", "1957", "Blue cabinets beside the computer’s gray operator console."],
+    "it": ["Computer Zuse Z 22", "Un sistema Zuse Z 22 con tamburo magnetico e memoria a nuclei di ferrite.", "1957", "Armadi blu accanto alla console grigia del computer."],
+    "pt-br": ["Computador Zuse Z 22", "Um sistema Zuse Z 22 com tambor magnético e memória de núcleos de ferrite.", "1957", "Armários azuis ao lado do console cinza do computador."]
+  },
+  "715691": {
+    "category": "physics",
+    "en": ["Replica of IBM’s first scanning tunneling microscope", "This replica shows an instrument that uses an extremely fine tip. Changes in the tunneling current between the tip and the sample allow the instrument to map the surface.", "Original design, 1981", "Circular instrument with exposed parts and wiring."],
+    "it": ["Replica del primo microscopio a effetto tunnel di IBM", "La replica mostra uno strumento dotato di una punta estremamente sottile. Le variazioni della corrente di tunnel tra la punta e il campione permettono di mappare la superficie.", "Progetto originale, 1981", "Strumento circolare con componenti e cavi a vista."],
+    "pt-br": ["Réplica do primeiro microscópio de tunelamento da IBM", "A réplica mostra um instrumento com uma ponta extremamente fina. As variações na corrente de tunelamento entre a ponta e a amostra permitem mapear a superfície.", "Projeto original, 1981", "Instrumento circular com peças e fios expostos."]
+  },
+  "707236": {
+    "category": "medicine",
+    "en": ["Replica of the first implantable pacemaker", "This replica represents the implantable pacemaker developed by Rune Elmqvist and Åke Senning. The first patient received the device at Karolinska Hospital in Stockholm.", "First implantation, 1958", "Small round pacemaker with visible internal parts and a thin lead."],
+    "it": ["Replica del primo pacemaker impiantabile", "La replica rappresenta il pacemaker impiantabile sviluppato da Rune Elmqvist e Åke Senning. Il primo paziente ricevette il dispositivo all’ospedale Karolinska di Stoccolma.", "Primo impianto, 1958", "Piccolo pacemaker circolare con componenti interni a vista e un filo sottile."],
+    "pt-br": ["Réplica do primeiro marcapasso implantável", "A réplica representa o marcapasso implantável desenvolvido por Rune Elmqvist e Åke Senning. O primeiro paciente recebeu o dispositivo no Hospital Karolinska, em Estocolmo.", "Primeiro implante, 1958", "Pequeno marcapasso circular com peças internas visíveis e um fio fino."]
+  },
+  "698787": {
+    "category": "communication",
+    "aliases": "Leica I Model A film camera fotografia fotocamera camera",
+    "en": ["Leica I Model A camera", "This metal camera uses 35 mm cinema film to produce 24 × 36 mm photographs. Turning the knob on the right winds the shutter and advances the film.", "1930", "Black camera with a silver lens and a film cassette beside it."],
+    "it": ["Fotocamera Leica I Modello A", "Questa fotocamera in metallo usa pellicola cinematografica da 35 mm per fotografie di 24 × 36 mm. La manopola a destra carica l’otturatore e fa avanzare la pellicola.", "1930", "Fotocamera nera con obiettivo argentato e caricatore a fianco."],
+    "pt-br": ["Câmera Leica I Modelo A", "Esta câmera de metal usa filme cinematográfico de 35 mm para produzir fotografias de 24 × 36 mm. O botão à direita arma o obturador e avança o filme.", "1930", "Câmera preta com lente prateada e cartucho de filme ao lado."]
+  },
+  "600409": {
+    "category": "communication",
+    "period": [1899, 1905, "production"],
+    "en": ["Replica of Samuel Morse’s early telegraph", "This replica follows Morse’s 1837 apparatus. Electrical impulses deflected a stylus across a moving strip of paper, turning a straight line into a series of marks.", "Replica, c. 1899–1905", "Wooden telegraph frame with a writing mechanism and a detached wooden part."],
+    "it": ["Replica del primo telegrafo di Samuel Morse", "La replica riproduce l’apparecchio di Morse del 1837. Gli impulsi elettrici spostavano lateralmente un pennino su una striscia di carta in movimento, trasformando una linea dritta in una sequenza di segni.", "Replica, ca. 1899–1905", "Telaio in legno del telegrafo con meccanismo di scrittura ed elemento in legno separato."],
+    "pt-br": ["Réplica do primeiro telégrafo de Samuel Morse", "A réplica segue o aparelho de Morse de 1837. Impulsos elétricos desviavam uma ponta de escrita sobre uma tira de papel em movimento, transformando uma linha reta em uma sequência de marcas.", "Réplica, c. 1899–1905", "Estrutura de madeira do telégrafo com mecanismo de escrita e uma peça separada."]
+  },
+  "573083": {
+    "category": "navigation",
+    "en": ["Cary sextant with artificial horizon", "This brass sextant comes with a mercury trough that provides an artificial horizon for altitude measurements on land.", "About 1850", "Brass sextant with a dark frame, graduated arc, and mirrors."],
+    "it": ["Sestante di Cary con orizzonte artificiale", "Questo sestante in ottone è accompagnato da una vaschetta per il mercurio che fornisce un orizzonte artificiale per le misure di altezza sulla terraferma.", "Circa 1850", "Sestante in ottone con struttura scura, arco graduato e specchi."],
+    "pt-br": ["Sextante de Cary com horizonte artificial", "Este sextante de latão vem com uma cuba para mercúrio que cria um horizonte artificial para medir a altura angular em terra.", "Por volta de 1850", "Sextante de latão com armação escura, arco graduado e espelhos."]
+  },
+  "730504": {
+    "category": "space",
+    "en": ["CRISTA space telescope", "Built by the University of Wuppertal, CRISTA measured infrared radiation from trace gases in Earth’s atmosphere. It flew aboard Atlantis in 1994 and Discovery in 1997.", "1994", "CRISTA’s large circular assembly amid the structure of its satellite carrier."],
+    "it": ["Telescopio spaziale CRISTA", "Realizzato dall’Università di Wuppertal, CRISTA misurava la radiazione infrarossa dei gas in tracce nell’atmosfera terrestre. Volò a bordo di Atlantis nel 1994 e di Discovery nel 1997.", "1994", "Grande struttura circolare di CRISTA montata sul supporto satellitare."],
+    "pt-br": ["Telescópio espacial CRISTA", "Construído pela Universidade de Wuppertal, o CRISTA media a radiação infravermelha de gases-traço na atmosfera terrestre. Voou a bordo do Atlantis em 1994 e do Discovery em 1997.", "1994", "Grande conjunto circular do CRISTA montado na estrutura do suporte do satélite."]
+  },
+  "722327": {
+    "category": "energy",
+    "aliases": "KUKA industrial robot robot industrial robot industriale automação automazione automation",
+    "en": ["KUKA industrial robot", "The Deutsches Museum catalog identifies this KUKA industrial robot and dates it to 1998.", "1998", "Orange articulated robot arm with black cables, on a wooden pallet."],
+    "it": ["Robot industriale KUKA", "Il catalogo del Deutsches Museum identifica questo robot industriale KUKA e lo data al 1998.", "1998", "Braccio robotico arancione snodabile con cavi neri, su un bancale di legno."],
+    "pt-br": ["Robô industrial KUKA", "O catálogo do Deutsches Museum identifica este robô industrial KUKA e o data de 1998.", "1998", "Braço robótico articulado laranja com cabos pretos, sobre um palete de madeira."]
+  },
+  "599518": {
+    "category": "energy",
+    "feature": 5,
+    "en": ["Model of a Watt steam engine", "The model shows a Watt beam engine with a linkage to guide the piston and a gear train in place of a crank. It was brought to Munich in 1792 as a model for pumps on a brine pipeline.", "1790–1792", "Steam engine model on a yellow base, with a large wheel and a beam above it."],
+    "it": ["Modello di macchina a vapore di Watt", "Il modello mostra una macchina a bilanciere di Watt con un sistema articolato che guida il pistone e un ingranaggio al posto della manovella. Fu portato a Monaco nel 1792 come modello per le pompe di una condotta di salamoia.", "1790–1792", "Modello di macchina a vapore su una base gialla, con una grande ruota e il bilanciere in alto."],
+    "pt-br": ["Modelo de máquina a vapor de Watt", "O modelo mostra uma máquina de balancim de Watt com uma articulação para guiar o pistão e um conjunto de engrenagens no lugar da manivela. Foi levado a Munique em 1792 como referência para bombas de uma tubulação de salmoura.", "1790–1792", "Modelo de máquina a vapor sobre base amarela, com uma roda grande e um balancim no alto."]
+  },
+  "701606": {
+    "category": "transport",
+    "en": ["Periscopic sextant", "An aircraft crew could use this instrument to measure the altitude of a celestial body. A rotating optical tube passed through the aircraft’s skin and carried the view to the eyepiece inside.", "1957", "Black optical instrument with a tall silver periscope tube and a cable."],
+    "it": ["Sestante periscopico", "L’equipaggio di un aereo poteva usare lo strumento per misurare l’altezza di un corpo celeste. Un tubo ottico rotante attraversava il rivestimento dell’aereo e portava l’immagine all’oculare interno.", "1957", "Strumento ottico nero con un alto tubo periscopico argentato e un cavo."],
+    "pt-br": ["Sextante periscópico", "A tripulação de uma aeronave podia usar o instrumento para medir a altura angular de um corpo celeste. Um tubo óptico giratório atravessava a fuselagem e levava a imagem até a ocular no interior.", "1957", "Instrumento óptico preto com tubo periscópico prateado e um cabo."]
+  }
+}

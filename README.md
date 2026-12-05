@@ -1,12 +1,12 @@
 # MuseumLens AI
 
-An independent digital museum of the history of science, technology, and inventions. The foundation includes the museum's home page, navigation in three languages, and a sample from Smithsonian Open Access with credit and license information.
+An independent digital museum of the history of science, technology, and inventions. The local museum has an illustrated gallery and object details in English, Italian, and Brazilian Portuguese, with objects from Smithsonian Open Access and the Deutsches Museum.
 
 ## Running locally
 
-Use Node.js 24 LTS (see `.nvmrc`), npm, and Docker with Docker Compose v2 running. The foundation's interface also works while the database is stopped.
+Use Node.js 24 LTS (see `.nvmrc`), npm, and Docker with Docker Compose v2 running. The visitor catalog reads from the active release in PostgreSQL.
 
-Run these commands from the repository root.
+To try the 36-object collection with the existing research caches, follow the [local collection instructions](docs/COLLECTION.md). For a clean checkout with only the Hubble fixture, run these commands from the repository root.
 
 ```sh
 cd web
@@ -34,7 +34,7 @@ To stop, press `Ctrl+C` in the Next.js terminal and run `npm run db:stop` in `we
 
 The pool uses `pg` with parameterized queries and server-only configuration. Each environment uses its own database and credentials. `node-pg-migrate` applies the numbered migrations in `db/migrations/` in order, within a transaction and under a lock. Migration history lives in a separate schema. Run `npm run db:migrate` after schema changes. Rerunning the command applies only pending migrations.
 
-`npm run db:fixture` loads a CC0 record for the Hubble model with three localized presentations and two photo variants. The command accepts a local connection and can be rerun. The fixture preserves any existing active release pointer. The foundation's screens use a static sample of the same object, available before loading the database.
+`npm run db:fixture` loads a CC0 record for the Hubble model with three localized presentations and two photo variants. The command accepts a local connection and can be rerun. The fixture preserves any existing active release pointer. Once loaded, the fixture is available from the same home, gallery, and object routes as the local catalog.
 
 ## Essential checks
 
@@ -52,7 +52,8 @@ The last command uses the read-only account to verify PostgreSQL, pgvector, priv
 ## Structure
 
 - `web/src/app/`, `ui/`, and `i18n/` contain the routes, UI, and messages.
-- `web/src/config/` and `data/` contain environment validation and PostgreSQL access.
+- `web/src/catalog/`, `config/`, and `data/` contain catalog queries and contracts, environment validation, and PostgreSQL access.
+- `scripts/collection/` contains the sample curation, multilingual presentation inputs, and local preparation tool.
 - `db/` contains migrations, local configuration, and the fixture.
 - `prototype/` and `research/` contain the approved references.
 

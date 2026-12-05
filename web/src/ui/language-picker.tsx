@@ -3,7 +3,8 @@
 import { ChevronDown } from "lucide-react";
 import Image from "next/image";
 import { hasLocale, useLocale, useTranslations } from "next-intl";
-import { getPathname, usePathname } from "@/i18n/navigation";
+import { usePathname, useRouter } from "@/i18n/navigation";
+import { carryCatalogQuery } from "./catalog-search";
 import { languages, localeCookie, preferenceMaxAge, routing, type Locale } from "@/i18n/routing";
 
 function Flag({ locale }: { locale: Locale }) {
@@ -28,13 +29,14 @@ export function LanguagePicker() {
   const t = useTranslations("Site");
   const locale = useLocale();
   const pathname = usePathname();
+  const router = useRouter();
 
   function chooseLanguage(next: Locale) {
     saveLanguage(next);
 
     if (next !== locale) {
-      const destination = getPathname({ href: pathname, locale: next });
-      window.location.assign(destination + window.location.search + window.location.hash);
+      if (pathname === "/explore") carryCatalogQuery();
+      router.replace(pathname + window.location.search + window.location.hash, { locale: next, scroll: false });
     }
   }
 

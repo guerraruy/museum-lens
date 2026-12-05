@@ -72,10 +72,10 @@ async function checkDatabase() {
        JOIN media_variants mv ON mv.asset_id = ma.id
        JOIN media_alts alt ON alt.release_id = p.release_id AND alt.record_id = p.record_id
          AND alt.asset_id = em.asset_id AND alt.locale = p.locale
-       WHERE a.release_id = $1 AND e.record_id = $2 AND e.role = 'visual' AND em.is_cover
+       WHERE e.record_id = $1 AND e.role = 'visual' AND em.is_cover
        GROUP BY p.locale, p.title, ma.license_code
        ORDER BY p.locale`,
-      ["m0-hubble", "smithsonian:nasm_A19830233000"],
+      ["smithsonian:nasm_A19830233000"],
     );
     assert.deepEqual(rows.map(({ locale }) => locale), ["en", "it", "pt-br"]);
     for (const row of rows) {
@@ -84,7 +84,7 @@ async function checkDatabase() {
       assert.equal(row.variants, 2);
       assert.equal(row.has_alt, true);
     }
-    console.log(`PostgreSQL ${database.postgres_version}, pgvector ${database.vector_version}, read-only runtime and three fixture locales verified.`);
+    console.log(`PostgreSQL ${database.postgres_version}, pgvector ${database.vector_version}, read-only runtime and three Hubble presentations in the active release verified.`);
   } finally {
     await pool.end();
   }

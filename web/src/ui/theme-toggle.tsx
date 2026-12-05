@@ -1,8 +1,8 @@
 "use client";
 
 import { Moon, Sun } from "lucide-react";
-import { useTranslations } from "next-intl";
-import { useSyncExternalStore } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { useLayoutEffect, useSyncExternalStore } from "react";
 import { themeStorageKey } from "./theme";
 
 const changeEvent = "museumlens:theme";
@@ -29,6 +29,19 @@ function toggleTheme() {
 
 export function ThemeToggle() {
   const t = useTranslations("Site");
+  const locale = useLocale();
+  useLayoutEffect(() => {
+    // Locale navigation replaces the server-rendered document attributes.
+    try {
+      const preference = localStorage.getItem(themeStorageKey);
+      if (preference === "light" || preference === "dark") {
+        document.documentElement.dataset.theme = preference;
+        window.dispatchEvent(new Event(changeEvent));
+      }
+    } catch {
+      // The initial document theme remains available without browser storage.
+    }
+  }, [locale]);
   const isLight = useSyncExternalStore(subscribe, isLightTheme, () => false);
 
   return (

@@ -17,7 +17,8 @@
     "db:stop": "docker compose --env-file ../db/local/.env -f ../compose.yaml down",
     "db:migrate": "node --env-file-if-exists=../db/local/.env scripts/database.mjs migrate",
     "db:fixture": "node --env-file-if-exists=../db/local/.env scripts/database.mjs fixture",
-    "db:check": "node --env-file-if-exists=.env.local --conditions=react-server scripts/database.mjs check"
+    "db:check": "node --env-file-if-exists=.env.local --conditions=react-server scripts/database.mjs check",
+    "collection": "node --env-file-if-exists=../db/local/.env scripts/collection.mjs"
   },
   "dependencies": {
     "lucide-react": "1.88.0",
