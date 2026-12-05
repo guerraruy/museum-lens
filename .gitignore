@@ -1,7 +1,72 @@
-.DS_Store
-/.env.local
+# Node.js, React e TypeScript
+node_modules/
+.npm/
+.vite/
+*.tsbuildinfo
 
-# Local configuration and generated credentials
+# Vitest, Playwright e cobertura
+.vitest/
+coverage/
+test-results/
+playwright-report/
+blob-report/
+**/playwright/.auth/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Vercel local
+.vercel/
+
+# Variáveis de ambiente e credenciais locais
 .env
 .env.*
-!.env.example
+!.env*.example
+!.env*.sample
+!.env*.template
+.direnv/
+.envrc.local
+.secrets/
+/.aws/
+.netrc
+.pgpass
+pgpass.conf
+.pg_service.conf
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Cache de ferramentas e dados de trabalho do acervo
+# Inclui downloads brutos, embeddings, traduções, fotografias e intermediários
+# da pesquisa e da preparação do acervo guardados em .cache/.
+.cache/
+
+# Dumps e backups locais do PostgreSQL
+/db/backups/
+/db/dumps/
+*.dump
+*.backup
+*.sql.gz
+*.sql.zst
+
+# Logs, temporários e arquivos do sistema operacional
+*.log
+*.tmp
+*.temp
+*.download
+*.part
+*.crdownload
+*.swp
+*~
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini

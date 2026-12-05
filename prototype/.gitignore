@@ -1,2 +1,2 @@
-node_modules/
-dist/
+# Build do protótipo Vite
+/dist/
