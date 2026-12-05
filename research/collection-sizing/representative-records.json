@@ -1,0 +1,3368 @@
+{
+  "date": "2026-12-05",
+  "selection_method_pt_br": "Amostra de contraste intencional e limitada, com exemplos dos oito temas, do protótipo, da projeção e dos resultados da API. Direitos declarados estão separados da inspeção visual e dos testes de URL. Ela não estima a precisão da classificação.",
+  "records": [
+    {
+      "id": "nasm_A19830233000",
+      "unit": "NASM",
+      "title": "Model, 1:5, Hubble Space Telescope",
+      "source": "http://n2t.net/ark:/65665/nv934b60e0f-1aa6-4246-96ac-cec566f3a069",
+      "ark": "http://n2t.net/ark:/65665/nv934b60e0f-1aa6-4246-96ac-cec566f3a069",
+      "source_shard": "https://smithsonian-open-access.s3.us-west-2.amazonaws.com/metadata/edan/nasm/ad.txt",
+      "source_offset": 0,
+      "types": [
+        "MODELS-Uncrewed Spacecraft & Parts",
+        "Uncrewed spacecraft",
+        "Models",
+        "Components (objects)"
+      ],
+      "themes": [
+        "astronomia_espaco"
+      ],
+      "evidence": {
+        "exploracao_espacial": {
+          "title": [
+            "specific",
+            "hubble space telescope"
+          ],
+          "type": [
+            "specific",
+            "uncrewed spacecraft"
+          ],
+          "narrative": [
+            "specific",
+            "spacecraft"
+          ]
+        },
+        "observacao_astronomica": {
+          "title": [
+            "specific",
+            "telescope"
+          ],
+          "narrative": [
+            "specific",
+            "telescope"
+          ]
+        }
+      },
+      "exclusion": null,
+      "nature": [
+        "physical_model",
+        "component"
+      ],
+      "dates": [],
+      "makers": [
+        [
+          "Manufacturer",
+          "Lockheed Martin Missile and Space Corporation"
+        ]
+      ],
+      "catalog_numbers": [],
+      "quality_groups": [
+        "A",
+        "B"
+      ],
+      "metadata_access": "CC0",
+      "narrative_words": 109,
+      "cc0_photo_count": 4,
+      "cc0_photos_sample": [
+        {
+          "key": "NASM-A19830233000-NASM2018-10119-000001",
+          "type": "Images",
+          "access": "CC0",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NASM-A19830233000-NASM2018-10119-000001",
+          "width": 7348,
+          "height": 8000,
+          "resources": [
+            [
+              "High-resolution TIFF",
+              "https://ids.si.edu/ids/download?id=NASM-A19830233000-NASM2018-10119-000001.tif",
+              7348,
+              8000
+            ],
+            [
+              "High-resolution JPEG",
+              "https://ids.si.edu/ids/download?id=NASM-A19830233000-NASM2018-10119-000001.jpg",
+              7348,
+              8000
+            ],
+            [
+              "Screen Image",
+              "https://ids.si.edu/ids/download?id=NASM-A19830233000-NASM2018-10119-000001_screen",
+              null,
+              null
+            ],
+            [
+              "Thumbnail Image",
+              "https://ids.si.edu/ids/download?id=NASM-A19830233000-NASM2018-10119-000001_thumb",
+              null,
+              null
+            ]
+          ]
+        },
+        {
+          "key": "NASM-A19830233000-NASM2018-10111-000001",
+          "type": "Images",
+          "access": "CC0",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NASM-A19830233000-NASM2018-10111-000001",
+          "width": 7835,
+          "height": 8000,
+          "resources": [
+            [
+              "High-resolution TIFF",
+              "https://ids.si.edu/ids/download?id=NASM-A19830233000-NASM2018-10111-000001.tif",
+              7835,
+              8000
+            ],
+            [
+              "High-resolution JPEG",
+              "https://ids.si.edu/ids/download?id=NASM-A19830233000-NASM2018-10111-000001.jpg",
+              7835,
+              8000
+            ],
+            [
+              "Screen Image",
+              "https://ids.si.edu/ids/download?id=NASM-A19830233000-NASM2018-10111-000001_screen",
+              null,
+              null
+            ],
+            [
+              "Thumbnail Image",
+              "https://ids.si.edu/ids/download?id=NASM-A19830233000-NASM2018-10111-000001_thumb",
+              null,
+              null
+            ]
+          ]
+        }
+      ],
+      "cc0_models": [],
+      "declared_cc0_photo_count": 4,
+      "declared_cc0_model_count": 0,
+      "representative_images": [
+        {
+          "key": "NASM-A19830233000-NASM2018-10119-000001",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NASM-A19830233000-NASM2018-10119-000001",
+          "access": "CC0",
+          "width": 7348,
+          "height": 8000
+        },
+        {
+          "key": "NASM-A19830233000-NASM2018-10111-000001",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NASM-A19830233000-NASM2018-10111-000001",
+          "access": "CC0",
+          "width": 7835,
+          "height": 8000
+        }
+      ],
+      "digital_models": [],
+      "removed_subthemes": [],
+      "manual_assessment": "adequado",
+      "manual_observation_pt_br": "Modelo físico 1:5 do módulo de suporte. A foto mostra painéis e abertura óptica. A ficha sustenta comparação com o instrumento de voo quando a escala é explicitada.",
+      "direct_checks": [
+        {
+          "purpose": "image_640",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NASM-A19830233000-NASM2018-10119-000001&max=640",
+          "status": 200,
+          "final_url": "https://ids.si.edu/ids/deliveryService?id=NASM-A19830233000-NASM2018-10119-000001&max=640",
+          "content_type": "image/jpeg",
+          "bytes_read": 44437,
+          "truncated": false,
+          "width": 588,
+          "height": 640,
+          "decoded": true
+        }
+      ]
+    },
+    {
+      "id": "nasm_A19610048000",
+      "unit": "NASM",
+      "title": "1903 Wright Flyer",
+      "source": "http://n2t.net/ark:/65665/nv9aa91e7c2-85b2-4904-aff0-d990694b6f1d",
+      "ark": "http://n2t.net/ark:/65665/nv9aa91e7c2-85b2-4904-aff0-d990694b6f1d",
+      "source_shard": "https://smithsonian-open-access.s3.us-west-2.amazonaws.com/metadata/edan/nasm/d6.txt",
+      "source_offset": 124054,
+      "types": [
+        "CRAFT-Aircraft",
+        "Aircraft"
+      ],
+      "themes": [
+        "transportes_aviacao"
+      ],
+      "evidence": {
+        "aviacao": {
+          "type": [
+            "specific",
+            "aircraft"
+          ],
+          "topic": [
+            "specific",
+            "aeronautics"
+          ],
+          "narrative": [
+            "specific",
+            "airplane"
+          ]
+        }
+      },
+      "exclusion": null,
+      "nature": [],
+      "dates": [
+        [
+          "Date",
+          "1903"
+        ]
+      ],
+      "makers": [],
+      "catalog_numbers": [],
+      "quality_groups": [
+        "A",
+        "B",
+        "C"
+      ],
+      "metadata_access": "CC0",
+      "narrative_words": 1952,
+      "cc0_photo_count": 18,
+      "cc0_photos_sample": [
+        {
+          "key": "NASM-NASM2022-00100A-000001",
+          "type": "Images",
+          "access": "CC0",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NASM-NASM2022-00100A-000001",
+          "width": 8320,
+          "height": 4462,
+          "resources": [
+            [
+              "High-resolution TIFF",
+              "https://ids.si.edu/ids/download?id=NASM-NASM2022-00100A-000001.tif",
+              8451,
+              4532
+            ],
+            [
+              "High-resolution JPEG",
+              "https://ids.si.edu/ids/download?id=NASM-NASM2022-00100A-000001.jpg",
+              8451,
+              4532
+            ],
+            [
+              "Screen Image",
+              "https://ids.si.edu/ids/download?id=NASM-NASM2022-00100A-000001_screen",
+              null,
+              null
+            ],
+            [
+              "Thumbnail Image",
+              "https://ids.si.edu/ids/download?id=NASM-NASM2022-00100A-000001_thumb",
+              null,
+              null
+            ]
+          ]
+        },
+        {
+          "key": "NASM-NASM2022-05713",
+          "type": "Images",
+          "access": "CC0",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NASM-NASM2022-05713",
+          "width": 7680,
+          "height": 4573,
+          "resources": [
+            [
+              "Screen Image",
+              "https://ids.si.edu/ids/download?id=NASM-NASM2022-05713_screen",
+              null,
+              null
+            ],
+            [
+              "Thumbnail Image",
+              "https://ids.si.edu/ids/download?id=NASM-NASM2022-05713_thumb",
+              null,
+              null
+            ]
+          ]
+        }
+      ],
+      "cc0_models": [
+        {
+          "key": "3d_package:d8c62e5e-4ebc-11ea-b77f-2e728ce88125",
+          "type": "3d_voyager",
+          "access": "CC0",
+          "url": "https://3d-api.si.edu/voyager/3d_package:d8c62e5e-4ebc-11ea-b77f-2e728ce88125"
+        }
+      ],
+      "declared_cc0_photo_count": 18,
+      "declared_cc0_model_count": 1,
+      "representative_images": [
+        {
+          "key": "NASM-NASM2022-00100A-000001",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NASM-NASM2022-00100A-000001",
+          "access": "CC0",
+          "width": 8320,
+          "height": 4462
+        },
+        {
+          "key": "NASM-NASM2022-05713",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NASM-NASM2022-05713",
+          "access": "CC0",
+          "width": 7680,
+          "height": 4573
+        }
+      ],
+      "digital_models": [
+        {
+          "key": "3d_package:d8c62e5e-4ebc-11ea-b77f-2e728ce88125",
+          "url": "https://3d-api.si.edu/voyager/3d_package:d8c62e5e-4ebc-11ea-b77f-2e728ce88125",
+          "type": "3d_voyager",
+          "access": "CC0"
+        }
+      ],
+      "removed_subthemes": [],
+      "manual_assessment": "destaque",
+      "manual_observation_pt_br": "Aeronave histórica original restaurada. A ficha documenta testes, evolução técnica e restaurações. A primeira foto traz a configuração completa; o pacote Voyager tem licença CC0 própria no snapshot.",
+      "nature_editorial": "Aeronave histórica original restaurada",
+      "direct_checks": [
+        {
+          "purpose": "image_640",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NASM-NASM2022-00100A-000001&max=640",
+          "status": 200,
+          "final_url": "https://ids.si.edu/ids/deliveryService?id=NASM-NASM2022-00100A-000001&max=640",
+          "content_type": "image/jpeg",
+          "bytes_read": 27637,
+          "truncated": false,
+          "width": 639,
+          "height": 343,
+          "decoded": true
+        },
+        {
+          "purpose": "image_150",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NASM-NASM2022-00100A-000001&max=150",
+          "status": 200,
+          "final_url": "https://ids.si.edu/ids/deliveryService?id=NASM-NASM2022-00100A-000001&max=150",
+          "content_type": "image/jpeg",
+          "bytes_read": 6290,
+          "truncated": false,
+          "width": 150,
+          "height": 80,
+          "decoded": true
+        },
+        {
+          "purpose": "source_catalog",
+          "url": "http://n2t.net/ark:/65665/nv9aa91e7c2-85b2-4904-aff0-d990694b6f1d",
+          "status": 200,
+          "final_url": "https://airandspace.si.edu/collection-objects/1903-wright-flyer/nasm_A19610048000",
+          "content_type": "text/html; charset=utf-8",
+          "bytes_read": 160000,
+          "truncated": true,
+          "contains_record_id": true
+        }
+      ]
+    },
+    {
+      "id": "nasm_A19602834000",
+      "unit": "NASM",
+      "title": "Indicator, Flap Position, Japanese Navy",
+      "source": "http://n2t.net/ark:/65665/nv98da64ca0-4aee-4624-bf57-0535f2574364",
+      "ark": "http://n2t.net/ark:/65665/nv98da64ca0-4aee-4624-bf57-0535f2574364",
+      "source_shard": "https://smithsonian-open-access.s3.us-west-2.amazonaws.com/metadata/edan/nasm/ae.txt",
+      "source_offset": 18557,
+      "types": [
+        "INSTRUMENTS-Flight Management",
+        "Flight instruments"
+      ],
+      "themes": [
+        "navegacao_tempo"
+      ],
+      "evidence": {
+        "navegacao_cartografia": {
+          "type": [
+            "specific",
+            "flight instrument"
+          ],
+          "topic": [
+            "context",
+            "navigation"
+          ]
+        }
+      },
+      "exclusion": null,
+      "nature": [],
+      "dates": [],
+      "makers": [
+        [
+          "Manufacturer",
+          "Aichi Aircraft Company (Aichi Kokuki KK)"
+        ]
+      ],
+      "catalog_numbers": [],
+      "quality_groups": [
+        "A"
+      ],
+      "metadata_access": "CC0",
+      "narrative_words": 0,
+      "cc0_photo_count": 7,
+      "cc0_photos_sample": [
+        {
+          "key": "NASM-CD984735DEDD2_001-000001",
+          "type": "Images",
+          "access": "CC0",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NASM-CD984735DEDD2_001-000001",
+          "width": 3520,
+          "height": 3520,
+          "resources": [
+            [
+              "High-resolution JPEG",
+              "https://ids.si.edu/ids/download?id=NASM-CD984735DEDD2_001-000001.jpg",
+              3648,
+              3648
+            ],
+            [
+              "Screen Image",
+              "https://ids.si.edu/ids/download?id=NASM-CD984735DEDD2_001-000001_screen",
+              null,
+              null
+            ],
+            [
+              "Thumbnail Image",
+              "https://ids.si.edu/ids/download?id=NASM-CD984735DEDD2_001-000001_thumb",
+              null,
+              null
+            ]
+          ]
+        },
+        {
+          "key": "NASM-CD984735DEDD2_002-000001",
+          "type": "Images",
+          "access": "CC0",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NASM-CD984735DEDD2_002-000001",
+          "width": 3520,
+          "height": 3520,
+          "resources": [
+            [
+              "High-resolution JPEG",
+              "https://ids.si.edu/ids/download?id=NASM-CD984735DEDD2_002-000001.jpg",
+              3648,
+              3648
+            ],
+            [
+              "Screen Image",
+              "https://ids.si.edu/ids/download?id=NASM-CD984735DEDD2_002-000001_screen",
+              null,
+              null
+            ],
+            [
+              "Thumbnail Image",
+              "https://ids.si.edu/ids/download?id=NASM-CD984735DEDD2_002-000001_thumb",
+              null,
+              null
+            ]
+          ]
+        }
+      ],
+      "cc0_models": [],
+      "declared_cc0_photo_count": 7,
+      "declared_cc0_model_count": 0,
+      "representative_images": [
+        {
+          "key": "NASM-CD984735DEDD2_001-000001",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NASM-CD984735DEDD2_001-000001",
+          "access": "CC0",
+          "width": 3520,
+          "height": 3520
+        },
+        {
+          "key": "NASM-CD984735DEDD2_002-000001",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NASM-CD984735DEDD2_002-000001",
+          "access": "CC0",
+          "width": 3520,
+          "height": 3520
+        }
+      ],
+      "digital_models": [],
+      "removed_subthemes": [],
+      "manual_assessment": "visual_com_pouca_evidencia",
+      "manual_observation_pt_br": "A foto é nítida, com muito espaço de fundo, e o mostrador ocupa pouca área na vista principal. As sete fotos e o fabricante servem para exploração; não há narrativa.",
+      "direct_checks": [
+        {
+          "purpose": "image_640",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NASM-CD984735DEDD2_001-000001&max=640",
+          "status": 200,
+          "final_url": "https://ids.si.edu/ids/deliveryService?id=NASM-CD984735DEDD2_001-000001&max=640",
+          "content_type": "image/jpeg",
+          "bytes_read": 20098,
+          "truncated": false,
+          "width": 640,
+          "height": 640,
+          "decoded": true
+        }
+      ]
+    },
+    {
+      "id": "nmah_1167496",
+      "unit": "NMAH",
+      "title": "Winlock & Huddleston Psychrometer",
+      "source": "https://n2t.net/ark:/65665/ng49ca746a9-fa48-704b-e053-15f76fa0b4fa",
+      "ark": "https://n2t.net/ark:/65665/ng49ca746a9-fa48-704b-e053-15f76fa0b4fa",
+      "source_shard": "https://smithsonian-open-access.s3.us-west-2.amazonaws.com/metadata/edan/nmah/0c.txt",
+      "source_offset": 7097111,
+      "types": [
+        "psychrometer",
+        "Patent Model",
+        "Patents",
+        "Models"
+      ],
+      "themes": [
+        "fisica_instrumentos"
+      ],
+      "evidence": {
+        "instrumentos_medicao": {
+          "exact_collection": "Medicine and Science: Physical Sciences",
+          "topic": [
+            "specific",
+            "thermometer"
+          ],
+          "collection": [
+            "specific",
+            "thermometer"
+          ],
+          "narrative": [
+            "specific",
+            "thermometer"
+          ]
+        }
+      },
+      "exclusion": null,
+      "nature": [
+        "patent_model"
+      ],
+      "dates": [
+        [
+          "date made",
+          "1873"
+        ]
+      ],
+      "makers": [
+        [
+          "maker",
+          "Huddleston, John S. F."
+        ],
+        [
+          "maker",
+          "Winlock, Joseph"
+        ]
+      ],
+      "catalog_numbers": [
+        {
+          "label": "ID Number",
+          "content": "PH.309319"
+        },
+        {
+          "label": "catalog number",
+          "content": "309319"
+        }
+      ],
+      "quality_groups": [
+        "A",
+        "B"
+      ],
+      "metadata_access": "CC0",
+      "narrative_words": 119,
+      "cc0_photo_count": 3,
+      "cc0_photos_sample": [
+        {
+          "key": "NMAH-80-20176",
+          "type": "Images",
+          "access": "CC0",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-80-20176",
+          "width": 4358,
+          "height": 5760,
+          "resources": [
+            [
+              "High-resolution TIFF",
+              "https://ids.si.edu/ids/download?id=NMAH-80-20176.tif",
+              4554,
+              6019
+            ],
+            [
+              "High-resolution JPEG",
+              "https://ids.si.edu/ids/download?id=NMAH-80-20176.jpg",
+              4554,
+              6019
+            ],
+            [
+              "Screen Image",
+              "https://ids.si.edu/ids/download?id=NMAH-80-20176_screen",
+              null,
+              null
+            ],
+            [
+              "Thumbnail Image",
+              "https://ids.si.edu/ids/download?id=NMAH-80-20176_thumb",
+              null,
+              null
+            ]
+          ]
+        },
+        {
+          "key": "NMAH-AHB2017q050640",
+          "type": "Images",
+          "access": "CC0",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-AHB2017q050640",
+          "width": 3360,
+          "height": 4480,
+          "resources": [
+            [
+              "High-resolution JPEG",
+              "https://ids.si.edu/ids/download?id=NMAH-AHB2017q050640.jpg",
+              3456,
+              4608
+            ],
+            [
+              "Screen Image",
+              "https://ids.si.edu/ids/download?id=NMAH-AHB2017q050640_screen",
+              null,
+              null
+            ],
+            [
+              "Thumbnail Image",
+              "https://ids.si.edu/ids/download?id=NMAH-AHB2017q050640_thumb",
+              null,
+              null
+            ]
+          ]
+        }
+      ],
+      "cc0_models": [],
+      "declared_cc0_photo_count": 3,
+      "declared_cc0_model_count": 0,
+      "representative_images": [
+        {
+          "key": "NMAH-80-20176",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-80-20176",
+          "access": "CC0",
+          "width": 4358,
+          "height": 5760
+        },
+        {
+          "key": "NMAH-AHB2017q050640",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-AHB2017q050640",
+          "access": "CC0",
+          "width": 3360,
+          "height": 4480
+        }
+      ],
+      "digital_models": [],
+      "removed_subthemes": [
+        "navegacao_cartografia"
+      ],
+      "manual_assessment": "adequado",
+      "manual_observation_pt_br": "Psicrômetro com contexto de medição de temperatura e umidade. A coleção de medição e mapeamento sozinha não sustenta a atribuição a navegação.",
+      "direct_checks": []
+    },
+    {
+      "id": "nmah_734498",
+      "unit": "NMAH",
+      "title": "Jonas Salk's Syringe",
+      "source": "https://n2t.net/ark:/65665/ng49ca746a5-866b-704b-e053-15f76fa0b4fa",
+      "ark": "https://n2t.net/ark:/65665/ng49ca746a5-866b-704b-e053-15f76fa0b4fa",
+      "source_shard": "https://smithsonian-open-access.s3.us-west-2.amazonaws.com/metadata/edan/nmah/17.txt",
+      "source_offset": 9733786,
+      "types": [
+        "biological",
+        "syringe, vaccine, polio",
+        "syringe, hypodermic; Hypodermic"
+      ],
+      "themes": [
+        "medicina_biologia"
+      ],
+      "evidence": {
+        "biologia_farmacia": {
+          "exact_collection": "The Antibody Initiative",
+          "type": [
+            "specific",
+            "vaccine"
+          ],
+          "topic": [
+            "specific",
+            "antibody"
+          ],
+          "collection": [
+            "specific",
+            "antibody"
+          ],
+          "narrative": [
+            "specific",
+            "vaccine"
+          ]
+        },
+        "instrumentacao_medica": {
+          "title": [
+            "specific",
+            "syringe"
+          ],
+          "type": [
+            "specific",
+            "syringe"
+          ],
+          "topic": [
+            "context",
+            "medicine"
+          ],
+          "collection": [
+            "context",
+            "medicine"
+          ],
+          "narrative": [
+            "specific",
+            "syringe"
+          ]
+        }
+      },
+      "exclusion": null,
+      "nature": [],
+      "dates": [
+        [
+          "date made",
+          "ca 1950"
+        ]
+      ],
+      "makers": [
+        [
+          "maker",
+          "Becton, Dickinson and Company"
+        ]
+      ],
+      "catalog_numbers": [
+        {
+          "label": "ID Number",
+          "content": "MG.221419.07"
+        },
+        {
+          "label": "catalog number",
+          "content": "221419.07"
+        }
+      ],
+      "quality_groups": [
+        "A",
+        "B"
+      ],
+      "metadata_access": "CC0",
+      "narrative_words": 100,
+      "cc0_photo_count": 2,
+      "cc0_photos_sample": [
+        {
+          "key": "NMAH-2005-2469",
+          "type": "Images",
+          "access": "CC0",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-2005-2469",
+          "width": 3840,
+          "height": 3840,
+          "resources": [
+            [
+              "High-resolution TIFF",
+              "https://ids.si.edu/ids/download?id=NMAH-2005-2469.tif",
+              4080,
+              4080
+            ],
+            [
+              "High-resolution JPEG",
+              "https://ids.si.edu/ids/download?id=NMAH-2005-2469.jpg",
+              4080,
+              4080
+            ],
+            [
+              "Screen Image",
+              "https://ids.si.edu/ids/download?id=NMAH-2005-2469_screen",
+              null,
+              null
+            ],
+            [
+              "Thumbnail Image",
+              "https://ids.si.edu/ids/download?id=NMAH-2005-2469_thumb",
+              null,
+              null
+            ]
+          ]
+        },
+        {
+          "key": "NMAH-2005-2467",
+          "type": "Images",
+          "access": "CC0",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-2005-2467",
+          "width": 3840,
+          "height": 3840,
+          "resources": [
+            [
+              "High-resolution TIFF",
+              "https://ids.si.edu/ids/download?id=NMAH-2005-2467.tif",
+              3000,
+              3000
+            ],
+            [
+              "High-resolution JPEG",
+              "https://ids.si.edu/ids/download?id=NMAH-2005-2467.jpg",
+              4080,
+              4080
+            ],
+            [
+              "Screen Image",
+              "https://ids.si.edu/ids/download?id=NMAH-2005-2467_screen",
+              null,
+              null
+            ],
+            [
+              "Thumbnail Image",
+              "https://ids.si.edu/ids/download?id=NMAH-2005-2467_thumb",
+              null,
+              null
+            ]
+          ]
+        }
+      ],
+      "cc0_models": [],
+      "declared_cc0_photo_count": 2,
+      "declared_cc0_model_count": 0,
+      "representative_images": [
+        {
+          "key": "NMAH-2005-2469",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-2005-2469",
+          "access": "CC0",
+          "width": 3840,
+          "height": 3840
+        },
+        {
+          "key": "NMAH-2005-2467",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-2005-2467",
+          "access": "CC0",
+          "width": 3840,
+          "height": 3840
+        }
+      ],
+      "digital_models": [],
+      "removed_subthemes": [],
+      "manual_assessment": "contextualizar_foto",
+      "manual_observation_pt_br": "O arquivo é uma foto de conjunto com frascos e seringa. A legenda deve identificar a peça da ficha. O ID dessa foto ocorre em outras fichas candidatas.",
+      "direct_checks": [
+        {
+          "purpose": "image_640",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-2005-2469&max=640",
+          "status": 200,
+          "final_url": "https://ids.si.edu/ids/deliveryService?id=NMAH-2005-2469&max=640",
+          "content_type": "image/jpeg",
+          "bytes_read": 56040,
+          "truncated": false,
+          "width": 640,
+          "height": 640,
+          "decoded": true
+        }
+      ]
+    },
+    {
+      "id": "nmah_1214991",
+      "unit": "NMAH",
+      "title": "Amsler Type 2 Polar Planimeter",
+      "source": "https://n2t.net/ark:/65665/ng49ca746aa-8f27-704b-e053-15f76fa0b4fa",
+      "ark": "https://n2t.net/ark:/65665/ng49ca746aa-8f27-704b-e053-15f76fa0b4fa",
+      "source_shard": "https://smithsonian-open-access.s3.us-west-2.amazonaws.com/metadata/edan/nmah/1e.txt",
+      "source_offset": 5384071,
+      "types": [
+        "planimeter"
+      ],
+      "themes": [
+        "computacao_matematica"
+      ],
+      "evidence": {
+        "calculo_mecanico_matematica": {
+          "exact_collection": "Medicine and Science: Mathematics",
+          "title": [
+            "specific",
+            "planimeter"
+          ],
+          "type": [
+            "specific",
+            "planimeter"
+          ],
+          "topic": [
+            "specific",
+            "planimeter"
+          ],
+          "collection": [
+            "specific",
+            "planimeter"
+          ],
+          "narrative": [
+            "specific",
+            "planimeter"
+          ]
+        }
+      },
+      "exclusion": null,
+      "nature": [],
+      "dates": [
+        [
+          "date made",
+          "ca 1925"
+        ]
+      ],
+      "makers": [
+        [
+          "maker",
+          "Amsler, Jacob"
+        ]
+      ],
+      "catalog_numbers": [
+        {
+          "label": "ID Number",
+          "content": "1984.1071.01"
+        },
+        {
+          "label": "catalog number",
+          "content": "1984.1071.01"
+        }
+      ],
+      "quality_groups": [
+        "A",
+        "B",
+        "C"
+      ],
+      "metadata_access": "CC0",
+      "narrative_words": 444,
+      "cc0_photo_count": 1,
+      "cc0_photos_sample": [
+        {
+          "key": "SIA-85-9184",
+          "type": "Images",
+          "access": "CC0",
+          "url": "https://ids.si.edu/ids/deliveryService?id=SIA-85-9184",
+          "width": 5440,
+          "height": 3537,
+          "resources": [
+            [
+              "Screen Image",
+              "https://ids.si.edu/ids/download?id=SIA-85-9184_screen",
+              null,
+              null
+            ],
+            [
+              "Thumbnail Image",
+              "https://ids.si.edu/ids/download?id=SIA-85-9184_thumb",
+              null,
+              null
+            ]
+          ]
+        }
+      ],
+      "cc0_models": [],
+      "declared_cc0_photo_count": 1,
+      "declared_cc0_model_count": 0,
+      "representative_images": [
+        {
+          "key": "SIA-85-9184",
+          "url": "https://ids.si.edu/ids/deliveryService?id=SIA-85-9184",
+          "access": "CC0",
+          "width": 5440,
+          "height": 3537
+        }
+      ],
+      "digital_models": [],
+      "removed_subthemes": [],
+      "manual_assessment": "adequado",
+      "manual_observation_pt_br": "O planímetro liga medição e cálculo. A imagem com fundo verde mostra a geometria das duas hastes; o texto longo ajuda a explicar o princípio e a história do instrumento.",
+      "direct_checks": [
+        {
+          "purpose": "image_640",
+          "url": "https://ids.si.edu/ids/deliveryService?id=SIA-85-9184&max=640",
+          "status": 200,
+          "final_url": "https://ids.si.edu/ids/deliveryService?id=SIA-85-9184&max=640",
+          "content_type": "image/jpeg",
+          "bytes_read": 17682,
+          "truncated": false,
+          "width": 640,
+          "height": 416,
+          "decoded": true
+        }
+      ]
+    },
+    {
+      "id": "nmah_1096762",
+      "unit": "NMAH",
+      "title": "Morse-Vail Telegraph Key",
+      "source": "https://n2t.net/ark:/65665/ng49ca746a9-46b1-704b-e053-15f76fa0b4fa",
+      "ark": "https://n2t.net/ark:/65665/ng49ca746a9-46b1-704b-e053-15f76fa0b4fa",
+      "source_shard": "https://smithsonian-open-access.s3.us-west-2.amazonaws.com/metadata/edan/nmah/8c.txt",
+      "source_offset": 5971791,
+      "types": [
+        "telegraph transmitter",
+        "telegraph key"
+      ],
+      "themes": [
+        "comunicacao"
+      ],
+      "evidence": {
+        "transmissao_registro_sinais": {
+          "collection": [
+            "context",
+            "Communications"
+          ],
+          "title": [
+            "specific",
+            "telegraph"
+          ],
+          "type": [
+            "specific",
+            "telegraph"
+          ],
+          "topic": [
+            "context",
+            "communication"
+          ],
+          "narrative": [
+            "specific",
+            "telegraph"
+          ]
+        }
+      },
+      "exclusion": null,
+      "nature": [],
+      "dates": [
+        [
+          "Date made",
+          "1844"
+        ],
+        [
+          "used date",
+          "1844"
+        ]
+      ],
+      "makers": [
+        [
+          "maker",
+          "Vail, Alfred"
+        ],
+        [
+          "maker",
+          "Morse, Samuel Finley Breese"
+        ]
+      ],
+      "catalog_numbers": [
+        {
+          "label": "ID Number",
+          "content": "EM.181411"
+        },
+        {
+          "label": "catalog number",
+          "content": "181411"
+        }
+      ],
+      "quality_groups": [
+        "A",
+        "B"
+      ],
+      "metadata_access": "CC0",
+      "narrative_words": 79,
+      "cc0_photo_count": 5,
+      "cc0_photos_sample": [
+        {
+          "key": "NMAH-JN2014-3911",
+          "type": "Images",
+          "access": "CC0",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-JN2014-3911",
+          "width": 7360,
+          "height": 4827,
+          "resources": [
+            [
+              "High-resolution TIFF",
+              "https://ids.si.edu/ids/download?id=NMAH-JN2014-3911.tif",
+              3000,
+              1968
+            ],
+            [
+              "High-resolution JPEG",
+              "https://ids.si.edu/ids/download?id=NMAH-JN2014-3911.jpg",
+              7428,
+              4872
+            ],
+            [
+              "Screen Image",
+              "https://ids.si.edu/ids/download?id=NMAH-JN2014-3911_screen",
+              null,
+              null
+            ],
+            [
+              "Thumbnail Image",
+              "https://ids.si.edu/ids/download?id=NMAH-JN2014-3911_thumb",
+              null,
+              null
+            ]
+          ]
+        },
+        {
+          "key": "SIA-74-2491",
+          "type": "Images",
+          "access": "CC0",
+          "url": "https://ids.si.edu/ids/deliveryService?id=SIA-74-2491",
+          "width": 5760,
+          "height": 4428,
+          "resources": [
+            [
+              "High-resolution TIFF",
+              "https://ids.si.edu/ids/download?id=SIA-74-2491.tif",
+              3000,
+              2307
+            ],
+            [
+              "High-resolution JPEG",
+              "https://ids.si.edu/ids/download?id=SIA-74-2491.jpg",
+              3000,
+              2307
+            ],
+            [
+              "Screen Image",
+              "https://ids.si.edu/ids/download?id=SIA-74-2491_screen",
+              null,
+              null
+            ],
+            [
+              "Thumbnail Image",
+              "https://ids.si.edu/ids/download?id=SIA-74-2491_thumb",
+              null,
+              null
+            ]
+          ]
+        }
+      ],
+      "cc0_models": [
+        {
+          "key": "3d_package:ed99f44d-3c60-4111-b666-e2908e1b64ef",
+          "type": "3d_voyager",
+          "access": "CC0",
+          "url": "https://3d-api.si.edu/voyager/3d_package:ed99f44d-3c60-4111-b666-e2908e1b64ef"
+        }
+      ],
+      "declared_cc0_photo_count": 5,
+      "declared_cc0_model_count": 1,
+      "representative_images": [
+        {
+          "key": "NMAH-JN2014-3911",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-JN2014-3911",
+          "access": "CC0",
+          "width": 7360,
+          "height": 4827
+        },
+        {
+          "key": "SIA-74-2491",
+          "url": "https://ids.si.edu/ids/deliveryService?id=SIA-74-2491",
+          "access": "CC0",
+          "width": 5760,
+          "height": 4428
+        }
+      ],
+      "digital_models": [
+        {
+          "key": "3d_package:ed99f44d-3c60-4111-b666-e2908e1b64ef",
+          "url": "https://3d-api.si.edu/voyager/3d_package:ed99f44d-3c60-4111-b666-e2908e1b64ef",
+          "type": "3d_voyager",
+          "access": "CC0"
+        }
+      ],
+      "removed_subthemes": [
+        "historia_computacao"
+      ],
+      "manual_assessment": "adequado",
+      "manual_observation_pt_br": "A foto da chave telegráfica isolada é legível e respondeu nas duas resoluções. O pacote 3D no S3 tem marcador próprio. A antiga atribuição a computação vinha de uma faceta ampla.",
+      "direct_checks": [
+        {
+          "purpose": "image_640",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-JN2014-3911&max=640",
+          "status": 200,
+          "final_url": "https://ids.si.edu/ids/deliveryService?id=NMAH-JN2014-3911&max=640",
+          "content_type": "image/jpeg",
+          "bytes_read": 27104,
+          "truncated": false,
+          "width": 639,
+          "height": 419,
+          "decoded": true
+        },
+        {
+          "purpose": "image_150",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-JN2014-3911&max=150",
+          "status": 200,
+          "final_url": "https://ids.si.edu/ids/deliveryService?id=NMAH-JN2014-3911&max=150",
+          "content_type": "image/jpeg",
+          "bytes_read": 6074,
+          "truncated": false,
+          "width": 149,
+          "height": 98,
+          "decoded": true
+        },
+        {
+          "purpose": "source_catalog",
+          "url": "https://americanhistory.si.edu/collections/object/nmah_1096762",
+          "status": 403,
+          "content_type": "text/html; charset=UTF-8"
+        },
+        {
+          "purpose": "source_accessibility",
+          "url": "https://access.si.edu/object/nmah_1096762",
+          "status": 403,
+          "content_type": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "id": "nmah_705499",
+      "unit": "NMAH",
+      "title": "Submarine telephone cable sample - Martha's Vineyard to Nantucket",
+      "source": "https://n2t.net/ark:/65665/ng49ca746ab-5c39-704b-e053-15f76fa0b4fa",
+      "ark": "https://n2t.net/ark:/65665/ng49ca746ab-5c39-704b-e053-15f76fa0b4fa",
+      "source_shard": "https://smithsonian-open-access.s3.us-west-2.amazonaws.com/metadata/edan/nmah/80.txt",
+      "source_offset": 6102744,
+      "types": [
+        "Cable, Telephone",
+        "cable sample",
+        "Cable, Telephone; Cables and Wires; Submarine"
+      ],
+      "themes": [
+        "comunicacao"
+      ],
+      "evidence": {
+        "transmissao_registro_sinais": {
+          "collection": [
+            "context",
+            "Work and Industry: Electricity"
+          ],
+          "title": [
+            "specific",
+            "telephone"
+          ],
+          "type": [
+            "specific",
+            "telephone"
+          ],
+          "narrative": [
+            "specific",
+            "telephone"
+          ]
+        }
+      },
+      "exclusion": null,
+      "nature": [],
+      "dates": [
+        [
+          "Date made",
+          "1916"
+        ]
+      ],
+      "makers": [
+        [
+          "maker",
+          "Western Electric"
+        ]
+      ],
+      "catalog_numbers": [
+        {
+          "label": "ID Number",
+          "content": "EM.303669"
+        },
+        {
+          "label": "catalog number",
+          "content": "303669"
+        }
+      ],
+      "quality_groups": [
+        "A",
+        "B",
+        "C"
+      ],
+      "metadata_access": "CC0",
+      "narrative_words": 121,
+      "cc0_photo_count": 2,
+      "cc0_photos_sample": [
+        {
+          "key": "NMAH-JN2026-00644-000001",
+          "type": "Images",
+          "access": "CC0",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-JN2026-00644-000001",
+          "width": 7677,
+          "height": 10240,
+          "resources": [
+            [
+              "High-resolution JPEG",
+              "https://ids.si.edu/ids/download?id=NMAH-JN2026-00644-000001.jpg",
+              7677,
+              10240
+            ],
+            [
+              "Screen Image",
+              "https://ids.si.edu/ids/download?id=NMAH-JN2026-00644-000001_screen",
+              null,
+              null
+            ],
+            [
+              "Thumbnail Image",
+              "https://ids.si.edu/ids/download?id=NMAH-JN2026-00644-000001_thumb",
+              null,
+              null
+            ]
+          ]
+        },
+        {
+          "key": "NMAH-JN2026-00643-000001",
+          "type": "Images",
+          "access": "CC0",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-JN2026-00643-000001",
+          "width": 7679,
+          "height": 10240,
+          "resources": [
+            [
+              "High-resolution JPEG",
+              "https://ids.si.edu/ids/download?id=NMAH-JN2026-00643-000001.jpg",
+              7679,
+              10240
+            ],
+            [
+              "Screen Image",
+              "https://ids.si.edu/ids/download?id=NMAH-JN2026-00643-000001_screen",
+              null,
+              null
+            ],
+            [
+              "Thumbnail Image",
+              "https://ids.si.edu/ids/download?id=NMAH-JN2026-00643-000001_thumb",
+              null,
+              null
+            ]
+          ]
+        }
+      ],
+      "cc0_models": [],
+      "declared_cc0_photo_count": 2,
+      "declared_cc0_model_count": 0,
+      "representative_images": [
+        {
+          "key": "NMAH-JN2026-00644-000001",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-JN2026-00644-000001",
+          "access": "CC0",
+          "width": 7677,
+          "height": 10240
+        },
+        {
+          "key": "NMAH-JN2026-00643-000001",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-JN2026-00643-000001",
+          "access": "CC0",
+          "width": 7679,
+          "height": 10240
+        }
+      ],
+      "digital_models": [],
+      "removed_subthemes": [
+        "transportes_terrestres_aquaticos"
+      ],
+      "manual_assessment": "rotulo_corrigido",
+      "manual_observation_pt_br": "A palavra submarine descreve a instalação do cabo de telefone. A atribuição a transporte aquático foi retirada; o cabo é um artefato de transmissão.",
+      "direct_checks": []
+    },
+    {
+      "id": "nmah_690692",
+      "unit": "NMAH",
+      "title": "Thomas Arithmometer",
+      "source": "https://n2t.net/ark:/65665/ng49ca746a5-0dd5-704b-e053-15f76fa0b4fa",
+      "ark": "https://n2t.net/ark:/65665/ng49ca746a5-0dd5-704b-e053-15f76fa0b4fa",
+      "source_shard": "https://smithsonian-open-access.s3.us-west-2.amazonaws.com/metadata/edan/nmah/27.txt",
+      "source_offset": 5390731,
+      "types": [
+        "calculating machine"
+      ],
+      "themes": [
+        "computacao_matematica"
+      ],
+      "evidence": {
+        "calculo_mecanico_matematica": {
+          "exact_collection": "Calculating Machines",
+          "title": [
+            "specific",
+            "arithmometer"
+          ],
+          "type": [
+            "specific",
+            "calculating machine"
+          ],
+          "topic": [
+            "specific",
+            "calculating machine"
+          ],
+          "collection": [
+            "specific",
+            "calculating machine"
+          ],
+          "narrative": [
+            "specific",
+            "calculating machine"
+          ]
+        }
+      },
+      "exclusion": null,
+      "nature": [],
+      "dates": [
+        [
+          "date made",
+          "ca 1820"
+        ]
+      ],
+      "makers": [
+        [
+          "patentee",
+          "Thomas, Charles Xavier"
+        ],
+        [
+          "maker",
+          "Thomas, Charles Xavier"
+        ]
+      ],
+      "catalog_numbers": [
+        {
+          "label": "ID Number",
+          "content": "1987.0731.02"
+        },
+        {
+          "label": "catalog number",
+          "content": "326649"
+        }
+      ],
+      "quality_groups": [
+        "A",
+        "B",
+        "C"
+      ],
+      "metadata_access": "CC0",
+      "narrative_words": 553,
+      "cc0_photo_count": 1,
+      "cc0_photos_sample": [
+        {
+          "key": "NMAH-89-13225",
+          "type": "Images",
+          "access": "CC0",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-89-13225",
+          "width": 960,
+          "height": 640,
+          "resources": [
+            [
+              "High-resolution JPEG",
+              "https://ids.si.edu/ids/download?id=NMAH-89-13225.jpg",
+              1024,
+              683
+            ],
+            [
+              "Screen Image",
+              "https://ids.si.edu/ids/download?id=NMAH-89-13225_screen",
+              null,
+              null
+            ],
+            [
+              "Thumbnail Image",
+              "https://ids.si.edu/ids/download?id=NMAH-89-13225_thumb",
+              null,
+              null
+            ]
+          ]
+        }
+      ],
+      "cc0_models": [],
+      "declared_cc0_photo_count": 1,
+      "declared_cc0_model_count": 0,
+      "representative_images": [
+        {
+          "key": "NMAH-89-13225",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-89-13225",
+          "access": "CC0",
+          "width": 960,
+          "height": 640
+        }
+      ],
+      "digital_models": [],
+      "removed_subthemes": [
+        "historia_computacao"
+      ],
+      "manual_assessment": "destaque",
+      "manual_observation_pt_br": "A vista mostra a máquina e o estojo. A ficha relaciona o exemplar às patentes e aos desenhos históricos. A apresentação pública mistura um cabeçalho genérico de condições de uso e texto de domínio público; o S3 marca a foto específica CC0.",
+      "direct_checks": [
+        {
+          "purpose": "image_640",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-89-13225&max=640",
+          "status": 200,
+          "final_url": "https://ids.si.edu/ids/deliveryService?id=NMAH-89-13225&max=640",
+          "content_type": "image/jpeg",
+          "bytes_read": 35236,
+          "truncated": false,
+          "width": 640,
+          "height": 427,
+          "decoded": true
+        },
+        {
+          "purpose": "source_catalog",
+          "url": "https://americanhistory.si.edu/collections/object/nmah_690692",
+          "status": 403,
+          "content_type": "text/html; charset=UTF-8"
+        },
+        {
+          "purpose": "source_ark",
+          "url": "https://n2t.net/ark:/65665/ng49ca746a5-0dd5-704b-e053-15f76fa0b4fa",
+          "status": 403,
+          "content_type": "text/html; charset=UTF-8"
+        },
+        {
+          "purpose": "source_smithsonian",
+          "url": "https://www.si.edu/object/thomas-arithmometer%3Anmah_690692",
+          "status": 403,
+          "content_type": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "id": "nmah_841968",
+      "unit": "NMAH",
+      "title": "Steam Locomotive, John Bull",
+      "source": "https://n2t.net/ark:/65665/ng49ca746b3-4fa3-704b-e053-15f76fa0b4fa",
+      "ark": "https://n2t.net/ark:/65665/ng49ca746b3-4fa3-704b-e053-15f76fa0b4fa",
+      "source_shard": "https://smithsonian-open-access.s3.us-west-2.amazonaws.com/metadata/edan/nmah/54.txt",
+      "source_offset": 8173213,
+      "types": [
+        "locomotive",
+        "locomotive, full size",
+        "locomotive, steam; Rail"
+      ],
+      "themes": [
+        "energia_industria",
+        "transportes_aviacao"
+      ],
+      "evidence": {
+        "transportes_terrestres_aquaticos": {
+          "exact_collection": "Work and Industry: Transportation, Railroad",
+          "title": [
+            "specific",
+            "steam locomotive"
+          ],
+          "type": [
+            "specific",
+            "locomotive"
+          ],
+          "topic": [
+            "specific",
+            "railroad"
+          ],
+          "collection": [
+            "specific",
+            "railroad"
+          ],
+          "narrative": [
+            "specific",
+            "locomotive"
+          ]
+        },
+        "propulsao_motores": {
+          "title": [
+            "specific",
+            "steam locomotive"
+          ],
+          "narrative": [
+            "specific",
+            "steam locomotive"
+          ]
+        }
+      },
+      "exclusion": null,
+      "nature": [],
+      "dates": [
+        [
+          "Date made",
+          "1831"
+        ]
+      ],
+      "makers": [
+        [
+          "maker",
+          "Robert Stephenson and Company"
+        ]
+      ],
+      "catalog_numbers": [
+        {
+          "label": "ID Number",
+          "content": "TR.180001"
+        },
+        {
+          "label": "catalog number",
+          "content": "180001"
+        }
+      ],
+      "quality_groups": [
+        "A",
+        "B"
+      ],
+      "metadata_access": "CC0",
+      "narrative_words": 226,
+      "cc0_photo_count": 3,
+      "cc0_photos_sample": [
+        {
+          "key": "NMAH-ET2013-16571",
+          "type": "Images",
+          "access": "CC0",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-ET2013-16571",
+          "width": 7680,
+          "height": 5589,
+          "resources": [
+            [
+              "High-resolution TIFF",
+              "https://ids.si.edu/ids/download?id=NMAH-ET2013-16571.tif",
+              3000,
+              2183
+            ],
+            [
+              "High-resolution JPEG",
+              "https://ids.si.edu/ids/download?id=NMAH-ET2013-16571.jpg",
+              7920,
+              5764
+            ],
+            [
+              "Screen Image",
+              "https://ids.si.edu/ids/download?id=NMAH-ET2013-16571_screen",
+              null,
+              null
+            ],
+            [
+              "Thumbnail Image",
+              "https://ids.si.edu/ids/download?id=NMAH-ET2013-16571_thumb",
+              null,
+              null
+            ]
+          ]
+        },
+        {
+          "key": "NMAH-86-9636",
+          "type": "Images",
+          "access": "CC0",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-86-9636",
+          "width": 960,
+          "height": 760,
+          "resources": [
+            [
+              "High-resolution JPEG",
+              "https://ids.si.edu/ids/download?id=NMAH-86-9636.jpg",
+              970,
+              768
+            ],
+            [
+              "Screen Image",
+              "https://ids.si.edu/ids/download?id=NMAH-86-9636_screen",
+              null,
+              null
+            ],
+            [
+              "Thumbnail Image",
+              "https://ids.si.edu/ids/download?id=NMAH-86-9636_thumb",
+              null,
+              null
+            ]
+          ]
+        }
+      ],
+      "cc0_models": [],
+      "declared_cc0_photo_count": 3,
+      "declared_cc0_model_count": 0,
+      "representative_images": [
+        {
+          "key": "NMAH-ET2013-16571",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-ET2013-16571",
+          "access": "CC0",
+          "width": 7680,
+          "height": 5589
+        },
+        {
+          "key": "NMAH-86-9636",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-86-9636",
+          "access": "CC0",
+          "width": 960,
+          "height": 760
+        }
+      ],
+      "digital_models": [],
+      "removed_subthemes": [],
+      "manual_assessment": "adequado",
+      "manual_observation_pt_br": "A locomotiva é útil para cruzar transporte terrestre e energia a vapor. A extensão textual sozinha não basta para o grupo C.",
+      "direct_checks": []
+    },
+    {
+      "id": "nmah_1287625",
+      "unit": "NMAH",
+      "title": "Edison type \"Z\" direct current dynamo",
+      "source": "https://n2t.net/ark:/65665/ng49ca746ab-ac45-704b-e053-15f76fa0b4fa",
+      "ark": "https://n2t.net/ark:/65665/ng49ca746ab-ac45-704b-e053-15f76fa0b4fa",
+      "source_shard": "https://smithsonian-open-access.s3.us-west-2.amazonaws.com/metadata/edan/nmah/74.txt",
+      "source_offset": 5725774,
+      "types": [
+        "generator, direct current",
+        "generator",
+        "Generators"
+      ],
+      "themes": [
+        "energia_industria"
+      ],
+      "evidence": {
+        "energia_eletricidade": {
+          "collection": [
+            "context",
+            "Work and Industry: Electricity"
+          ],
+          "title": [
+            "specific",
+            "dynamo"
+          ],
+          "type": [
+            "specific",
+            "generator"
+          ],
+          "narrative": [
+            "specific",
+            "dynamo"
+          ]
+        }
+      },
+      "exclusion": null,
+      "nature": [],
+      "dates": [
+        [
+          "Date made",
+          "about 1881"
+        ]
+      ],
+      "makers": [
+        [
+          "maker",
+          "Edison Electric Co."
+        ]
+      ],
+      "catalog_numbers": [
+        {
+          "label": "ID Number",
+          "content": "EM.320572"
+        },
+        {
+          "label": "catalog number",
+          "content": "320572"
+        }
+      ],
+      "quality_groups": [
+        "A",
+        "B",
+        "C"
+      ],
+      "metadata_access": "CC0",
+      "narrative_words": 171,
+      "cc0_photo_count": 2,
+      "cc0_photos_sample": [
+        {
+          "key": "NMAH-JN2026-00329",
+          "type": "Images",
+          "access": "CC0",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-JN2026-00329",
+          "width": 4055,
+          "height": 6080,
+          "resources": [
+            [
+              "High-resolution JPEG",
+              "https://ids.si.edu/ids/download?id=NMAH-JN2026-00329.jpg",
+              4160,
+              6238
+            ],
+            [
+              "Screen Image",
+              "https://ids.si.edu/ids/download?id=NMAH-JN2026-00329_screen",
+              null,
+              null
+            ],
+            [
+              "Thumbnail Image",
+              "https://ids.si.edu/ids/download?id=NMAH-JN2026-00329_thumb",
+              null,
+              null
+            ]
+          ]
+        },
+        {
+          "key": "NMAH-JN2026-00330-000001",
+          "type": "Images",
+          "access": "CC0",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-JN2026-00330-000001",
+          "width": 3842,
+          "height": 5760,
+          "resources": [
+            [
+              "High-resolution JPEG",
+              "https://ids.si.edu/ids/download?id=NMAH-JN2026-00330-000001.jpg",
+              4051,
+              6073
+            ],
+            [
+              "Screen Image",
+              "https://ids.si.edu/ids/download?id=NMAH-JN2026-00330-000001_screen",
+              null,
+              null
+            ],
+            [
+              "Thumbnail Image",
+              "https://ids.si.edu/ids/download?id=NMAH-JN2026-00330-000001_thumb",
+              null,
+              null
+            ]
+          ]
+        }
+      ],
+      "cc0_models": [],
+      "declared_cc0_photo_count": 2,
+      "declared_cc0_model_count": 0,
+      "representative_images": [
+        {
+          "key": "NMAH-JN2026-00329",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-JN2026-00329",
+          "access": "CC0",
+          "width": 4055,
+          "height": 6080
+        },
+        {
+          "key": "NMAH-JN2026-00330-000001",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-JN2026-00330-000001",
+          "access": "CC0",
+          "width": 3842,
+          "height": 5760
+        }
+      ],
+      "digital_models": [],
+      "removed_subthemes": [],
+      "manual_assessment": "destaque",
+      "manual_observation_pt_br": "O dínamo documenta produção de corrente e é um bom ponto de ligação entre eletricidade, oficinas e indústria.",
+      "direct_checks": []
+    },
+    {
+      "id": "nmah_1063743",
+      "unit": "NMAH",
+      "title": "Corliss’ Patent Model of a Steam Pump - 1876",
+      "source": "https://n2t.net/ark:/65665/ng49ca746a9-19ae-704b-e053-15f76fa0b4fa",
+      "ark": "https://n2t.net/ark:/65665/ng49ca746a9-19ae-704b-e053-15f76fa0b4fa",
+      "source_shard": "https://smithsonian-open-access.s3.us-west-2.amazonaws.com/metadata/edan/nmah/15.txt",
+      "source_offset": 5712913,
+      "types": [
+        "pumping engine",
+        "steam, water and air, model",
+        "Patent Model",
+        "Patents",
+        "Models"
+      ],
+      "themes": [
+        "energia_industria"
+      ],
+      "evidence": {
+        "fabricacao_automacao": {
+          "collection": [
+            "context",
+            "Industry & Manufacturing"
+          ],
+          "type": [
+            "specific",
+            "pumping engine"
+          ],
+          "topic": [
+            "context",
+            "manufacturing"
+          ]
+        },
+        "propulsao_motores": {
+          "collection": [
+            "context",
+            "Work and Industry: Mechanical and Civil Engineering"
+          ],
+          "type": [
+            "context",
+            "engine"
+          ],
+          "narrative": [
+            "specific",
+            "steam engine"
+          ]
+        }
+      },
+      "exclusion": null,
+      "nature": [
+        "patent_model"
+      ],
+      "dates": [
+        [
+          "date made",
+          "1877"
+        ],
+        [
+          "date made",
+          "1876"
+        ],
+        [
+          "patent date",
+          "1876-12-19"
+        ],
+        [
+          "patent date",
+          "1877-05-22"
+        ]
+      ],
+      "makers": [
+        [
+          "inventor",
+          "Corliss, George H."
+        ]
+      ],
+      "catalog_numbers": [
+        {
+          "label": "ID Number",
+          "content": "ER.308694"
+        },
+        {
+          "label": "catalog number",
+          "content": "308694"
+        }
+      ],
+      "quality_groups": [
+        "A",
+        "B",
+        "C"
+      ],
+      "metadata_access": "CC0",
+      "narrative_words": 547,
+      "cc0_photo_count": 1,
+      "cc0_photos_sample": [
+        {
+          "key": "NMAH-RWS2011-00609",
+          "type": "Images",
+          "access": "CC0",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-RWS2011-00609",
+          "width": 2808,
+          "height": 4160,
+          "resources": [
+            [
+              "High-resolution TIFF",
+              "https://ids.si.edu/ids/download?id=NMAH-RWS2011-00609.tif",
+              2906,
+              4305
+            ],
+            [
+              "High-resolution JPEG",
+              "https://ids.si.edu/ids/download?id=NMAH-RWS2011-00609.jpg",
+              2906,
+              4305
+            ],
+            [
+              "Screen Image",
+              "https://ids.si.edu/ids/download?id=NMAH-RWS2011-00609_screen",
+              null,
+              null
+            ],
+            [
+              "Thumbnail Image",
+              "https://ids.si.edu/ids/download?id=NMAH-RWS2011-00609_thumb",
+              null,
+              null
+            ]
+          ]
+        }
+      ],
+      "cc0_models": [],
+      "declared_cc0_photo_count": 1,
+      "declared_cc0_model_count": 0,
+      "representative_images": [
+        {
+          "key": "NMAH-RWS2011-00609",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-RWS2011-00609",
+          "access": "CC0",
+          "width": 2808,
+          "height": 4160
+        }
+      ],
+      "digital_models": [],
+      "removed_subthemes": [],
+      "manual_assessment": "destaque",
+      "manual_observation_pt_br": "Modelo de patente com texto extenso útil para comparar arranjos de bombas a vapor. A primeira imagem é vertical, com fundo escuro e etiqueta visível.",
+      "direct_checks": [
+        {
+          "purpose": "image_640",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-RWS2011-00609&max=640",
+          "status": 200,
+          "final_url": "https://ids.si.edu/ids/deliveryService?id=NMAH-RWS2011-00609&max=640",
+          "content_type": "image/jpeg",
+          "bytes_read": 24085,
+          "truncated": false,
+          "width": 432,
+          "height": 640,
+          "decoded": true
+        }
+      ]
+    },
+    {
+      "id": "nmah_1066637",
+      "unit": "NMAH",
+      "title": "Geometric Model by A. Harry Wheeler, Intersecting Polar Spherical Triangles",
+      "source": "https://n2t.net/ark:/65665/ng49ca746a9-047c-704b-e053-15f76fa0b4fa",
+      "ark": "https://n2t.net/ark:/65665/ng49ca746a9-047c-704b-e053-15f76fa0b4fa",
+      "source_shard": "https://smithsonian-open-access.s3.us-west-2.amazonaws.com/metadata/edan/nmah/8c.txt",
+      "source_offset": 5034508,
+      "types": [
+        "Geometric Model",
+        "Models"
+      ],
+      "themes": [
+        "computacao_matematica"
+      ],
+      "evidence": {
+        "calculo_mecanico_matematica": {
+          "exact_collection": "Medicine and Science: Mathematics",
+          "title": [
+            "specific",
+            "geometric model"
+          ],
+          "type": [
+            "specific",
+            "geometric model"
+          ],
+          "topic": [
+            "context",
+            "mathematics"
+          ],
+          "collection": [
+            "context",
+            "mathematics"
+          ]
+        }
+      },
+      "exclusion": null,
+      "nature": [
+        "physical_model"
+      ],
+      "dates": [
+        [
+          "date made",
+          "1916 08 30"
+        ]
+      ],
+      "makers": [
+        [
+          "maker",
+          "Wheeler, Albert Harry"
+        ]
+      ],
+      "catalog_numbers": [
+        {
+          "label": "ID Number",
+          "content": "MA.304723.177"
+        },
+        {
+          "label": "catalog number",
+          "content": "304723.177"
+        }
+      ],
+      "quality_groups": [
+        "A",
+        "B"
+      ],
+      "metadata_access": "CC0",
+      "narrative_words": 33,
+      "cc0_photo_count": 3,
+      "cc0_photos_sample": [
+        {
+          "key": "NMAH-DOR2014-07209",
+          "type": "Images",
+          "access": "CC0",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-DOR2014-07209",
+          "width": 7360,
+          "height": 4912,
+          "resources": [
+            [
+              "High-resolution TIFF",
+              "https://ids.si.edu/ids/download?id=NMAH-DOR2014-07209.tif",
+              7360,
+              4912
+            ],
+            [
+              "High-resolution JPEG",
+              "https://ids.si.edu/ids/download?id=NMAH-DOR2014-07209.jpg",
+              7360,
+              4912
+            ],
+            [
+              "Screen Image",
+              "https://ids.si.edu/ids/download?id=NMAH-DOR2014-07209_screen",
+              null,
+              null
+            ],
+            [
+              "Thumbnail Image",
+              "https://ids.si.edu/ids/download?id=NMAH-DOR2014-07209_thumb",
+              null,
+              null
+            ]
+          ]
+        },
+        {
+          "key": "NMAH-DOR2014-07208",
+          "type": "Images",
+          "access": "CC0",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-DOR2014-07208",
+          "width": 7360,
+          "height": 4912,
+          "resources": [
+            [
+              "High-resolution TIFF",
+              "https://ids.si.edu/ids/download?id=NMAH-DOR2014-07208.tif",
+              7360,
+              4912
+            ],
+            [
+              "High-resolution JPEG",
+              "https://ids.si.edu/ids/download?id=NMAH-DOR2014-07208.jpg",
+              7360,
+              4912
+            ],
+            [
+              "Screen Image",
+              "https://ids.si.edu/ids/download?id=NMAH-DOR2014-07208_screen",
+              null,
+              null
+            ],
+            [
+              "Thumbnail Image",
+              "https://ids.si.edu/ids/download?id=NMAH-DOR2014-07208_thumb",
+              null,
+              null
+            ]
+          ]
+        }
+      ],
+      "cc0_models": [],
+      "declared_cc0_photo_count": 3,
+      "declared_cc0_model_count": 0,
+      "representative_images": [
+        {
+          "key": "NMAH-DOR2014-07209",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-DOR2014-07209",
+          "access": "CC0",
+          "width": 7360,
+          "height": 4912
+        },
+        {
+          "key": "NMAH-DOR2014-07208",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-DOR2014-07208",
+          "access": "CC0",
+          "width": 7360,
+          "height": 4912
+        }
+      ],
+      "digital_models": [],
+      "removed_subthemes": [],
+      "manual_assessment": "evidencia_curta",
+      "manual_observation_pt_br": "A descrição explica o arranjo do papel flexível e registra a inscrição. O campo date made traz 30 de agosto, a inscrição no texto traz 20 de agosto; preserve a divergência.",
+      "direct_checks": []
+    },
+    {
+      "id": "nmah_1167871",
+      "unit": "NMAH",
+      "title": "Pendulum Quadrant",
+      "source": "https://n2t.net/ark:/65665/ng49ca746aa-170a-704b-e053-15f76fa0b4fa",
+      "ark": "https://n2t.net/ark:/65665/ng49ca746aa-170a-704b-e053-15f76fa0b4fa",
+      "source_shard": "https://smithsonian-open-access.s3.us-west-2.amazonaws.com/metadata/edan/nmah/3a.txt",
+      "source_offset": 7038798,
+      "types": [
+        "Quadrant",
+        "Patent Model",
+        "Patents",
+        "Models"
+      ],
+      "themes": [
+        "fisica_instrumentos"
+      ],
+      "evidence": {
+        "instrumentos_medicao": {
+          "exact_collection": "Medicine and Science: Physical Sciences"
+        }
+      },
+      "exclusion": null,
+      "nature": [
+        "patent_model"
+      ],
+      "dates": [
+        [
+          "date made",
+          "1857"
+        ]
+      ],
+      "makers": [],
+      "catalog_numbers": [
+        {
+          "label": "ID Number",
+          "content": "PH.309356"
+        },
+        {
+          "label": "catalog number",
+          "content": "309356"
+        }
+      ],
+      "quality_groups": [
+        "A",
+        "B"
+      ],
+      "metadata_access": "CC0",
+      "narrative_words": 31,
+      "cc0_photo_count": 1,
+      "cc0_photos_sample": [
+        {
+          "key": "NMAH-AHB2017q129132",
+          "type": "Images",
+          "access": "CC0",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-AHB2017q129132",
+          "width": 4480,
+          "height": 3360,
+          "resources": [
+            [
+              "High-resolution JPEG",
+              "https://ids.si.edu/ids/download?id=NMAH-AHB2017q129132.jpg",
+              4608,
+              3456
+            ],
+            [
+              "Screen Image",
+              "https://ids.si.edu/ids/download?id=NMAH-AHB2017q129132_screen",
+              null,
+              null
+            ],
+            [
+              "Thumbnail Image",
+              "https://ids.si.edu/ids/download?id=NMAH-AHB2017q129132_thumb",
+              null,
+              null
+            ]
+          ]
+        }
+      ],
+      "cc0_models": [],
+      "declared_cc0_photo_count": 1,
+      "declared_cc0_model_count": 0,
+      "representative_images": [
+        {
+          "key": "NMAH-AHB2017q129132",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-AHB2017q129132",
+          "access": "CC0",
+          "width": 4480,
+          "height": 3360
+        }
+      ],
+      "digital_models": [],
+      "removed_subthemes": [
+        "navegacao_cartografia"
+      ],
+      "manual_assessment": "tema_secundario_ausente",
+      "manual_observation_pt_br": "O texto diz explicitamente que foi projetado para medir latitude no mar. O rótulo final em Física é pertinente e Navegação ficou de fora. A vista mostra bem o arco, com etiqueta na margem.",
+      "direct_checks": [
+        {
+          "purpose": "image_640",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-AHB2017q129132&max=640",
+          "status": 200,
+          "final_url": "https://ids.si.edu/ids/deliveryService?id=NMAH-AHB2017q129132&max=640",
+          "content_type": "image/jpeg",
+          "bytes_read": 19818,
+          "truncated": false,
+          "width": 640,
+          "height": 480,
+          "decoded": true
+        }
+      ]
+    },
+    {
+      "id": "nmah_633610",
+      "unit": "NMAH",
+      "title": "Sailor's Embroidery",
+      "source": "https://n2t.net/ark:/65665/ng49ca746ab-62c7-704b-e053-15f76fa0b4fa",
+      "ark": "https://n2t.net/ark:/65665/ng49ca746ab-62c7-704b-e053-15f76fa0b4fa",
+      "source_shard": "https://smithsonian-open-access.s3.us-west-2.amazonaws.com/metadata/edan/nmah/24.txt",
+      "source_offset": 8707265,
+      "types": [
+        "embroidered picture",
+        "Embroidery (visual works)"
+      ],
+      "themes": [],
+      "evidence": {},
+      "exclusion": "post_pilot_generalist_mismatch",
+      "nature": [],
+      "dates": [
+        [
+          "Date made",
+          "late 19th Century"
+        ]
+      ],
+      "makers": [
+        [
+          "maker",
+          "Adams, J. M."
+        ]
+      ],
+      "catalog_numbers": [
+        {
+          "label": "ID Number",
+          "content": "TE.E388178"
+        },
+        {
+          "label": "catalog number",
+          "content": "E388178"
+        }
+      ],
+      "quality_groups": [],
+      "metadata_access": "CC0",
+      "narrative_words": 332,
+      "cc0_photo_count": 2,
+      "cc0_photos_sample": [
+        {
+          "key": "NMAH-RWS2015-06689",
+          "type": "Images",
+          "access": "CC0",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-RWS2015-06689",
+          "width": 7040,
+          "height": 5008,
+          "resources": [
+            [
+              "High-resolution TIFF",
+              "https://ids.si.edu/ids/download?id=NMAH-RWS2015-06689.tif",
+              7248,
+              5156
+            ],
+            [
+              "High-resolution JPEG",
+              "https://ids.si.edu/ids/download?id=NMAH-RWS2015-06689.jpg",
+              7248,
+              5156
+            ],
+            [
+              "Screen Image",
+              "https://ids.si.edu/ids/download?id=NMAH-RWS2015-06689_screen",
+              null,
+              null
+            ],
+            [
+              "Thumbnail Image",
+              "https://ids.si.edu/ids/download?id=NMAH-RWS2015-06689_thumb",
+              null,
+              null
+            ]
+          ]
+        },
+        {
+          "key": "NMAH-72-9184",
+          "type": "Images",
+          "access": "CC0",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-72-9184",
+          "width": 2880,
+          "height": 1888,
+          "resources": [
+            [
+              "High-resolution JPEG",
+              "https://ids.si.edu/ids/download?id=NMAH-72-9184.jpg",
+              3157,
+              2070
+            ],
+            [
+              "Screen Image",
+              "https://ids.si.edu/ids/download?id=NMAH-72-9184_screen",
+              null,
+              null
+            ],
+            [
+              "Thumbnail Image",
+              "https://ids.si.edu/ids/download?id=NMAH-72-9184_thumb",
+              null,
+              null
+            ]
+          ]
+        }
+      ],
+      "cc0_models": [],
+      "declared_cc0_photo_count": 2,
+      "declared_cc0_model_count": 0,
+      "representative_images": [
+        {
+          "key": "NMAH-RWS2015-06689",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-RWS2015-06689",
+          "access": "CC0",
+          "width": 7040,
+          "height": 5008
+        },
+        {
+          "key": "NMAH-72-9184",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-72-9184",
+          "access": "CC0",
+          "width": 2880,
+          "height": 1888
+        }
+      ],
+      "digital_models": [],
+      "removed_subthemes": [
+        "transportes_terrestres_aquaticos"
+      ],
+      "manual_assessment": "falso_positivo_corrigido",
+      "manual_observation_pt_br": "Bordado de marinheiro. O texto toca em navegação, mas a peça não é tecnologia de transporte; foi removida no ajuste final.",
+      "direct_checks": []
+    },
+    {
+      "id": "nmah_1855544",
+      "unit": "NMAH",
+      "title": "Child walking",
+      "source": "https://n2t.net/ark:/65665/ng49ca746b4-26f9-704b-e053-15f76fa0b4fa",
+      "ark": "https://n2t.net/ark:/65665/ng49ca746b4-26f9-704b-e053-15f76fa0b4fa",
+      "source_shard": "https://smithsonian-open-access.s3.us-west-2.amazonaws.com/metadata/edan/nmah/d0.txt",
+      "source_offset": 4477986,
+      "types": [
+        "cyanotype",
+        "Photographs"
+      ],
+      "themes": [],
+      "evidence": {},
+      "exclusion": "uncorroborated",
+      "nature": [],
+      "dates": [
+        [
+          "date made",
+          "1884-1886"
+        ]
+      ],
+      "makers": [
+        [
+          "maker",
+          "Muybridge, Eadweard"
+        ]
+      ],
+      "catalog_numbers": [
+        {
+          "label": "ID Number",
+          "content": "PG.003856.0363"
+        },
+        {
+          "label": "catalog number",
+          "content": "3856.0363"
+        }
+      ],
+      "quality_groups": [],
+      "metadata_access": "CC0",
+      "narrative_words": 0,
+      "cc0_photo_count": 1,
+      "cc0_photos_sample": [
+        {
+          "key": "SIA-2004-41291",
+          "type": "Images",
+          "access": "CC0",
+          "url": "https://ids.si.edu/ids/deliveryService?id=SIA-2004-41291",
+          "width": 3200,
+          "height": 1937,
+          "resources": [
+            [
+              "High-resolution TIFF",
+              "https://ids.si.edu/ids/download?id=SIA-2004-41291.tif",
+              3276,
+              1983
+            ],
+            [
+              "High-resolution JPEG",
+              "https://ids.si.edu/ids/download?id=SIA-2004-41291.jpg",
+              3276,
+              1983
+            ],
+            [
+              "Screen Image",
+              "https://ids.si.edu/ids/download?id=SIA-2004-41291_screen",
+              null,
+              null
+            ],
+            [
+              "Thumbnail Image",
+              "https://ids.si.edu/ids/download?id=SIA-2004-41291_thumb",
+              null,
+              null
+            ]
+          ]
+        }
+      ],
+      "cc0_models": [],
+      "declared_cc0_photo_count": 1,
+      "declared_cc0_model_count": 0,
+      "representative_images": [
+        {
+          "key": "SIA-2004-41291",
+          "url": "https://ids.si.edu/ids/deliveryService?id=SIA-2004-41291",
+          "access": "CC0",
+          "width": 3200,
+          "height": 1937
+        }
+      ],
+      "digital_models": [],
+      "removed_subthemes": [],
+      "manual_assessment": "falso_negativo_contextual",
+      "manual_observation_pt_br": "Estudo de movimento humano com uma mídia aberta. A imagem mostra tiras de exposições cianotípicas e material de inventário. Pode enriquecer uma exposição de técnicas fotográficas, embora o mecanismo não o selecione.",
+      "direct_checks": [
+        {
+          "purpose": "image_640",
+          "url": "https://ids.si.edu/ids/deliveryService?id=SIA-2004-41291&max=640",
+          "status": 200,
+          "final_url": "https://ids.si.edu/ids/deliveryService?id=SIA-2004-41291&max=640",
+          "content_type": "image/jpeg",
+          "bytes_read": 45504,
+          "truncated": false,
+          "width": 640,
+          "height": 387,
+          "decoded": true
+        },
+        {
+          "purpose": "source_catalog",
+          "url": "https://americanhistory.si.edu/collections/object/nmah_1855544",
+          "status": 403,
+          "content_type": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "id": "nmah_1097422",
+      "unit": "NMAH",
+      "title": "Nathanael Greene at Eutaw Springs, United States, 1781 (U.S. Mint copy dies)",
+      "source": "https://n2t.net/ark:/65665/ng49ca746a9-5734-704b-e053-15f76fa0b4fa",
+      "ark": "https://n2t.net/ark:/65665/ng49ca746a9-5734-704b-e053-15f76fa0b4fa",
+      "source_shard": "https://smithsonian-open-access.s3.us-west-2.amazonaws.com/metadata/edan/nmah/bb.txt",
+      "source_offset": 5824812,
+      "types": [
+        "Medal",
+        "Medals"
+      ],
+      "themes": [],
+      "evidence": {},
+      "exclusion": "no_thematic_signal",
+      "nature": [],
+      "dates": [
+        [
+          "Date made",
+          "1781"
+        ]
+      ],
+      "makers": [
+        [
+          "manufacturer",
+          "United States Mint"
+        ]
+      ],
+      "catalog_numbers": [
+        {
+          "label": "ID Number",
+          "content": "1980.0444.06"
+        },
+        {
+          "label": "catalog number",
+          "content": "1980.0444.06"
+        }
+      ],
+      "quality_groups": [],
+      "metadata_access": "CC0",
+      "narrative_words": 73,
+      "cc0_photo_count": 2,
+      "cc0_photos_sample": [
+        {
+          "key": "NMAH-JN2016-01909",
+          "type": "Images",
+          "access": "CC0",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-JN2016-01909",
+          "width": 7040,
+          "height": 5280,
+          "resources": [
+            [
+              "High-resolution TIFF",
+              "https://ids.si.edu/ids/download?id=NMAH-JN2016-01909.tif",
+              7200,
+              5400
+            ],
+            [
+              "High-resolution JPEG",
+              "https://ids.si.edu/ids/download?id=NMAH-JN2016-01909.jpg",
+              7200,
+              5400
+            ],
+            [
+              "Screen Image",
+              "https://ids.si.edu/ids/download?id=NMAH-JN2016-01909_screen",
+              null,
+              null
+            ],
+            [
+              "Thumbnail Image",
+              "https://ids.si.edu/ids/download?id=NMAH-JN2016-01909_thumb",
+              null,
+              null
+            ]
+          ]
+        },
+        {
+          "key": "NMAH-JN2016-01910",
+          "type": "Images",
+          "access": "CC0",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-JN2016-01910",
+          "width": 7040,
+          "height": 5280,
+          "resources": [
+            [
+              "High-resolution TIFF",
+              "https://ids.si.edu/ids/download?id=NMAH-JN2016-01910.tif",
+              7204,
+              5403
+            ],
+            [
+              "High-resolution JPEG",
+              "https://ids.si.edu/ids/download?id=NMAH-JN2016-01910.jpg",
+              7204,
+              5403
+            ],
+            [
+              "Screen Image",
+              "https://ids.si.edu/ids/download?id=NMAH-JN2016-01910_screen",
+              null,
+              null
+            ],
+            [
+              "Thumbnail Image",
+              "https://ids.si.edu/ids/download?id=NMAH-JN2016-01910_thumb",
+              null,
+              null
+            ]
+          ]
+        }
+      ],
+      "cc0_models": [],
+      "declared_cc0_photo_count": 2,
+      "declared_cc0_model_count": 0,
+      "representative_images": [
+        {
+          "key": "NMAH-JN2016-01909",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-JN2016-01909",
+          "access": "CC0",
+          "width": 7040,
+          "height": 5280
+        },
+        {
+          "key": "NMAH-JN2016-01910",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-JN2016-01910",
+          "access": "CC0",
+          "width": 7040,
+          "height": 5280
+        }
+      ],
+      "digital_models": [],
+      "removed_subthemes": [],
+      "manual_assessment": "exclusao_adequada",
+      "manual_observation_pt_br": "Exemplar numismático comemorativo. Foto e texto não justificam sua presença como peça tecnológica no recorte atual.",
+      "direct_checks": []
+    },
+    {
+      "id": "nmah_1121282",
+      "unit": "NMAH",
+      "title": "Reading Telescope",
+      "source": "https://n2t.net/ark:/65665/ng49ca746a9-93d0-704b-e053-15f76fa0b4fa",
+      "ark": "https://n2t.net/ark:/65665/ng49ca746a9-93d0-704b-e053-15f76fa0b4fa",
+      "source_shard": "https://smithsonian-open-access.s3.us-west-2.amazonaws.com/metadata/edan/nmah/43.txt",
+      "source_offset": 6810020,
+      "types": [
+        "pointing telescope",
+        "reading telescope"
+      ],
+      "themes": [
+        "astronomia_espaco",
+        "fisica_instrumentos"
+      ],
+      "evidence": {
+        "instrumentos_medicao": {
+          "exact_collection": "Medicine and Science: Physical Sciences"
+        },
+        "observacao_astronomica": {
+          "title": [
+            "specific",
+            "telescope"
+          ],
+          "type": [
+            "specific",
+            "telescope"
+          ],
+          "narrative": [
+            "specific",
+            "telescope"
+          ]
+        }
+      },
+      "exclusion": null,
+      "nature": [],
+      "dates": [
+        [
+          "date made",
+          "around 1890"
+        ]
+      ],
+      "makers": [
+        [
+          "maker",
+          "Societe Genevoise d’Instruments de Physique"
+        ]
+      ],
+      "catalog_numbers": [
+        {
+          "label": "ID Number",
+          "content": "1992.0477.03.1"
+        },
+        {
+          "label": "catalog number",
+          "content": "1992.0477.03.1"
+        }
+      ],
+      "quality_groups": [
+        "B"
+      ],
+      "metadata_access": "CC0",
+      "narrative_words": 60,
+      "cc0_photo_count": 0,
+      "cc0_photos_sample": [],
+      "cc0_models": [],
+      "declared_cc0_photo_count": 0,
+      "declared_cc0_model_count": 0,
+      "representative_images": [],
+      "digital_models": [],
+      "removed_subthemes": [],
+      "manual_assessment": "tema_secundario_amplo",
+      "manual_observation_pt_br": "O instrumento observa escalas de instrumentos com espelho. Física é pertinente; a atribuição em Astronomia pela palavra telescope é ampla para este uso.",
+      "direct_checks": []
+    },
+    {
+      "id": "nmah_762333",
+      "unit": "NMAH",
+      "title": "Geologist's Compass",
+      "source": "https://n2t.net/ark:/65665/ng49ca746a5-adaf-704b-e053-15f76fa0b4fa",
+      "ark": "https://n2t.net/ark:/65665/ng49ca746a5-adaf-704b-e053-15f76fa0b4fa",
+      "source_shard": "https://smithsonian-open-access.s3.us-west-2.amazonaws.com/metadata/edan/nmah/bf.txt",
+      "source_offset": 6031508,
+      "types": [
+        "Pocket Compass"
+      ],
+      "themes": [
+        "fisica_instrumentos",
+        "navegacao_tempo"
+      ],
+      "evidence": {
+        "instrumentos_medicao": {
+          "exact_collection": "Medicine and Science: Physical Sciences"
+        },
+        "navegacao_cartografia": {
+          "exact_collection": "Measuring & Mapping",
+          "title": [
+            "context",
+            "compass"
+          ],
+          "type": [
+            "context",
+            "compass"
+          ],
+          "topic": [
+            "context",
+            "surveying"
+          ],
+          "collection": [
+            "context",
+            "surveying"
+          ]
+        }
+      },
+      "exclusion": null,
+      "nature": [],
+      "dates": [],
+      "makers": [
+        [
+          "maker",
+          "Keuffel & Esser Co."
+        ]
+      ],
+      "catalog_numbers": [
+        {
+          "label": "ID Number",
+          "content": "PH.333652"
+        },
+        {
+          "label": "catalog number",
+          "content": "333652"
+        }
+      ],
+      "quality_groups": [
+        "B"
+      ],
+      "metadata_access": "CC0",
+      "narrative_words": 198,
+      "cc0_photo_count": 0,
+      "cc0_photos_sample": [],
+      "cc0_models": [],
+      "declared_cc0_photo_count": 0,
+      "declared_cc0_model_count": 0,
+      "representative_images": [],
+      "digital_models": [],
+      "removed_subthemes": [],
+      "manual_assessment": "fonte_sem_foto",
+      "manual_observation_pt_br": "A ficha informa escala de declinação, graduação e aplicação em topografia. O ano inscrito é informação textual e não foi tomado como fabricação.",
+      "direct_checks": [
+        {
+          "purpose": "source_catalog",
+          "url": "https://americanhistory.si.edu/collections/object/nmah_762333",
+          "status": 403,
+          "content_type": "text/html; charset=UTF-8"
+        },
+        {
+          "purpose": "source_ark",
+          "url": "https://n2t.net/ark:/65665/ng49ca746a5-adaf-704b-e053-15f76fa0b4fa",
+          "status": 403,
+          "content_type": "text/html; charset=UTF-8"
+        },
+        {
+          "purpose": "source_collections_search",
+          "url": "https://collections.si.edu/search/detail/edanmdm%3Anmah_762333?print=yes",
+          "status": 403,
+          "content_type": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "id": "nmah_713167",
+      "unit": "NMAH",
+      "title": "Western Electric / NBC suspension carbon radio microphone",
+      "source": "https://n2t.net/ark:/65665/ng49ca746a5-3f23-704b-e053-15f76fa0b4fa",
+      "ark": "https://n2t.net/ark:/65665/ng49ca746a5-3f23-704b-e053-15f76fa0b4fa",
+      "source_shard": "https://smithsonian-open-access.s3.us-west-2.amazonaws.com/metadata/edan/nmah/75.txt",
+      "source_offset": 5894968,
+      "types": [
+        "Microphone",
+        "Microphone; Audio Devices",
+        "Microphones"
+      ],
+      "themes": [
+        "comunicacao"
+      ],
+      "evidence": {
+        "transmissao_registro_sinais": {
+          "collection": [
+            "context",
+            "Work and Industry: Electricity"
+          ],
+          "title": [
+            "specific",
+            "microphone"
+          ],
+          "type": [
+            "specific",
+            "microphone"
+          ],
+          "narrative": [
+            "specific",
+            "microphone"
+          ]
+        }
+      },
+      "exclusion": null,
+      "nature": [],
+      "dates": [
+        [
+          "Date made",
+          "1925"
+        ]
+      ],
+      "makers": [
+        [
+          "maker",
+          "Western Electric"
+        ]
+      ],
+      "catalog_numbers": [
+        {
+          "label": "ID Number",
+          "content": "EM.311446"
+        },
+        {
+          "label": "catalog number",
+          "content": "311446"
+        }
+      ],
+      "quality_groups": [
+        "B"
+      ],
+      "metadata_access": "CC0",
+      "narrative_words": 68,
+      "cc0_photo_count": 0,
+      "cc0_photos_sample": [],
+      "cc0_models": [],
+      "declared_cc0_photo_count": 0,
+      "declared_cc0_model_count": 0,
+      "representative_images": [],
+      "digital_models": [],
+      "removed_subthemes": [],
+      "manual_assessment": "fonte_sem_foto",
+      "manual_observation_pt_br": "Descreve por que a suspensão elástica do microfone evita transmissão de vibração. Serve para uma afirmação específica sobre técnica de gravação.",
+      "direct_checks": [
+        {
+          "purpose": "source_collections_search",
+          "url": "https://collections.si.edu/search/detail/edanmdm%3Anmah_713167?print=yes",
+          "status": 403,
+          "content_type": "text/html; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "id": "nmah_722924",
+      "unit": "NMAH",
+      "title": "Wire Test Tube Rack Containing 3 Sets of 32 Test Tubes - Used in Dr. Salk's Color Test for Polio Antibodies",
+      "source": "https://n2t.net/ark:/65665/ng49ca746a5-666c-704b-e053-15f76fa0b4fa",
+      "ark": "https://n2t.net/ark:/65665/ng49ca746a5-666c-704b-e053-15f76fa0b4fa",
+      "source_shard": "https://smithsonian-open-access.s3.us-west-2.amazonaws.com/metadata/edan/nmah/3a.txt",
+      "source_offset": 9516818,
+      "types": [
+        "polio vaccine, color test for antibodies",
+        "Culture Medium, Polio Vaccine; Drugs; Liquid"
+      ],
+      "themes": [
+        "medicina_biologia"
+      ],
+      "evidence": {
+        "biologia_farmacia": {
+          "exact_collection": "Medicine and Science: Medicine",
+          "type": [
+            "specific",
+            "vaccine"
+          ],
+          "topic": [
+            "specific",
+            "vaccine"
+          ],
+          "collection": [
+            "specific",
+            "antibody"
+          ]
+        }
+      },
+      "exclusion": null,
+      "nature": [],
+      "dates": [
+        [
+          "date made",
+          "1950s"
+        ],
+        [
+          "date made",
+          "early 1950s"
+        ]
+      ],
+      "makers": [
+        [
+          "maker",
+          "Salk, Jonas E."
+        ]
+      ],
+      "catalog_numbers": [
+        {
+          "label": "ID Number",
+          "content": "MG.221419.08"
+        },
+        {
+          "label": "catalog number",
+          "content": "221419.08"
+        }
+      ],
+      "quality_groups": [
+        "A"
+      ],
+      "metadata_access": "CC0",
+      "narrative_words": 0,
+      "cc0_photo_count": 4,
+      "cc0_photos_sample": [
+        {
+          "key": "NMAH-AHB2017q017497",
+          "type": "Images",
+          "access": "CC0",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-AHB2017q017497",
+          "width": 4160,
+          "height": 2776,
+          "resources": [
+            [
+              "High-resolution JPEG",
+              "https://ids.si.edu/ids/download?id=NMAH-AHB2017q017497.jpg",
+              4352,
+              2904
+            ],
+            [
+              "Screen Image",
+              "https://ids.si.edu/ids/download?id=NMAH-AHB2017q017497_screen",
+              null,
+              null
+            ],
+            [
+              "Thumbnail Image",
+              "https://ids.si.edu/ids/download?id=NMAH-AHB2017q017497_thumb",
+              null,
+              null
+            ]
+          ]
+        },
+        {
+          "key": "NMAH-AHB2017q017498",
+          "type": "Images",
+          "access": "CC0",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-AHB2017q017498",
+          "width": 4160,
+          "height": 2776,
+          "resources": [
+            [
+              "High-resolution JPEG",
+              "https://ids.si.edu/ids/download?id=NMAH-AHB2017q017498.jpg",
+              4352,
+              2904
+            ],
+            [
+              "Screen Image",
+              "https://ids.si.edu/ids/download?id=NMAH-AHB2017q017498_screen",
+              null,
+              null
+            ],
+            [
+              "Thumbnail Image",
+              "https://ids.si.edu/ids/download?id=NMAH-AHB2017q017498_thumb",
+              null,
+              null
+            ]
+          ]
+        }
+      ],
+      "cc0_models": [],
+      "declared_cc0_photo_count": 4,
+      "declared_cc0_model_count": 0,
+      "representative_images": [
+        {
+          "key": "NMAH-AHB2017q017497",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-AHB2017q017497",
+          "access": "CC0",
+          "width": 4160,
+          "height": 2776
+        },
+        {
+          "key": "NMAH-AHB2017q017498",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-AHB2017q017498",
+          "access": "CC0",
+          "width": 4160,
+          "height": 2776
+        }
+      ],
+      "digital_models": [],
+      "removed_subthemes": [],
+      "manual_assessment": "visual_com_pouca_evidencia",
+      "manual_observation_pt_br": "O título identifica o rack e a finalidade do teste. A ficha não tem narrativa e o contexto de exibição deve citar outra fonte sobre o teste.",
+      "direct_checks": []
+    },
+    {
+      "id": "nmah_994368",
+      "unit": "NMAH",
+      "title": "Florentine Bottle",
+      "source": "https://n2t.net/ark:/65665/ng49ca746aa-b4e9-704b-e053-15f76fa0b4fa",
+      "ark": "https://n2t.net/ark:/65665/ng49ca746aa-b4e9-704b-e053-15f76fa0b4fa",
+      "source_shard": "https://smithsonian-open-access.s3.us-west-2.amazonaws.com/metadata/edan/nmah/3a.txt",
+      "source_offset": 6921437,
+      "types": [
+        "bottle",
+        "Bottles"
+      ],
+      "themes": [
+        "medicina_biologia"
+      ],
+      "evidence": {
+        "biologia_farmacia": {
+          "exact_collection": "European Apothecary",
+          "topic": [
+            "specific",
+            "apothecary"
+          ],
+          "collection": [
+            "specific",
+            "apothecary"
+          ]
+        }
+      },
+      "exclusion": null,
+      "nature": [],
+      "dates": [
+        [
+          "date made",
+          "17th-18th century"
+        ]
+      ],
+      "makers": [],
+      "catalog_numbers": [
+        {
+          "label": "ID Number",
+          "content": "1991.0664.0930"
+        },
+        {
+          "label": "catalog number",
+          "content": "M-06326"
+        },
+        {
+          "label": "catalog number",
+          "content": "1991.0664.0930"
+        }
+      ],
+      "quality_groups": [
+        "A",
+        "B"
+      ],
+      "metadata_access": "CC0",
+      "narrative_words": 32,
+      "cc0_photo_count": 1,
+      "cc0_photos_sample": [
+        {
+          "key": "NMAH-AHB2010q04483",
+          "type": "Images",
+          "access": "CC0",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-AHB2010q04483",
+          "width": 1159,
+          "height": 1600,
+          "resources": [
+            [
+              "High-resolution JPEG",
+              "https://ids.si.edu/ids/download?id=NMAH-AHB2010q04483.jpg",
+              1218,
+              1682
+            ],
+            [
+              "Screen Image",
+              "https://ids.si.edu/ids/download?id=NMAH-AHB2010q04483_screen",
+              null,
+              null
+            ],
+            [
+              "Thumbnail Image",
+              "https://ids.si.edu/ids/download?id=NMAH-AHB2010q04483_thumb",
+              null,
+              null
+            ]
+          ]
+        }
+      ],
+      "cc0_models": [],
+      "declared_cc0_photo_count": 1,
+      "declared_cc0_model_count": 0,
+      "representative_images": [
+        {
+          "key": "NMAH-AHB2010q04483",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-AHB2010q04483",
+          "access": "CC0",
+          "width": 1159,
+          "height": 1600
+        }
+      ],
+      "digital_models": [],
+      "removed_subthemes": [],
+      "manual_assessment": "serie_repetitiva",
+      "manual_observation_pt_br": "Mesmo título e narrativa de uso que o exemplar nmah_994376, mas foto e ID próprios. Evidência apoiada para o tipo e seu uso, com baixo ganho de apresentar os dois na mesma tela.",
+      "direct_checks": [
+        {
+          "purpose": "image_640",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-AHB2010q04483&max=640",
+          "status": 200,
+          "final_url": "https://ids.si.edu/ids/deliveryService?id=NMAH-AHB2010q04483&max=640",
+          "content_type": "image/jpeg",
+          "bytes_read": 63377,
+          "truncated": false,
+          "width": 464,
+          "height": 640,
+          "decoded": true
+        }
+      ]
+    },
+    {
+      "id": "nmah_994376",
+      "unit": "NMAH",
+      "title": "Florentine Bottle",
+      "source": "https://n2t.net/ark:/65665/ng49ca746ab-0fa0-704b-e053-15f76fa0b4fa",
+      "ark": "https://n2t.net/ark:/65665/ng49ca746ab-0fa0-704b-e053-15f76fa0b4fa",
+      "source_shard": "https://smithsonian-open-access.s3.us-west-2.amazonaws.com/metadata/edan/nmah/65.txt",
+      "source_offset": 1424626,
+      "types": [
+        "bottle",
+        "Bottles"
+      ],
+      "themes": [
+        "medicina_biologia"
+      ],
+      "evidence": {
+        "biologia_farmacia": {
+          "exact_collection": "European Apothecary",
+          "topic": [
+            "specific",
+            "apothecary"
+          ],
+          "collection": [
+            "specific",
+            "apothecary"
+          ]
+        }
+      },
+      "exclusion": null,
+      "nature": [],
+      "dates": [
+        [
+          "date made",
+          "17th-18th century"
+        ]
+      ],
+      "makers": [],
+      "catalog_numbers": [
+        {
+          "label": "ID Number",
+          "content": "1991.0664.0939"
+        },
+        {
+          "label": "catalog number",
+          "content": "M-06335"
+        },
+        {
+          "label": "catalog number",
+          "content": "1991.0664.0939"
+        }
+      ],
+      "quality_groups": [
+        "A",
+        "B"
+      ],
+      "metadata_access": "CC0",
+      "narrative_words": 32,
+      "cc0_photo_count": 1,
+      "cc0_photos_sample": [
+        {
+          "key": "NMAH-AHB2010q04788-000001",
+          "type": "Images",
+          "access": "CC0",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-AHB2010q04788-000001",
+          "width": 1107,
+          "height": 1600,
+          "resources": [
+            [
+              "High-resolution JPEG",
+              "https://ids.si.edu/ids/download?id=NMAH-AHB2010q04788-000001.jpg",
+              1312,
+              1896
+            ],
+            [
+              "Screen Image",
+              "https://ids.si.edu/ids/download?id=NMAH-AHB2010q04788-000001_screen",
+              null,
+              null
+            ],
+            [
+              "Thumbnail Image",
+              "https://ids.si.edu/ids/download?id=NMAH-AHB2010q04788-000001_thumb",
+              null,
+              null
+            ]
+          ]
+        }
+      ],
+      "cc0_models": [],
+      "declared_cc0_photo_count": 1,
+      "declared_cc0_model_count": 0,
+      "representative_images": [
+        {
+          "key": "NMAH-AHB2010q04788-000001",
+          "url": "https://ids.si.edu/ids/deliveryService?id=NMAH-AHB2010q04788-000001",
+          "access": "CC0",
+          "width": 1107,
+          "height": 1600
+        }
+      ],
+      "digital_models": [],
+      "removed_subthemes": [],
+      "manual_assessment": "serie_repetitiva",
+      "manual_observation_pt_br": "Segundo exemplar com texto idêntico sobre destilação de óleos florais. Pode ser recuperado quando houver comparação explícita de exemplares.",
+      "direct_checks": []
+    },
+    {
+      "id": "nmah_1184009",
+      "unit": "NMAH",
+      "title": "Thermometer (replica)",
+      "source": "https://n2t.net/ark:/65665/ng49ca746aa-423e-704b-e053-15f76fa0b4fa",
+      "ark": "https://n2t.net/ark:/65665/ng49ca746aa-423e-704b-e053-15f76fa0b4fa",
+      "source_shard": "https://smithsonian-open-access.s3.us-west-2.amazonaws.com/metadata/edan/nmah/a7.txt",
+      "source_offset": 6359139,
+      "types": [
+        "thermometer (replica)"
+      ],
+      "themes": [
+        "fisica_instrumentos"
+      ],
+      "evidence": {
+        "instrumentos_medicao": {
+          "exact_collection": "Medicine and Science: Physical Sciences",
+          "title": [
+            "specific",
+            "thermometer"
+          ],
+          "type": [
+            "specific",
+            "thermometer"
+          ],
+          "narrative": [
+            "specific",
+            "thermometer"
+          ]
+        }
+      },
+      "exclusion": null,
+      "nature": [
+        "replica"
+      ],
+      "dates": [],
+      "makers": [],
+      "catalog_numbers": [
+        {
+          "label": "ID Number",
+          "content": "PH.322751"
+        },
+        {
+          "label": "catalog number",
+          "content": "322751"
+        }
+      ],
+      "quality_groups": [],
+      "metadata_access": "CC0",
+      "narrative_words": 24,
+      "cc0_photo_count": 0,
+      "cc0_photos_sample": [],
+      "cc0_models": [],
+      "declared_cc0_photo_count": 0,
+      "declared_cc0_model_count": 0,
+      "representative_images": [],
+      "digital_models": [],
+      "removed_subthemes": [],
+      "manual_assessment": "replica",
+      "manual_observation_pt_br": "A peça documenta um tipo instrumental histórico como réplica; a ficha não expõe foto CC0 neste snapshot. A distinção de época e natureza precisa ficar visível.",
+      "direct_checks": []
+    },
+    {
+      "id": "nmah_1372558",
+      "unit": "NMAH",
+      "title": "Notebook with Issues of OCR Today and Recognition Technologies Today",
+      "source": "https://n2t.net/ark:/65665/ng49ca746ac-f7f6-704b-e053-15f76fa0b4fa",
+      "themes": [],
+      "quality_groups": [],
+      "present_in_s3": true,
+      "classified_relevant": false,
+      "declared_cc0_photo_count": 0,
+      "manual_assessment": "falso_negativo_contextual",
+      "manual_observation_pt_br": "A busca geral da API apresentou um fichário de revistas técnicas de OCR. A descrição identifica vários métodos de entrada automática de dados. É uma exceção útil como fonte histórica em automação, mesmo que a regra exclua esse tipo documental da galeria."
+    }
+  ]
+}

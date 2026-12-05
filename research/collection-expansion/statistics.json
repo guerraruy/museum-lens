@@ -1,0 +1,3563 @@
+{
+  "study_date": "2026-12-05",
+  "license_labels_are_asset_declarations": true,
+  "study_design": {
+    "deutsches_museum": "full pinned LIDO archive census",
+    "additional_smithsonian": "5 fixed whole EDAN shards per unit and prior scoped API observations",
+    "europeana": "documentation only; no queries or counts; excluded from scenarios",
+    "visual_audit": "stratified first-asset technical checks and purposive curation, no population extrapolation"
+  },
+  "deutsches_museum": {
+    "release": {
+      "id": 23390321,
+      "latest_verified_id": 23390321,
+      "version": "2026Q2",
+      "published": "2026-07-01",
+      "record_url": "https://zenodo.org/records/23390321",
+      "doi": "https://doi.org/10.5281/zenodo.23390321",
+      "bytes_archive": 23242850,
+      "md5": "816067aa59966e579f40d54f5608690a",
+      "files": 56373,
+      "xml_payload_bytes": 584708326,
+      "duplicates": {}
+    },
+    "totals": {
+      "raw": {
+        "records": 56373,
+        "identity": 56373,
+        "relevant": 36544,
+        "narrative": 9836,
+        "description_or_techdata": 11481,
+        "date": 31308,
+        "metadata_open": 56373,
+        "image_reference": 55375,
+        "image_open": 55375,
+        "multi_open": 44009,
+        "image_context40": 6214,
+        "image_context120": 1856,
+        "legacy_first_open_id": 2502,
+        "word_120_299": 1682,
+        "purpose": 3173,
+        "A": 32225,
+        "B": 6557,
+        "B_with_open_image": 6458,
+        "C": 1326,
+        "word_0": 46537,
+        "unedited_notice": 36905,
+        "techdata": 5081,
+        "technical_specifications": 6363,
+        "maker": 10190,
+        "historical": 1685,
+        "technical": 1741,
+        "component_without_context": 396,
+        "word_300_plus": 199,
+        "word_40_119": 4420,
+        "word_1_39": 3535,
+        "three_d_open": 187,
+        "generic_title": 12,
+        "B_without_open_image": 99
+      },
+      "relevant": {
+        "records": 36544,
+        "identity": 36544,
+        "relevant": 36544,
+        "narrative": 9155,
+        "description_or_techdata": 10172,
+        "date": 23542,
+        "metadata_open": 36544,
+        "image_reference": 35620,
+        "image_open": 35620,
+        "multi_open": 28642,
+        "image_context40": 5752,
+        "image_context120": 1713,
+        "legacy_first_open_id": 1716,
+        "word_120_299": 1542,
+        "purpose": 3066,
+        "A": 32225,
+        "B": 6557,
+        "B_with_open_image": 6458,
+        "C": 1326,
+        "word_0": 27389,
+        "unedited_notice": 19947,
+        "maker": 9162,
+        "historical": 1569,
+        "technical_specifications": 5556,
+        "technical": 1675,
+        "word_300_plus": 194,
+        "techdata": 4325,
+        "word_40_119": 4096,
+        "three_d_open": 169,
+        "component_without_context": 266,
+        "word_1_39": 3323,
+        "B_without_open_image": 99,
+        "generic_title": 6
+      }
+    },
+    "themes_multilabel": {
+      "astronomia_espaco": {
+        "records": 1053,
+        "identity": 1053,
+        "relevant": 1053,
+        "date": 965,
+        "maker": 704,
+        "metadata_open": 1053,
+        "image_reference": 1049,
+        "image_open": 1049,
+        "multi_open": 675,
+        "word_0": 230,
+        "A": 1016,
+        "narrative": 823,
+        "description_or_techdata": 832,
+        "technical_specifications": 354,
+        "image_context40": 497,
+        "image_context120": 148,
+        "word_300_plus": 15,
+        "purpose": 258,
+        "technical": 173,
+        "B": 571,
+        "B_with_open_image": 569,
+        "C": 116,
+        "legacy_first_open_id": 123,
+        "techdata": 226,
+        "word_120_299": 134,
+        "unedited_notice": 95,
+        "historical": 157,
+        "word_40_119": 349,
+        "word_1_39": 325,
+        "three_d_open": 15,
+        "B_without_open_image": 2,
+        "component_without_context": 4
+      },
+      "fisica_instrumentos": {
+        "records": 6619,
+        "identity": 6619,
+        "relevant": 6619,
+        "narrative": 748,
+        "description_or_techdata": 780,
+        "date": 2823,
+        "metadata_open": 6619,
+        "image_reference": 6587,
+        "image_open": 6587,
+        "multi_open": 5218,
+        "image_context40": 700,
+        "image_context120": 492,
+        "legacy_first_open_id": 738,
+        "word_120_299": 392,
+        "purpose": 505,
+        "A": 5453,
+        "B": 718,
+        "B_with_open_image": 714,
+        "C": 416,
+        "word_0": 5871,
+        "unedited_notice": 5439,
+        "historical": 152,
+        "technical_specifications": 367,
+        "maker": 652,
+        "technical": 284,
+        "techdata": 112,
+        "word_40_119": 210,
+        "word_300_plus": 100,
+        "component_without_context": 45,
+        "word_1_39": 46,
+        "three_d_open": 25,
+        "generic_title": 1,
+        "B_without_open_image": 4
+      },
+      "medicina_biologia": {
+        "records": 4664,
+        "identity": 4664,
+        "relevant": 4664,
+        "unedited_notice": 646,
+        "date": 3361,
+        "metadata_open": 4664,
+        "image_reference": 4654,
+        "image_open": 4654,
+        "word_0": 3320,
+        "A": 4610,
+        "multi_open": 3915,
+        "narrative": 1344,
+        "description_or_techdata": 1824,
+        "image_context40": 712,
+        "word_40_119": 642,
+        "B": 784,
+        "B_with_open_image": 781,
+        "purpose": 418,
+        "image_context120": 72,
+        "word_120_299": 67,
+        "C": 53,
+        "technical_specifications": 1030,
+        "technical": 62,
+        "maker": 1399,
+        "historical": 179,
+        "word_1_39": 630,
+        "word_300_plus": 5,
+        "techdata": 980,
+        "legacy_first_open_id": 76,
+        "component_without_context": 44,
+        "B_without_open_image": 3,
+        "three_d_open": 1
+      },
+      "comunicacao": {
+        "records": 4821,
+        "identity": 4821,
+        "relevant": 4821,
+        "unedited_notice": 3831,
+        "metadata_open": 4821,
+        "image_reference": 4808,
+        "image_open": 4808,
+        "multi_open": 4205,
+        "word_0": 4128,
+        "A": 4170,
+        "narrative": 693,
+        "description_or_techdata": 726,
+        "technical_specifications": 533,
+        "date": 2755,
+        "maker": 857,
+        "image_context40": 489,
+        "image_context120": 102,
+        "word_120_299": 89,
+        "historical": 150,
+        "purpose": 205,
+        "technical": 187,
+        "B": 549,
+        "B_with_open_image": 545,
+        "C": 87,
+        "legacy_first_open_id": 147,
+        "word_40_119": 388,
+        "techdata": 438,
+        "component_without_context": 22,
+        "word_1_39": 202,
+        "three_d_open": 9,
+        "word_300_plus": 14,
+        "B_without_open_image": 4,
+        "generic_title": 1
+      },
+      "computacao_matematica": {
+        "records": 4621,
+        "identity": 4621,
+        "relevant": 4621,
+        "narrative": 1315,
+        "description_or_techdata": 1319,
+        "date": 3327,
+        "metadata_open": 4621,
+        "image_reference": 4590,
+        "image_open": 4590,
+        "multi_open": 3781,
+        "image_context40": 635,
+        "word_40_119": 381,
+        "A": 4436,
+        "B": 736,
+        "B_with_open_image": 717,
+        "unedited_notice": 3246,
+        "word_0": 3306,
+        "maker": 1220,
+        "purpose": 252,
+        "technical_specifications": 975,
+        "image_context120": 262,
+        "word_120_299": 255,
+        "technical": 167,
+        "C": 154,
+        "historical": 137,
+        "word_1_39": 662,
+        "three_d_open": 82,
+        "legacy_first_open_id": 37,
+        "techdata": 866,
+        "word_300_plus": 17,
+        "B_without_open_image": 19,
+        "component_without_context": 43
+      },
+      "transportes_aviacao": {
+        "records": 7885,
+        "identity": 7885,
+        "relevant": 7885,
+        "unedited_notice": 2213,
+        "metadata_open": 7885,
+        "image_reference": 7827,
+        "image_open": 7827,
+        "multi_open": 5880,
+        "word_0": 4376,
+        "A": 7760,
+        "narrative": 3509,
+        "description_or_techdata": 3934,
+        "date": 6510,
+        "image_context40": 2204,
+        "image_context120": 499,
+        "word_120_299": 486,
+        "B": 2596,
+        "B_with_open_image": 2568,
+        "techdata": 1560,
+        "technical_specifications": 1977,
+        "word_40_119": 1724,
+        "maker": 3375,
+        "three_d_open": 15,
+        "legacy_first_open_id": 487,
+        "historical": 671,
+        "purpose": 1207,
+        "technical": 587,
+        "C": 387,
+        "word_1_39": 1280,
+        "word_300_plus": 19,
+        "generic_title": 4,
+        "component_without_context": 34,
+        "B_without_open_image": 28
+      },
+      "navegacao_tempo": {
+        "records": 1433,
+        "identity": 1433,
+        "relevant": 1433,
+        "unedited_notice": 566,
+        "metadata_open": 1433,
+        "image_reference": 1424,
+        "image_open": 1424,
+        "multi_open": 1072,
+        "word_0": 744,
+        "narrative": 689,
+        "description_or_techdata": 693,
+        "date": 1070,
+        "image_context40": 457,
+        "image_context120": 125,
+        "three_d_open": 10,
+        "word_120_299": 104,
+        "A": 1285,
+        "B": 540,
+        "B_with_open_image": 534,
+        "technical_specifications": 230,
+        "maker": 586,
+        "purpose": 223,
+        "technical": 177,
+        "C": 105,
+        "word_1_39": 226,
+        "techdata": 72,
+        "legacy_first_open_id": 82,
+        "word_40_119": 336,
+        "word_300_plus": 23,
+        "historical": 99,
+        "B_without_open_image": 6,
+        "component_without_context": 7
+      },
+      "energia_industria": {
+        "records": 7401,
+        "identity": 7401,
+        "relevant": 7401,
+        "unedited_notice": 4027,
+        "metadata_open": 7401,
+        "image_reference": 6610,
+        "image_open": 6610,
+        "multi_open": 5265,
+        "word_0": 6270,
+        "A": 5410,
+        "date": 4531,
+        "narrative": 1131,
+        "description_or_techdata": 1377,
+        "technical_specifications": 946,
+        "image_context40": 749,
+        "word_40_119": 566,
+        "technical": 185,
+        "B": 854,
+        "B_with_open_image": 812,
+        "legacy_first_open_id": 247,
+        "maker": 1597,
+        "image_context120": 210,
+        "word_120_299": 201,
+        "C": 175,
+        "purpose": 354,
+        "techdata": 842,
+        "historical": 296,
+        "three_d_open": 15,
+        "component_without_context": 75,
+        "B_without_open_image": 42,
+        "word_1_39": 349,
+        "word_300_plus": 15
+      }
+    },
+    "focus_multilabel": {
+      "computadores_digitais": {
+        "records": 684,
+        "identity": 684,
+        "relevant": 684,
+        "unedited_notice": 595,
+        "metadata_open": 684,
+        "image_reference": 682,
+        "image_open": 682,
+        "word_0": 619,
+        "A": 676,
+        "multi_open": 561,
+        "narrative": 65,
+        "description_or_techdata": 65,
+        "date": 487,
+        "maker": 78,
+        "image_context40": 42,
+        "word_40_119": 34,
+        "historical": 16,
+        "purpose": 22,
+        "B": 53,
+        "B_with_open_image": 52,
+        "technical_specifications": 27,
+        "technical": 26,
+        "image_context120": 8,
+        "word_120_299": 7,
+        "C": 8,
+        "word_1_39": 23,
+        "legacy_first_open_id": 8,
+        "techdata": 2,
+        "three_d_open": 8,
+        "component_without_context": 6,
+        "word_300_plus": 1,
+        "B_without_open_image": 1
+      },
+      "calculo": {
+        "records": 2563,
+        "identity": 2563,
+        "relevant": 2563,
+        "narrative": 1169,
+        "description_or_techdata": 1173,
+        "date": 1947,
+        "metadata_open": 2563,
+        "image_reference": 2535,
+        "image_open": 2535,
+        "multi_open": 2311,
+        "image_context40": 561,
+        "word_40_119": 314,
+        "A": 2437,
+        "B": 622,
+        "B_with_open_image": 605,
+        "unedited_notice": 1348,
+        "word_0": 1394,
+        "maker": 1129,
+        "purpose": 200,
+        "technical_specifications": 924,
+        "image_context120": 254,
+        "word_120_299": 248,
+        "technical": 122,
+        "C": 147,
+        "word_1_39": 591,
+        "historical": 105,
+        "three_d_open": 70,
+        "legacy_first_open_id": 26,
+        "techdata": 852,
+        "word_300_plus": 16,
+        "B_without_open_image": 17,
+        "component_without_context": 10
+      },
+      "microprocessadores": {
+        "records": 119,
+        "identity": 119,
+        "relevant": 119,
+        "unedited_notice": 117,
+        "date": 71,
+        "metadata_open": 119,
+        "image_reference": 119,
+        "image_open": 119,
+        "multi_open": 86,
+        "word_0": 117,
+        "A": 119,
+        "legacy_first_open_id": 1,
+        "narrative": 2,
+        "description_or_techdata": 2,
+        "technical_specifications": 2,
+        "image_context40": 2,
+        "word_40_119": 2,
+        "technical": 1,
+        "B": 2,
+        "B_with_open_image": 2,
+        "techdata": 1,
+        "historical": 1
+      },
+      "eletronica": {
+        "records": 1215,
+        "identity": 1215,
+        "relevant": 1215,
+        "narrative": 35,
+        "description_or_techdata": 36,
+        "technical_specifications": 32,
+        "date": 839,
+        "metadata_open": 1215,
+        "word_40_119": 15,
+        "purpose": 5,
+        "technical": 28,
+        "B": 34,
+        "B_without_open_image": 7,
+        "unedited_notice": 1151,
+        "image_reference": 1201,
+        "image_open": 1201,
+        "multi_open": 724,
+        "word_0": 1180,
+        "A": 1180,
+        "maker": 16,
+        "image_context40": 17,
+        "B_with_open_image": 27,
+        "word_1_39": 16,
+        "historical": 10,
+        "image_context120": 3,
+        "word_120_299": 4,
+        "C": 3,
+        "component_without_context": 19,
+        "legacy_first_open_id": 4,
+        "techdata": 10,
+        "three_d_open": 1
+      },
+      "automacao": {
+        "records": 408,
+        "identity": 408,
+        "relevant": 408,
+        "date": 364,
+        "metadata_open": 408,
+        "word_0": 352,
+        "unedited_notice": 11,
+        "image_reference": 348,
+        "image_open": 348,
+        "multi_open": 315,
+        "A": 345,
+        "component_without_context": 3,
+        "maker": 164,
+        "narrative": 56,
+        "description_or_techdata": 57,
+        "image_context40": 31,
+        "three_d_open": 1,
+        "word_40_119": 28,
+        "B": 32,
+        "B_with_open_image": 32,
+        "legacy_first_open_id": 3,
+        "techdata": 3,
+        "technical_specifications": 6,
+        "historical": 34,
+        "purpose": 6,
+        "word_1_39": 25,
+        "technical": 3,
+        "image_context120": 3,
+        "word_120_299": 3,
+        "C": 1
+      },
+      "robotica": {
+        "records": 186,
+        "identity": 186,
+        "relevant": 186,
+        "date": 154,
+        "maker": 59,
+        "metadata_open": 186,
+        "image_reference": 168,
+        "image_open": 168,
+        "multi_open": 145,
+        "word_0": 129,
+        "A": 167,
+        "narrative": 57,
+        "description_or_techdata": 57,
+        "word_1_39": 26,
+        "unedited_notice": 12,
+        "image_context40": 31,
+        "word_40_119": 27,
+        "B": 32,
+        "B_with_open_image": 32,
+        "historical": 35,
+        "purpose": 6,
+        "technical_specifications": 5,
+        "technical": 3,
+        "techdata": 2,
+        "image_context120": 4,
+        "word_120_299": 4,
+        "C": 2,
+        "legacy_first_open_id": 3,
+        "component_without_context": 1
+      },
+      "optica_microscopia": {
+        "records": 1935,
+        "identity": 1935,
+        "relevant": 1935,
+        "unedited_notice": 1497,
+        "date": 1122,
+        "metadata_open": 1935,
+        "image_reference": 1926,
+        "image_open": 1926,
+        "multi_open": 1594,
+        "legacy_first_open_id": 35,
+        "word_0": 1722,
+        "A": 1875,
+        "narrative": 213,
+        "description_or_techdata": 233,
+        "maker": 249,
+        "image_context40": 179,
+        "word_40_119": 124,
+        "purpose": 102,
+        "B": 192,
+        "B_with_open_image": 191,
+        "techdata": 70,
+        "technical_specifications": 108,
+        "image_context120": 56,
+        "word_120_299": 50,
+        "C": 43,
+        "historical": 43,
+        "word_300_plus": 6,
+        "technical": 55,
+        "word_1_39": 33,
+        "component_without_context": 15,
+        "B_without_open_image": 1,
+        "three_d_open": 1
+      },
+      "microscopia": {
+        "records": 673,
+        "identity": 673,
+        "relevant": 673,
+        "unedited_notice": 543,
+        "date": 498,
+        "metadata_open": 673,
+        "image_reference": 671,
+        "image_open": 671,
+        "multi_open": 518,
+        "legacy_first_open_id": 22,
+        "word_0": 591,
+        "A": 663,
+        "narrative": 82,
+        "description_or_techdata": 84,
+        "maker": 86,
+        "image_context40": 72,
+        "word_40_119": 37,
+        "purpose": 51,
+        "B": 78,
+        "B_with_open_image": 77,
+        "image_context120": 36,
+        "word_120_299": 31,
+        "C": 28,
+        "historical": 15,
+        "techdata": 12,
+        "technical_specifications": 29,
+        "word_300_plus": 5,
+        "technical": 24,
+        "word_1_39": 9,
+        "component_without_context": 4,
+        "B_without_open_image": 1
+      },
+      "instrumentacao_medica": {
+        "records": 1929,
+        "identity": 1929,
+        "relevant": 1929,
+        "unedited_notice": 604,
+        "date": 1292,
+        "metadata_open": 1929,
+        "image_reference": 1923,
+        "image_open": 1923,
+        "word_0": 1776,
+        "A": 1879,
+        "multi_open": 1625,
+        "narrative": 153,
+        "description_or_techdata": 210,
+        "image_context40": 97,
+        "word_40_119": 85,
+        "B": 120,
+        "B_with_open_image": 118,
+        "maker": 465,
+        "historical": 34,
+        "purpose": 64,
+        "technical_specifications": 99,
+        "word_1_39": 54,
+        "technical": 33,
+        "image_context120": 14,
+        "word_120_299": 10,
+        "C": 14,
+        "word_300_plus": 4,
+        "component_without_context": 43,
+        "techdata": 72,
+        "legacy_first_open_id": 27,
+        "B_without_open_image": 2,
+        "three_d_open": 1
+      },
+      "eletricidade_magnetismo": {
+        "records": 447,
+        "identity": 447,
+        "relevant": 447,
+        "narrative": 37,
+        "description_or_techdata": 42,
+        "technical_specifications": 19,
+        "date": 293,
+        "maker": 81,
+        "metadata_open": 447,
+        "image_reference": 436,
+        "image_open": 436,
+        "image_context40": 27,
+        "image_context120": 12,
+        "word_120_299": 10,
+        "purpose": 14,
+        "technical": 13,
+        "A": 398,
+        "B": 30,
+        "B_with_open_image": 29,
+        "C": 9,
+        "unedited_notice": 314,
+        "word_0": 410,
+        "multi_open": 312,
+        "legacy_first_open_id": 16,
+        "word_40_119": 16,
+        "component_without_context": 2,
+        "word_300_plus": 2,
+        "historical": 8,
+        "techdata": 9,
+        "word_1_39": 9,
+        "B_without_open_image": 1,
+        "three_d_open": 2
+      },
+      "relogios_civis": {
+        "records": 712,
+        "identity": 712,
+        "relevant": 712,
+        "metadata_open": 712,
+        "image_reference": 710,
+        "image_open": 710,
+        "multi_open": 603,
+        "word_0": 357,
+        "A": 608,
+        "unedited_notice": 309,
+        "narrative": 355,
+        "description_or_techdata": 356,
+        "date": 496,
+        "image_context40": 293,
+        "image_context120": 101,
+        "three_d_open": 14,
+        "word_120_299": 73,
+        "B": 308,
+        "B_with_open_image": 307,
+        "technical_specifications": 133,
+        "maker": 229,
+        "purpose": 97,
+        "technical": 125,
+        "C": 83,
+        "legacy_first_open_id": 8,
+        "word_40_119": 193,
+        "word_1_39": 61,
+        "historical": 49,
+        "techdata": 13,
+        "word_300_plus": 28,
+        "component_without_context": 4,
+        "B_without_open_image": 1
+      },
+      "instrumentos_navegacao": {
+        "records": 2817,
+        "identity": 2817,
+        "relevant": 2817,
+        "narrative": 1432,
+        "description_or_techdata": 1439,
+        "date": 2172,
+        "metadata_open": 2817,
+        "image_reference": 2781,
+        "image_open": 2781,
+        "multi_open": 2419,
+        "image_context40": 707,
+        "word_40_119": 394,
+        "A": 2678,
+        "B": 810,
+        "B_with_open_image": 786,
+        "unedited_notice": 1231,
+        "word_0": 1385,
+        "technical_specifications": 1012,
+        "maker": 1382,
+        "image_context120": 323,
+        "word_120_299": 309,
+        "purpose": 316,
+        "technical": 178,
+        "C": 201,
+        "word_300_plus": 26,
+        "historical": 162,
+        "word_1_39": 703,
+        "legacy_first_open_id": 88,
+        "three_d_open": 75,
+        "techdata": 894,
+        "B_without_open_image": 24,
+        "component_without_context": 12
+      },
+      "fotografia": {
+        "records": 2177,
+        "identity": 2177,
+        "relevant": 2177,
+        "narrative": 355,
+        "description_or_techdata": 383,
+        "techdata": 328,
+        "technical_specifications": 338,
+        "date": 1250,
+        "maker": 512,
+        "metadata_open": 2177,
+        "image_reference": 2171,
+        "image_open": 2171,
+        "multi_open": 2006,
+        "image_context40": 265,
+        "word_40_119": 229,
+        "purpose": 95,
+        "A": 2098,
+        "B": 290,
+        "B_with_open_image": 289,
+        "image_context120": 36,
+        "legacy_first_open_id": 137,
+        "word_120_299": 32,
+        "C": 33,
+        "historical": 78,
+        "technical": 81,
+        "unedited_notice": 1592,
+        "word_0": 1822,
+        "component_without_context": 10,
+        "word_1_39": 90,
+        "generic_title": 2,
+        "word_300_plus": 4,
+        "three_d_open": 7,
+        "B_without_open_image": 1
+      },
+      "propulsao_motores": {
+        "records": 2257,
+        "identity": 2257,
+        "relevant": 2257,
+        "date": 1791,
+        "maker": 989,
+        "metadata_open": 2257,
+        "image_reference": 2235,
+        "image_open": 2235,
+        "multi_open": 1784,
+        "word_0": 1381,
+        "A": 2068,
+        "unedited_notice": 748,
+        "narrative": 876,
+        "description_or_techdata": 1088,
+        "techdata": 788,
+        "technical_specifications": 834,
+        "image_context40": 627,
+        "word_40_119": 454,
+        "technical": 128,
+        "B": 674,
+        "B_with_open_image": 671,
+        "historical": 224,
+        "purpose": 272,
+        "image_context120": 175,
+        "word_120_299": 164,
+        "C": 148,
+        "legacy_first_open_id": 203,
+        "word_1_39": 246,
+        "word_300_plus": 12,
+        "B_without_open_image": 3,
+        "component_without_context": 12,
+        "three_d_open": 7
+      }
+    },
+    "object_languages_descriptive_metadata": {
+      "de": 56373
+    },
+    "title_languages_declared_or_inherited": {
+      "de": 56373
+    },
+    "narrative_languages_declared_or_inherited": {
+      "de": 9836
+    },
+    "media_asset_counts_by_type_and_license": {
+      "image|CC BY-SA 4.0": 172871,
+      "3d|CC BY-SA 4.0": 190
+    },
+    "image_record_counts_by_license": {
+      "CC0 1.0": 0,
+      "PDM 1.0": 0,
+      "CC BY 4.0": 0,
+      "CC BY-SA 4.0": 55375,
+      "restricted": 0,
+      "unknown": 0
+    },
+    "diversity": {
+      "title_repetition": {
+        "relevant": {
+          "groups": 2329,
+          "records_in_groups": 7130,
+          "top": [
+            [
+              "beugungsschirmchen von schwerd",
+              89
+            ],
+            [
+              "rechenschieber anonym",
+              56
+            ],
+            [
+              "vorlage",
+              43
+            ],
+            [
+              "fahnenband",
+              33
+            ],
+            [
+              "spinnwirtel",
+              32
+            ],
+            [
+              "glühlampe",
+              30
+            ],
+            [
+              "bruchprobe",
+              29
+            ],
+            [
+              "farbzylinder",
+              26
+            ],
+            [
+              "wimpel",
+              24
+            ],
+            [
+              "waldglas-linsenrohling",
+              23
+            ],
+            [
+              "metallmodell auf holzsockel plücker'sches modell",
+              23
+            ],
+            [
+              "öllampe",
+              22
+            ]
+          ]
+        },
+        "A": {
+          "groups": 2047,
+          "records_in_groups": 6137,
+          "top": [
+            [
+              "rechenschieber anonym",
+              56
+            ],
+            [
+              "vorlage",
+              43
+            ],
+            [
+              "fahnenband",
+              33
+            ],
+            [
+              "glühlampe",
+              30
+            ],
+            [
+              "farbzylinder",
+              26
+            ],
+            [
+              "wimpel",
+              24
+            ],
+            [
+              "waldglas-linsenrohling",
+              23
+            ],
+            [
+              "drehzahlmesser",
+              22
+            ],
+            [
+              "öllampe",
+              21
+            ],
+            [
+              "höhenmesser",
+              21
+            ],
+            [
+              "mikroskop",
+              20
+            ],
+            [
+              "fahrtmesser",
+              19
+            ]
+          ]
+        },
+        "B": {
+          "groups": 251,
+          "records_in_groups": 637,
+          "top": [
+            [
+              "metallmodell auf holzsockel plücker'sches modell",
+              23
+            ],
+            [
+              "rechenschieber aristo studio 0968",
+              16
+            ],
+            [
+              "rechenschieber aristo studio 968",
+              12
+            ],
+            [
+              "spannschloss für luftfahrzeuge",
+              9
+            ],
+            [
+              "höhenmesser",
+              7
+            ],
+            [
+              "rechenschieber nestler nr 0292 multimath-duplex",
+              7
+            ],
+            [
+              "fliegerpfeil",
+              7
+            ],
+            [
+              "äquatoriale ringsonnenuhr",
+              5
+            ],
+            [
+              "gleichstrom drehstrom-umformer",
+              5
+            ],
+            [
+              "ladedruckmesser",
+              5
+            ],
+            [
+              "fortecortin 10 tabletten in originalverpackung",
+              5
+            ],
+            [
+              "screw-barrel-mikroskop nach wilson",
+              4
+            ]
+          ]
+        },
+        "C": {
+          "groups": 35,
+          "records_in_groups": 80,
+          "top": [
+            [
+              "hilfsapparat zum entwurf von sonnenuhren",
+              4
+            ],
+            [
+              "quecksilberthermometer nach reaumur",
+              3
+            ],
+            [
+              "zusammengesetztes mikroskop von g f brander",
+              3
+            ],
+            [
+              "adhäsionsplatte aus marmor",
+              3
+            ],
+            [
+              "äquatoriale ringsonnenuhr",
+              3
+            ],
+            [
+              "kippregel von brander höschel",
+              3
+            ],
+            [
+              "katoptrischer zirkel von brander höschel",
+              3
+            ],
+            [
+              "prisma zum grossen spektralapparat von c a steinheil",
+              3
+            ],
+            [
+              "aräometer",
+              3
+            ],
+            [
+              "spiegelfassung für magnetstäbe von meyerstein",
+              2
+            ],
+            [
+              "messingstab mit magnet von meyerstein",
+              2
+            ],
+            [
+              "eudiometermass",
+              2
+            ]
+          ]
+        }
+      },
+      "A_classifications": [
+        [
+          "415.05.03 Mathematische Instrumente, Analoggeräte und -rechner / Analoggeräte / Rechenschieber, Rechenscheiben, Rechentrommeln",
+          1505
+        ],
+        [
+          "740.07.05 Luftfahrt / Fluggerätetechnik / Bordsysteme, Bordausrüstung",
+          1071
+        ],
+        [
+          "740.13.03 Luftfahrt / Flugmodelltechnik / Antriebe",
+          527
+        ],
+        [
+          "570.01.03 Fotografie / Einführung / Laternen-Glasbilder",
+          519
+        ],
+        [
+          "215.02.92 Pharmazie / Arzneimittel / Sonstiges",
+          473
+        ],
+        [
+          "215.09.03 Pharmazie / Apotheken / Pharmazeutische Warenkunde",
+          432
+        ],
+        [
+          "310.10.07 Physik / Sammlung der bayerischen Akademie der Wissenschaften / Licht",
+          417
+        ],
+        [
+          "425.01.70 Mikroelektronik / Einführung / Bauteile",
+          401
+        ],
+        [
+          "310. Physik",
+          256
+        ],
+        [
+          "710.10.01 Straßenfahrzeuge / Modellfahrzeuge / Standmodelle",
+          251
+        ],
+        [
+          "415.04.02 Mathematische Instrumente, Analoggeräte und -rechner / Darstellungen zur Geometrie und Perspektive / Flächendarstellungen",
+          220
+        ],
+        [
+          "215.02.04 Pharmazie / Arzneimittel / Medikamente gegen Infektionskrankheiten",
+          214
+        ],
+        [
+          "410. Nachrichtentechnik",
+          211
+        ],
+        [
+          "430.07.02 Starkstromtechnik / Anwendbarkeit, Messen und Regeln elektrischer Energie / Andere Messgeräte (Zeigerinstrumente, Schreiber, Brücken u.a.)",
+          204
+        ],
+        [
+          "740.10.01 Luftfahrt / Fluggeräte schwerer als Luft, mit Antrieb / Kolbenmotorflugzeuge",
+          203
+        ],
+        [
+          "595.05.02 Medizinische Technik / Orthopädietechnik / Exoprothesen, untere Extremität",
+          193
+        ],
+        [
+          "430.07.01 Starkstromtechnik / Anwendbarkeit, Messen und Regeln elektrischer Energie / Elektrizitätszähler für Gleich-, Wechsel- und Drehstrom",
+          181
+        ],
+        [
+          "740.07.06 Luftfahrt / Fluggerätetechnik / Rettung und Sicherheit",
+          178
+        ]
+      ],
+      "A_nature": {
+        "Original": 10933,
+        "not_declared": 20027,
+        "Modell": 927,
+        "Nachbildung": 186,
+        "Demonstration": 68,
+        "Nachbau mit Originalteilen": 21,
+        "Ausstellungsmaterial": 3,
+        "Original (fraglich)": 17,
+        "Diorama": 38,
+        "Nachbildung (fraglich)": 3,
+        "Reproduktion": 1,
+        "Kopie": 1
+      },
+      "A_note_type_presence": {
+        "context": 9001,
+        "techdata": 4256
+      },
+      "A_shared_images": {
+        "ids": 689,
+        "occurrences": 2335,
+        "top": [
+          [
+            "https://media.deutsches-museum.de/id/1989-208_T1-19_20150617_002_D5_ND_CFerstl",
+            19
+          ],
+          [
+            "https://media.deutsches-museum.de/id/1989-208_T1-19_20150617_004_D5_ND_CFerstl",
+            19
+          ],
+          [
+            "https://media.deutsches-museum.de/id/1989-208_T1-19_20150617_003_D5_ND_CFerstl",
+            19
+          ],
+          [
+            "https://media.deutsches-museum.de/id/1989-208_T1-19_20150617_001_D5_ND_CFerstl",
+            19
+          ],
+          [
+            "https://media.deutsches-museum.de/id/1989-391_T1-17_20120222_001_D0030_NDAus_JDetter",
+            17
+          ],
+          [
+            "https://media.deutsches-museum.de/id/1989-391_T1-17_20120222_002_D0030_NDAus_JDetter",
+            17
+          ],
+          [
+            "https://media.deutsches-museum.de/id/17755_T1-15_20230131_001_SAMOA_ED_AKaufmann",
+            16
+          ],
+          [
+            "https://media.deutsches-museum.de/id/17755_T1-15_20230131_002_SAMOA_ED_AKaufmann",
+            16
+          ],
+          [
+            "https://media.deutsches-museum.de/id/1995-396_T1-16_20150804_003_D3_ND_AKaufmann",
+            16
+          ],
+          [
+            "https://media.deutsches-museum.de/id/1995-396_T1-16_20150804_001_D3_ND_AKaufmann",
+            16
+          ]
+        ]
+      },
+      "same_context_groups": 454,
+      "records_in_same_context_groups": 1760
+    },
+    "resolution_direct_full_census": null,
+    "narrative_rights_scope": "LIDO record license, no independent node-level license observed"
+  },
+  "smithsonian_prior": {
+    "file": "../collection-sizing/statistics.json",
+    "unique_records": 1319832,
+    "relevant_unique": 114722,
+    "image_cc0_candidates": 2813,
+    "A": 2679,
+    "B_with_photo": 1892,
+    "C": 677,
+    "B_without_photo": 24040
+  },
+  "smithsonian_additional": {
+    "nmnhminsci": {
+      "s3_objects": 256,
+      "s3_bytes": 951637556,
+      "s3_modified_days": [
+        "2026-11-30"
+      ],
+      "sample_shards": [
+        {
+          "key": "metadata/edan/nmnhminsci/17.txt",
+          "bytes": 3650626,
+          "etag": "41089307f6cf34ee135d044f6552691c",
+          "modified": "2026-11-30T08:22:30.000Z"
+        },
+        {
+          "key": "metadata/edan/nmnhminsci/49.txt",
+          "bytes": 3633092,
+          "etag": "e6959ae7a9bbe04b4e058be44490802e",
+          "modified": "2026-11-30T08:22:32.000Z"
+        },
+        {
+          "key": "metadata/edan/nmnhminsci/83.txt",
+          "bytes": 3831541,
+          "etag": "687ef9479c3bd9e0f2614eb9b9f2a951",
+          "modified": "2026-11-30T08:22:34.000Z"
+        },
+        {
+          "key": "metadata/edan/nmnhminsci/b6.txt",
+          "bytes": 3592338,
+          "etag": "d56af225c5facefb7fe8a8084833e9eb",
+          "modified": "2026-11-30T08:22:35.000Z"
+        },
+        {
+          "key": "metadata/edan/nmnhminsci/e5.txt",
+          "bytes": 3657604,
+          "etag": "aebe27c105528aa30abdb32bcfe46ab8",
+          "modified": "2026-11-30T08:22:37.000Z"
+        }
+      ],
+      "sample_s3_metrics": {
+        "records": 8993,
+        "targeted_hit": 77,
+        "image_cc0": 230,
+        "targeted_hit_image_cc0": 3
+      },
+      "returned_api_unique_metrics": {
+        "records": 4,
+        "image_cc0": 4
+      },
+      "query_results": {
+        "nmnhminsci-total": {
+          "query": "unit_code:NMNHMINSCI",
+          "http": 429,
+          "index_count": null,
+          "rows_returned": 0
+        },
+        "reused_stage_3_NMNHMINSCI-meteorites": {
+          "query": "unit_code:NMNHMINSCI AND media_usage:CC0 AND meteorite",
+          "http": 200,
+          "index_count": 7570,
+          "rows_returned": 4
+        }
+      }
+    },
+    "nmnhpaleo": {
+      "s3_objects": 256,
+      "s3_bytes": 1828703994,
+      "s3_modified_days": [
+        "2026-11-30"
+      ],
+      "sample_shards": [
+        {
+          "key": "metadata/edan/nmnhpaleo/17.txt",
+          "bytes": 7168344,
+          "etag": "53cff9d9b10aaeac7d501875f27bf559",
+          "modified": "2026-11-30T08:24:55.000Z"
+        },
+        {
+          "key": "metadata/edan/nmnhpaleo/49.txt",
+          "bytes": 7193826,
+          "etag": "7d5afa783ce162cdca1f0ea93ceb35b1",
+          "modified": "2026-11-30T08:24:58.000Z"
+        },
+        {
+          "key": "metadata/edan/nmnhpaleo/83.txt",
+          "bytes": 6981307,
+          "etag": "995fdd18af06186b89072fde40a9a13e",
+          "modified": "2026-11-30T08:25:02.000Z"
+        },
+        {
+          "key": "metadata/edan/nmnhpaleo/b6.txt",
+          "bytes": 7233712,
+          "etag": "2056b743a1d7f2da41b2db7fb53bbc16",
+          "modified": "2026-11-30T08:25:06.000Z"
+        },
+        {
+          "key": "metadata/edan/nmnhpaleo/e5.txt",
+          "bytes": 7087811,
+          "etag": "110d4c30089b33e0e501481f45c76f7d",
+          "modified": "2026-11-30T08:25:09.000Z"
+        }
+      ],
+      "sample_s3_metrics": {
+        "records": 14591,
+        "targeted_hit": 2095,
+        "image_cc0": 1894,
+        "targeted_hit_image_cc0": 250
+      },
+      "returned_api_unique_metrics": {},
+      "query_results": {}
+    },
+    "npm": {
+      "s3_objects": 256,
+      "s3_bytes": 46193711,
+      "s3_modified_days": [
+        "2026-11-30"
+      ],
+      "sample_shards": [
+        {
+          "key": "metadata/edan/npm/17.txt",
+          "bytes": 211079,
+          "etag": "f3ee9cec696b4c5461496a2192e03f39",
+          "modified": "2026-11-30T08:22:29.000Z"
+        },
+        {
+          "key": "metadata/edan/npm/49.txt",
+          "bytes": 142125,
+          "etag": "ff7e4729ba45e921ca16f647c768ca3a",
+          "modified": "2026-11-30T08:22:29.000Z"
+        },
+        {
+          "key": "metadata/edan/npm/83.txt",
+          "bytes": 210482,
+          "etag": "6c1374501c7ee3b89b5429374a2b2d8f",
+          "modified": "2026-11-30T08:22:29.000Z"
+        },
+        {
+          "key": "metadata/edan/npm/b6.txt",
+          "bytes": 165055,
+          "etag": "e9c4da2e025a18f464b880e74a9585d2",
+          "modified": "2026-11-30T08:22:30.000Z"
+        },
+        {
+          "key": "metadata/edan/npm/e5.txt",
+          "bytes": 147345,
+          "etag": "0aabe884b6d4be6a4ed252ccb467a219",
+          "modified": "2026-11-30T08:22:30.000Z"
+        }
+      ],
+      "sample_s3_metrics": {
+        "records": 243,
+        "targeted_hit": 27,
+        "narrative40": 107,
+        "image_cc0": 172,
+        "targeted_hit_image_cc0": 5,
+        "targeted_hit_image_narrative40": 4
+      },
+      "returned_api_unique_metrics": {
+        "records": 4,
+        "image_cc0": 4,
+        "narrative40": 2,
+        "targeted_hit": 3,
+        "targeted_hit_image_cc0": 3,
+        "targeted_hit_image_narrative40": 1
+      },
+      "query_results": {
+        "reused_stage_3_NPM-automation": {
+          "query": "unit_code:NPM AND media_usage:CC0 AND (sorting machine OR optical character recognition)",
+          "http": 200,
+          "index_count": 129,
+          "rows_returned": 4
+        }
+      }
+    },
+    "sil": {
+      "s3_objects": 256,
+      "s3_bytes": 1934565330,
+      "s3_modified_days": [
+        "2026-11-30"
+      ],
+      "sample_shards": [
+        {
+          "key": "metadata/edan/sil/17.txt",
+          "bytes": 7442454,
+          "etag": "ac5cdaa3f1996a1f1a7ab29f85e40ef5",
+          "modified": "2026-11-30T08:21:59.000Z"
+        },
+        {
+          "key": "metadata/edan/sil/49.txt",
+          "bytes": 7378438,
+          "etag": "2c46c6347cc98458a6e5290186d7d3ca",
+          "modified": "2026-11-30T08:22:03.000Z"
+        },
+        {
+          "key": "metadata/edan/sil/83.txt",
+          "bytes": 7473895,
+          "etag": "0ee771cf1b587f8cec59154cb8f5afc7",
+          "modified": "2026-11-30T08:22:07.000Z"
+        },
+        {
+          "key": "metadata/edan/sil/b6.txt",
+          "bytes": 7784867,
+          "etag": "54249b83af917eaa68c71190ec6d9170",
+          "modified": "2026-11-30T08:22:10.000Z"
+        },
+        {
+          "key": "metadata/edan/sil/e5.txt",
+          "bytes": 7376598,
+          "etag": "31de525518f571d5ba3cf4c0a639da20",
+          "modified": "2026-11-30T08:22:13.000Z"
+        }
+      ],
+      "sample_s3_metrics": {
+        "records": 18195,
+        "narrative40": 561,
+        "targeted_hit": 525,
+        "image_cc0": 4
+      },
+      "returned_api_unique_metrics": {
+        "records": 4,
+        "targeted_hit": 3
+      },
+      "query_results": {
+        "reused_stage_3_SIL-science": {
+          "query": "unit_code:SIL AND media_usage:CC0 AND (astronomy OR microscope OR sundial)",
+          "http": 200,
+          "index_count": 114,
+          "rows_returned": 4
+        }
+      }
+    }
+  },
+  "direct_checks": {
+    "german_gallery_probes": [
+      {
+        "inventory": "1980-39",
+        "id": "572993",
+        "asset": {
+          "url": "https://media.deutsches-museum.de/id/1980-39_20220519_001_FotoraumSB_ND_KRainer",
+          "format": "image/iiif",
+          "type": "image",
+          "credit": "Deutsches Museum / Konrad Rainer, CC BY-SA 4.0",
+          "holder": "Deutsches Museum",
+          "license": "CC BY-SA 4.0",
+          "open": true,
+          "sort": "1",
+          "original_dimensions": null
+        },
+        "image": {
+          "status": 200,
+          "resolved": "https://media.deutsches-museum.de/iiif/3/1980-39_20220519_001_FotoraumSB_ND_KRainer/full/!760,680/0/default.jpg",
+          "content_type": "image/jpeg",
+          "cors": "*",
+          "bytes": 51646,
+          "width": 760,
+          "height": 467,
+          "url": "https://media.deutsches-museum.de/iiif/3/1980-39_20220519_001_FotoraumSB_ND_KRainer/full/!760,680/0/default.jpg"
+        },
+        "tries": [
+          {
+            "status": 200,
+            "resolved": "https://media.deutsches-museum.de/iiif/3/1980-39_20220519_001_FotoraumSB_ND_KRainer/full/!760,680/0/default.jpg",
+            "content_type": "image/jpeg",
+            "cors": "*",
+            "bytes": 51646,
+            "width": 760,
+            "height": 467,
+            "url": "https://media.deutsches-museum.de/iiif/3/1980-39_20220519_001_FotoraumSB_ND_KRainer/full/!760,680/0/default.jpg"
+          }
+        ]
+      },
+      {
+        "inventory": "1987-84",
+        "id": "577320",
+        "asset": {
+          "url": "https://media.deutsches-museum.de/id/1987-84_20220405_001_FotoraumSB_ND_KRainer",
+          "format": "image/iiif",
+          "type": "image",
+          "credit": "Deutsches Museum / Konrad Rainer, CC BY-SA 4.0",
+          "holder": "Deutsches Museum",
+          "license": "CC BY-SA 4.0",
+          "open": true,
+          "sort": "1",
+          "original_dimensions": null
+        },
+        "image": {
+          "status": 200,
+          "resolved": "https://media.deutsches-museum.de/iiif/3/1987-84_20220405_001_FotoraumSB_ND_KRainer/full/!760,680/0/default.jpg",
+          "content_type": "image/jpeg",
+          "cors": "*",
+          "bytes": 70196,
+          "width": 760,
+          "height": 570,
+          "url": "https://media.deutsches-museum.de/iiif/3/1987-84_20220405_001_FotoraumSB_ND_KRainer/full/!760,680/0/default.jpg"
+        },
+        "tries": [
+          {
+            "status": 200,
+            "resolved": "https://media.deutsches-museum.de/iiif/3/1987-84_20220405_001_FotoraumSB_ND_KRainer/full/!760,680/0/default.jpg",
+            "content_type": "image/jpeg",
+            "cors": "*",
+            "bytes": 70196,
+            "width": 760,
+            "height": 570,
+            "url": "https://media.deutsches-museum.de/iiif/3/1987-84_20220405_001_FotoraumSB_ND_KRainer/full/!760,680/0/default.jpg"
+          }
+        ]
+      },
+      {
+        "inventory": "1996-322",
+        "id": "585905",
+        "asset": {
+          "url": "https://media.deutsches-museum.de/id/1996-322_20150310_001_D5_ND_AKaufmann",
+          "format": "image/iiif",
+          "type": "image",
+          "credit": "Deutsches Museum / Andreas Kaufmann, CC BY-SA 4.0",
+          "holder": "Deutsches Museum",
+          "license": "CC BY-SA 4.0",
+          "open": true,
+          "sort": "1",
+          "original_dimensions": null
+        },
+        "image": {
+          "status": 200,
+          "resolved": "https://media.deutsches-museum.de/iiif/3/1996-322_20150310_001_D5_ND_AKaufmann/full/!760,680/0/default.jpg",
+          "content_type": "image/jpeg",
+          "cors": "*",
+          "bytes": 42892,
+          "width": 760,
+          "height": 505,
+          "url": "https://media.deutsches-museum.de/iiif/3/1996-322_20150310_001_D5_ND_AKaufmann/full/!760,680/0/default.jpg"
+        },
+        "tries": [
+          {
+            "status": 200,
+            "resolved": "https://media.deutsches-museum.de/iiif/3/1996-322_20150310_001_D5_ND_AKaufmann/full/!760,680/0/default.jpg",
+            "content_type": "image/jpeg",
+            "cors": "*",
+            "bytes": 42892,
+            "width": 760,
+            "height": 505,
+            "url": "https://media.deutsches-museum.de/iiif/3/1996-322_20150310_001_D5_ND_AKaufmann/full/!760,680/0/default.jpg"
+          }
+        ]
+      },
+      {
+        "inventory": "1987-281",
+        "id": "703120",
+        "asset": {
+          "url": "https://media.deutsches-museum.de/id/1987-281_20120405_001_D0030_ND_CFerstl",
+          "format": "image/iiif",
+          "type": "image",
+          "credit": "Deutsches Museum / Christian Ferstl, CC BY-SA 4.0",
+          "holder": "Deutsches Museum",
+          "license": "CC BY-SA 4.0",
+          "open": true,
+          "sort": "1",
+          "original_dimensions": null
+        },
+        "image": {
+          "status": 200,
+          "resolved": "https://media.deutsches-museum.de/iiif/3/1987-281_20120405_001_D0030_ND_CFerstl/full/!760,680/0/default.jpg",
+          "content_type": "image/jpeg",
+          "cors": "*",
+          "bytes": 36736,
+          "width": 760,
+          "height": 509,
+          "url": "https://media.deutsches-museum.de/iiif/3/1987-281_20120405_001_D0030_ND_CFerstl/full/!760,680/0/default.jpg"
+        },
+        "tries": [
+          {
+            "status": 200,
+            "resolved": "https://media.deutsches-museum.de/iiif/3/1987-281_20120405_001_D0030_ND_CFerstl/full/!760,680/0/default.jpg",
+            "content_type": "image/jpeg",
+            "cors": "*",
+            "bytes": 36736,
+            "width": 760,
+            "height": 509,
+            "url": "https://media.deutsches-museum.de/iiif/3/1987-281_20120405_001_D0030_ND_CFerstl/full/!760,680/0/default.jpg"
+          }
+        ]
+      },
+      {
+        "inventory": "1989-173T1",
+        "id": "706626",
+        "asset": {
+          "url": "https://media.deutsches-museum.de/id/1989-173_T1_20230804_001_D11_ND_Scan",
+          "format": "image/iiif",
+          "type": "image",
+          "credit": "Deutsches Museum / Scan, CC BY-SA 4.0",
+          "holder": "Deutsches Museum",
+          "license": "CC BY-SA 4.0",
+          "open": true,
+          "sort": "1",
+          "original_dimensions": null
+        },
+        "image": {
+          "status": 200,
+          "resolved": "https://media.deutsches-museum.de/iiif/3/1989-173_T1_20230804_001_D11_ND_Scan/full/!760,680/0/default.jpg",
+          "content_type": "image/jpeg",
+          "cors": "*",
+          "bytes": 124888,
+          "width": 760,
+          "height": 635,
+          "url": "https://media.deutsches-museum.de/iiif/3/1989-173_T1_20230804_001_D11_ND_Scan/full/!760,680/0/default.jpg"
+        },
+        "tries": [
+          {
+            "status": 200,
+            "resolved": "https://media.deutsches-museum.de/iiif/3/1989-173_T1_20230804_001_D11_ND_Scan/full/!760,680/0/default.jpg",
+            "content_type": "image/jpeg",
+            "cors": "*",
+            "bytes": 124888,
+            "width": 760,
+            "height": 635,
+            "url": "https://media.deutsches-museum.de/iiif/3/1989-173_T1_20230804_001_D11_ND_Scan/full/!760,680/0/default.jpg"
+          }
+        ]
+      },
+      {
+        "inventory": "1999-81",
+        "id": "722689",
+        "asset": {
+          "url": "https://media.deutsches-museum.de/id/1999-81_20150622_001_D5_ND_AKaufmann",
+          "format": "image/iiif",
+          "type": "image",
+          "credit": "Deutsches Museum / Andreas Kaufmann, CC BY-SA 4.0",
+          "holder": "Deutsches Museum",
+          "license": "CC BY-SA 4.0",
+          "open": true,
+          "sort": "1",
+          "original_dimensions": null
+        },
+        "image": {
+          "status": 200,
+          "resolved": "https://media.deutsches-museum.de/iiif/3/1999-81_20150622_001_D5_ND_AKaufmann/full/!760,680/0/default.jpg",
+          "content_type": "image/jpeg",
+          "cors": "*",
+          "bytes": 58461,
+          "width": 760,
+          "height": 505,
+          "url": "https://media.deutsches-museum.de/iiif/3/1999-81_20150622_001_D5_ND_AKaufmann/full/!760,680/0/default.jpg"
+        },
+        "tries": [
+          {
+            "status": 200,
+            "resolved": "https://media.deutsches-museum.de/iiif/3/1999-81_20150622_001_D5_ND_AKaufmann/full/!760,680/0/default.jpg",
+            "content_type": "image/jpeg",
+            "cors": "*",
+            "bytes": 58461,
+            "width": 760,
+            "height": 505,
+            "url": "https://media.deutsches-museum.de/iiif/3/1999-81_20150622_001_D5_ND_AKaufmann/full/!760,680/0/default.jpg"
+          }
+        ]
+      },
+      {
+        "inventory": "1993-412",
+        "id": "715475",
+        "asset": {
+          "url": "https://media.deutsches-museum.de/id/1993-412_20150505_001_D5_ND_CFerstl",
+          "format": "image/iiif",
+          "type": "image",
+          "credit": "Deutsches Museum / Christian Ferstl, CC BY-SA 4.0",
+          "holder": "Deutsches Museum",
+          "license": "CC BY-SA 4.0",
+          "open": true,
+          "sort": "1",
+          "original_dimensions": null
+        },
+        "image": {
+          "status": 200,
+          "resolved": "https://media.deutsches-museum.de/iiif/3/1993-412_20150505_001_D5_ND_CFerstl/full/!760,680/0/default.jpg",
+          "content_type": "image/jpeg",
+          "cors": "*",
+          "bytes": 30001,
+          "width": 760,
+          "height": 291,
+          "url": "https://media.deutsches-museum.de/iiif/3/1993-412_20150505_001_D5_ND_CFerstl/full/!760,680/0/default.jpg"
+        },
+        "tries": [
+          {
+            "status": 200,
+            "resolved": "https://media.deutsches-museum.de/iiif/3/1993-412_20150505_001_D5_ND_CFerstl/full/!760,680/0/default.jpg",
+            "content_type": "image/jpeg",
+            "cors": "*",
+            "bytes": 30001,
+            "width": 760,
+            "height": 291,
+            "url": "https://media.deutsches-museum.de/iiif/3/1993-412_20150505_001_D5_ND_CFerstl/full/!760,680/0/default.jpg"
+          }
+        ]
+      },
+      {
+        "inventory": "1998-334",
+        "id": "722327",
+        "asset": {
+          "url": "https://media.deutsches-museum.de/id/1998-334_20180917_001_D2020_ND_KMosch",
+          "format": "image/iiif",
+          "type": "image",
+          "credit": "Deutsches Museum / Klaus Mosch, CC BY-SA 4.0",
+          "holder": "Deutsches Museum",
+          "license": "CC BY-SA 4.0",
+          "open": true,
+          "sort": "1",
+          "original_dimensions": null
+        },
+        "image": {
+          "status": 200,
+          "resolved": "https://media.deutsches-museum.de/iiif/3/1998-334_20180917_001_D2020_ND_KMosch/full/!760,680/0/default.jpg",
+          "content_type": "image/jpeg",
+          "cors": "*",
+          "bytes": 49519,
+          "width": 456,
+          "height": 680,
+          "url": "https://media.deutsches-museum.de/iiif/3/1998-334_20180917_001_D2020_ND_KMosch/full/!760,680/0/default.jpg"
+        },
+        "tries": [
+          {
+            "status": 200,
+            "resolved": "https://media.deutsches-museum.de/iiif/3/1998-334_20180917_001_D2020_ND_KMosch/full/!760,680/0/default.jpg",
+            "content_type": "image/jpeg",
+            "cors": "*",
+            "bytes": 49519,
+            "width": 456,
+            "height": 680,
+            "url": "https://media.deutsches-museum.de/iiif/3/1998-334_20180917_001_D2020_ND_KMosch/full/!760,680/0/default.jpg"
+          }
+        ]
+      },
+      {
+        "inventory": "1988-119T1",
+        "id": "704287",
+        "asset": {
+          "url": "https://media.deutsches-museum.de/id/1988-119_T1-2_20180530_001_SAMOA_ED_AKaufmann",
+          "format": "image/iiif",
+          "type": "image",
+          "credit": "Deutsches Museum / Andreas Kaufmann, CC BY-SA 4.0",
+          "holder": "Deutsches Museum",
+          "license": "CC BY-SA 4.0",
+          "open": true,
+          "sort": "1",
+          "original_dimensions": null
+        },
+        "image": {
+          "status": 200,
+          "resolved": "https://media.deutsches-museum.de/iiif/3/1988-119_T1-2_20180530_001_SAMOA_ED_AKaufmann/full/!760,680/0/default.jpg",
+          "content_type": "image/jpeg",
+          "cors": "*",
+          "bytes": 25563,
+          "width": 761,
+          "height": 391,
+          "url": "https://media.deutsches-museum.de/iiif/3/1988-119_T1-2_20180530_001_SAMOA_ED_AKaufmann/full/!760,680/0/default.jpg"
+        },
+        "tries": [
+          {
+            "status": 200,
+            "resolved": "https://media.deutsches-museum.de/iiif/3/1988-119_T1-2_20180530_001_SAMOA_ED_AKaufmann/full/!760,680/0/default.jpg",
+            "content_type": "image/jpeg",
+            "cors": "*",
+            "bytes": 25563,
+            "width": 761,
+            "height": 391,
+            "url": "https://media.deutsches-museum.de/iiif/3/1988-119_T1-2_20180530_001_SAMOA_ED_AKaufmann/full/!760,680/0/default.jpg"
+          }
+        ]
+      },
+      {
+        "inventory": "2006-206",
+        "id": "732254",
+        "asset": {
+          "url": "https://media.deutsches-museum.de/id/2006-206_20220503_001_D3030_ND_KMosch",
+          "format": "image/iiif",
+          "type": "image",
+          "credit": "Deutsches Museum / Klaus Mosch, CC BY-SA 4.0",
+          "holder": "Deutsches Museum",
+          "license": "CC BY-SA 4.0",
+          "open": true,
+          "sort": "1",
+          "original_dimensions": null
+        },
+        "image": {
+          "status": 200,
+          "resolved": "https://media.deutsches-museum.de/iiif/3/2006-206_20220503_001_D3030_ND_KMosch/full/!760,680/0/default.jpg",
+          "content_type": "image/jpeg",
+          "cors": "*",
+          "bytes": 43549,
+          "width": 760,
+          "height": 352,
+          "url": "https://media.deutsches-museum.de/iiif/3/2006-206_20220503_001_D3030_ND_KMosch/full/!760,680/0/default.jpg"
+        },
+        "tries": [
+          {
+            "status": 200,
+            "resolved": "https://media.deutsches-museum.de/iiif/3/2006-206_20220503_001_D3030_ND_KMosch/full/!760,680/0/default.jpg",
+            "content_type": "image/jpeg",
+            "cors": "*",
+            "bytes": 43549,
+            "width": 760,
+            "height": 352,
+            "url": "https://media.deutsches-museum.de/iiif/3/2006-206_20220503_001_D3030_ND_KMosch/full/!760,680/0/default.jpg"
+          }
+        ]
+      },
+      {
+        "inventory": "1992-715",
+        "id": "713843",
+        "asset": {
+          "url": "https://media.deutsches-museum.de/id/1992-715_20240304_001_D3030_ND_KMosch",
+          "format": "image/iiif",
+          "type": "image",
+          "credit": "Deutsches Museum / Klaus Mosch, CC BY-SA 4.0",
+          "holder": "Deutsches Museum",
+          "license": "CC BY-SA 4.0",
+          "open": true,
+          "sort": "1",
+          "original_dimensions": null
+        },
+        "image": {
+          "status": 200,
+          "resolved": "https://media.deutsches-museum.de/iiif/3/1992-715_20240304_001_D3030_ND_KMosch/full/!760,680/0/default.jpg",
+          "content_type": "image/jpeg",
+          "cors": "*",
+          "bytes": 39359,
+          "width": 656,
+          "height": 680,
+          "url": "https://media.deutsches-museum.de/iiif/3/1992-715_20240304_001_D3030_ND_KMosch/full/!760,680/0/default.jpg"
+        },
+        "tries": [
+          {
+            "status": 200,
+            "resolved": "https://media.deutsches-museum.de/iiif/3/1992-715_20240304_001_D3030_ND_KMosch/full/!760,680/0/default.jpg",
+            "content_type": "image/jpeg",
+            "cors": "*",
+            "bytes": 39359,
+            "width": 656,
+            "height": 680,
+            "url": "https://media.deutsches-museum.de/iiif/3/1992-715_20240304_001_D3030_ND_KMosch/full/!760,680/0/default.jpg"
+          }
+        ]
+      },
+      {
+        "inventory": "2089",
+        "id": "599518",
+        "asset": {
+          "url": "https://media.deutsches-museum.de/id/2089_20150121_001",
+          "format": "image/iiif",
+          "type": "image",
+          "credit": "Deutsches Museum, CC BY-SA 4.0",
+          "holder": "Deutsches Museum",
+          "license": "CC BY-SA 4.0",
+          "open": true,
+          "sort": "1",
+          "original_dimensions": null
+        },
+        "image": {
+          "status": 200,
+          "resolved": "https://media.deutsches-museum.de/iiif/3/2089_20150121_001/full/!760,680/0/default.jpg",
+          "content_type": "image/jpeg",
+          "cors": "*",
+          "bytes": 32152,
+          "width": 497,
+          "height": 680,
+          "url": "https://media.deutsches-museum.de/iiif/3/2089_20150121_001/full/!760,680/0/default.jpg"
+        },
+        "tries": [
+          {
+            "status": 200,
+            "resolved": "https://media.deutsches-museum.de/iiif/3/2089_20150121_001/full/!760,680/0/default.jpg",
+            "content_type": "image/jpeg",
+            "cors": "*",
+            "bytes": 32152,
+            "width": 497,
+            "height": 680,
+            "url": "https://media.deutsches-museum.de/iiif/3/2089_20150121_001/full/!760,680/0/default.jpg"
+          }
+        ]
+      },
+      {
+        "inventory": "1993-432",
+        "id": "715691",
+        "asset": {
+          "url": "https://media.deutsches-museum.de/id/1993-432_%23_001",
+          "format": "image/iiif",
+          "type": "image",
+          "credit": "Deutsches Museum, CC BY-SA 4.0",
+          "holder": "Deutsches Museum",
+          "license": "CC BY-SA 4.0",
+          "open": true,
+          "sort": "1",
+          "original_dimensions": null
+        },
+        "image": {
+          "status": 200,
+          "resolved": "https://media.deutsches-museum.de/iiif/3/1993-432_%23_001/full/!760,680/0/default.jpg",
+          "content_type": "image/jpeg",
+          "cors": "*",
+          "bytes": 46909,
+          "width": 760,
+          "height": 643,
+          "url": "https://media.deutsches-museum.de/iiif/3/1993-432_%23_001/full/!760,680/0/default.jpg"
+        },
+        "tries": [
+          {
+            "status": 200,
+            "resolved": "https://media.deutsches-museum.de/iiif/3/1993-432_%23_001/full/!760,680/0/default.jpg",
+            "content_type": "image/jpeg",
+            "cors": "*",
+            "bytes": 46909,
+            "width": 760,
+            "height": 643,
+            "url": "https://media.deutsches-museum.de/iiif/3/1993-432_%23_001/full/!760,680/0/default.jpg"
+          }
+        ]
+      },
+      {
+        "inventory": "1983-584",
+        "id": "699168",
+        "asset": {
+          "url": "https://media.deutsches-museum.de/id/1983-584_20150504_001_D5_ND_DDahmer",
+          "format": "image/iiif",
+          "type": "image",
+          "credit": "Deutsches Museum / Dirk Dahmer, CC BY-SA 4.0",
+          "holder": "Deutsches Museum",
+          "license": "CC BY-SA 4.0",
+          "open": true,
+          "sort": "1",
+          "original_dimensions": null
+        },
+        "image": {
+          "status": 200,
+          "resolved": "https://media.deutsches-museum.de/iiif/3/1983-584_20150504_001_D5_ND_DDahmer/full/!760,680/0/default.jpg",
+          "content_type": "image/jpeg",
+          "cors": "*",
+          "bytes": 23297,
+          "width": 361,
+          "height": 680,
+          "url": "https://media.deutsches-museum.de/iiif/3/1983-584_20150504_001_D5_ND_DDahmer/full/!760,680/0/default.jpg"
+        },
+        "tries": [
+          {
+            "status": 200,
+            "resolved": "https://media.deutsches-museum.de/iiif/3/1983-584_20150504_001_D5_ND_DDahmer/full/!760,680/0/default.jpg",
+            "content_type": "image/jpeg",
+            "cors": "*",
+            "bytes": 23297,
+            "width": 361,
+            "height": 680,
+            "url": "https://media.deutsches-museum.de/iiif/3/1983-584_20150504_001_D5_ND_DDahmer/full/!760,680/0/default.jpg"
+          }
+        ]
+      },
+      {
+        "inventory": "17553",
+        "id": "615761",
+        "asset": {
+          "url": "https://media.deutsches-museum.de/id/17553_20131125_002_D0009_ND_DDahmer",
+          "format": "image/iiif",
+          "type": "image",
+          "credit": "Deutsches Museum / Dirk Dahmer, CC BY-SA 4.0",
+          "holder": "Deutsches Museum",
+          "license": "CC BY-SA 4.0",
+          "open": true,
+          "sort": "1",
+          "original_dimensions": null
+        },
+        "image": {
+          "status": 200,
+          "resolved": "https://media.deutsches-museum.de/iiif/3/17553_20131125_002_D0009_ND_DDahmer/full/!760,680/0/default.jpg",
+          "content_type": "image/jpeg",
+          "cors": "*",
+          "bytes": 40206,
+          "width": 760,
+          "height": 505,
+          "url": "https://media.deutsches-museum.de/iiif/3/17553_20131125_002_D0009_ND_DDahmer/full/!760,680/0/default.jpg"
+        },
+        "tries": [
+          {
+            "status": 200,
+            "resolved": "https://media.deutsches-museum.de/iiif/3/17553_20131125_002_D0009_ND_DDahmer/full/!760,680/0/default.jpg",
+            "content_type": "image/jpeg",
+            "cors": "*",
+            "bytes": 40206,
+            "width": 760,
+            "height": 505,
+            "url": "https://media.deutsches-museum.de/iiif/3/17553_20131125_002_D0009_ND_DDahmer/full/!760,680/0/default.jpg"
+          }
+        ]
+      },
+      {
+        "inventory": "1",
+        "id": "597462",
+        "tries": [
+          {
+            "status": 404,
+            "content_type": "image/png",
+            "url": "https://media.deutsches-museum.de/iiif/3/1_%23_001/full/!760,680/0/default.jpg"
+          },
+          {
+            "status": 404,
+            "content_type": "image/png",
+            "url": "https://media.deutsches-museum.de/iiif/3/1_%23_006/full/!760,680/0/default.jpg"
+          }
+        ]
+      },
+      {
+        "inventory": "1989-417",
+        "id": "707236",
+        "asset": {
+          "url": "https://media.deutsches-museum.de/id/1989-417_20180613_001_A0425_AD_CIlling",
+          "format": "image/iiif",
+          "type": "image",
+          "credit": "Deutsches Museum / Christian Illing, CC BY-SA 4.0",
+          "holder": "Deutsches Museum",
+          "license": "CC BY-SA 4.0",
+          "open": true,
+          "sort": "1",
+          "original_dimensions": null
+        },
+        "image": {
+          "status": 200,
+          "resolved": "https://media.deutsches-museum.de/iiif/3/1989-417_20180613_001_A0425_AD_CIlling/full/!760,680/0/default.jpg",
+          "content_type": "image/jpeg",
+          "cors": "*",
+          "bytes": 39202,
+          "width": 620,
+          "height": 680,
+          "url": "https://media.deutsches-museum.de/iiif/3/1989-417_20180613_001_A0425_AD_CIlling/full/!760,680/0/default.jpg"
+        },
+        "tries": [
+          {
+            "status": 200,
+            "resolved": "https://media.deutsches-museum.de/iiif/3/1989-417_20180613_001_A0425_AD_CIlling/full/!760,680/0/default.jpg",
+            "content_type": "image/jpeg",
+            "cors": "*",
+            "bytes": 39202,
+            "width": 620,
+            "height": 680,
+            "url": "https://media.deutsches-museum.de/iiif/3/1989-417_20180613_001_A0425_AD_CIlling/full/!760,680/0/default.jpg"
+          }
+        ]
+      },
+      {
+        "inventory": "1984-586",
+        "id": "575893",
+        "asset": {
+          "url": "https://media.deutsches-museum.de/id/1984-586_20241128_001",
+          "format": "image/iiif",
+          "type": "image",
+          "credit": "Deutsches Museum, CC BY-SA 4.0",
+          "holder": "Deutsches Museum",
+          "license": "CC BY-SA 4.0",
+          "open": true,
+          "sort": "1",
+          "original_dimensions": null
+        },
+        "image": {
+          "status": 200,
+          "resolved": "https://media.deutsches-museum.de/iiif/3/1984-586_20241128_001/full/!760,680/0/default.jpg",
+          "content_type": "image/jpeg",
+          "cors": "*",
+          "bytes": 63014,
+          "width": 761,
+          "height": 448,
+          "url": "https://media.deutsches-museum.de/iiif/3/1984-586_20241128_001/full/!760,680/0/default.jpg"
+        },
+        "tries": [
+          {
+            "status": 200,
+            "resolved": "https://media.deutsches-museum.de/iiif/3/1984-586_20241128_001/full/!760,680/0/default.jpg",
+            "content_type": "image/jpeg",
+            "cors": "*",
+            "bytes": 63014,
+            "width": 761,
+            "height": 448,
+            "url": "https://media.deutsches-museum.de/iiif/3/1984-586_20241128_001/full/!760,680/0/default.jpg"
+          }
+        ]
+      },
+      {
+        "inventory": "10112",
+        "id": "607648",
+        "asset": {
+          "url": "https://media.deutsches-museum.de/id/10112_93036799_001",
+          "format": "image/iiif",
+          "type": "image",
+          "credit": "Deutsches Museum, CC BY-SA 4.0",
+          "holder": "Deutsches Museum",
+          "license": "CC BY-SA 4.0",
+          "open": true,
+          "sort": "1",
+          "original_dimensions": null
+        },
+        "image": {
+          "status": 200,
+          "resolved": "https://media.deutsches-museum.de/iiif/3/10112_93036799_001/full/!760,680/0/default.jpg",
+          "content_type": "image/jpeg",
+          "cors": "*",
+          "bytes": 48980,
+          "width": 627,
+          "height": 681,
+          "url": "https://media.deutsches-museum.de/iiif/3/10112_93036799_001/full/!760,680/0/default.jpg"
+        },
+        "tries": [
+          {
+            "status": 200,
+            "resolved": "https://media.deutsches-museum.de/iiif/3/10112_93036799_001/full/!760,680/0/default.jpg",
+            "content_type": "image/jpeg",
+            "cors": "*",
+            "bytes": 48980,
+            "width": 627,
+            "height": 681,
+            "url": "https://media.deutsches-museum.de/iiif/3/10112_93036799_001/full/!760,680/0/default.jpg"
+          }
+        ]
+      },
+      {
+        "inventory": "1983-358",
+        "id": "698787",
+        "asset": {
+          "url": "https://media.deutsches-museum.de/id/1983-358_20151118_001",
+          "format": "image/iiif",
+          "type": "image",
+          "credit": "Deutsches Museum, CC BY-SA 4.0",
+          "holder": "Deutsches Museum",
+          "license": "CC BY-SA 4.0",
+          "open": true,
+          "sort": "1",
+          "original_dimensions": null
+        },
+        "image": {
+          "status": 200,
+          "resolved": "https://media.deutsches-museum.de/iiif/3/1983-358_20151118_001/full/!760,680/0/default.jpg",
+          "content_type": "image/jpeg",
+          "cors": "*",
+          "bytes": 35717,
+          "width": 760,
+          "height": 551,
+          "url": "https://media.deutsches-museum.de/iiif/3/1983-358_20151118_001/full/!760,680/0/default.jpg"
+        },
+        "tries": [
+          {
+            "status": 200,
+            "resolved": "https://media.deutsches-museum.de/iiif/3/1983-358_20151118_001/full/!760,680/0/default.jpg",
+            "content_type": "image/jpeg",
+            "cors": "*",
+            "bytes": 35717,
+            "width": 760,
+            "height": 551,
+            "url": "https://media.deutsches-museum.de/iiif/3/1983-358_20151118_001/full/!760,680/0/default.jpg"
+          }
+        ]
+      },
+      {
+        "inventory": "2840",
+        "id": "600409",
+        "asset": {
+          "url": "https://media.deutsches-museum.de/id/2840_20151204_001_FotoSB_NDx_KRainer",
+          "format": "image/iiif",
+          "type": "image",
+          "credit": "Deutsches Museum / Konrad Rainer, CC BY-SA 4.0",
+          "holder": "Deutsches Museum",
+          "license": "CC BY-SA 4.0",
+          "open": true,
+          "sort": "1",
+          "original_dimensions": null
+        },
+        "image": {
+          "status": 200,
+          "resolved": "https://media.deutsches-museum.de/iiif/3/2840_20151204_001_FotoSB_NDx_KRainer/full/!760,680/0/default.jpg",
+          "content_type": "image/jpeg",
+          "cors": "*",
+          "bytes": 27212,
+          "width": 454,
+          "height": 680,
+          "url": "https://media.deutsches-museum.de/iiif/3/2840_20151204_001_FotoSB_NDx_KRainer/full/!760,680/0/default.jpg"
+        },
+        "tries": [
+          {
+            "status": 200,
+            "resolved": "https://media.deutsches-museum.de/iiif/3/2840_20151204_001_FotoSB_NDx_KRainer/full/!760,680/0/default.jpg",
+            "content_type": "image/jpeg",
+            "cors": "*",
+            "bytes": 27212,
+            "width": 454,
+            "height": 680,
+            "url": "https://media.deutsches-museum.de/iiif/3/2840_20151204_001_FotoSB_NDx_KRainer/full/!760,680/0/default.jpg"
+          }
+        ]
+      },
+      {
+        "inventory": "1980-129",
+        "id": "573083",
+        "asset": {
+          "url": "https://media.deutsches-museum.de/id/1980-129_20180417_001_FotoraumSB_ND_KRainer",
+          "format": "image/iiif",
+          "type": "image",
+          "credit": "Deutsches Museum / Konrad Rainer, CC BY-SA 4.0",
+          "holder": "Deutsches Museum",
+          "license": "CC BY-SA 4.0",
+          "open": true,
+          "sort": "1",
+          "original_dimensions": null
+        },
+        "image": {
+          "status": 200,
+          "resolved": "https://media.deutsches-museum.de/iiif/3/1980-129_20180417_001_FotoraumSB_ND_KRainer/full/!760,680/0/default.jpg",
+          "content_type": "image/jpeg",
+          "cors": "*",
+          "bytes": 30551,
+          "width": 510,
+          "height": 680,
+          "url": "https://media.deutsches-museum.de/iiif/3/1980-129_20180417_001_FotoraumSB_ND_KRainer/full/!760,680/0/default.jpg"
+        },
+        "tries": [
+          {
+            "status": 200,
+            "resolved": "https://media.deutsches-museum.de/iiif/3/1980-129_20180417_001_FotoraumSB_ND_KRainer/full/!760,680/0/default.jpg",
+            "content_type": "image/jpeg",
+            "cors": "*",
+            "bytes": 30551,
+            "width": 510,
+            "height": 680,
+            "url": "https://media.deutsches-museum.de/iiif/3/1980-129_20180417_001_FotoraumSB_ND_KRainer/full/!760,680/0/default.jpg"
+          }
+        ]
+      },
+      {
+        "inventory": "1982-375",
+        "id": "698155",
+        "asset": {
+          "url": "https://media.deutsches-museum.de/id/1982-375_20000327_001",
+          "format": "image/iiif",
+          "type": "image",
+          "credit": "Deutsches Museum, CC BY-SA 4.0",
+          "holder": "Deutsches Museum",
+          "license": "CC BY-SA 4.0",
+          "open": true,
+          "sort": "1",
+          "original_dimensions": null
+        },
+        "image": {
+          "status": 200,
+          "resolved": "https://media.deutsches-museum.de/iiif/3/1982-375_20000327_001/full/!760,680/0/default.jpg",
+          "content_type": "image/jpeg",
+          "cors": "*",
+          "bytes": 73743,
+          "width": 625,
+          "height": 680,
+          "url": "https://media.deutsches-museum.de/iiif/3/1982-375_20000327_001/full/!760,680/0/default.jpg"
+        },
+        "tries": [
+          {
+            "status": 200,
+            "resolved": "https://media.deutsches-museum.de/iiif/3/1982-375_20000327_001/full/!760,680/0/default.jpg",
+            "content_type": "image/jpeg",
+            "cors": "*",
+            "bytes": 73743,
+            "width": 625,
+            "height": 680,
+            "url": "https://media.deutsches-museum.de/iiif/3/1982-375_20000327_001/full/!760,680/0/default.jpg"
+          }
+        ]
+      },
+      {
+        "inventory": "14654",
+        "id": "612805",
+        "asset": {
+          "url": "https://media.deutsches-museum.de/id/14654_20170223_001_FotoraumSB_ND_KRainer",
+          "format": "image/iiif",
+          "type": "image",
+          "credit": "Deutsches Museum / Konrad Rainer, CC BY-SA 4.0",
+          "holder": "Deutsches Museum",
+          "license": "CC BY-SA 4.0",
+          "open": true,
+          "sort": "1",
+          "original_dimensions": null
+        },
+        "image": {
+          "status": 200,
+          "resolved": "https://media.deutsches-museum.de/iiif/3/14654_20170223_001_FotoraumSB_ND_KRainer/full/!760,680/0/default.jpg",
+          "content_type": "image/jpeg",
+          "cors": "*",
+          "bytes": 40703,
+          "width": 760,
+          "height": 570,
+          "url": "https://media.deutsches-museum.de/iiif/3/14654_20170223_001_FotoraumSB_ND_KRainer/full/!760,680/0/default.jpg"
+        },
+        "tries": [
+          {
+            "status": 200,
+            "resolved": "https://media.deutsches-museum.de/iiif/3/14654_20170223_001_FotoraumSB_ND_KRainer/full/!760,680/0/default.jpg",
+            "content_type": "image/jpeg",
+            "cors": "*",
+            "bytes": 40703,
+            "width": 760,
+            "height": 570,
+            "url": "https://media.deutsches-museum.de/iiif/3/14654_20170223_001_FotoraumSB_ND_KRainer/full/!760,680/0/default.jpg"
+          }
+        ]
+      },
+      {
+        "inventory": "3932",
+        "id": "601503",
+        "asset": {
+          "url": "https://media.deutsches-museum.de/id/3932_%23_004",
+          "format": "image/iiif",
+          "type": "image",
+          "credit": "Deutsches Museum, CC BY-SA 4.0",
+          "holder": "Deutsches Museum",
+          "license": "CC BY-SA 4.0",
+          "open": true,
+          "sort": "1",
+          "original_dimensions": null
+        },
+        "image": {
+          "status": 200,
+          "resolved": "https://media.deutsches-museum.de/iiif/3/3932_%23_004/full/!760,680/0/default.jpg",
+          "content_type": "image/jpeg",
+          "cors": "*",
+          "bytes": 30198,
+          "width": 457,
+          "height": 680,
+          "url": "https://media.deutsches-museum.de/iiif/3/3932_%23_004/full/!760,680/0/default.jpg"
+        },
+        "tries": [
+          {
+            "status": 200,
+            "resolved": "https://media.deutsches-museum.de/iiif/3/3932_%23_004/full/!760,680/0/default.jpg",
+            "content_type": "image/jpeg",
+            "cors": "*",
+            "bytes": 30198,
+            "width": 457,
+            "height": 680,
+            "url": "https://media.deutsches-museum.de/iiif/3/3932_%23_004/full/!760,680/0/default.jpg"
+          }
+        ]
+      },
+      {
+        "inventory": "2004-718",
+        "id": "730504",
+        "asset": {
+          "url": "https://media.deutsches-museum.de/id/2004-718_20141126_001_A0750_AD_HCzech",
+          "format": "image/iiif",
+          "type": "image",
+          "credit": "Deutsches Museum / Hubert Czech, CC BY-SA 4.0",
+          "holder": "Deutsches Museum",
+          "license": "CC BY-SA 4.0",
+          "open": true,
+          "sort": "1",
+          "original_dimensions": null
+        },
+        "image": {
+          "status": 200,
+          "resolved": "https://media.deutsches-museum.de/iiif/3/2004-718_20141126_001_A0750_AD_HCzech/full/!760,680/0/default.jpg",
+          "content_type": "image/jpeg",
+          "cors": "*",
+          "bytes": 67169,
+          "width": 434,
+          "height": 680,
+          "url": "https://media.deutsches-museum.de/iiif/3/2004-718_20141126_001_A0750_AD_HCzech/full/!760,680/0/default.jpg"
+        },
+        "tries": [
+          {
+            "status": 200,
+            "resolved": "https://media.deutsches-museum.de/iiif/3/2004-718_20141126_001_A0750_AD_HCzech/full/!760,680/0/default.jpg",
+            "content_type": "image/jpeg",
+            "cors": "*",
+            "bytes": 67169,
+            "width": 434,
+            "height": 680,
+            "url": "https://media.deutsches-museum.de/iiif/3/2004-718_20141126_001_A0750_AD_HCzech/full/!760,680/0/default.jpg"
+          }
+        ]
+      },
+      {
+        "inventory": "1986-231",
+        "id": "701606",
+        "asset": {
+          "url": "https://media.deutsches-museum.de/id/1986-231_%23_001",
+          "format": "image/iiif",
+          "type": "image",
+          "credit": "Deutsches Museum, CC BY-SA 4.0",
+          "holder": "Deutsches Museum",
+          "license": "CC BY-SA 4.0",
+          "open": true,
+          "sort": "1",
+          "original_dimensions": null
+        },
+        "image": {
+          "status": 200,
+          "resolved": "https://media.deutsches-museum.de/iiif/3/1986-231_%23_001/full/!760,680/0/default.jpg",
+          "content_type": "image/jpeg",
+          "cors": "*",
+          "bytes": 28144,
+          "width": 552,
+          "height": 681,
+          "url": "https://media.deutsches-museum.de/iiif/3/1986-231_%23_001/full/!760,680/0/default.jpg"
+        },
+        "tries": [
+          {
+            "status": 200,
+            "resolved": "https://media.deutsches-museum.de/iiif/3/1986-231_%23_001/full/!760,680/0/default.jpg",
+            "content_type": "image/jpeg",
+            "cors": "*",
+            "bytes": 28144,
+            "width": 552,
+            "height": 681,
+            "url": "https://media.deutsches-museum.de/iiif/3/1986-231_%23_001/full/!760,680/0/default.jpg"
+          }
+        ]
+      }
+    ],
+    "smithsonian_gallery_probes": [
+      {
+        "id": "npm_1993.2038.2.1",
+        "asset": {
+          "id": "media:NPM-1993_2038_2_1",
+          "guid": "http://n2t.net/ark:/65665/sy7f90917cb-2cd5-4c32-a885-2428d5c47d4a",
+          "type": "Images",
+          "idsId": "NPM-1993_2038_2_1",
+          "usage": {
+            "access": "CC0"
+          },
+          "width": 2560,
+          "height": 2082,
+          "content": "https://ids.si.edu/ids/deliveryService?id=NPM-1993_2038_2_1",
+          "maxsize": 3000,
+          "thumbnail": "https://ids.si.edu/ids/deliveryService?id=NPM-1993_2038_2_1",
+          "altTextAccessibility": "Donor: Pitney Bowes Inc.; Manufacturer: Pitney Bowes Inc.; Place: UNITED STATES OF AMERICA",
+          "extDescrAccessibility": "The Pitney Bowes Touchomatic meter machines were the first fully electronic postage meters. The models were introduced in late 1968 with keypads similar to the newly popular touch-tone telephones. Postage was entered from the keypad and shown on an electronic display. Often the meter was attached to a scale that helped to set postage automatically. Sometimes the meter was attached to more elaborate mailing equipment. \n\nDuring the late twentieth century, behind the scenes at post offices and unseen by the general public, a transition to electronic record keeping was taking place. Postage on hand and postage used were accounted for by the electronic devices rather than mechanical ones. This provided an improved measure of security for post office revenue. The introduction of full electronic control led to the \"Postage by Phone\" features put in place in the late 1970s where the meter no longer had to be taken to the post office to purchase more postage\n 5 x 6.5 x 10 in. (12.7 x 16.51 x 25.4 cm)",
+          "resources": [
+            {
+              "label": "High-resolution JPEG",
+              "url": "https://ids.si.edu/ids/download?id=NPM-1993_2038_2_1.jpg",
+              "width": 2763,
+              "height": 2247,
+              "dimensions": "2763x2247"
+            },
+            {
+              "label": "Screen Image",
+              "url": "https://ids.si.edu/ids/download?id=NPM-1993_2038_2_1_screen"
+            },
+            {
+              "label": "Thumbnail Image",
+              "url": "https://ids.si.edu/ids/download?id=NPM-1993_2038_2_1_thumb"
+            }
+          ]
+        },
+        "image": {
+          "status": 200,
+          "resolved": "https://ids.si.edu/ids/deliveryService?id=NPM-1993_2038_2_1&max=720",
+          "content_type": "image/jpeg",
+          "cors": "*",
+          "bytes": 40140,
+          "width": 720,
+          "height": 586,
+          "url": "https://ids.si.edu/ids/deliveryService?id=NPM-1993_2038_2_1&max=720"
+        },
+        "tries": [
+          {
+            "status": 200,
+            "resolved": "https://ids.si.edu/ids/deliveryService?id=NPM-1993_2038_2_1&max=720",
+            "content_type": "image/jpeg",
+            "cors": "*",
+            "bytes": 40140,
+            "width": 720,
+            "height": 586,
+            "url": "https://ids.si.edu/ids/deliveryService?id=NPM-1993_2038_2_1&max=720"
+          }
+        ]
+      },
+      {
+        "id": "npm_1992.2002.121",
+        "asset": {
+          "id": "media:NPM-1992_2002_121",
+          "guid": "http://n2t.net/ark:/65665/sy77855027f-2407-4247-ad0c-c0358dd322c9",
+          "type": "Images",
+          "idsId": "NPM-1992_2002_121",
+          "usage": {
+            "access": "CC0"
+          },
+          "width": 1280,
+          "height": 375,
+          "content": "https://ids.si.edu/ids/deliveryService?id=NPM-1992_2002_121",
+          "maxsize": 3000,
+          "thumbnail": "https://ids.si.edu/ids/deliveryService?id=NPM-1992_2002_121",
+          "altTextAccessibility": "Associated Business/Institution: Pitney Bowes Inc.; Found in Collection Source: National Postal Museum (SI); Manufacturer: Werkspoor N.V.; Place of Origin: NETHERLANDS (kingdom); Place of Use: Maryland",
+          "extDescrAccessibility": "One of the ongoing challenges of the Post Office Department over the course of the twentieth century was sorting an ever-increasing mail volume. The Department took a step towards solving this problem on April 10, 1957, with the installation of the first semiautomatic sorting machine at the Blair Post Office in Silver Spring, Maryland. \n\nStanding thirteen feet high, the Transorma Letter Sorting Machine consisted of upper and lower sections separated by a platform that surrounded the entire machine. A conveyor belt transported mail from the lower level to one of five operators sitting in front of sorting keyboards on the upper level. The operators read the destination and keyed a sorting code. The letter was then automatically transferred to a letter tray and deposited into one of 300 chutes that returned the mail neatly stacked to the lower level. At full operation with five keyboard operators, the Transorma could sort 15,000 letters per hour, double the amount that the same number of clerks could do by hand. \n\nThe Transorma was manufactured by the Dutch company Werkspoor and distributed in the United States by Pitney-Bowes. The name of the machine comes from combing the words Transportation and Sorting with the first initials of the machine's Dutch inventors, Marchand and Andriesen. \n\nThe Transorma proved the potential for expediting mail processing at a reduced cost, but it also showed the limitations of semi-automatic machinery. Today Optical Character Readers automatically sort the vast majority of the letters in the U.S. mail stream without any human interaction. \n\nA public art installation titled Transorma/Transforma now stands on the site of the former Blair Post Office. Large stainless steel gazing balls mark a winding path through an outdoor arcade that suggests the modern machine parts of the first semiautomatic mail sorting in the United States. \n\nA collecting note: \nA synecdoche is a figure of speech that substitutes a part for the whole, such as using \"hand\" for worker or \"wheels\" for car. Museums frequently use a variation of this rhetorical device in their collecting practices. When it is impractical to collect an entire artifact due to space constraints, museums may collect only a part of the larger artifact. In the case of the Transorma, the 15-ton machine was too large to fit in the National Postal Museum's galleries, so curators collected two signs. The signs are a starting point - supplemented by photographs, oral histories, and other artifacts - to tell the story of postal automation. \n\nReference: \nOperation and Maintenance Manual: TRANSORMA Letter Sorting Machine. Pitney-Bowes and Werkspoor. Stamford, Connecticut. \n\nThe Postmaster General Reports on the Services of the United States Post Office Department during Fiscal Year 1957. 0.063 x 5.125 x 16 in. (0.16002 x 13.0175 x 40.64 cm)",
+          "resources": [
+            {
+              "label": "High-resolution TIFF",
+              "url": "https://ids.si.edu/ids/download?id=NPM-1992_2002_121.tif",
+              "width": 1500,
+              "height": 439,
+              "dimensions": "1500x439"
+            },
+            {
+              "label": "High-resolution JPEG",
+              "url": "https://ids.si.edu/ids/download?id=NPM-1992_2002_121.jpg",
+              "width": 1500,
+              "height": 439,
+              "dimensions": "1500x439"
+            },
+            {
+              "label": "Screen Image",
+              "url": "https://ids.si.edu/ids/download?id=NPM-1992_2002_121_screen"
+            },
+            {
+              "label": "Thumbnail Image",
+              "url": "https://ids.si.edu/ids/download?id=NPM-1992_2002_121_thumb"
+            }
+          ]
+        },
+        "image": {
+          "status": 200,
+          "resolved": "https://ids.si.edu/ids/deliveryService?id=NPM-1992_2002_121&max=720",
+          "content_type": "image/jpeg",
+          "cors": "*",
+          "bytes": 40547,
+          "width": 720,
+          "height": 211,
+          "url": "https://ids.si.edu/ids/deliveryService?id=NPM-1992_2002_121&max=720"
+        },
+        "tries": [
+          {
+            "status": 200,
+            "resolved": "https://ids.si.edu/ids/deliveryService?id=NPM-1992_2002_121&max=720",
+            "content_type": "image/jpeg",
+            "cors": "*",
+            "bytes": 40547,
+            "width": 720,
+            "height": 211,
+            "url": "https://ids.si.edu/ids/deliveryService?id=NPM-1992_2002_121&max=720"
+          }
+        ]
+      },
+      {
+        "id": "nmnhmineralsciences_1042043",
+        "asset": {
+          "id": "media:NMNH-Orgueil6765-3_1pt25x_ppl",
+          "guid": "http://n2t.net/ark:/65665/m39c18f0f7-dea7-44ef-af60-ab9e49221177",
+          "type": "Images",
+          "idsId": "ark:/65665/m39c18f0f7dea744efaf60ab9e49221177",
+          "usage": {
+            "access": "CC0"
+          },
+          "width": 2560,
+          "height": 1920,
+          "content": "https://ids.si.edu/ids/deliveryService/id/ark:/65665/m39c18f0f7dea744efaf60ab9e49221177",
+          "maxsize": 0,
+          "thumbnail": "https://ids.si.edu/ids/deliveryService/id/ark:/65665/m39c18f0f7dea744efaf60ab9e49221177/90",
+          "altTextAccessibility": "",
+          "extDescrAccessibility": "",
+          "resources": [
+            {
+              "label": "High-resolution TIFF",
+              "url": "https://ids.si.edu/ids/download?id=NMNH-Orgueil6765-3_1pt25x_ppl.tif",
+              "width": 2560,
+              "height": 1920,
+              "dimensions": "2560x1920"
+            },
+            {
+              "label": "High-resolution JPEG",
+              "url": "https://ids.si.edu/ids/download?id=NMNH-Orgueil6765-3_1pt25x_ppl.jpg",
+              "width": 2560,
+              "height": 1920,
+              "dimensions": "2560x1920"
+            },
+            {
+              "label": "Screen Image",
+              "url": "https://ids.si.edu/ids/download?id=NMNH-Orgueil6765-3_1pt25x_ppl_screen"
+            },
+            {
+              "label": "Thumbnail Image",
+              "url": "https://ids.si.edu/ids/download?id=NMNH-Orgueil6765-3_1pt25x_ppl_thumb"
+            }
+          ]
+        },
+        "image": {
+          "status": 200,
+          "resolved": "https://ids.si.edu/ids/deliveryService?id=ark%3A%2F65665%2Fm39c18f0f7dea744efaf60ab9e49221177&max=720",
+          "content_type": "image/jpeg",
+          "cors": "*",
+          "bytes": 90397,
+          "width": 720,
+          "height": 540,
+          "url": "https://ids.si.edu/ids/deliveryService?id=ark%3A%2F65665%2Fm39c18f0f7dea744efaf60ab9e49221177&max=720"
+        },
+        "tries": [
+          {
+            "status": 200,
+            "resolved": "https://ids.si.edu/ids/deliveryService?id=ark%3A%2F65665%2Fm39c18f0f7dea744efaf60ab9e49221177&max=720",
+            "content_type": "image/jpeg",
+            "cors": "*",
+            "bytes": 90397,
+            "width": 720,
+            "height": 540,
+            "url": "https://ids.si.edu/ids/deliveryService?id=ark%3A%2F65665%2Fm39c18f0f7dea744efaf60ab9e49221177&max=720"
+          }
+        ]
+      },
+      {
+        "id": "nmnhpaleobiology_3393352",
+        "asset": {
+          "id": "media:NMNH-USNM2350",
+          "guid": "http://n2t.net/ark:/65665/m39cd38576-3a38-4221-8066-fb5796102d6d",
+          "type": "Images",
+          "idsId": "ark:/65665/m39cd385763a3842218066fb5796102d6d",
+          "usage": {
+            "access": "CC0"
+          },
+          "width": 2560,
+          "height": 1709,
+          "content": "https://ids.si.edu/ids/deliveryService/id/ark:/65665/m39cd385763a3842218066fb5796102d6d",
+          "maxsize": 0,
+          "thumbnail": "https://ids.si.edu/ids/deliveryService/id/ark:/65665/m39cd385763a3842218066fb5796102d6d/90",
+          "altTextAccessibility": "",
+          "extDescrAccessibility": "",
+          "resources": [
+            {
+              "label": "High-resolution JPEG",
+              "url": "https://ids.si.edu/ids/download?id=NMNH-USNM2350.jpg",
+              "width": 2816,
+              "height": 1880,
+              "dimensions": "2816x1880"
+            },
+            {
+              "label": "Screen Image",
+              "url": "https://ids.si.edu/ids/download?id=NMNH-USNM2350_screen"
+            },
+            {
+              "label": "Thumbnail Image",
+              "url": "https://ids.si.edu/ids/download?id=NMNH-USNM2350_thumb"
+            }
+          ]
+        },
+        "image": {
+          "status": 200,
+          "resolved": "https://ids.si.edu/ids/deliveryService?id=ark%3A%2F65665%2Fm39cd385763a3842218066fb5796102d6d&max=720",
+          "content_type": "image/jpeg",
+          "cors": "*",
+          "bytes": 120799,
+          "width": 720,
+          "height": 481,
+          "url": "https://ids.si.edu/ids/deliveryService?id=ark%3A%2F65665%2Fm39cd385763a3842218066fb5796102d6d&max=720"
+        },
+        "tries": [
+          {
+            "status": 200,
+            "resolved": "https://ids.si.edu/ids/deliveryService?id=ark%3A%2F65665%2Fm39cd385763a3842218066fb5796102d6d&max=720",
+            "content_type": "image/jpeg",
+            "cors": "*",
+            "bytes": 120799,
+            "width": 720,
+            "height": 481,
+            "url": "https://ids.si.edu/ids/deliveryService?id=ark%3A%2F65665%2Fm39cd385763a3842218066fb5796102d6d&max=720"
+          }
+        ]
+      }
+    ],
+    "german_iiif_stratified": [
+      {
+        "inventory": "1117",
+        "theme": "fisica_instrumentos",
+        "url": "https://media.deutsches-museum.de/iiif/3/1117_%23_001/info.json",
+        "snapshot_credit": "Deutsches Museum, CC BY-SA 4.0",
+        "status": 200,
+        "resolved": "https://media.deutsches-museum.de/iiif/3/1117_%23_001/info.json",
+        "content_type": "application/ld+json;charset=UTF-8;profile=\"http://iiif.io/api/image/3/context.json\"",
+        "cors": "*",
+        "bytes": 831,
+        "width": 6428,
+        "height": 5575,
+        "profile": "level2",
+        "rights": null,
+        "license": null,
+        "requiredStatement": null
+      },
+      {
+        "inventory": "61594T3",
+        "theme": "fisica_instrumentos",
+        "url": "https://media.deutsches-museum.de/iiif/3/61594_T1-3_20150220_001_D5_ND_JDetter/info.json",
+        "snapshot_credit": "Deutsches Museum / Johann Detter, CC BY-SA 4.0",
+        "status": 200,
+        "resolved": "https://media.deutsches-museum.de/iiif/3/61594_T1-3_20150220_001_D5_ND_JDetter/info.json",
+        "content_type": "application/ld+json;charset=UTF-8;profile=\"http://iiif.io/api/image/3/context.json\"",
+        "cors": "*",
+        "bytes": 825,
+        "width": 5576,
+        "height": 2990,
+        "profile": "level2",
+        "rights": null,
+        "license": null,
+        "requiredStatement": null
+      },
+      {
+        "inventory": "35843",
+        "theme": "fisica_instrumentos",
+        "url": "https://media.deutsches-museum.de/iiif/3/35843_20111102_001_D0030_ND/info.json",
+        "snapshot_credit": "Deutsches Museum, CC BY-SA 4.0",
+        "status": 200,
+        "resolved": "https://media.deutsches-museum.de/iiif/3/35843_20111102_001_D0030_ND/info.json",
+        "content_type": "application/ld+json;charset=UTF-8;profile=\"http://iiif.io/api/image/3/context.json\"",
+        "cors": "*",
+        "bytes": 813,
+        "width": 3130,
+        "height": 1989,
+        "profile": "level2",
+        "rights": null,
+        "license": null,
+        "requiredStatement": null
+      },
+      {
+        "inventory": "2011-400T2",
+        "theme": "fisica_instrumentos",
+        "url": "https://media.deutsches-museum.de/iiif/3/2011-400_T2_20110915_001_SAMOA_ED/info.json",
+        "snapshot_credit": "Deutsches Museum, CC BY-SA 4.0",
+        "status": 200,
+        "resolved": "https://media.deutsches-museum.de/iiif/3/2011-400_T2_20110915_001_SAMOA_ED/info.json",
+        "content_type": "application/ld+json;charset=UTF-8;profile=\"http://iiif.io/api/image/3/context.json\"",
+        "cors": "*",
+        "bytes": 787,
+        "width": 1039,
+        "height": 1002,
+        "profile": "level2",
+        "rights": null,
+        "license": null,
+        "requiredStatement": null
+      },
+      {
+        "inventory": "2000-207T3",
+        "theme": "transportes_aviacao",
+        "url": "https://media.deutsches-museum.de/iiif/3/2000-207_T3_20150310_001_SAMOA_ED_GFriedinger/info.json",
+        "snapshot_credit": "Deutsches Museum / Gerhard Friedinger, CC BY-SA 4.0",
+        "status": 200,
+        "resolved": "https://media.deutsches-museum.de/iiif/3/2000-207_T3_20150310_001_SAMOA_ED_GFriedinger/info.json",
+        "content_type": "application/ld+json;charset=UTF-8;profile=\"http://iiif.io/api/image/3/context.json\"",
+        "cors": "*",
+        "bytes": 833,
+        "width": 4288,
+        "height": 2848,
+        "profile": "level2",
+        "rights": null,
+        "license": null,
+        "requiredStatement": null
+      },
+      {
+        "inventory": "1986-517T8",
+        "theme": "transportes_aviacao",
+        "url": "https://media.deutsches-museum.de/iiif/3/1986-517_T8_20220928_001_A720_AD_DDahmer/info.json",
+        "snapshot_credit": "Deutsches Museum / Dirk Dahmer, CC BY-SA 4.0",
+        "status": 200,
+        "resolved": "https://media.deutsches-museum.de/iiif/3/1986-517_T8_20220928_001_A720_AD_DDahmer/info.json",
+        "content_type": "application/ld+json;charset=UTF-8;profile=\"http://iiif.io/api/image/3/context.json\"",
+        "cors": "*",
+        "bytes": 855,
+        "width": 2843,
+        "height": 2285,
+        "profile": "level2",
+        "rights": null,
+        "license": null,
+        "requiredStatement": null
+      },
+      {
+        "inventory": "59917",
+        "theme": "transportes_aviacao",
+        "url": "https://media.deutsches-museum.de/iiif/3/59917_20150519_001_D3030_ND_KMosch/info.json",
+        "snapshot_credit": "Deutsches Museum / Klaus Mosch, CC BY-SA 4.0",
+        "status": 200,
+        "resolved": "https://media.deutsches-museum.de/iiif/3/59917_20150519_001_D3030_ND_KMosch/info.json",
+        "content_type": "application/ld+json;charset=UTF-8;profile=\"http://iiif.io/api/image/3/context.json\"",
+        "cors": "*",
+        "bytes": 823,
+        "width": 3936,
+        "height": 4537,
+        "profile": "level2",
+        "rights": null,
+        "license": null,
+        "requiredStatement": null
+      },
+      {
+        "inventory": "2015-422",
+        "theme": "transportes_aviacao",
+        "url": "https://media.deutsches-museum.de/iiif/3/2015-422_20150603_001_SAMOA_ED_GFriedinger/info.json",
+        "snapshot_credit": "Deutsches Museum / Gerhard Friedinger, CC BY-SA 4.0",
+        "status": 200,
+        "resolved": "https://media.deutsches-museum.de/iiif/3/2015-422_20150603_001_SAMOA_ED_GFriedinger/info.json",
+        "content_type": "application/ld+json;charset=UTF-8;profile=\"http://iiif.io/api/image/3/context.json\"",
+        "cors": "*",
+        "bytes": 830,
+        "width": 4288,
+        "height": 2848,
+        "profile": "level2",
+        "rights": null,
+        "license": null,
+        "requiredStatement": null
+      },
+      {
+        "inventory": "1990-16",
+        "theme": "astronomia_espaco",
+        "url": "https://media.deutsches-museum.de/iiif/3/1990-16_20150428_002_A0750_AD_MKnopp/info.json",
+        "snapshot_credit": "Deutsches Museum, CC BY-SA 4.0",
+        "status": 200,
+        "resolved": "https://media.deutsches-museum.de/iiif/3/1990-16_20150428_002_A0750_AD_MKnopp/info.json",
+        "content_type": "application/ld+json;charset=UTF-8;profile=\"http://iiif.io/api/image/3/context.json\"",
+        "cors": "*",
+        "bytes": 852,
+        "width": 3452,
+        "height": 2597,
+        "profile": "level2",
+        "rights": null,
+        "license": null,
+        "requiredStatement": null
+      },
+      {
+        "inventory": "1990-70T1",
+        "theme": "astronomia_espaco",
+        "url": "https://media.deutsches-museum.de/iiif/3/1990-70_T1_20220906_038_%23_AD_RKrause/info.json",
+        "snapshot_credit": "Deutsches Museum / Reinhard Krause, CC BY-SA 4.0",
+        "status": 501,
+        "content_type": "text/plain;charset=utf-8"
+      },
+      {
+        "inventory": "1983-52T9",
+        "theme": "astronomia_espaco",
+        "url": "https://media.deutsches-museum.de/iiif/3/1983-52_20131030_001_D3020_ND_KMosch/info.json",
+        "snapshot_credit": "Deutsches Museum / Klaus Mosch, CC BY-SA 4.0",
+        "status": 200,
+        "resolved": "https://media.deutsches-museum.de/iiif/3/1983-52_20131030_001_D3020_ND_KMosch/info.json",
+        "content_type": "application/ld+json;charset=UTF-8;profile=\"http://iiif.io/api/image/3/context.json\"",
+        "cors": "*",
+        "bytes": 824,
+        "width": 4288,
+        "height": 2848,
+        "profile": "level2",
+        "rights": null,
+        "license": null,
+        "requiredStatement": null
+      },
+      {
+        "inventory": "10172",
+        "theme": "astronomia_espaco",
+        "url": "https://media.deutsches-museum.de/iiif/3/10172_20070329_001/info.json",
+        "snapshot_credit": "Deutsches Museum, CC BY-SA 4.0",
+        "status": 200,
+        "resolved": "https://media.deutsches-museum.de/iiif/3/10172_20070329_001/info.json",
+        "content_type": "application/ld+json;charset=UTF-8;profile=\"http://iiif.io/api/image/3/context.json\"",
+        "cors": "*",
+        "bytes": 801,
+        "width": 1822,
+        "height": 1582,
+        "profile": "level2",
+        "rights": null,
+        "license": null,
+        "requiredStatement": null
+      },
+      {
+        "inventory": "2010-255",
+        "theme": "comunicacao",
+        "url": "https://media.deutsches-museum.de/iiif/3/2010-255_20100712_001_SAMOA_ED/info.json",
+        "snapshot_credit": "Deutsches Museum, CC BY-SA 4.0",
+        "status": 200,
+        "resolved": "https://media.deutsches-museum.de/iiif/3/2010-255_20100712_001_SAMOA_ED/info.json",
+        "content_type": "application/ld+json;charset=UTF-8;profile=\"http://iiif.io/api/image/3/context.json\"",
+        "cors": "*",
+        "bytes": 846,
+        "width": 3417,
+        "height": 2259,
+        "profile": "level2",
+        "rights": null,
+        "license": null,
+        "requiredStatement": null
+      },
+      {
+        "inventory": "2015-602",
+        "theme": "comunicacao",
+        "url": "https://media.deutsches-museum.de/iiif/3/2015-602_%23_001/info.json",
+        "snapshot_credit": "Deutsches Museum, CC BY-SA 4.0",
+        "status": 200,
+        "resolved": "https://media.deutsches-museum.de/iiif/3/2015-602_%23_001/info.json",
+        "content_type": "application/ld+json;charset=UTF-8;profile=\"http://iiif.io/api/image/3/context.json\"",
+        "cors": "*",
+        "bytes": 834,
+        "width": 4523,
+        "height": 5894,
+        "profile": "level2",
+        "rights": null,
+        "license": null,
+        "requiredStatement": null
+      },
+      {
+        "inventory": "2007-461T103",
+        "theme": "comunicacao",
+        "url": "https://media.deutsches-museum.de/iiif/3/2007-461_T103_20170512_001_DMArchiv_WD_KBienek/info.json",
+        "snapshot_credit": "Deutsches Museum / Karin Bienek – illuminago, CC BY-SA 4.0",
+        "status": 200,
+        "resolved": "https://media.deutsches-museum.de/iiif/3/2007-461_T103_20170512_001_DMArchiv_WD_KBienek/info.json",
+        "content_type": "application/ld+json;charset=UTF-8;profile=\"http://iiif.io/api/image/3/context.json\"",
+        "cors": "*",
+        "bytes": 865,
+        "width": 7360,
+        "height": 4912,
+        "profile": "level2",
+        "rights": null,
+        "license": null,
+        "requiredStatement": null
+      },
+      {
+        "inventory": "46170",
+        "theme": "comunicacao",
+        "url": "https://media.deutsches-museum.de/iiif/3/46170_20170508_001_DMArchiv_WD_KBienek/info.json",
+        "snapshot_credit": "Deutsches Museum / Karin Bienek – illuminago, CC BY-SA 4.0",
+        "status": 200,
+        "resolved": "https://media.deutsches-museum.de/iiif/3/46170_20170508_001_DMArchiv_WD_KBienek/info.json",
+        "content_type": "application/ld+json;charset=UTF-8;profile=\"http://iiif.io/api/image/3/context.json\"",
+        "cors": "*",
+        "bytes": 857,
+        "width": 7360,
+        "height": 4912,
+        "profile": "level2",
+        "rights": null,
+        "license": null,
+        "requiredStatement": null
+      },
+      {
+        "inventory": "77063",
+        "theme": "energia_industria",
+        "url": "https://media.deutsches-museum.de/iiif/3/77063_20210202_001_D3030_ND_KMosch/info.json",
+        "snapshot_credit": "Deutsches Museum / Klaus Mosch, CC BY-SA 4.0",
+        "status": 200,
+        "resolved": "https://media.deutsches-museum.de/iiif/3/77063_20210202_001_D3030_ND_KMosch/info.json",
+        "content_type": "application/ld+json;charset=UTF-8;profile=\"http://iiif.io/api/image/3/context.json\"",
+        "cors": "*",
+        "bytes": 823,
+        "width": 5874,
+        "height": 3721,
+        "profile": "level2",
+        "rights": null,
+        "license": null,
+        "requiredStatement": null
+      },
+      {
+        "inventory": "72144",
+        "theme": "energia_industria",
+        "url": "https://media.deutsches-museum.de/iiif/3/72144_20191121_001_D3030_ND_KMosch/info.json",
+        "snapshot_credit": "Deutsches Museum / Klaus Mosch, CC BY-SA 4.0",
+        "status": 200,
+        "resolved": "https://media.deutsches-museum.de/iiif/3/72144_20191121_001_D3030_ND_KMosch/info.json",
+        "content_type": "application/ld+json;charset=UTF-8;profile=\"http://iiif.io/api/image/3/context.json\"",
+        "cors": "*",
+        "bytes": 822,
+        "width": 3848,
+        "height": 3835,
+        "profile": "level2",
+        "rights": null,
+        "license": null,
+        "requiredStatement": null
+      },
+      {
+        "inventory": "2436",
+        "theme": "energia_industria",
+        "url": "https://media.deutsches-museum.de/iiif/3/2436_20191120_001_D3030_ND_KMosch/info.json",
+        "snapshot_credit": "Deutsches Museum / Klaus Mosch, CC BY-SA 4.0",
+        "status": 200,
+        "resolved": "https://media.deutsches-museum.de/iiif/3/2436_20191120_001_D3030_ND_KMosch/info.json",
+        "content_type": "application/ld+json;charset=UTF-8;profile=\"http://iiif.io/api/image/3/context.json\"",
+        "cors": "*",
+        "bytes": 822,
+        "width": 5966,
+        "height": 3982,
+        "profile": "level2",
+        "rights": null,
+        "license": null,
+        "requiredStatement": null
+      },
+      {
+        "inventory": "1991-592T11",
+        "theme": "energia_industria",
+        "url": "https://media.deutsches-museum.de/iiif/3/1991-592_T11_20101201_001_Depot30_ND/info.json",
+        "snapshot_credit": "Deutsches Museum, CC BY-SA 4.0",
+        "status": 200,
+        "resolved": "https://media.deutsches-museum.de/iiif/3/1991-592_T11_20101201_001_Depot30_ND/info.json",
+        "content_type": "application/ld+json;charset=UTF-8;profile=\"http://iiif.io/api/image/3/context.json\"",
+        "cors": "*",
+        "bytes": 820,
+        "width": 2191,
+        "height": 1465,
+        "profile": "level2",
+        "rights": null,
+        "license": null,
+        "requiredStatement": null
+      },
+      {
+        "inventory": "73963",
+        "theme": "navegacao_tempo",
+        "url": "https://media.deutsches-museum.de/iiif/3/73963_20120309_001_D0030_ND_JDetter/info.json",
+        "snapshot_credit": "Deutsches Museum / Johann Detter, CC BY-SA 4.0",
+        "status": 200,
+        "resolved": "https://media.deutsches-museum.de/iiif/3/73963_20120309_001_D0030_ND_JDetter/info.json",
+        "content_type": "application/ld+json;charset=UTF-8;profile=\"http://iiif.io/api/image/3/context.json\"",
+        "cors": "*",
+        "bytes": 823,
+        "width": 4288,
+        "height": 2848,
+        "profile": "level2",
+        "rights": null,
+        "license": null,
+        "requiredStatement": null
+      },
+      {
+        "inventory": "9341",
+        "theme": "navegacao_tempo",
+        "url": "https://media.deutsches-museum.de/iiif/3/9341_20120314_002_D0030_ND_JDetter/info.json",
+        "snapshot_credit": "Deutsches Museum / Johann Detter, CC BY-SA 4.0",
+        "status": 200,
+        "resolved": "https://media.deutsches-museum.de/iiif/3/9341_20120314_002_D0030_ND_JDetter/info.json",
+        "content_type": "application/ld+json;charset=UTF-8;profile=\"http://iiif.io/api/image/3/context.json\"",
+        "cors": "*",
+        "bytes": 822,
+        "width": 4288,
+        "height": 2848,
+        "profile": "level2",
+        "rights": null,
+        "license": null,
+        "requiredStatement": null
+      },
+      {
+        "inventory": "44216",
+        "theme": "navegacao_tempo",
+        "url": "https://media.deutsches-museum.de/iiif/3/44216_20120315_001_D0030_ND_JDetter/info.json",
+        "snapshot_credit": "Deutsches Museum / Johann Detter, CC BY-SA 4.0",
+        "status": 200,
+        "resolved": "https://media.deutsches-museum.de/iiif/3/44216_20120315_001_D0030_ND_JDetter/info.json",
+        "content_type": "application/ld+json;charset=UTF-8;profile=\"http://iiif.io/api/image/3/context.json\"",
+        "cors": "*",
+        "bytes": 823,
+        "width": 4288,
+        "height": 2848,
+        "profile": "level2",
+        "rights": null,
+        "license": null,
+        "requiredStatement": null
+      },
+      {
+        "inventory": "1992-447",
+        "theme": "navegacao_tempo",
+        "url": "https://media.deutsches-museum.de/iiif/3/1992-447_20120227_001_D0030_NDAus_CFerstl/info.json",
+        "snapshot_credit": "Deutsches Museum / Christian Ferstl, CC BY-SA 4.0",
+        "status": 200,
+        "resolved": "https://media.deutsches-museum.de/iiif/3/1992-447_20120227_001_D0030_NDAus_CFerstl/info.json",
+        "content_type": "application/ld+json;charset=UTF-8;profile=\"http://iiif.io/api/image/3/context.json\"",
+        "cors": "*",
+        "bytes": 825,
+        "width": 1479,
+        "height": 2335,
+        "profile": "level2",
+        "rights": null,
+        "license": null,
+        "requiredStatement": null
+      },
+      {
+        "inventory": "2013-454",
+        "theme": "computacao_matematica",
+        "url": "https://media.deutsches-museum.de/iiif/3/2013-454_20190916_001_SAMOA_ED_GFriedinger/info.json",
+        "snapshot_credit": "Deutsches Museum / Gerhard Friedinger, CC BY-SA 4.0",
+        "status": 200,
+        "resolved": "https://media.deutsches-museum.de/iiif/3/2013-454_20190916_001_SAMOA_ED_GFriedinger/info.json",
+        "content_type": "application/ld+json;charset=UTF-8;profile=\"http://iiif.io/api/image/3/context.json\"",
+        "cors": "*",
+        "bytes": 826,
+        "width": 2021,
+        "height": 1377,
+        "profile": "level2",
+        "rights": null,
+        "license": null,
+        "requiredStatement": null
+      },
+      {
+        "inventory": "6472",
+        "theme": "computacao_matematica",
+        "url": "https://media.deutsches-museum.de/iiif/3/6472_20201008_001_FotoraumSB_ND_KRainer/info.json",
+        "snapshot_credit": "Deutsches Museum / Konrad Rainer, CC BY-SA 4.0",
+        "status": 200,
+        "resolved": "https://media.deutsches-museum.de/iiif/3/6472_20201008_001_FotoraumSB_ND_KRainer/info.json",
+        "content_type": "application/ld+json;charset=UTF-8;profile=\"http://iiif.io/api/image/3/context.json\"",
+        "cors": "*",
+        "bytes": 864,
+        "width": 10652,
+        "height": 14204,
+        "profile": "level2",
+        "rights": null,
+        "license": null,
+        "requiredStatement": null
+      },
+      {
+        "inventory": "2005-24",
+        "theme": "computacao_matematica",
+        "url": "https://media.deutsches-museum.de/iiif/3/2005-24_20140813_001_D5_ND_CF/info.json",
+        "snapshot_credit": "Deutsches Museum / Christian Ferstl, CC BY-SA 4.0",
+        "status": 200,
+        "resolved": "https://media.deutsches-museum.de/iiif/3/2005-24_20140813_001_D5_ND_CF/info.json",
+        "content_type": "application/ld+json;charset=UTF-8;profile=\"http://iiif.io/api/image/3/context.json\"",
+        "cors": "*",
+        "bytes": 817,
+        "width": 4288,
+        "height": 2848,
+        "profile": "level2",
+        "rights": null,
+        "license": null,
+        "requiredStatement": null
+      },
+      {
+        "inventory": "1986-577",
+        "theme": "computacao_matematica",
+        "url": "https://media.deutsches-museum.de/iiif/3/1986-577_20131122_001_D0005_ND_JDetter/info.json",
+        "snapshot_credit": "Deutsches Museum / Johann Detter, CC BY-SA 4.0",
+        "status": 200,
+        "resolved": "https://media.deutsches-museum.de/iiif/3/1986-577_20131122_001_D0005_ND_JDetter/info.json",
+        "content_type": "application/ld+json;charset=UTF-8;profile=\"http://iiif.io/api/image/3/context.json\"",
+        "cors": "*",
+        "bytes": 826,
+        "width": 4288,
+        "height": 2848,
+        "profile": "level2",
+        "rights": null,
+        "license": null,
+        "requiredStatement": null
+      },
+      {
+        "inventory": "2021-220",
+        "theme": "medicina_biologia",
+        "url": "https://media.deutsches-museum.de/iiif/3/2021-220_20210702_001_SAMOA_ED_GFriedinger/info.json",
+        "snapshot_credit": "Deutsches Museum / Gerhard Friedinger, CC BY-SA 4.0",
+        "status": 200,
+        "resolved": "https://media.deutsches-museum.de/iiif/3/2021-220_20210702_001_SAMOA_ED_GFriedinger/info.json",
+        "content_type": "application/ld+json;charset=UTF-8;profile=\"http://iiif.io/api/image/3/context.json\"",
+        "cors": "*",
+        "bytes": 828,
+        "width": 2028,
+        "height": 2004,
+        "profile": "level2",
+        "rights": null,
+        "license": null,
+        "requiredStatement": null
+      },
+      {
+        "inventory": "2023-247",
+        "theme": "medicina_biologia",
+        "url": "https://media.deutsches-museum.de/iiif/3/2023-247_20230728_001_SAMOA_ED_AKaufmann/info.json",
+        "snapshot_credit": "Deutsches Museum / Andreas Kaufmann, CC BY-SA 4.0",
+        "status": 200,
+        "resolved": "https://media.deutsches-museum.de/iiif/3/2023-247_20230728_001_SAMOA_ED_AKaufmann/info.json",
+        "content_type": "application/ld+json;charset=UTF-8;profile=\"http://iiif.io/api/image/3/context.json\"",
+        "cors": "*",
+        "bytes": 823,
+        "width": 1927,
+        "height": 1452,
+        "profile": "level2",
+        "rights": null,
+        "license": null,
+        "requiredStatement": null
+      },
+      {
+        "inventory": "1996-350Z2",
+        "theme": "medicina_biologia",
+        "url": "https://media.deutsches-museum.de/iiif/3/1996-350_Z2_20230427_001_SAMOA_ED_GFriedinger/info.json",
+        "snapshot_credit": "Deutsches Museum / Gerhard Friedinger, CC BY-SA 4.0",
+        "status": 200,
+        "resolved": "https://media.deutsches-museum.de/iiif/3/1996-350_Z2_20230427_001_SAMOA_ED_GFriedinger/info.json",
+        "content_type": "application/ld+json;charset=UTF-8;profile=\"http://iiif.io/api/image/3/context.json\"",
+        "cors": "*",
+        "bytes": 833,
+        "width": 4949,
+        "height": 2204,
+        "profile": "level2",
+        "rights": null,
+        "license": null,
+        "requiredStatement": null
+      },
+      {
+        "inventory": "2023-423",
+        "theme": "medicina_biologia",
+        "url": "https://media.deutsches-museum.de/iiif/3/2023-423_20240212_001_SAMOA_ED_AKaufmann/info.json",
+        "snapshot_credit": "Deutsches Museum / Andreas Kaufmann, CC BY-SA 4.0",
+        "status": 200,
+        "resolved": "https://media.deutsches-museum.de/iiif/3/2023-423_20240212_001_SAMOA_ED_AKaufmann/info.json",
+        "content_type": "application/ld+json;charset=UTF-8;profile=\"http://iiif.io/api/image/3/context.json\"",
+        "cors": "*",
+        "bytes": 857,
+        "width": 4178,
+        "height": 2089,
+        "profile": "level2",
+        "rights": null,
+        "license": null,
+        "requiredStatement": null
+      }
+    ],
+    "records": [
+      {
+        "id": "1983-358",
+        "url": "https://digital.deutsches-museum.de/item/1983-358",
+        "status": null,
+        "error": "The read operation timed out",
+        "mentions_id": false
+      },
+      {
+        "id": "1987-84",
+        "url": "https://digital.deutsches-museum.de/item/1987-84",
+        "status": null,
+        "error": "The read operation timed out",
+        "mentions_id": false
+      },
+      {
+        "id": "14654",
+        "url": "https://digital.deutsches-museum.de/item/14654",
+        "status": null,
+        "error": "The read operation timed out",
+        "mentions_id": false
+      },
+      {
+        "id": "2004-718",
+        "url": "https://digital.deutsches-museum.de/item/2004-718",
+        "status": null,
+        "error": "The read operation timed out",
+        "mentions_id": false
+      },
+      {
+        "id": "npm_1992.2002.121",
+        "url": "https://www.si.edu/object/npm_1992.2002.121",
+        "status": 403,
+        "content_type": "text/html; charset=UTF-8",
+        "mentions_id": false
+      },
+      {
+        "id": "nmnhmineralsciences_1042043",
+        "url": "https://www.si.edu/object/nmnhmineralsciences_1042043",
+        "status": 403,
+        "content_type": "text/html; charset=UTF-8",
+        "mentions_id": false
+      }
+    ]
+  },
+  "scenarios": {
+    "method": "Measured UTF-8 bytes and local cl100k_base. A-only, deterministic round-robin per theme; C and B prioritized. No unillustrated records. Class caps are exploratory, not estimates of review precision.",
+    "caps": {
+      "title": 8,
+      "dm_fasy_exact": 350,
+      "si_flagged_series": 80
+    },
+    "switched_to_DM_only_due_to_missing_stage_3_cache": false,
+    "before_caps": {
+      "DM": 32225,
+      "SI": 2679
+    },
+    "after_caps": {
+      "DM": 29327,
+      "SI": 2513
+    },
+    "plans": {
+      "2000": {
+        "status": "plausible_subject_to_editorial_and_asset_checks",
+        "visual_records": 2000,
+        "image_coverage_by_inventory": 1.0,
+        "by_unit": {
+          "NASM": 342,
+          "NMAH": 658,
+          "DM": 1000
+        },
+        "by_primary_theme": {
+          "astronomia_espaco": 239,
+          "computacao_matematica": 252,
+          "comunicacao": 252,
+          "energia_industria": 252,
+          "fisica_instrumentos": 252,
+          "medicina_biologia": 251,
+          "navegacao_tempo": 251,
+          "transportes_aviacao": 251
+        },
+        "by_original_language": {
+          "en": 1000,
+          "de": 1000
+        },
+        "quality": {
+          "A": 2000,
+          "B": 1895,
+          "C": 1291
+        },
+        "narrative_word_ranges": {
+          "300+": 436,
+          "120-299": 1005,
+          "40-119": 453,
+          "1-39": 14,
+          "0": 92
+        },
+        "distinct_title_keys": 1867,
+        "image_licenses": {
+          "CC0 1.0": 1000,
+          "CC BY-SA 4.0": 1000
+        },
+        "measurements": {
+          "metadata_bytes": 5919156,
+          "text_bytes": 4141554,
+          "tokens_one": 1082748,
+          "vectors_chunk": 3126,
+          "tokens_chunk": 1101827,
+          "vectors_one": 2000
+        },
+        "raw_vector_bytes_float32": {
+          "one": {
+            "256": 2048000,
+            "512": 4096000,
+            "768": 6144000,
+            "1024": 8192000,
+            "1536": 12288000
+          },
+          "chunk": {
+            "256": 3201024,
+            "512": 6402048,
+            "768": 9603072,
+            "1024": 12804096,
+            "1536": 19206144
+          }
+        }
+      },
+      "5000": {
+        "status": "plausible_subject_to_editorial_and_asset_checks",
+        "visual_records": 5000,
+        "image_coverage_by_inventory": 1.0,
+        "by_unit": {
+          "NASM": 543,
+          "NMAH": 957,
+          "DM": 3500
+        },
+        "by_primary_theme": {
+          "astronomia_espaco": 560,
+          "computacao_matematica": 629,
+          "comunicacao": 634,
+          "energia_industria": 639,
+          "fisica_instrumentos": 626,
+          "medicina_biologia": 638,
+          "navegacao_tempo": 637,
+          "transportes_aviacao": 637
+        },
+        "by_original_language": {
+          "en": 1500,
+          "de": 3500
+        },
+        "quality": {
+          "A": 5000,
+          "B": 4481,
+          "C": 1991
+        },
+        "narrative_word_ranges": {
+          "300+": 472,
+          "120-299": 1891,
+          "40-119": 2046,
+          "1-39": 218,
+          "0": 373
+        },
+        "distinct_title_keys": 4683,
+        "image_licenses": {
+          "CC0 1.0": 1500,
+          "CC BY-SA 4.0": 3500
+        },
+        "measurements": {
+          "metadata_bytes": 11528204,
+          "text_bytes": 7493079,
+          "tokens_one": 2057342,
+          "vectors_chunk": 6412,
+          "tokens_chunk": 2073307,
+          "vectors_one": 5000
+        },
+        "raw_vector_bytes_float32": {
+          "one": {
+            "256": 5120000,
+            "512": 10240000,
+            "768": 15360000,
+            "1024": 20480000,
+            "1536": 30720000
+          },
+          "chunk": {
+            "256": 6565888,
+            "512": 13131776,
+            "768": 19697664,
+            "1024": 26263552,
+            "1536": 39395328
+          }
+        }
+      },
+      "10000": {
+        "status": "plausible_subject_to_editorial_and_asset_checks",
+        "visual_records": 10000,
+        "image_coverage_by_inventory": 1.0,
+        "by_unit": {
+          "NASM": 601,
+          "NMAH": 1149,
+          "DM": 8250
+        },
+        "by_primary_theme": {
+          "astronomia_espaco": 1137,
+          "computacao_matematica": 1184,
+          "comunicacao": 1315,
+          "energia_industria": 1324,
+          "fisica_instrumentos": 1274,
+          "medicina_biologia": 1324,
+          "navegacao_tempo": 1119,
+          "transportes_aviacao": 1323
+        },
+        "by_original_language": {
+          "en": 1750,
+          "de": 8250
+        },
+        "quality": {
+          "A": 10000,
+          "B": 6379,
+          "C": 1991
+        },
+        "narrative_word_ranges": {
+          "300+": 476,
+          "120-299": 2047,
+          "40-119": 3480,
+          "1-39": 1490,
+          "0": 2507
+        },
+        "distinct_title_keys": 9316,
+        "image_licenses": {
+          "CC0 1.0": 1750,
+          "CC BY-SA 4.0": 8250
+        },
+        "measurements": {
+          "metadata_bytes": 17829863,
+          "text_bytes": 10305125,
+          "tokens_one": 2930598,
+          "vectors_chunk": 11427,
+          "tokens_chunk": 2946399,
+          "vectors_one": 10000
+        },
+        "raw_vector_bytes_float32": {
+          "one": {
+            "256": 10240000,
+            "512": 20480000,
+            "768": 30720000,
+            "1024": 40960000,
+            "1536": 61440000
+          },
+          "chunk": {
+            "256": 11701248,
+            "512": 23402496,
+            "768": 35103744,
+            "1024": 46804992,
+            "1536": 70207488
+          }
+        }
+      },
+      "25000": {
+        "status": "plausible_subject_to_editorial_and_asset_checks",
+        "visual_records": 25000,
+        "image_coverage_by_inventory": 1.0,
+        "by_unit": {
+          "NASM": 612,
+          "NMAH": 1188,
+          "DM": 23200
+        },
+        "by_primary_theme": {
+          "astronomia_espaco": 1137,
+          "computacao_matematica": 3099,
+          "comunicacao": 3974,
+          "energia_industria": 4026,
+          "fisica_instrumentos": 3959,
+          "medicina_biologia": 3931,
+          "navegacao_tempo": 1119,
+          "transportes_aviacao": 3755
+        },
+        "by_original_language": {
+          "en": 1800,
+          "de": 23200
+        },
+        "quality": {
+          "A": 25000,
+          "B": 7794,
+          "C": 1991
+        },
+        "narrative_word_ranges": {
+          "300+": 476,
+          "120-299": 2048,
+          "40-119": 4635,
+          "1-39": 2769,
+          "0": 15072
+        },
+        "distinct_title_keys": 22806,
+        "image_licenses": {
+          "CC0 1.0": 1800,
+          "CC BY-SA 4.0": 23200
+        },
+        "measurements": {
+          "metadata_bytes": 31911417,
+          "text_bytes": 14475345,
+          "tokens_one": 4304744,
+          "vectors_chunk": 26427,
+          "tokens_chunk": 4320545,
+          "vectors_one": 25000
+        },
+        "raw_vector_bytes_float32": {
+          "one": {
+            "256": 25600000,
+            "512": 51200000,
+            "768": 76800000,
+            "1024": 102400000,
+            "1536": 153600000
+          },
+          "chunk": {
+            "256": 27061248,
+            "512": 54122496,
+            "768": 81183744,
+            "1024": 108244992,
+            "1536": 162367488
+          }
+        }
+      },
+      "50000": {
+        "status": "unsupported_with_editorial_caps",
+        "required_DM": 48200,
+        "available_DM": 29327,
+        "shortfall": 18873
+      },
+      "100000": {
+        "status": "unsupported_with_editorial_caps",
+        "required_DM": 98200,
+        "available_DM": 29327,
+        "shortfall": 68873
+      }
+    }
+  }
+}

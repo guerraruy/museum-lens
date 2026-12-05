@@ -1,0 +1,90 @@
+{
+  "checked": "2026-12-05",
+  "policy_pt_br": {
+    "scope": "Portfólio público profissional. Cada ficha e ativo têm direitos e condições de acesso avaliados separadamente.",
+    "allow": ["CC0 1.0", "Public Domain Mark 1.0 com procedência e status revisados", "CC BY com versão e jurisdição identificadas", "CC BY-SA com versão e jurisdição identificadas"],
+    "exclude": ["CC NC", "CC ND", "todos os direitos reservados", "equivalentes a autorização individual", "declarações ambíguas", "condições de acesso ou uso incompatíveis"],
+    "attribution": "Preservar autor ou crédito fornecido, título quando identificado, URL da fonte, URI exata de licença, avisos fornecidos e indicação das mudanças. Separar crédito da imagem, ficha e textos editoriais.",
+    "share_alike": "Exibir obras independentes lado a lado preservando suas licenças não exige licenciar o aplicativo inteiro em BY-SA. A licença compatível pode ser exigida ao compartilhar uma adaptação licenciada. Para bases, verificar também a seção 4 e os direitos sui generis, inclusive quando uma porção substancial é incorporada à base publicamente distribuída.",
+    "technical_derivatives": "Redimensionamento técnico sem transformação criativa normalmente não dispara ShareAlike. A galeria identifica as derivadas e conserva o enquadramento. Recortes, retoques, traduções publicadas e bases adaptadas requerem avaliação do caso e indicação de mudanças.",
+    "public_domain": "PDM é uma marca, não uma licença. Confirmar procedência e situação nas jurisdições de uso. CC0 é um instrumento de dedicação e renúncia, com licença de reserva. Marcas, direitos de terceiros, privacidade ou outros direitos podem continuar relevantes."
+  },
+  "evidence": {
+    "cc0": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "pdm": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "cc_by_4": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+    "cc_by_sa_4": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.en",
+    "creative_commons_faq": "https://creativecommons.org/faq/",
+    "iiif_image_api": "https://iiif.io/api/image/3.0/",
+    "iiif_presentation_api": "https://iiif.io/api/presentation/3.0/"
+  },
+  "sources": [
+    {
+      "id": "deutsches-museum-objektsammlung",
+      "official_urls": [
+        "https://digital.deutsches-museum.de/",
+        "https://zenodo.org/records/23390321",
+        "https://zenodo.org/api/records/23390321/versions/latest",
+        "https://doi.org/10.5281/zenodo.23390321",
+        "https://blog.deutsches-museum.de/2022/03/11/relaunch-deutsches-museum-digital"
+      ],
+      "version": "2026Q2",
+      "metadata": {
+        "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "rights_holder": "Deutsches Museum",
+        "evidence": "Zenodo metadata.license + datasheet + LIDO administrativeMetadata/recordWrap/recordRights/creditLine",
+        "attribution": "Deutsches Museum, Deutsches Museum Object Collection Metadata, 2026Q2, DOI, licença e indicação de transformações."
+      },
+      "narrative": {
+        "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "scope": "Notas descritivas incluídas no dump licenciado; sem marcador individual de texto identificado na estrutura observada. Preservar autor e referência quando fornecidos. Obras mencionadas externamente, citações de terceiros, transcrições e elementos protegidos requerem avaliação própria."
+      },
+      "images_and_3d": {
+        "license_observed": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "evidence": "LIDO administrativeMetadata/resourceWrap/resourceSet/rightsResource/creditLine de cada recurso. rightsType diz copyright, compatível com licenciamento. rightsHolder identifica o museu e creditLine preserva fotógrafo ou produtor quando informado.",
+        "other_licenses_observed": [],
+        "image_service": "https://media.deutsches-museum.de/",
+        "distribution": "A licença explícita do ativo permite cópia e distribuição nas suas condições. Preservar créditos e licença, o tipo de derivada e a proveniência. Excluir ativos com marcadores contraditórios ou dúvida de titularidade até revisão.",
+        "direct_url": "IIIF público em amostra. Sem compromisso de estabilidade, franquia de tráfego ou SLA localizado. URL do objeto, identificador do serviço e derivada devem ficar separados. Antes da publicação em escala, confirmar condições do servidor, mudança de links, uso contínuo de URLs externas e possibilidade de cópias licenciadas.",
+        "other_media": "O snapshot contém tipos image e 3d. Não estender essa licença a áudio, vídeo, site, arquivos ligados ou marcas."
+      },
+      "portal_terms_context": "Os termos gerais do site institucional são mais restritos para conteúdo genérico; a ficha técnica do Zenodo e a licença explícita no recurso fundamentam este uso específico. A política geral do portal e do servidor de mídia em escala não foi confirmada como garantia contratual.",
+      "general_terms": "https://www.deutsches-museum.de/museum/impressum"
+    },
+    {
+      "id": "smithsonian-open-access",
+      "official_urls": [
+        "https://www.si.edu/openaccess",
+        "https://www.si.edu/openaccess/faq",
+        "https://www.si.edu/openaccess/devtools",
+        "https://www.si.edu/termsofuse",
+        "https://registry.opendata.aws/smithsonian-open-access/",
+        "https://edan.si.edu/openaccess/apidocs/"
+      ],
+      "units": ["NMAH", "NASM", "NMNHMINSCI", "NMNHPALEO", "NPM", "SIL"],
+      "metadata": "Usar apenas o escopo marcado em metadata_usage.access. A licença dos metadados não se estende ao ativo.",
+      "narrative": "Preservar a narrativa dentro dos metadados CC0 do registro e conferir condições de qualquer texto vinculado externamente.",
+      "images_and_3d": "Exigir usage.access=CC0 no item de mídia, com URL oficial e identificação do ativo. IDS entrega derivadas. Um ativo CC0 pode ser armazenado e distribuído nos limites da licença; o serviço de URLs não oferece garantia de disponibilidade ao projeto.",
+      "other_media": "Conferir uso por item e versão. Para a biblioteca, o status de uma imagem individual não se aplica automaticamente ao livro digital completo.",
+      "additional_official_urls": [
+        "https://postalmuseum.si.edu/rights-and-reproductions",
+        "https://naturalhistory.si.edu/research/nmnh-collections/museum-collections-policies",
+        "https://library.si.edu/copyright"
+      ]
+    },
+    {
+      "id": "europeana",
+      "official_urls": [
+        "https://pro.europeana.eu/page/apis",
+        "https://www.europeana.eu/en/how-to-register-for-and-manage-an-api-key",
+        "https://www.europeana.eu/en/rights/terms-of-use",
+        "https://pro.europeana.eu/index.php/post/bulk-downloading-media-and-metadata-using-the-europeana-api"
+      ],
+      "access": "Avaliação documental. API com chave pessoal ou de projeto; sem credencial criada ou consulta quantitativa.",
+      "metadata": "A política publica metadados sob CC0, com exceções separadas para conteúdo, transcrições, traduções e enriquecimentos conforme sua natureza e termos.",
+      "media": "Filtrar por provedor/instituição e reutilização para descobrir, preservar edm:rights e conferir o ativo na instituição de origem. Não inferir direitos de uma miniatura, prévia ou licença do agregador.",
+      "deduplication": "Usar instituição fornecedora, ID e URL original; o mesmo registro pode aparecer no portal da instituição, agregadores e APIs diferentes.",
+      "decision": "Reserva para uma lacuna demonstrada; nenhum objeto somado aos cenários."
+    }
+  ]
+}

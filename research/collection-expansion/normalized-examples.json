@@ -1,0 +1,460 @@
+{
+  "status": "proposta exploratória; ausências preservadas",
+  "adapted_DM_metadata_license": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "DM_source_doi": "https://doi.org/10.5281/zenodo.23390321",
+  "schema_examples": [
+    {
+      "id": "dm:577320",
+      "original_id": "577320",
+      "title": "Rechenanlage IBM 650, 4-teilig",
+      "institution": "Deutsches Museum",
+      "unit": "Objektsammlung",
+      "language": "de",
+      "date": "1957 - 1958",
+      "theme": "Computação e matemática",
+      "source": "https://digital.deutsches-museum.de/item/1987-84",
+      "image": {
+        "asset_id": "https://media.deutsches-museum.de/id/1987-84_20220405_001_FotoraumSB_ND_KRainer",
+        "url": "https://media.deutsches-museum.de/iiif/3/1987-84_20220405_001_FotoraumSB_ND_KRainer/full/!760,680/0/default.jpg",
+        "license_id": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "credit": "Deutsches Museum / Konrad Rainer, CC BY-SA 4.0",
+        "rights_holder": "Deutsches Museum",
+        "changes": "Derivada IIIF de tamanho reduzido, sem recorte.",
+        "width": 760,
+        "height": 570
+      },
+      "rights_evidence": {
+        "doi": "https://doi.org/10.5281/zenodo.23390321",
+        "member": "dm.obj.lido.xml.2026-07-01/1987-84.xml",
+        "field": "administrativeMetadata/resourceWrap/resourceSet/rightsResource/creditLine"
+      },
+      "local_identifier": "1987-84",
+      "alternate_titles": [
+        {
+          "value": "Rechenanlage IBM 650, 4-teilig",
+          "language": "de",
+          "preferred": true
+        }
+      ],
+      "classification_original": "420. Digitale Rechengeräte",
+      "nature_original": [
+        "Original"
+      ],
+      "events": {
+        "dates": [
+          {
+            "role": "Production",
+            "display": "1957 - 1958",
+            "earliest": "1957",
+            "latest": "1958"
+          }
+        ],
+        "actors": [
+          {
+            "name": "IBM Deutschland GmbH",
+            "role": "Herstellung",
+            "event": "Production",
+            "ids": [
+              {
+                "source": "gnd",
+                "value": "5205397-0"
+              },
+              {
+                "source": "local",
+                "value": "26275"
+              }
+            ]
+          }
+        ]
+      },
+      "materials_original": [],
+      "relations": [
+        {
+          "id": "BV019289962",
+          "url": "http://gateway-bayern.de/BV019289962",
+          "type": "is subject of",
+          "label": "Bauer, Friedrich L. (Hrsg.): Informatik. Führer durch die Ausstellung (Ausstellungskatalog Deutsches Museum). Unter Mitwirkung von Erhard Anthes, Joachim Fischer, Menso Folkerts, Ulf Hashagen, Alfred Krösa, Hartmut Petzold, Ivo Schneider und Heinz Zemanek. Neuauflage München 2004. S. 184, Abb. 183"
+        },
+        {
+          "id": "BV043200125",
+          "url": "http://gateway-bayern.de/BV043200125",
+          "type": "is subject of",
+          "label": "Bruderer, Herbert: Meilensteine der Rechentechnik. Zur Geschichte der Mathematik und Informatik. Berlin und Boston 2015. S. 370, 373, 376"
+        }
+      ],
+      "record_license": {
+        "id": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "credit": "Deutsches Museum · LIDO 2026Q2",
+        "changes": "Campos selecionados, normalizados e agrupados; sem tradução."
+      },
+      "evidence": [
+        {
+          "kind": "context",
+          "language": "de",
+          "text_original": "Die IBM 650 brachte den Durchbruch auf dem Rechnersektor: Statt der kalkulierten 250 Maschinen wurden ca. 2200 Exemplare abgesetzt. Die Röhrenanlage arbeitete zunächst mit reiner Lochkarten-Ein- und Ausgabe, als Speicher fungierte eine schnelllaufende Magnettrommel. IBM 650 wurde 1953 angekündigt, 1954 an den ersten Kunden ausgeliefert. Zur Erweiterung der Anwendungsmöglichkeiten und zur Erhöhung des Durchsatzes wurde ab 1958 eine Kernspeicher-Erweiterung von 64 Worten angeboten, anschließend auch Magnetbänder und -platten. Die Zahldarstellung erfolgt im biquinären Code für dezimale Festpunktzahlen mit Vorzeichen, die Zahlen sind 10-stellig, das Vorzeichen „-“ wird als „8“, das Vorzeichen „+“ als „9“ repräsentiert. Durch die (1+1)-aus-(2+5)-Darstellung ergibt sich eine „Wortlänge“ von 77 Bit. Die Verarbeitung erfolgt seriell. Als Speicher dient eine Magnettrommel mit 1000 (praktisch nicht vorkommend) oder 2000 Worten: Das Programm wird im Speicher gehalten, es gibt 2-Adress-Befehle (eine Adresse für die nächstauszuführende Instruktion)."
+        }
+      ]
+    },
+    {
+      "id": "dm:715691",
+      "original_id": "715691",
+      "title": "Erstes Rastertunnelmikroskop von IBM, Nachbildung",
+      "institution": "Deutsches Museum",
+      "unit": "Objektsammlung",
+      "language": "de",
+      "date": "1981 · data histórica indicada na ficha da réplica",
+      "theme": "Física e instrumentos científicos",
+      "source": "https://digital.deutsches-museum.de/item/1993-432",
+      "image": {
+        "asset_id": "https://media.deutsches-museum.de/id/1993-432_%23_001",
+        "url": "https://media.deutsches-museum.de/iiif/3/1993-432_%23_001/full/!760,680/0/default.jpg",
+        "license_id": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "credit": "Deutsches Museum, CC BY-SA 4.0",
+        "rights_holder": "Deutsches Museum",
+        "changes": "Derivada IIIF de tamanho reduzido, sem recorte.",
+        "width": 760,
+        "height": 643
+      },
+      "rights_evidence": {
+        "doi": "https://doi.org/10.5281/zenodo.23390321",
+        "member": "dm.obj.lido.xml.2026-07-01/1993-432.xml",
+        "field": "administrativeMetadata/resourceWrap/resourceSet/rightsResource/creditLine"
+      },
+      "local_identifier": "1993-432",
+      "alternate_titles": [
+        {
+          "value": "Erstes Rastertunnelmikroskop von IBM, Nachbildung",
+          "language": "de",
+          "preferred": true
+        }
+      ],
+      "classification_original": "315.09.14 Optik / Mikroskopie / Elektronenmikroskope",
+      "nature_original": [
+        "Nachbildung"
+      ],
+      "events": {
+        "dates": [
+          {
+            "role": "Production",
+            "display": "1981",
+            "earliest": "1981",
+            "latest": "1981"
+          }
+        ],
+        "actors": [
+          {
+            "name": "IBM Zurich Research Laboratory (Rüschlikon)",
+            "role": "Herstellung",
+            "event": "Production",
+            "ids": [
+              {
+                "source": "gnd",
+                "value": "16147356-8"
+              },
+              {
+                "source": "local",
+                "value": "17723"
+              }
+            ]
+          },
+          {
+            "name": "Binnig, Gerd",
+            "role": "Erfindung",
+            "event": "Production",
+            "ids": [
+              {
+                "source": "gnd",
+                "value": "109583469"
+              },
+              {
+                "source": "local",
+                "value": "16805"
+              }
+            ]
+          },
+          {
+            "name": "Rohrer, Heinrich",
+            "role": "Erfindung",
+            "event": "Production",
+            "ids": [
+              {
+                "source": "gnd",
+                "value": "1046592262"
+              },
+              {
+                "source": "local",
+                "value": "25222"
+              }
+            ]
+          }
+        ]
+      },
+      "materials_original": [
+        "Metall",
+        "Kupfer",
+        "Messing",
+        "Kunststoff",
+        "Gummi",
+        "Keramik"
+      ],
+      "relations": [
+        {
+          "id": "CH 643397",
+          "url": "https://depatisnet.dpma.de/DepatisNet/depatisnet?action=pdf&docid=CH000000643397A",
+          "type": "is subject of",
+          "label": "International Business Machines Corporation (Inhaber); Binning, Gerd (Erfinder); Rohrer, Heinrich (Erfinder), Raster-Tunnelmikroskop., 1979 (CH 643397)"
+        },
+        {
+          "id": "BV023422971",
+          "url": "http://gateway-bayern.de/BV023422971",
+          "type": "is subject of",
+          "label": "Brachner, Alto: Das Rastertunnelmikroskop von Gerd Binnig und Heinrich Rohrer. In: Deutsches Museum (Hrsg.): Meisterwerke aus dem Deutschen Museum. Band II. München 1999, S. 24-27."
+        }
+      ],
+      "record_license": {
+        "id": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "credit": "Deutsches Museum · LIDO 2026Q2",
+        "changes": "Campos selecionados, normalizados e agrupados; sem tradução."
+      },
+      "evidence": [
+        {
+          "kind": "context",
+          "language": "de",
+          "text_original": "Optische Mikroskope erreichen ihre Grenze bei einer Auflösung von etwa 250 Nanometern (1 Nanometer = 1 nm = 1 Millionstel Millimeter), das entspricht ungefähr der halben Wellenlänge von sichtbarem Licht. Mit dem Elektronenmikroskop kann diese Grenze überwunden werden, weil Elektronen kürzere Wellenlängen als Licht haben. Ein modernes Elektronenmikroskop vermag sogar atomare Strukturen in Subnanometer-Dimensionen in gewissen Materialien sichtbar zu machen. Ebenso können mit Techniken, die Röntgenstrahlen oder Elektronenbeugung benützen, unter bestimmten Bedingungen Oberflächen im atomaren Bereich abgebildet werden. Keine dieser Methoden ist aber so einfach und zerstörungsfrei wie die Rastertunnelmikroskopie. Das Rastertunnelmikroskop \"sieht\" die Atome nicht, sondern \"fühlt\" sie. Eine äußerst feine Spitze \"tastet\" eine Oberfläche in gleichbleibendem Abstand von wenigen Atomdurchmessern ab. Die Regelung des Abstandes zwischen Spitze und Oberfläche erfolgt mit Hilfe des sogenannten \"Tunnelstroms\", der zwischen Spitze und Probe fließt, wenn eine elektrische Spannung zwischen beiden angelegt wird. Der Tunnelstrom lässt sich nur mit Hilfe der Quantenmechanik erklären. Ändert sich der Abstand um ein Zehntel Nanometer, so ändert sich der Tunnelstrom typischerweise um den Faktor Zehn. Über einen elektronischen Regelkreis lassen sich damit piezoelektrische Kristalle steuern. Ein Quarzkristall ist piezoelektrisch: Legt man eine wechselnde elektrische Spannung an, verändert sich z. B. seine Länge. So lässt sich der Abstand Abtastspitze – Oberfläche in kleinsten Bewegungsschritten auf etwa ein Hundertstel Nanometer genau stabilisieren. Damit lassen sich räumliche Oberflächenstrukturen in atomaren Dimensionen mit bis dahin unerreichter Präzision untersuchen. Mit geeigneten Rechnerprogrammen kann auch auf einem Bildschirm ein \"optisches\" Bild der Oberfläche aus den Abtastdaten des Rastertunnelmikroskops gewonnen werden. Das Exponat ist die Nachbildung des ersten Prototyps. Am 18. März 1981 gelang es zum ersten Mal, die Abhängigkeit des \"Tunnelstromes\" vom Abstand einer extrem feinen Spitze von einer Oberfläche nachzuweisen. Kurze Zeit darauf konnten erstmals atomare Stufen auf einer Oberfläche gezeigt werden. 1985 schließlich wurde die atomare Auflösung des Rastertunnelmikroskops einhellig anerkannt. Ein Jahr später wurden Gerd Binnig und Heinrich Rohrer vom IBM Forschungslaboratorium Zürich für ihre Arbeiten mit dem Nobelpreis für Physik ausgezeichnet. Ein anderer, besonderer Vorteil des Rastertunnelmikroskops ist seine vielseitige Anwendbarkeit. Es kann im Vakuum, in natürlicher Umgebung an Luft und sogar in Flüssigkeit eingesetzt werden. Diese Eigenschaft hat zu einer Vielfalt von Anwendungen in so unterschiedlichen Gebieten wie Metallurgie, Elektrochemie und Molekularbiologie geführt. Ingenieure können damit Einblick in die Miniaturisierung von elektronischen Komponenten erhalten, Biologen die Grundbausteine des Lebens unter nahezu natürlichen Bedingungen untersuchen und Chemiker zum Beispiel ein besseres Verständnis von Batterien gewinnen, indem sie chemische Oberflächenreaktionen in einer elektrolytischen Lösung auf molekularer Ebene direkt beobachten. (Quelle: Brachner 1999)"
+        }
+      ]
+    },
+    {
+      "id": "dm:698787",
+      "original_id": "698787",
+      "title": "Kleinbildkamera Leica I Mod. A",
+      "institution": "Deutsches Museum",
+      "unit": "Objektsammlung",
+      "language": "de",
+      "date": "1930",
+      "theme": "Comunicação",
+      "source": "https://digital.deutsches-museum.de/item/1983-358",
+      "image": {
+        "asset_id": "https://media.deutsches-museum.de/id/1983-358_20151118_001",
+        "url": "https://media.deutsches-museum.de/iiif/3/1983-358_20151118_001/full/!760,680/0/default.jpg",
+        "license_id": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "credit": "Deutsches Museum, CC BY-SA 4.0",
+        "rights_holder": "Deutsches Museum",
+        "changes": "Derivada IIIF de tamanho reduzido, sem recorte.",
+        "width": 760,
+        "height": 551
+      },
+      "rights_evidence": {
+        "doi": "https://doi.org/10.5281/zenodo.23390321",
+        "member": "dm.obj.lido.xml.2026-07-01/1983-358.xml",
+        "field": "administrativeMetadata/resourceWrap/resourceSet/rightsResource/creditLine"
+      },
+      "local_identifier": "1983-358",
+      "alternate_titles": [
+        {
+          "value": "Kleinbildkamera Leica I Mod. A",
+          "language": "de",
+          "preferred": true
+        }
+      ],
+      "classification_original": "570.02.02 Fotografie / Fotoaufnahmetechnik / Kleinbild-Kameras (35 mm)",
+      "nature_original": [
+        "Original"
+      ],
+      "events": {
+        "dates": [
+          {
+            "role": "Production",
+            "display": "1930",
+            "earliest": "1930",
+            "latest": "1930"
+          }
+        ],
+        "actors": [
+          {
+            "name": "Ernst Leitz KG",
+            "role": "Herstellung",
+            "event": "Production",
+            "ids": [
+              {
+                "source": "local",
+                "value": "25741"
+              }
+            ]
+          }
+        ]
+      },
+      "materials_original": [
+        "Glas",
+        "Metall"
+      ],
+      "relations": [
+        {
+          "id": "DRP 384071",
+          "url": "https://depatisnet.dpma.de/DepatisNet/depatisnet?action=pdf&docid=DE000000384071A",
+          "type": "is subject of",
+          "label": "Ernst Leitz, Optische Werke in Wetzlar, Rollfilmkamera, 1922 (DRP 384071)"
+        },
+        {
+          "id": "BV024326063",
+          "url": "http://gateway-bayern.de/BV024326063",
+          "type": "is subject of",
+          "label": "Pritschow, Karl: Die photographische Kamera und ihr Zubehör. Wien 1931. S. 207-209"
+        },
+        {
+          "id": "8804",
+          "url": "",
+          "type": "is subject of",
+          "label": "Industriedesign A-Z. Köln u. a. 2006."
+        },
+        {
+          "id": "8860",
+          "url": "",
+          "type": "is subject of",
+          "label": "Choulman, Mikhail: Meilensteine des technischen Fortschritts im Fotoapparatebau des 20. Jahrhunderts. In: Photographica Cabinett 19/20 (2000), S. 16-21. S. 16"
+        }
+      ],
+      "record_license": {
+        "id": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "credit": "Deutsches Museum · LIDO 2026Q2",
+        "changes": "Campos selecionados, normalizados e agrupados; sem tradução."
+      },
+      "evidence": [
+        {
+          "kind": "context",
+          "language": "de",
+          "text_original": "1913 konstruierte der Feinmechaniker Oskar Barnack im Auftrag von Ernst Leitz eine kleine Metallkamera für Einzelaufnahmen auf doppelseitig perforiertem Kinofilm, um damit die korrekte Belichtungszeit für eine Filmkamera zu ermitteln. 1925 war daraus die Leica entstanden, die zwei Filmbilder zum klassischen Kleinbildformat 24 × 36 mm vereinte und damit den Grundstein für ein Bildformat legte, das bis zur Ablösung durch die Digitalfotografie seine weltweite Gültigkeit bewahrte. Die für Kinofilm ausgelegte Metallkamera ist mit einem horizontal ablaufenden Tuchschlitzverschluss ausgestattet. Durch Drehen des rechten Knopfes auf der Kamera wird der Verschluss gespannt und zugleich der Film weitertransportiert. Das in einen Rohrstutzen eingefügte Objektiv kann in der Kamera versenkt werden. Der Film wird mit Hilfe einer eigens dafür konstruierten Kassette von unten in die Kamera eingeschoben. Die 1925 auf der Leipziger Frühjahrsmesse vorgestellt Kamera erregte sogleich großes Aufsehen. Erstmals konnten mit einer Kamera so viele Aufnahmen hintereinander aufgenommen werden wie nie zuvor."
+        },
+        {
+          "kind": "techdata",
+          "language": "de",
+          "text_original": "Typ: Tubuskamera Speicher: 35-mm-Kinofilm, 36 Aufnahmen Bildformat: 24 x 36 mm Objektiv: Leitz Elmar 1:3,5/50 mm Verschluss: Schlitzverschluß 1/20-1/500s"
+        }
+      ]
+    },
+    {
+      "id": "si:npm_1993.2038.2.1",
+      "original_id": "npm_1993.2038.2.1",
+      "title": "Touchamatic desktop postage metering machine",
+      "institution": "Smithsonian Institution",
+      "unit": "National Postal Museum",
+      "language": "en",
+      "date": "1968",
+      "theme": "Comunicação",
+      "source": "https://postalmuseum.si.edu/object/npm_1993.2038.2.1",
+      "image": {
+        "asset_id": "NPM-1993_2038_2_1",
+        "url": "https://ids.si.edu/ids/deliveryService?id=NPM-1993_2038_2_1&max=720",
+        "license_id": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "credit": "National Postal Museum, Smithsonian Institution",
+        "rights_holder": null,
+        "changes": "Derivada IDS de tamanho reduzido, sem recorte.",
+        "width": 720,
+        "height": 586
+      },
+      "rights_evidence": {
+        "channel": "s3",
+        "field": "descriptiveNonRepeating/online_media/media/usage/access",
+        "value": "CC0"
+      },
+      "events": {
+        "dates": [
+          {
+            "label": "Date",
+            "content": "1968"
+          }
+        ],
+        "actors": [
+          {
+            "label": "Manufacturer",
+            "content": "Pitney Bowes Inc."
+          }
+        ]
+      },
+      "record_license": {
+        "id": "CC0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "evidence": [
+        {
+          "kind": "EDAN notes",
+          "language": "en",
+          "text_original": "The Pitney Bowes Touchomatic meter machines were the first fully electronic postage meters. The models were introduced in late 1968 with keypads similar to the newly popular touch-tone telephones. Postage was entered from the keypad and shown on an electronic display. Often the meter was attached to a scale that helped to set postage automatically. Sometimes the meter was attached to more elaborate mailing equipment."
+        },
+        {
+          "kind": "EDAN notes",
+          "language": "en",
+          "text_original": "During the late twentieth century, behind the scenes at post offices and unseen by the general public, a transition to electronic record keeping was taking place. Postage on hand and postage used were accounted for by the electronic devices rather than mechanical ones. This provided an improved measure of security for post office revenue. The introduction of full electronic control led to the \"Postage by Phone\" features put in place in the late 1970s where the meter no longer had to be taken to the post office to purchase more postage"
+        }
+      ]
+    },
+    {
+      "id": "si:npm_1992.2002.121",
+      "original_id": "npm_1992.2002.121",
+      "title": "Transorma Mail Sorting Machine sign",
+      "institution": "Smithsonian Institution",
+      "unit": "National Postal Museum",
+      "language": "en",
+      "date": "1957",
+      "theme": "Energia e indústria",
+      "source": "https://postalmuseum.si.edu/object/npm_1992.2002.121",
+      "image": {
+        "asset_id": "NPM-1992_2002_121",
+        "url": "https://ids.si.edu/ids/deliveryService?id=NPM-1992_2002_121&max=720",
+        "license_id": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "credit": "National Postal Museum, Smithsonian Institution",
+        "rights_holder": null,
+        "changes": "Derivada IDS de tamanho reduzido, sem recorte.",
+        "width": 720,
+        "height": 211
+      },
+      "rights_evidence": {
+        "channel": "reused_stage_3_NPM-automation",
+        "field": "descriptiveNonRepeating/online_media/media/usage/access",
+        "value": "CC0"
+      },
+      "events": {
+        "dates": [
+          {
+            "label": "Date",
+            "content": "1957"
+          }
+        ],
+        "actors": [
+          {
+            "label": "Associated Organization",
+            "content": "Pitney Bowes Inc."
+          },
+          {
+            "label": "Manufacturer",
+            "content": "Werkspoor N.V., Dutch"
+          }
+        ]
+      },
+      "record_license": {
+        "id": "CC0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "evidence": [
+        {
+          "kind": "EDAN notes",
+          "language": "en",
+          "text_original": "One of the ongoing challenges of the Post Office Department over the course of the twentieth century was sorting an ever-increasing mail volume. The Department took a step towards solving this problem on April 10, 1957, with the installation of the first semiautomatic sorting machine at the Blair Post Office in Silver Spring, Maryland."
+        },
+        {
+          "kind": "EDAN notes",
+          "language": "en",
+          "text_original": "Standing thirteen feet high, the Transorma Letter Sorting Machine consisted of upper and lower sections separated by a platform that surrounded the entire machine. A conveyor belt transported mail from the lower level to one of five operators sitting in front of sorting keyboards on the upper level. The operators read the destination and keyed a sorting code. The letter was then automatically transferred to a letter tray and deposited into one of 300 chutes that returned the mail neatly stacked to the lower level. At full operation with five keyboard operators, the Transorma could sort 15,000 letters per hour, double the amount that the same number of clerks could do by hand."
+        }
+      ]
+    }
+  ]
+}

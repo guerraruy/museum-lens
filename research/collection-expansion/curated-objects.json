@@ -1,0 +1,1095 @@
+{
+  "collection": "MuseumLens AI — candidatos adicionais",
+  "adapted_DM_catalogue_metadata": {
+    "credit": "Deutsches Museum, Deutsches Museum Object Collection Metadata, 2026Q2",
+    "doi": "https://doi.org/10.5281/zenodo.23390321",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "Campos selecionados, normalizados e agrupados; comentários editoriais identificados à parte."
+  },
+  "records": [
+    {
+      "id": "dm:572993",
+      "original_id": "572993",
+      "inventory": "1980-39",
+      "title": "Rechenanlage Zuse Z 22 (Magnettrommel u. Ferritkernspeicher)",
+      "institution": "Deutsches Museum",
+      "unit": "Objektsammlung",
+      "date": "1957",
+      "language": "de",
+      "theme": "Computação e matemática",
+      "summary_pt_br": "Computador Zuse Z 22 com tambor magnético e memória de núcleos de ferrite.",
+      "selection_reason_pt_br": "Abre uma comparação sobre como computadores iniciais armazenavam dados.",
+      "source": "https://digital.deutsches-museum.de/item/1980-39",
+      "canonical_catalogue": "https://digital.deutsches-museum.de/de/digital-catalogue/collection-object/1980-39/",
+      "nature": [],
+      "image": {
+        "asset_id": "https://media.deutsches-museum.de/id/1980-39_20220519_001_FotoraumSB_ND_KRainer",
+        "url": "https://media.deutsches-museum.de/iiif/3/1980-39_20220519_001_FotoraumSB_ND_KRainer/full/!760,680/0/default.jpg",
+        "license_id": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "credit": "Deutsches Museum / Konrad Rainer, CC BY-SA 4.0",
+        "rights_holder": "Deutsches Museum",
+        "changes": "Derivada IIIF de tamanho reduzido, sem recorte.",
+        "width": 760,
+        "height": 467
+      },
+      "rights_evidence": {
+        "doi": "https://doi.org/10.5281/zenodo.23390321",
+        "member": "dm.obj.lido.xml.2026-07-01/1980-39.xml",
+        "field": "administrativeMetadata/resourceWrap/resourceSet/rightsResource/creditLine"
+      },
+      "quality_groups": [
+        "A"
+      ]
+    },
+    {
+      "id": "dm:577320",
+      "original_id": "577320",
+      "inventory": "1987-84",
+      "title": "Rechenanlage IBM 650, 4-teilig",
+      "institution": "Deutsches Museum",
+      "unit": "Objektsammlung",
+      "date": "1957 - 1958",
+      "language": "de",
+      "theme": "Computação e matemática",
+      "summary_pt_br": "Sistema IBM 650 catalogado em quatro partes.",
+      "selection_reason_pt_br": "Permite comparar um computador de grande porte com o Zuse e com máquinas pessoais.",
+      "source": "https://digital.deutsches-museum.de/item/1987-84",
+      "canonical_catalogue": "https://digital.deutsches-museum.de/de/digital-catalogue/collection-object/1987-84/",
+      "nature": [
+        "Original"
+      ],
+      "image": {
+        "asset_id": "https://media.deutsches-museum.de/id/1987-84_20220405_001_FotoraumSB_ND_KRainer",
+        "url": "https://media.deutsches-museum.de/iiif/3/1987-84_20220405_001_FotoraumSB_ND_KRainer/full/!760,680/0/default.jpg",
+        "license_id": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "credit": "Deutsches Museum / Konrad Rainer, CC BY-SA 4.0",
+        "rights_holder": "Deutsches Museum",
+        "changes": "Derivada IIIF de tamanho reduzido, sem recorte.",
+        "width": 760,
+        "height": 570
+      },
+      "rights_evidence": {
+        "doi": "https://doi.org/10.5281/zenodo.23390321",
+        "member": "dm.obj.lido.xml.2026-07-01/1987-84.xml",
+        "field": "administrativeMetadata/resourceWrap/resourceSet/rightsResource/creditLine"
+      },
+      "quality_groups": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "dm:585905",
+      "original_id": "585905",
+      "inventory": "1996-322",
+      "title": "Personal Computer \"Apple Macintosh 512K\", 2-teilig",
+      "institution": "Deutsches Museum",
+      "unit": "Objektsammlung",
+      "date": "1983 (ficha) · modelo lançado em 1984",
+      "language": "de",
+      "theme": "Computação e matemática",
+      "summary_pt_br": "Apple Macintosh 512K, catalogado como conjunto de duas partes.",
+      "selection_reason_pt_br": "Coloca a computação pessoal ao lado dos sistemas de grande porte.",
+      "source": "https://digital.deutsches-museum.de/item/1996-322",
+      "canonical_catalogue": "https://digital.deutsches-museum.de/de/digital-catalogue/collection-object/1996-322/",
+      "nature": [],
+      "image": {
+        "asset_id": "https://media.deutsches-museum.de/id/1996-322_20150310_001_D5_ND_AKaufmann",
+        "url": "https://media.deutsches-museum.de/iiif/3/1996-322_20150310_001_D5_ND_AKaufmann/full/!760,680/0/default.jpg",
+        "license_id": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "credit": "Deutsches Museum / Andreas Kaufmann, CC BY-SA 4.0",
+        "rights_holder": "Deutsches Museum",
+        "changes": "Derivada IIIF de tamanho reduzido, sem recorte.",
+        "width": 760,
+        "height": 505
+      },
+      "rights_evidence": {
+        "doi": "https://doi.org/10.5281/zenodo.23390321",
+        "member": "dm.obj.lido.xml.2026-07-01/1996-322.xml",
+        "field": "administrativeMetadata/resourceWrap/resourceSet/rightsResource/creditLine"
+      },
+      "quality_groups": [
+        "A"
+      ],
+      "editorial_source": "https://support.apple.com/en-us/112187"
+    },
+    {
+      "id": "dm:703120",
+      "original_id": "703120",
+      "inventory": "1987-281",
+      "title": "Personal Computer COMMODORE PET 2001",
+      "institution": "Deutsches Museum",
+      "unit": "Objektsammlung",
+      "date": "um 1978",
+      "language": "de",
+      "theme": "Computação e matemática",
+      "summary_pt_br": "Computador pessoal Commodore PET 2001.",
+      "selection_reason_pt_br": "Diferencia os formatos de interface e gabinete na história do computador pessoal.",
+      "source": "https://digital.deutsches-museum.de/item/1987-281",
+      "canonical_catalogue": "https://digital.deutsches-museum.de/de/digital-catalogue/collection-object/1987-281/",
+      "nature": [
+        "Original"
+      ],
+      "image": {
+        "asset_id": "https://media.deutsches-museum.de/id/1987-281_20120405_001_D0030_ND_CFerstl",
+        "url": "https://media.deutsches-museum.de/iiif/3/1987-281_20120405_001_D0030_ND_CFerstl/full/!760,680/0/default.jpg",
+        "license_id": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "credit": "Deutsches Museum / Christian Ferstl, CC BY-SA 4.0",
+        "rights_holder": "Deutsches Museum",
+        "changes": "Derivada IIIF de tamanho reduzido, sem recorte.",
+        "width": 760,
+        "height": 509
+      },
+      "rights_evidence": {
+        "doi": "https://doi.org/10.5281/zenodo.23390321",
+        "member": "dm.obj.lido.xml.2026-07-01/1987-281.xml",
+        "field": "administrativeMetadata/resourceWrap/resourceSet/rightsResource/creditLine"
+      },
+      "quality_groups": [
+        "A"
+      ]
+    },
+    {
+      "id": "dm:706626",
+      "original_id": "706626",
+      "inventory": "1989-173T1",
+      "title": "4 Bit Mikroprozessor 4004",
+      "institution": "Deutsches Museum",
+      "unit": "Objektsammlung",
+      "date": "1971 - 1974",
+      "language": "de",
+      "theme": "Computação e matemática",
+      "summary_pt_br": "Microprocessador Intel 4004 de quatro bits.",
+      "selection_reason_pt_br": "A ampliação mostra o circuito do chip. Uma segunda vista ajudaria a mostrar a escala do encapsulamento.",
+      "source": "https://digital.deutsches-museum.de/item/1989-173T1",
+      "canonical_catalogue": "https://digital.deutsches-museum.de/de/digital-catalogue/collection-object/1989-173T1/",
+      "nature": [],
+      "image": {
+        "asset_id": "https://media.deutsches-museum.de/id/1989-173_T1_20230804_001_D11_ND_Scan",
+        "url": "https://media.deutsches-museum.de/iiif/3/1989-173_T1_20230804_001_D11_ND_Scan/full/!760,680/0/default.jpg",
+        "license_id": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "credit": "Deutsches Museum / Scan, CC BY-SA 4.0",
+        "rights_holder": "Deutsches Museum",
+        "changes": "Derivada IIIF de tamanho reduzido, sem recorte.",
+        "width": 760,
+        "height": 635
+      },
+      "rights_evidence": {
+        "doi": "https://doi.org/10.5281/zenodo.23390321",
+        "member": "dm.obj.lido.xml.2026-07-01/1989-173T1.xml",
+        "field": "administrativeMetadata/resourceWrap/resourceSet/rightsResource/creditLine"
+      },
+      "quality_groups": [
+        "A"
+      ]
+    },
+    {
+      "id": "dm:722689",
+      "original_id": "722689",
+      "inventory": "1999-81",
+      "title": "Entwicklungssystem für Intel 4004",
+      "institution": "Deutsches Museum",
+      "unit": "Objektsammlung",
+      "date": "1973",
+      "language": "de",
+      "theme": "Computação e matemática",
+      "summary_pt_br": "Sistema de desenvolvimento para o Intel 4004.",
+      "selection_reason_pt_br": "Mostra a infraestrutura necessária para desenvolver sistemas em torno de um chip.",
+      "source": "https://digital.deutsches-museum.de/item/1999-81",
+      "canonical_catalogue": "https://digital.deutsches-museum.de/de/digital-catalogue/collection-object/1999-81/",
+      "nature": [],
+      "image": {
+        "asset_id": "https://media.deutsches-museum.de/id/1999-81_20150622_001_D5_ND_AKaufmann",
+        "url": "https://media.deutsches-museum.de/iiif/3/1999-81_20150622_001_D5_ND_AKaufmann/full/!760,680/0/default.jpg",
+        "license_id": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "credit": "Deutsches Museum / Andreas Kaufmann, CC BY-SA 4.0",
+        "rights_holder": "Deutsches Museum",
+        "changes": "Derivada IIIF de tamanho reduzido, sem recorte.",
+        "width": 760,
+        "height": 505
+      },
+      "rights_evidence": {
+        "doi": "https://doi.org/10.5281/zenodo.23390321",
+        "member": "dm.obj.lido.xml.2026-07-01/1999-81.xml",
+        "field": "administrativeMetadata/resourceWrap/resourceSet/rightsResource/creditLine"
+      },
+      "quality_groups": [
+        "A"
+      ]
+    },
+    {
+      "id": "dm:715475",
+      "original_id": "715475",
+      "inventory": "1993-412",
+      "title": "Elektronischer Taschenrechner \"Commodore Minuteman Mod. MM 3 S\"",
+      "institution": "Deutsches Museum",
+      "unit": "Objektsammlung",
+      "date": "1974",
+      "language": "de",
+      "theme": "Computação e matemática",
+      "summary_pt_br": "Calculadora eletrônica de bolso Commodore Minuteman MM 3 S.",
+      "selection_reason_pt_br": "Liga a redução de escala da eletrônica às tecnologias de cálculo cotidiano.",
+      "source": "https://digital.deutsches-museum.de/item/1993-412",
+      "canonical_catalogue": "https://digital.deutsches-museum.de/de/digital-catalogue/collection-object/1993-412/",
+      "nature": [],
+      "image": {
+        "asset_id": "https://media.deutsches-museum.de/id/1993-412_20150505_001_D5_ND_CFerstl",
+        "url": "https://media.deutsches-museum.de/iiif/3/1993-412_20150505_001_D5_ND_CFerstl/full/!760,680/0/default.jpg",
+        "license_id": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "credit": "Deutsches Museum / Christian Ferstl, CC BY-SA 4.0",
+        "rights_holder": "Deutsches Museum",
+        "changes": "Derivada IIIF de tamanho reduzido, sem recorte.",
+        "width": 760,
+        "height": 291
+      },
+      "rights_evidence": {
+        "doi": "https://doi.org/10.5281/zenodo.23390321",
+        "member": "dm.obj.lido.xml.2026-07-01/1993-412.xml",
+        "field": "administrativeMetadata/resourceWrap/resourceSet/rightsResource/creditLine"
+      },
+      "quality_groups": [
+        "A"
+      ]
+    },
+    {
+      "id": "dm:722327",
+      "original_id": "722327",
+      "inventory": "1998-334",
+      "title": "Industrieroboter KUKA",
+      "institution": "Deutsches Museum",
+      "unit": "Objektsammlung",
+      "date": "1998",
+      "language": "de",
+      "theme": "Energia e indústria",
+      "summary_pt_br": "Robô industrial KUKA de braço articulado.",
+      "selection_reason_pt_br": "Mostra a forma e a escala da robótica industrial complementando peças menores de controle.",
+      "source": "https://digital.deutsches-museum.de/item/1998-334",
+      "canonical_catalogue": "https://digital.deutsches-museum.de/de/digital-catalogue/collection-object/1998-334/",
+      "nature": [],
+      "image": {
+        "asset_id": "https://media.deutsches-museum.de/id/1998-334_20180917_001_D2020_ND_KMosch",
+        "url": "https://media.deutsches-museum.de/iiif/3/1998-334_20180917_001_D2020_ND_KMosch/full/!760,680/0/default.jpg",
+        "license_id": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "credit": "Deutsches Museum / Klaus Mosch, CC BY-SA 4.0",
+        "rights_holder": "Deutsches Museum",
+        "changes": "Derivada IIIF de tamanho reduzido, sem recorte.",
+        "width": 456,
+        "height": 680
+      },
+      "rights_evidence": {
+        "doi": "https://doi.org/10.5281/zenodo.23390321",
+        "member": "dm.obj.lido.xml.2026-07-01/1998-334.xml",
+        "field": "administrativeMetadata/resourceWrap/resourceSet/rightsResource/creditLine"
+      },
+      "quality_groups": [
+        "A"
+      ]
+    },
+    {
+      "id": "dm:704287",
+      "original_id": "704287",
+      "inventory": "1988-119T1",
+      "title": "Industrieroboter, P&P ROB 3, SN 1370",
+      "institution": "Deutsches Museum",
+      "unit": "Objektsammlung",
+      "date": "1987 - 1988",
+      "language": "de",
+      "theme": "Energia e indústria",
+      "summary_pt_br": "Robô industrial P&P ROB 3, exemplar nº 1370.",
+      "selection_reason_pt_br": "A vista de conjunto mostra os dois robôs da série. O identificador da ficha é do exemplar nº 1370.",
+      "source": "https://digital.deutsches-museum.de/item/1988-119T1",
+      "canonical_catalogue": "https://digital.deutsches-museum.de/de/digital-catalogue/collection-object/1988-119T1/",
+      "nature": [],
+      "image": {
+        "asset_id": "https://media.deutsches-museum.de/id/1988-119_T1-2_20180530_001_SAMOA_ED_AKaufmann",
+        "url": "https://media.deutsches-museum.de/iiif/3/1988-119_T1-2_20180530_001_SAMOA_ED_AKaufmann/full/!760,680/0/default.jpg",
+        "license_id": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "credit": "Deutsches Museum / Andreas Kaufmann, CC BY-SA 4.0",
+        "rights_holder": "Deutsches Museum",
+        "changes": "Derivada IIIF de tamanho reduzido, sem recorte.",
+        "width": 761,
+        "height": 391
+      },
+      "rights_evidence": {
+        "doi": "https://doi.org/10.5281/zenodo.23390321",
+        "member": "dm.obj.lido.xml.2026-07-01/1988-119T1.xml",
+        "field": "administrativeMetadata/resourceWrap/resourceSet/rightsResource/creditLine"
+      },
+      "quality_groups": [
+        "A"
+      ]
+    },
+    {
+      "id": "dm:732254",
+      "original_id": "732254",
+      "inventory": "2006-206",
+      "title": "Modell einer Montagestraße von Konrad Zuse",
+      "institution": "Deutsches Museum",
+      "unit": "Objektsammlung",
+      "date": "1966",
+      "language": "de",
+      "theme": "Energia e indústria",
+      "summary_pt_br": "Modelo de linha de montagem de Konrad Zuse.",
+      "selection_reason_pt_br": "Relaciona o projeto de sistemas de computação à automação de processos.",
+      "source": "https://digital.deutsches-museum.de/item/2006-206",
+      "canonical_catalogue": "https://digital.deutsches-museum.de/de/digital-catalogue/collection-object/2006-206/",
+      "nature": [
+        "Original"
+      ],
+      "image": {
+        "asset_id": "https://media.deutsches-museum.de/id/2006-206_20220503_001_D3030_ND_KMosch",
+        "url": "https://media.deutsches-museum.de/iiif/3/2006-206_20220503_001_D3030_ND_KMosch/full/!760,680/0/default.jpg",
+        "license_id": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "credit": "Deutsches Museum / Klaus Mosch, CC BY-SA 4.0",
+        "rights_holder": "Deutsches Museum",
+        "changes": "Derivada IIIF de tamanho reduzido, sem recorte.",
+        "width": 760,
+        "height": 352
+      },
+      "rights_evidence": {
+        "doi": "https://doi.org/10.5281/zenodo.23390321",
+        "member": "dm.obj.lido.xml.2026-07-01/2006-206.xml",
+        "field": "administrativeMetadata/resourceWrap/resourceSet/rightsResource/creditLine"
+      },
+      "quality_groups": [
+        "A"
+      ]
+    },
+    {
+      "id": "dm:713843",
+      "original_id": "713843",
+      "inventory": "1992-715",
+      "title": "Verzahnungsfräsmaschine für Sextanten",
+      "institution": "Deutsches Museum",
+      "unit": "Objektsammlung",
+      "date": "1926",
+      "language": "de",
+      "theme": "Energia e indústria",
+      "summary_pt_br": "Fresadora de engrenagens para sextantes.",
+      "selection_reason_pt_br": "Relaciona a precisão de navegação à fabricação dos mecanismos de ajuste.",
+      "source": "https://digital.deutsches-museum.de/item/1992-715",
+      "canonical_catalogue": "https://digital.deutsches-museum.de/de/digital-catalogue/collection-object/1992-715/",
+      "nature": [],
+      "image": {
+        "asset_id": "https://media.deutsches-museum.de/id/1992-715_20240304_001_D3030_ND_KMosch",
+        "url": "https://media.deutsches-museum.de/iiif/3/1992-715_20240304_001_D3030_ND_KMosch/full/!760,680/0/default.jpg",
+        "license_id": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "credit": "Deutsches Museum / Klaus Mosch, CC BY-SA 4.0",
+        "rights_holder": "Deutsches Museum",
+        "changes": "Derivada IIIF de tamanho reduzido, sem recorte.",
+        "width": 656,
+        "height": 680
+      },
+      "rights_evidence": {
+        "doi": "https://doi.org/10.5281/zenodo.23390321",
+        "member": "dm.obj.lido.xml.2026-07-01/1992-715.xml",
+        "field": "administrativeMetadata/resourceWrap/resourceSet/rightsResource/creditLine"
+      },
+      "quality_groups": [
+        "A"
+      ]
+    },
+    {
+      "id": "dm:599518",
+      "original_id": "599518",
+      "inventory": "2089",
+      "title": "Watt 'sche Dampfmaschine, Modell",
+      "institution": "Deutsches Museum",
+      "unit": "Objektsammlung",
+      "date": "1790 - 1792",
+      "language": "de",
+      "theme": "Energia e indústria",
+      "summary_pt_br": "Modelo de máquina a vapor de Watt, catalogado entre 1790 e 1792.",
+      "selection_reason_pt_br": "Apresenta um artefato de engenharia mecânica cuja função se lê pela forma.",
+      "source": "https://digital.deutsches-museum.de/item/2089",
+      "canonical_catalogue": "https://digital.deutsches-museum.de/de/digital-catalogue/collection-object/2089/",
+      "nature": [
+        "Modell"
+      ],
+      "image": {
+        "asset_id": "https://media.deutsches-museum.de/id/2089_20150121_001",
+        "url": "https://media.deutsches-museum.de/iiif/3/2089_20150121_001/full/!760,680/0/default.jpg",
+        "license_id": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "credit": "Deutsches Museum, CC BY-SA 4.0",
+        "rights_holder": "Deutsches Museum",
+        "changes": "Derivada IIIF de tamanho reduzido, sem recorte.",
+        "width": 497,
+        "height": 680
+      },
+      "rights_evidence": {
+        "doi": "https://doi.org/10.5281/zenodo.23390321",
+        "member": "dm.obj.lido.xml.2026-07-01/2089.xml",
+        "field": "administrativeMetadata/resourceWrap/resourceSet/rightsResource/creditLine"
+      },
+      "quality_groups": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "dm:715691",
+      "original_id": "715691",
+      "inventory": "1993-432",
+      "title": "Erstes Rastertunnelmikroskop von IBM, Nachbildung",
+      "institution": "Deutsches Museum",
+      "unit": "Objektsammlung",
+      "date": "1981 · data histórica indicada na ficha da réplica",
+      "language": "de",
+      "theme": "Física e instrumentos científicos",
+      "summary_pt_br": "Réplica de um primeiro microscópio de tunelamento de varredura da IBM.",
+      "selection_reason_pt_br": "Mostra como a investigação da superfície dos materiais ultrapassou os instrumentos ópticos.",
+      "source": "https://digital.deutsches-museum.de/item/1993-432",
+      "canonical_catalogue": "https://digital.deutsches-museum.de/de/digital-catalogue/collection-object/1993-432/",
+      "nature": [
+        "Nachbildung"
+      ],
+      "image": {
+        "asset_id": "https://media.deutsches-museum.de/id/1993-432_%23_001",
+        "url": "https://media.deutsches-museum.de/iiif/3/1993-432_%23_001/full/!760,680/0/default.jpg",
+        "license_id": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "credit": "Deutsches Museum, CC BY-SA 4.0",
+        "rights_holder": "Deutsches Museum",
+        "changes": "Derivada IIIF de tamanho reduzido, sem recorte.",
+        "width": 760,
+        "height": 643
+      },
+      "rights_evidence": {
+        "doi": "https://doi.org/10.5281/zenodo.23390321",
+        "member": "dm.obj.lido.xml.2026-07-01/1993-432.xml",
+        "field": "administrativeMetadata/resourceWrap/resourceSet/rightsResource/creditLine"
+      },
+      "quality_groups": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "dm:699168",
+      "original_id": "699168",
+      "inventory": "1983-584",
+      "title": "Kameramikroskop \"Ultraphot\" von C. Zeiss",
+      "institution": "Deutsches Museum",
+      "unit": "Objektsammlung",
+      "date": "1940",
+      "language": "de",
+      "theme": "Física e instrumentos científicos",
+      "summary_pt_br": "Microscópio fotográfico Ultraphot de Carl Zeiss.",
+      "selection_reason_pt_br": "Liga observação microscópica ao registro fotográfico.",
+      "source": "https://digital.deutsches-museum.de/item/1983-584",
+      "canonical_catalogue": "https://digital.deutsches-museum.de/de/digital-catalogue/collection-object/1983-584/",
+      "nature": [],
+      "image": {
+        "asset_id": "https://media.deutsches-museum.de/id/1983-584_20150504_001_D5_ND_DDahmer",
+        "url": "https://media.deutsches-museum.de/iiif/3/1983-584_20150504_001_D5_ND_DDahmer/full/!760,680/0/default.jpg",
+        "license_id": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "credit": "Deutsches Museum / Dirk Dahmer, CC BY-SA 4.0",
+        "rights_holder": "Deutsches Museum",
+        "changes": "Derivada IIIF de tamanho reduzido, sem recorte.",
+        "width": 361,
+        "height": 680
+      },
+      "rights_evidence": {
+        "doi": "https://doi.org/10.5281/zenodo.23390321",
+        "member": "dm.obj.lido.xml.2026-07-01/1983-584.xml",
+        "field": "administrativeMetadata/resourceWrap/resourceSet/rightsResource/creditLine"
+      },
+      "quality_groups": [
+        "A"
+      ]
+    },
+    {
+      "id": "dm:615761",
+      "original_id": "615761",
+      "inventory": "17553",
+      "title": "Galvanometer nach Deprez / d'Arsonval",
+      "institution": "Deutsches Museum",
+      "unit": "Objektsammlung",
+      "date": "Data não informada",
+      "language": "de",
+      "theme": "Física e instrumentos científicos",
+      "summary_pt_br": "Galvanômetro do tipo Deprez–d’Arsonval.",
+      "selection_reason_pt_br": "Permite comparar instrumentos de medição elétrica e suas soluções de leitura.",
+      "source": "https://digital.deutsches-museum.de/item/17553",
+      "canonical_catalogue": "https://digital.deutsches-museum.de/de/digital-catalogue/collection-object/17553/",
+      "nature": [],
+      "image": {
+        "asset_id": "https://media.deutsches-museum.de/id/17553_20131125_002_D0009_ND_DDahmer",
+        "url": "https://media.deutsches-museum.de/iiif/3/17553_20131125_002_D0009_ND_DDahmer/full/!760,680/0/default.jpg",
+        "license_id": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "credit": "Deutsches Museum / Dirk Dahmer, CC BY-SA 4.0",
+        "rights_holder": "Deutsches Museum",
+        "changes": "Derivada IIIF de tamanho reduzido, sem recorte.",
+        "width": 760,
+        "height": 505
+      },
+      "rights_evidence": {
+        "doi": "https://doi.org/10.5281/zenodo.23390321",
+        "member": "dm.obj.lido.xml.2026-07-01/17553.xml",
+        "field": "administrativeMetadata/resourceWrap/resourceSet/rightsResource/creditLine"
+      },
+      "quality_groups": [
+        "A"
+      ]
+    },
+    {
+      "id": "dm:707236",
+      "original_id": "707236",
+      "inventory": "1989-417",
+      "title": "Erster implantierbarer Herzschrittmacher",
+      "institution": "Deutsches Museum",
+      "unit": "Objektsammlung",
+      "date": "1958 · data histórica indicada na ficha da réplica",
+      "language": "de",
+      "theme": "Medicina e biologia",
+      "summary_pt_br": "Réplica do primeiro marca-passo implantável, associado ao protótipo de 1958.",
+      "selection_reason_pt_br": "Documenta uma mudança da instrumentação cardíaca para dispositivos implantáveis.",
+      "source": "https://digital.deutsches-museum.de/item/1989-417",
+      "canonical_catalogue": "https://digital.deutsches-museum.de/de/digital-catalogue/collection-object/1989-417/",
+      "nature": [
+        "Nachbildung"
+      ],
+      "image": {
+        "asset_id": "https://media.deutsches-museum.de/id/1989-417_20180613_001_A0425_AD_CIlling",
+        "url": "https://media.deutsches-museum.de/iiif/3/1989-417_20180613_001_A0425_AD_CIlling/full/!760,680/0/default.jpg",
+        "license_id": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "credit": "Deutsches Museum / Christian Illing, CC BY-SA 4.0",
+        "rights_holder": "Deutsches Museum",
+        "changes": "Derivada IIIF de tamanho reduzido, sem recorte.",
+        "width": 620,
+        "height": 680
+      },
+      "rights_evidence": {
+        "doi": "https://doi.org/10.5281/zenodo.23390321",
+        "member": "dm.obj.lido.xml.2026-07-01/1989-417.xml",
+        "field": "administrativeMetadata/resourceWrap/resourceSet/rightsResource/creditLine"
+      },
+      "quality_groups": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "dm:575893",
+      "original_id": "575893",
+      "inventory": "1984-586",
+      "title": "Endoskop-Anlage, elfteilig",
+      "institution": "Deutsches Museum",
+      "unit": "Objektsammlung",
+      "date": "1983",
+      "language": "de",
+      "theme": "Medicina e biologia",
+      "summary_pt_br": "Sistema de endoscopia catalogado em onze partes.",
+      "selection_reason_pt_br": "Mostra o conjunto de instrumentação, complementando peças isoladas.",
+      "source": "https://digital.deutsches-museum.de/item/1984-586",
+      "canonical_catalogue": "https://digital.deutsches-museum.de/de/digital-catalogue/collection-object/1984-586/",
+      "nature": [
+        "Original"
+      ],
+      "image": {
+        "asset_id": "https://media.deutsches-museum.de/id/1984-586_20241128_001",
+        "url": "https://media.deutsches-museum.de/iiif/3/1984-586_20241128_001/full/!760,680/0/default.jpg",
+        "license_id": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "credit": "Deutsches Museum, CC BY-SA 4.0",
+        "rights_holder": "Deutsches Museum",
+        "changes": "Derivada IIIF de tamanho reduzido, sem recorte.",
+        "width": 761,
+        "height": 448
+      },
+      "rights_evidence": {
+        "doi": "https://doi.org/10.5281/zenodo.23390321",
+        "member": "dm.obj.lido.xml.2026-07-01/1984-586.xml",
+        "field": "administrativeMetadata/resourceWrap/resourceSet/rightsResource/creditLine"
+      },
+      "quality_groups": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "dm:607648",
+      "original_id": "607648",
+      "inventory": "10112",
+      "title": "Saitengalvanometer nach Einthoven",
+      "institution": "Deutsches Museum",
+      "unit": "Objektsammlung",
+      "date": "1906",
+      "language": "de",
+      "theme": "Medicina e biologia",
+      "summary_pt_br": "Galvanômetro de corda do tipo Einthoven.",
+      "selection_reason_pt_br": "Liga medição elétrica à instrumentação histórica da atividade cardíaca.",
+      "source": "https://digital.deutsches-museum.de/item/10112",
+      "canonical_catalogue": "https://digital.deutsches-museum.de/de/digital-catalogue/collection-object/10112/",
+      "nature": [],
+      "image": {
+        "asset_id": "https://media.deutsches-museum.de/id/10112_93036799_001",
+        "url": "https://media.deutsches-museum.de/iiif/3/10112_93036799_001/full/!760,680/0/default.jpg",
+        "license_id": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "credit": "Deutsches Museum, CC BY-SA 4.0",
+        "rights_holder": "Deutsches Museum",
+        "changes": "Derivada IIIF de tamanho reduzido, sem recorte.",
+        "width": 627,
+        "height": 681
+      },
+      "rights_evidence": {
+        "doi": "https://doi.org/10.5281/zenodo.23390321",
+        "member": "dm.obj.lido.xml.2026-07-01/10112.xml",
+        "field": "administrativeMetadata/resourceWrap/resourceSet/rightsResource/creditLine"
+      },
+      "quality_groups": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "dm:698787",
+      "original_id": "698787",
+      "inventory": "1983-358",
+      "title": "Kleinbildkamera Leica I Mod. A",
+      "institution": "Deutsches Museum",
+      "unit": "Objektsammlung",
+      "date": "1930",
+      "language": "de",
+      "theme": "Comunicação",
+      "summary_pt_br": "Câmera de pequeno formato Leica I, modelo A.",
+      "selection_reason_pt_br": "Relaciona a câmera compacta à consolidação do formato de 35 mm.",
+      "source": "https://digital.deutsches-museum.de/item/1983-358",
+      "canonical_catalogue": "https://digital.deutsches-museum.de/de/digital-catalogue/collection-object/1983-358/",
+      "nature": [
+        "Original"
+      ],
+      "image": {
+        "asset_id": "https://media.deutsches-museum.de/id/1983-358_20151118_001",
+        "url": "https://media.deutsches-museum.de/iiif/3/1983-358_20151118_001/full/!760,680/0/default.jpg",
+        "license_id": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "credit": "Deutsches Museum, CC BY-SA 4.0",
+        "rights_holder": "Deutsches Museum",
+        "changes": "Derivada IIIF de tamanho reduzido, sem recorte.",
+        "width": 760,
+        "height": 551
+      },
+      "rights_evidence": {
+        "doi": "https://doi.org/10.5281/zenodo.23390321",
+        "member": "dm.obj.lido.xml.2026-07-01/1983-358.xml",
+        "field": "administrativeMetadata/resourceWrap/resourceSet/rightsResource/creditLine"
+      },
+      "quality_groups": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "dm:600409",
+      "original_id": "600409",
+      "inventory": "2840",
+      "title": "Ältester Telegrafenapparat von Samuel Morse, Nachbildung",
+      "institution": "Deutsches Museum",
+      "unit": "Objektsammlung",
+      "date": "1837 / ca. 1899 - 1905",
+      "language": "de",
+      "theme": "Comunicação",
+      "summary_pt_br": "Réplica de telégrafo atribuído a Samuel Morse; a ficha distingue as datas.",
+      "selection_reason_pt_br": "Complementa o acervo americano por mostrar uma forma diferente de demonstração e preservação do telégrafo.",
+      "source": "https://digital.deutsches-museum.de/item/2840",
+      "canonical_catalogue": "https://digital.deutsches-museum.de/de/digital-catalogue/collection-object/2840/",
+      "nature": [
+        "Nachbildung"
+      ],
+      "image": {
+        "asset_id": "https://media.deutsches-museum.de/id/2840_20151204_001_FotoSB_NDx_KRainer",
+        "url": "https://media.deutsches-museum.de/iiif/3/2840_20151204_001_FotoSB_NDx_KRainer/full/!760,680/0/default.jpg",
+        "license_id": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "credit": "Deutsches Museum / Konrad Rainer, CC BY-SA 4.0",
+        "rights_holder": "Deutsches Museum",
+        "changes": "Derivada IIIF de tamanho reduzido, sem recorte.",
+        "width": 454,
+        "height": 680
+      },
+      "rights_evidence": {
+        "doi": "https://doi.org/10.5281/zenodo.23390321",
+        "member": "dm.obj.lido.xml.2026-07-01/2840.xml",
+        "field": "administrativeMetadata/resourceWrap/resourceSet/rightsResource/creditLine"
+      },
+      "quality_groups": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "dm:573083",
+      "original_id": "573083",
+      "inventory": "1980-129",
+      "title": "Sextant mit künstlichem Horizont von Cary",
+      "institution": "Deutsches Museum",
+      "unit": "Objektsammlung",
+      "date": "um 1850",
+      "language": "de",
+      "theme": "Navegação e medição do tempo",
+      "summary_pt_br": "Sextante Cary com horizonte artificial.",
+      "selection_reason_pt_br": "O horizonte artificial distingue este exemplar dos instrumentos marítimos mais comuns.",
+      "source": "https://digital.deutsches-museum.de/item/1980-129",
+      "canonical_catalogue": "https://digital.deutsches-museum.de/de/digital-catalogue/collection-object/1980-129/",
+      "nature": [
+        "Original"
+      ],
+      "image": {
+        "asset_id": "https://media.deutsches-museum.de/id/1980-129_20180417_001_FotoraumSB_ND_KRainer",
+        "url": "https://media.deutsches-museum.de/iiif/3/1980-129_20180417_001_FotoraumSB_ND_KRainer/full/!760,680/0/default.jpg",
+        "license_id": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "credit": "Deutsches Museum / Konrad Rainer, CC BY-SA 4.0",
+        "rights_holder": "Deutsches Museum",
+        "changes": "Derivada IIIF de tamanho reduzido, sem recorte.",
+        "width": 510,
+        "height": 680
+      },
+      "rights_evidence": {
+        "doi": "https://doi.org/10.5281/zenodo.23390321",
+        "member": "dm.obj.lido.xml.2026-07-01/1980-129.xml",
+        "field": "administrativeMetadata/resourceWrap/resourceSet/rightsResource/creditLine"
+      },
+      "quality_groups": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "dm:698155",
+      "original_id": "698155",
+      "inventory": "1982-375",
+      "title": "Marinechronometer von A. Lange & Söhne",
+      "institution": "Deutsches Museum",
+      "unit": "Objektsammlung",
+      "date": "um 1947",
+      "language": "de",
+      "theme": "Navegação e medição do tempo",
+      "summary_pt_br": "Cronômetro marinho de A. Lange & Söhne.",
+      "selection_reason_pt_br": "Ajuda a contar a relação entre relógios de precisão e navegação.",
+      "source": "https://digital.deutsches-museum.de/item/1982-375",
+      "canonical_catalogue": "https://digital.deutsches-museum.de/de/digital-catalogue/collection-object/1982-375/",
+      "nature": [],
+      "image": {
+        "asset_id": "https://media.deutsches-museum.de/id/1982-375_20000327_001",
+        "url": "https://media.deutsches-museum.de/iiif/3/1982-375_20000327_001/full/!760,680/0/default.jpg",
+        "license_id": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "credit": "Deutsches Museum, CC BY-SA 4.0",
+        "rights_holder": "Deutsches Museum",
+        "changes": "Derivada IIIF de tamanho reduzido, sem recorte.",
+        "width": 625,
+        "height": 680
+      },
+      "rights_evidence": {
+        "doi": "https://doi.org/10.5281/zenodo.23390321",
+        "member": "dm.obj.lido.xml.2026-07-01/1982-375.xml",
+        "field": "administrativeMetadata/resourceWrap/resourceSet/rightsResource/creditLine"
+      },
+      "quality_groups": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "dm:612805",
+      "original_id": "612805",
+      "inventory": "14654",
+      "title": "Gangmodell eines Tourbillons mit Chronometerhemmung",
+      "institution": "Deutsches Museum",
+      "unit": "Objektsammlung",
+      "date": "um 1900",
+      "language": "de",
+      "theme": "Navegação e medição do tempo",
+      "summary_pt_br": "Modelo de funcionamento de um turbilhão com escapamento de cronômetro.",
+      "selection_reason_pt_br": "Torna visíveis mecanismos que normalmente ficam dentro do relógio.",
+      "source": "https://digital.deutsches-museum.de/item/14654",
+      "canonical_catalogue": "https://digital.deutsches-museum.de/de/digital-catalogue/collection-object/14654/",
+      "nature": [],
+      "image": {
+        "asset_id": "https://media.deutsches-museum.de/id/14654_20170223_001_FotoraumSB_ND_KRainer",
+        "url": "https://media.deutsches-museum.de/iiif/3/14654_20170223_001_FotoraumSB_ND_KRainer/full/!760,680/0/default.jpg",
+        "license_id": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "credit": "Deutsches Museum / Konrad Rainer, CC BY-SA 4.0",
+        "rights_holder": "Deutsches Museum",
+        "changes": "Derivada IIIF de tamanho reduzido, sem recorte.",
+        "width": 760,
+        "height": 570
+      },
+      "rights_evidence": {
+        "doi": "https://doi.org/10.5281/zenodo.23390321",
+        "member": "dm.obj.lido.xml.2026-07-01/14654.xml",
+        "field": "administrativeMetadata/resourceWrap/resourceSet/rightsResource/creditLine"
+      },
+      "quality_groups": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "dm:601503",
+      "original_id": "601503",
+      "inventory": "3932",
+      "title": "Äquatorial von Ertel & Sohn mit Fernrohr von Utzschneider u. Fraunhofer",
+      "institution": "Deutsches Museum",
+      "unit": "Objektsammlung",
+      "date": "1834 - 1845 (wahrscheinlich) / 1819 - 1845",
+      "language": "de",
+      "theme": "Astronomia e exploração espacial",
+      "summary_pt_br": "Montagem equatorial com telescópio de Utzschneider e Fraunhofer.",
+      "selection_reason_pt_br": "Mostra um arranjo instrumental de observação terrestre do céu.",
+      "source": "https://digital.deutsches-museum.de/item/3932",
+      "canonical_catalogue": "https://digital.deutsches-museum.de/de/digital-catalogue/collection-object/3932/",
+      "nature": [],
+      "image": {
+        "asset_id": "https://media.deutsches-museum.de/id/3932_%23_004",
+        "url": "https://media.deutsches-museum.de/iiif/3/3932_%23_004/full/!760,680/0/default.jpg",
+        "license_id": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "credit": "Deutsches Museum, CC BY-SA 4.0",
+        "rights_holder": "Deutsches Museum",
+        "changes": "Derivada IIIF de tamanho reduzido, sem recorte.",
+        "width": 457,
+        "height": 680
+      },
+      "rights_evidence": {
+        "doi": "https://doi.org/10.5281/zenodo.23390321",
+        "member": "dm.obj.lido.xml.2026-07-01/3932.xml",
+        "field": "administrativeMetadata/resourceWrap/resourceSet/rightsResource/creditLine"
+      },
+      "quality_groups": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "dm:730504",
+      "original_id": "730504",
+      "inventory": "2004-718",
+      "title": "Weltraumteleskop CRISTA",
+      "institution": "Deutsches Museum",
+      "unit": "Objektsammlung",
+      "date": "1994",
+      "language": "de",
+      "theme": "Astronomia e exploração espacial",
+      "summary_pt_br": "Telescópio espacial CRISTA.",
+      "selection_reason_pt_br": "Acrescenta um exemplo de instrumentação de observação em missão espacial.",
+      "source": "https://digital.deutsches-museum.de/item/2004-718",
+      "canonical_catalogue": "https://digital.deutsches-museum.de/de/digital-catalogue/collection-object/2004-718/",
+      "nature": [
+        "Original"
+      ],
+      "image": {
+        "asset_id": "https://media.deutsches-museum.de/id/2004-718_20141126_001_A0750_AD_HCzech",
+        "url": "https://media.deutsches-museum.de/iiif/3/2004-718_20141126_001_A0750_AD_HCzech/full/!760,680/0/default.jpg",
+        "license_id": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "credit": "Deutsches Museum / Hubert Czech, CC BY-SA 4.0",
+        "rights_holder": "Deutsches Museum",
+        "changes": "Derivada IIIF de tamanho reduzido, sem recorte.",
+        "width": 434,
+        "height": 680
+      },
+      "rights_evidence": {
+        "doi": "https://doi.org/10.5281/zenodo.23390321",
+        "member": "dm.obj.lido.xml.2026-07-01/2004-718.xml",
+        "field": "administrativeMetadata/resourceWrap/resourceSet/rightsResource/creditLine"
+      },
+      "quality_groups": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "dm:701606",
+      "original_id": "701606",
+      "inventory": "1986-231",
+      "title": "Periskop-Sextant",
+      "institution": "Deutsches Museum",
+      "unit": "Objektsammlung",
+      "date": "1957",
+      "language": "de",
+      "theme": "Transportes e aviação",
+      "summary_pt_br": "Sextante periscópico catalogado como equipamento aeronáutico.",
+      "selection_reason_pt_br": "Mostra como a navegação astronômica foi adaptada a instrumentos de voo.",
+      "source": "https://digital.deutsches-museum.de/item/1986-231",
+      "canonical_catalogue": "https://digital.deutsches-museum.de/de/digital-catalogue/collection-object/1986-231/",
+      "nature": [
+        "Original"
+      ],
+      "image": {
+        "asset_id": "https://media.deutsches-museum.de/id/1986-231_%23_001",
+        "url": "https://media.deutsches-museum.de/iiif/3/1986-231_%23_001/full/!760,680/0/default.jpg",
+        "license_id": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "credit": "Deutsches Museum, CC BY-SA 4.0",
+        "rights_holder": "Deutsches Museum",
+        "changes": "Derivada IIIF de tamanho reduzido, sem recorte.",
+        "width": 552,
+        "height": 681
+      },
+      "rights_evidence": {
+        "doi": "https://doi.org/10.5281/zenodo.23390321",
+        "member": "dm.obj.lido.xml.2026-07-01/1986-231.xml",
+        "field": "administrativeMetadata/resourceWrap/resourceSet/rightsResource/creditLine"
+      },
+      "quality_groups": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "si:npm_1993.2038.2.1",
+      "original_id": "npm_1993.2038.2.1",
+      "title": "Touchamatic desktop postage metering machine",
+      "institution": "Smithsonian Institution",
+      "unit": "National Postal Museum",
+      "date": "1968",
+      "language": "en",
+      "theme": "Comunicação",
+      "summary_pt_br": "Máquina de franquear correspondência de mesa Touchamatic.",
+      "selection_reason_pt_br": "Documenta a mecanização do preparo postal.",
+      "source": "https://postalmuseum.si.edu/object/npm_1993.2038.2.1",
+      "canonical_catalogue": "https://www.si.edu/object/npm_1993.2038.2.1",
+      "image": {
+        "asset_id": "NPM-1993_2038_2_1",
+        "url": "https://ids.si.edu/ids/deliveryService?id=NPM-1993_2038_2_1&max=720",
+        "license_id": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "credit": "National Postal Museum, Smithsonian Institution",
+        "rights_holder": null,
+        "changes": "Derivada IDS de tamanho reduzido, sem recorte.",
+        "width": 720,
+        "height": 586
+      },
+      "rights_evidence": {
+        "channel": "s3",
+        "field": "descriptiveNonRepeating/online_media/media/usage/access",
+        "value": "CC0"
+      },
+      "quality_groups": []
+    },
+    {
+      "id": "si:npm_1992.2002.121",
+      "original_id": "npm_1992.2002.121",
+      "title": "Transorma Mail Sorting Machine sign",
+      "institution": "Smithsonian Institution",
+      "unit": "National Postal Museum",
+      "date": "1957",
+      "language": "en",
+      "theme": "Energia e indústria",
+      "summary_pt_br": "Placa da máquina de triagem postal Transorma.",
+      "selection_reason_pt_br": "Mostra um artefato da automação postal; a narrativa da ficha explica o equipamento ao qual a placa pertencia.",
+      "source": "https://postalmuseum.si.edu/object/npm_1992.2002.121",
+      "canonical_catalogue": "https://postalmuseum.si.edu/collections/object-spotlight/transorma-mail-sorting-machine-sign",
+      "image": {
+        "asset_id": "NPM-1992_2002_121",
+        "url": "https://ids.si.edu/ids/deliveryService?id=NPM-1992_2002_121&max=720",
+        "license_id": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "credit": "National Postal Museum, Smithsonian Institution",
+        "rights_holder": null,
+        "changes": "Derivada IDS de tamanho reduzido, sem recorte.",
+        "width": 720,
+        "height": 211
+      },
+      "rights_evidence": {
+        "channel": "reused_stage_3_NPM-automation",
+        "field": "descriptiveNonRepeating/online_media/media/usage/access",
+        "value": "CC0"
+      },
+      "quality_groups": []
+    },
+    {
+      "id": "si:nmnhmineralsciences_1042043",
+      "original_id": "nmnhmineralsciences_1042043",
+      "title": "Orgueil",
+      "institution": "Smithsonian Institution",
+      "unit": "National Museum of Natural History",
+      "date": "Data não informada",
+      "language": "en",
+      "theme": "Astronomia e exploração espacial",
+      "summary_pt_br": "Exemplar do meteorito carbonáceo de Orgueil.",
+      "selection_reason_pt_br": "Pode apoiar uma exposição sobre o estudo de materiais extraterrestres com uma fonte científica complementar.",
+      "source": "http://n2t.net/ark:/65665/369325789-5f8e-451d-8f49-5db08044d00d",
+      "canonical_catalogue": "https://www.si.edu/object/nmnhmineralsciences_1042043",
+      "image": {
+        "asset_id": "ark:/65665/m39c18f0f7dea744efaf60ab9e49221177",
+        "url": "https://ids.si.edu/ids/deliveryService?id=ark%3A%2F65665%2Fm39c18f0f7dea744efaf60ab9e49221177&max=720",
+        "license_id": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "credit": "National Museum of Natural History, Smithsonian Institution",
+        "rights_holder": null,
+        "changes": "Derivada IDS de tamanho reduzido, sem recorte.",
+        "width": 720,
+        "height": 540
+      },
+      "rights_evidence": {
+        "channel": "s3",
+        "field": "descriptiveNonRepeating/online_media/media/usage/access",
+        "value": "CC0"
+      },
+      "quality_groups": []
+    },
+    {
+      "id": "si:nmnhpaleobiology_3393352",
+      "original_id": "nmnhpaleobiology_3393352",
+      "title": "Eriptychius americanus Walcott",
+      "institution": "Smithsonian Institution",
+      "unit": "National Museum of Natural History",
+      "date": "Data não informada",
+      "language": "en",
+      "theme": "Medicina e biologia",
+      "summary_pt_br": "Espécime catalogado de Eriptychius americanus.",
+      "selection_reason_pt_br": "Representa material de pesquisa paleontológica com proveniência. A ficha de espécime pode ser combinada com contexto científico independente.",
+      "source": "http://n2t.net/ark:/65665/38b3f029d-b242-45a5-b412-48d08ff7f5fa",
+      "canonical_catalogue": "https://www.si.edu/object/nmnhpaleobiology_3393352",
+      "image": {
+        "asset_id": "ark:/65665/m39cd385763a3842218066fb5796102d6d",
+        "url": "https://ids.si.edu/ids/deliveryService?id=ark%3A%2F65665%2Fm39cd385763a3842218066fb5796102d6d&max=720",
+        "license_id": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "credit": "National Museum of Natural History, Smithsonian Institution",
+        "rights_holder": null,
+        "changes": "Derivada IDS de tamanho reduzido, sem recorte.",
+        "width": 720,
+        "height": 481
+      },
+      "rights_evidence": {
+        "channel": "s3",
+        "field": "descriptiveNonRepeating/online_media/media/usage/access",
+        "value": "CC0"
+      },
+      "quality_groups": []
+    }
+  ]
+}
