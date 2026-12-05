@@ -1,0 +1,68 @@
+import { z } from "zod";
+import type { Filters } from "@/catalog/filters";
+import type { GalleryResults } from "@/catalog/types";
+
+const ids = z.array(z.string());
+export const responseSchema = z.strictObject({
+  status: z.enum(["answered", "clarification", "out_of_scope", "insufficient_evidence"]),
+  objectIds: ids,
+  claims: z.array(z.strictObject({ text: z.string(), evidenceIds: ids, subjectRecordIds: ids })),
+  alternatives: z.array(z.strictObject({ label: z.string(), recordIds: ids })),
+});
+
+export type Reference = {
+  id: string;
+  recordId: string;
+  title: string;
+  institution: string;
+  language: "en" | "de";
+  url: string;
+  field: string;
+  excerpt: string;
+  credit: string | null;
+  license: string;
+  licenseUrl: string;
+};
+
+export type Answer = z.infer<typeof responseSchema> & { references: Reference[] };
+export type Strategy = "exact" | "catalog" | "semantic" | "grounded";
+export type Stage = "catalog" | "cache" | "embedding" | "visual" | "evidence" | "generation" | "validation";
+export type Usage = {
+  input: number;
+  output?: number;
+  cachedInput?: number;
+  cacheWriteInput?: number;
+};
+export type Metrics = {
+  embedding?: { model: string; dimensions: number };
+  generation?: { model: string };
+  latency: Partial<Record<Stage, number>>;
+  usage: Partial<Record<"embedding" | "generation", Usage>>;
+  catalogIds?: string[];
+  visual?: { recordId: string; similarity: number }[];
+  evidence?: { recordId: string; similarity: number; role: "visual" | "evidence_only" }[];
+  cited?: { id: string; recordId: string }[];
+  validation?: "passed" | "rejected";
+};
+
+export type DiscoveryResult = {
+  gallery: GalleryResults;
+  strategy: Strategy;
+  state?: "ready" | "unavailable" | "busy" | "budget" | "generation_unavailable";
+  answer?: Answer;
+  technical: {
+    filters: Omit<Filters, "page">;
+    release: string | null;
+    cache?: "hit" | "miss";
+    current: Metrics;
+    historical?: { createdAt: string; metrics: Metrics };
+  };
+};
+
+export type CachedDiscovery = {
+  strategy: "semantic" | "grounded";
+  visualIds: string[];
+  answer?: z.infer<typeof responseSchema>;
+  passages?: { id: string; recordId: string; field: string; text: string }[];
+  metrics: Metrics;
+};

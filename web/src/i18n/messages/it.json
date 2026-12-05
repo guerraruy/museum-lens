@@ -45,9 +45,9 @@
   },
   "Catalog": {
     "search": "Cerca",
-    "searchLabel": "Cerca nel catalogo",
-    "searchPlaceholder": "Cerca oggetti, nomi o numeri d’inventario",
-    "searchHelp": "Ricerca per titolo, descrizione o identificativo.",
+    "searchLabel": "Cerca nella collezione",
+    "searchPlaceholder": "Fai una domanda o cerca un oggetto",
+    "searchHelp": "Usa parole tue, oppure cerca per nome o numero d’inventario.",
     "searchResults": "Risultati nel catalogo",
     "collection": "Oggetti della collezione",
     "count": "{count, plural, one {# oggetto} other {# oggetti}}",
@@ -149,6 +149,101 @@
       "second": "L’edizione 2026Q2 della collezione fornisce i metadati originali in tedesco. Il catalogo conserva i crediti fotografici e rimanda all’edizione. Le presentazioni adattate da MuseumLens sono condivise con licenza CC BY-SA 4.0.",
       "thirdTitle": "Riutilizzo dei materiali",
       "third": "Segui la licenza indicata per la risorsa specifica. Quando richiesto, mantieni l’attribuzione e il collegamento alla licenza, segnala le modifiche e usa la stessa licenza per un adattamento. Le fotografie di MuseumLens sono ridimensionate per la visualizzazione."
+    }
+  },
+  "Discovery": {
+    "results": "Risultati della ricerca",
+    "loading": "Ricerca nella collezione…",
+    "suggestion1": "Come funzionavano i primi microscopi?",
+    "suggestion2": "Come inviava messaggi il telegrafo?",
+    "suggestion3": "Come trovavano la longitudine i marinai?",
+    "sources": "Schede originali",
+    "useCatalog": "Cerca nel catalogo",
+    "browse": "Esplora la collezione",
+    "retry": "Riprova",
+    "runDiscovery": "Avvia la ricerca intelligente",
+    "strategies": {
+      "exact": "Corrispondenza esatta nel catalogo",
+      "catalog": "Ricerca nel catalogo",
+      "semantic": "Ricerca semantica",
+      "grounded": "Ricerca semantica con risposta basata sulle fonti"
+    },
+    "states": {
+      "unavailable": {
+        "title": "La ricerca intelligente non è disponibile",
+        "body": "Puoi ancora cercare nel catalogo per nome, argomento o numero d’inventario."
+      },
+      "busy": {
+        "title": "La ricerca è in corso",
+        "body": "La stessa ricerca è già in corso. Riprova tra poco per vedere i risultati."
+      },
+      "budget": {
+        "title": "È stato raggiunto il limite di spesa locale per l’IA",
+        "body": "Puoi continuare a esplorare la collezione con la ricerca nel catalogo."
+      },
+      "generation_unavailable": {
+        "title": "La spiegazione non è disponibile",
+        "body": "Puoi esplorare gli oggetti trovati o cercare nel catalogo."
+      },
+      "ready": {
+        "title": "Continua in questa lingua",
+        "body": "Avvia la ricerca intelligente per trovare oggetti e fonti nella lingua selezionata. I risultati del catalogo sono già disponibili."
+      }
+    },
+    "answers": {
+      "answered": {
+        "title": "Dalle schede della collezione"
+      },
+      "clarification": {
+        "title": "A quale ti riferisci?",
+        "body": "Scegli un soggetto più preciso o riformula la domanda."
+      },
+      "out_of_scope": {
+        "title": "Al di fuori dell’ambito della collezione",
+        "body": "Esplora la storia della scienza e della tecnologia attraverso gli oggetti del museo."
+      },
+      "insufficient_evidence": {
+        "title": "Le schede offrono informazioni limitate",
+        "body": "Prova una domanda più specifica o esplora gli oggetti per approfondire."
+      }
+    },
+    "technical": "Dettagli tecnici",
+    "strategy": "Strategia di ricerca",
+    "appliedFilters": "Filtri applicati",
+    "cache": "Cache dei risultati",
+    "currentMetrics": "Esecuzione corrente",
+    "cachedMetrics": "Esecuzione in cache · {date}",
+    "embeddingModel": "Modello di embedding",
+    "dimensions": "{count, number} dimensioni",
+    "generativeModel": "Modello generativo",
+    "catalogObjects": "Oggetti trovati nel catalogo",
+    "retrievedVisual": "Oggetti illustrati recuperati · similarità coseno",
+    "retrievedObjectEvidence": "Fonti illustrate · similarità coseno",
+    "retrievedComplementary": "Fonti complementari · similarità coseno",
+    "citedEvidence": "Fonti citate",
+    "latency": "Durata delle fasi",
+    "milliseconds": "{count, number} ms",
+    "tokenUsage": "Token · {stage}",
+    "tokenInput": "{count, number} in ingresso",
+    "tokenOutput": "{count, number} in uscita",
+    "tokenCached": "{count, number} in ingresso dalla cache",
+    "tokenWritten": "{count, number} scritti in cache",
+    "referenceValidation": "Validazione dei riferimenti",
+    "passed": "Struttura e riferimenti verificati. Per verificare i fatti, consulta i passaggi citati.",
+    "rejected": "La risposta generata non ha superato la verifica della struttura o dei riferimenti.",
+    "none": "Nessuno",
+    "cacheState": {
+      "hit": "Risultato riutilizzato",
+      "miss": "Nessun risultato riutilizzabile"
+    },
+    "stages": {
+      "catalog": "Catalogo",
+      "cache": "Lettura della cache",
+      "embedding": "Embedding",
+      "visual": "Ricerca visiva",
+      "evidence": "Ricerca delle fonti",
+      "generation": "Generazione",
+      "validation": "Validazione"
     }
   }
 }

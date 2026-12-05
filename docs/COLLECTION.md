@@ -32,7 +32,29 @@ The package is written atomically to `scripts/collection/.cache/candidate.json`.
 
 Validation checks the candidate's persisted roles, IDs, revisions, field coverage, rights, image files and hashes, alternative text, verified external viewer evidence, and eligible vectors. Activation checks the same contract and updates the active release pointer transactionally. To return to a previous sample release, pass its retained candidate path to `npm --prefix web run collection -- activate <candidate.json>`. Keep the referenced files available. Revoked releases are ineligible for activation.
 
-The visitor app reads the active release with its read-only PostgreSQL account. Explore uses shareable filter and pagination URLs. Conventional searches send the text in a POST body and keep it in memory during the search flow. The UI supports search across the localized title, summary and catalog terms, with exact matches ranked first. Random discovery uses the same filtered set and can pick from any page of the results. Complementary records retain their original language and are outside the illustrated gallery and object routes.
+The visitor app reads the active release through an account with read-only catalog access. Explore uses shareable filter and pagination URLs. Conventional searches send the text in a POST body and keep it in memory during the search flow. The UI supports search across the localized title, summary and catalog terms, with exact matches ranked first. Random discovery uses the same filtered set and can pick from any page of the results. Complementary records retain their original language and are outside the illustrated gallery and object routes.
+
+## Intelligent discovery release
+
+Release `local-6151377d00ab5072` is active locally. It adds 434 original-language complementary records selected from the 700 evaluated sources. The selection favors records with substantial narrative passages absent from the existing package and skips 248 candidates with sparse or repeated narrative. It preserves all earlier entries and media.
+
+| Institution | Illustrated | Complementary | Canonical vectors |
+| --- | ---: | ---: | ---: |
+| Smithsonian | 988 | 405 | 1,393 |
+| Deutsches Museum | 986 | 47 | 1,033 |
+| **Total** | **1,974** | **452** | **2,426** |
+
+The 5,922 localized presentations and 3,980 WebP files carry forward unchanged. Every addition uses its frozen English or German source, with rights and provenance checked through the existing importer. The cached vector must match `text-embedding-3-large`, 1,536 dimensions, Float32 format, API origin, and the recomputed canonical SHA-256. No complementary record received a translation, new vector, or local photograph.
+
+Starting with the retained `expanded.json` package and the existing evaluation caches, rebuild and activate the additive release from the repository root.
+
+```sh
+.venv/bin/python scripts/collection/add_evidence.py
+npm --prefix web run collection -- import ../scripts/collection/.cache/discovery.json
+npm --prefix web run collection -- activate ../scripts/collection/.cache/discovery.json
+```
+
+Activating the retained `expanded.json` package restores the earlier collection. Keep both packages and their existing media files for local rollback.
 
 ## Expanded local release
 

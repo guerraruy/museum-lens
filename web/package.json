@@ -18,13 +18,18 @@
     "db:migrate": "node --env-file-if-exists=../db/local/.env scripts/database.mjs migrate",
     "db:fixture": "node --env-file-if-exists=../db/local/.env scripts/database.mjs fixture",
     "db:check": "node --env-file-if-exists=.env.local --conditions=react-server scripts/database.mjs check",
-    "collection": "node --env-file-if-exists=../db/local/.env scripts/collection.mjs"
+    "collection": "node --env-file-if-exists=../db/local/.env scripts/collection.mjs",
+    "test:discovery": "node --env-file-if-exists=.env.local --conditions=react-server --import tsx --test tests/discovery.test.ts"
   },
   "dependencies": {
+    "@langchain/core": "1.5.2",
+    "@langchain/openai": "1.8.6",
+    "js-tiktoken": "1.0.21",
     "lucide-react": "1.88.0",
     "next": "16.5.0",
     "next-intl": "4.16.3",
     "pg": "8.23.1",
+    "pgvector": "0.3.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "server-only": "0.0.1",
@@ -44,6 +49,7 @@
     "node-pg-migrate": "9.0.1",
     "postcss": "8.5.34",
     "tailwindcss": "4.3.5",
+    "tsx": "4.23.15",
     "typescript": "6.0.3",
     "typescript-eslint": "8.74.0"
   }

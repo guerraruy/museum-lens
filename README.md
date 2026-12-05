@@ -6,7 +6,7 @@ An independent digital museum of the history of science, technology, and inventi
 
 Use Node.js 24 LTS (see `.nvmrc`), npm, and Docker with Docker Compose v2 running. The visitor catalog reads from the active release in PostgreSQL.
 
-To try the 1,974-object development release with the local preparation caches, follow the [local collection instructions](docs/COLLECTION.md). For a clean checkout with only the Hubble fixture, run these commands from the repository root.
+To try the development release with 1,974 illustrated objects and 452 complementary sources with the local preparation caches, follow the [local collection instructions](docs/COLLECTION.md). For a clean checkout with only the Hubble fixture, run these commands from the repository root.
 
 ```sh
 cd web
@@ -22,13 +22,17 @@ Open [http://127.0.0.1:3000/](http://127.0.0.1:3000/). The first visit uses Engl
 
 To stop, press `Ctrl+C` in the Next.js terminal and run `npm run db:stop` in `web/`. The database volume persists between runs. After initial setup, use `npm run db:start` and `npm run dev` to restart. To run the production build, use `npm run build` followed by `npm start`.
 
+## Intelligent discovery
+
+Home and Explore accept catalog terms and natural-language questions in all three visitor languages. The local app keeps conventional search available by default. To enable the authorized paid pilot, use the dedicated development project and follow the [discovery setup and evaluation guide](docs/DISCOVERY.md).
+
 ## Database, migrations, and configuration
 
 `npm run db:setup` generates both local credentials and preserves existing files. PostgreSQL 17 with pgvector 0.8.7 accepts connections at `127.0.0.1:55432`. To use another port during initial setup, run `MUSEUMLENS_DB_PORT=<port> npm run db:setup`. When using an existing volume, keep the passwords set at initialization.
 
 | Local file ignored by Git | Variables |
 | --- | --- |
-| `web/.env.local` | `DATABASE_URL` for the application's read-only account |
+| `web/.env.local` | `DATABASE_URL` for the catalog reader and optional local discovery settings |
 | `db/local/.env` | `POSTGRES_PASSWORD`, `CATALOG_READER_PASSWORD`, `MUSEUMLENS_DB_PORT`, and `MIGRATION_DATABASE_URL` for the local database and privileged operations |
 | Root `.env.local` | Separate configuration for offline research. Next.js loads its configuration from `web/`. |
 
@@ -47,12 +51,13 @@ npm run build
 npm run db:check
 ```
 
-The last command uses the read-only account to verify PostgreSQL, pgvector, privileges, and the integrity of the active sample. GitHub Actions repeats the checks in a clean checkout, applies the migrations and fixture twice in a disposable database, and queries the sample.
+The last command uses the runtime account to verify PostgreSQL, pgvector, privileges, and the integrity of the active sample. GitHub Actions repeats the checks in a clean checkout, applies the migrations and fixture twice in a disposable database, and queries the sample.
 
 ## Structure
 
 - `web/src/app/`, `ui/`, and `i18n/` contain the routes, UI, and messages.
 - `web/src/catalog/`, `config/`, and `data/` contain catalog queries and contracts, environment validation, and PostgreSQL access.
+- `web/src/discovery/` contains semantic retrieval, source selection, grounded generation, and the local usage guard.
 - `scripts/collection/` contains the sample curation, multilingual presentation inputs, and local preparation tool.
 - `db/` contains migrations, local configuration, and the fixture.
 - `prototype/` and `research/` contain the approved references.

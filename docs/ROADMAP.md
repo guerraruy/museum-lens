@@ -48,7 +48,7 @@ The person-day ranges estimate implementation, focused review, and expected adju
 
 ## M1 — Collection Pipeline
 
-**Status.** Complete for local development. The active release has 1,974 illustrated objects, 18 complementary records, 5,922 localized presentations, and 1,992 verified vectors. All 44 approved baseline objects and the baseline release are retained. The corrected eight-object translation pilot passed in three languages after introducing specimen- and referent-scoped evidence. The expanded release was screened, translated under the cumulative offline cap, and activated transactionally after validation. Hosted storage validation is deferred. [Local commands, pilot review, and expenditure](COLLECTION.md)
+**Status.** Complete for local development. The M1 release has 1,974 illustrated objects, 18 complementary records, 5,922 localized presentations, and 1,992 verified vectors. All 44 approved baseline objects and the baseline release are retained. The corrected eight-object translation pilot passed in three languages after introducing specimen- and referent-scoped evidence. The expanded release was screened, translated under the cumulative offline cap, and activated transactionally after validation. Hosted storage validation is deferred. [Local commands, pilot review, and expenditure](COLLECTION.md)
 
 **Goal and dependencies.** Turn local materials into importable releases and publish an initial representative sample locally. The import uses the M0 data contract. Reading and projecting the inputs can begin once that contract is defined.
 
@@ -72,13 +72,15 @@ The person-day ranges estimate implementation, focused review, and expected adju
 
 ## M3 — Intelligent Discovery
 
+**Status.** The local implementation is available with conventional search and a tested discovery path. The active release has 1,974 illustrated objects and 452 complementary records. Simulated provider responses exercise the LangChain integration, retrieval, citations, visitor states, caching, and accounting. Live Luna acceptance is pending dedicated development project access and factual review. The owner authorized a cumulative US$0.10 for the local M3 pilot. Actual API expenditure for M3 is US$0.00. [Pilot setup and cases](DISCOVERY.md) · [Collection release](COLLECTION.md#intelligent-discovery-release)
+
 **Goal and dependencies.** Make semantic discovery deliver visible value to the catalog. It uses the essential M2 screens, M1 records and vectors, and the M5 Budget Guard brought forward before the first paid online test.
 
 **Deliverables and tasks.** Integrate `OpenAIEmbeddings`, exact cosine search, both retrieval purposes using one vector per query, shared context, `ChatOpenAI`, and schema and identifier validation. Route suggested questions through the same flow as free-form questions. Implement references, refinements, insufficient evidence and out-of-scope states, a minimal validated cache, and a collapsed technical panel. Verify the integration first with fixtures and mocked responses. Run the Luna pilot only under an authorized spending cap.
 
 **Acceptance.** In all three languages, demonstrate an exact match without a paid call, a natural-language query that retrieves illustrated objects, an answer grounded in EN/DE originals, and ambiguous, out-of-scope, and insufficient-evidence cases, with verifiable objects and citations. Show that supplementary sources can ground answers while remaining outside gallery results. Independent review by claim, specimen, and passage accepts zero material errors in grounding, identity, object nature, or citation. The technical panel demonstrates the steps, the source of the result, and available metrics, including cache status. Record initial warm and cold SQL p50/p95 latencies separately from the earlier local evaluation.
 
-**Authorizations.** Approve a closed online pilot with an explicit spending cap, development project and key, prices, limits, and sample. If available, use the sample to evaluate a custom tour and validate translation integration as well. If Luna fails, document the reason and submit the proposed replacement. The monthly operating budget is reserved for approved public operation.
+**Authorizations.** The local M3 pilot may use query embeddings, grounded discovery generation, and justified bounded retries within US$0.10. The development credential is separate from offline preparation and the public operating budget. Project access and live acceptance remain pending.
 
 ## M4 — Exhibitions
 

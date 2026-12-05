@@ -19,13 +19,5 @@ export default async function ExplorePage({ params, searchParams }: PageProps<"/
     getTranslations("Explore"), searchCatalog(locale, filters).catch(reportCatalogError),
   ]);
 
-  return (
-    <>
-      <header className="wrap gallery-intro">
-        <h1>{t("title")}</h1>
-        <p className="page-intro">{t("intro")}</p>
-      </header>
-      <ExploreGallery initial={initial} filters={filters} />
-    </>
-  );
+  return <ExploreGallery initial={initial} filters={filters} introduction={{ title: t("title"), text: t("intro") }} />;
 }

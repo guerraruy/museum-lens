@@ -7,12 +7,12 @@ import { useRouter } from "@/i18n/navigation";
 import { queryLimit } from "@/catalog/filters";
 
 // The search text is passed between visitor pages in memory for explicit navigation.
-let pendingQuery = "";
+let pendingQuery: { term: string; mode: "auto" | "cached" } | undefined;
 let activeQuery = "";
 
 export function takeCatalogQuery() {
   const query = pendingQuery;
-  pendingQuery = "";
+  pendingQuery = undefined;
   return query;
 }
 
@@ -21,7 +21,7 @@ export function rememberCatalogQuery(query: string) {
 }
 
 export function carryCatalogQuery() {
-  pendingQuery = activeQuery;
+  pendingQuery = { term: activeQuery, mode: "cached" };
 }
 
 export function CatalogSearch({
@@ -53,7 +53,7 @@ export function CatalogSearch({
     if (onSearch) {
       onSearch(query);
     } else {
-      pendingQuery = query;
+      pendingQuery = { term: query, mode: "auto" };
       router.push("/explore");
     }
   }

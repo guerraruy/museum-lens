@@ -17,8 +17,8 @@ const themeIcons = {
 
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const locale = await setLocaleFromParams(params);
-  const [t, catalog, collection] = await Promise.all([
-    getTranslations("Home"), getTranslations("Catalog"), getHomeCollection(locale).catch(reportCatalogError),
+  const [t, catalog, discovery, collection] = await Promise.all([
+    getTranslations("Home"), getTranslations("Catalog"), getTranslations("Discovery"), getHomeCollection(locale).catch(reportCatalogError),
   ]);
   const [hero, spotlight, ...highlights] = collection?.featured ?? [];
 
@@ -30,7 +30,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             <p className="eyebrow">{t("scope")}</p>
             <h1>{t("heading")}<br /><em>{t("emphasis")}</em></h1>
             <p className="hero-intro">{t("intro")}</p>
-            {hero && <CatalogSearch suggestions={[t("suggestion1"), t("suggestion2"), t("suggestion3")]} />}
+            {hero && <CatalogSearch suggestions={[t("suggestion1"), t("suggestion2"), t("suggestion3"), discovery("suggestion1")]} />}
             <div className="home-actions">
               <Link href="/explore" className="button-primary">
                 {t("explore")} <ArrowRight size={18} aria-hidden />

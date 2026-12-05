@@ -45,9 +45,9 @@
   },
   "Catalog": {
     "search": "Search",
-    "searchLabel": "Search the catalog",
-    "searchPlaceholder": "Search objects, names or inventory numbers",
-    "searchHelp": "Catalog search by title, description or identifier.",
+    "searchLabel": "Search the collection",
+    "searchPlaceholder": "Ask a question or search for an object",
+    "searchHelp": "Ask in your own words, or enter an object name or inventory number.",
     "searchResults": "Catalog search results",
     "collection": "Collection objects",
     "count": "{count, plural, one {# object} other {# objects}}",
@@ -149,6 +149,101 @@
       "second": "The 2026Q2 collection edition provides original German metadata. The catalog retains photographic credits and links to the edition. MuseumLens presentations adapted from these records are shared under CC BY-SA 4.0.",
       "thirdTitle": "Reusing material",
       "third": "Follow the license shown for the specific item. When required, carry forward its attribution and license link, indicate your changes, and use the same license for an adaptation. MuseumLens photo variants are resized for display."
+    }
+  },
+  "Discovery": {
+    "results": "Discovery results",
+    "loading": "Searching the collection…",
+    "suggestion1": "How did early microscopes work?",
+    "suggestion2": "How did the telegraph send messages?",
+    "suggestion3": "How did sailors find longitude?",
+    "sources": "Source records",
+    "useCatalog": "Search the catalog",
+    "browse": "Browse the collection",
+    "retry": "Try again",
+    "runDiscovery": "Run discovery",
+    "strategies": {
+      "exact": "Exact catalog match",
+      "catalog": "Catalog search",
+      "semantic": "Semantic search",
+      "grounded": "Semantic search with a source-based answer"
+    },
+    "states": {
+      "unavailable": {
+        "title": "Intelligent discovery is unavailable",
+        "body": "You can still search the catalog by object name, topic, or inventory number."
+      },
+      "busy": {
+        "title": "Your discovery is in progress",
+        "body": "The same search is already running. Try again in a moment to see its results."
+      },
+      "budget": {
+        "title": "The local AI spending limit has been reached",
+        "body": "You can keep exploring the collection with catalog search."
+      },
+      "generation_unavailable": {
+        "title": "An explanation is unavailable",
+        "body": "You can explore the retrieved objects or search the catalog."
+      },
+      "ready": {
+        "title": "Continue in this language",
+        "body": "Run discovery to look for related objects and evidence in the selected language. Catalog results are available now."
+      }
+    },
+    "answers": {
+      "answered": {
+        "title": "From the collection records"
+      },
+      "clarification": {
+        "title": "Which did you mean?",
+        "body": "Choose a more specific subject or refine your question."
+      },
+      "out_of_scope": {
+        "title": "Outside this collection’s scope",
+        "body": "Explore the history of science and technology through the museum objects."
+      },
+      "insufficient_evidence": {
+        "title": "The records provide limited evidence",
+        "body": "Try a narrower question or explore the objects for more context."
+      }
+    },
+    "technical": "Technical details",
+    "strategy": "Retrieval strategy",
+    "appliedFilters": "Applied filters",
+    "cache": "Result cache",
+    "currentMetrics": "Current execution",
+    "cachedMetrics": "Cached execution · {date}",
+    "embeddingModel": "Embedding model",
+    "dimensions": "{count, number} dimensions",
+    "generativeModel": "Generative model",
+    "catalogObjects": "Matched catalog objects",
+    "retrievedVisual": "Retrieved illustrated objects · cosine similarity",
+    "retrievedObjectEvidence": "Illustrated evidence · cosine similarity",
+    "retrievedComplementary": "Complementary evidence · cosine similarity",
+    "citedEvidence": "Cited evidence",
+    "latency": "Stage latency",
+    "milliseconds": "{count, number} ms",
+    "tokenUsage": "{stage} tokens",
+    "tokenInput": "{count, number} input",
+    "tokenOutput": "{count, number} output",
+    "tokenCached": "{count, number} cached input",
+    "tokenWritten": "{count, number} cache writes",
+    "referenceValidation": "Reference validation",
+    "passed": "Structure and source references passed. Factual support requires reading the cited passages.",
+    "rejected": "The generated response failed structural or reference validation.",
+    "none": "None",
+    "cacheState": {
+      "hit": "Reused",
+      "miss": "No reusable result"
+    },
+    "stages": {
+      "catalog": "Catalog",
+      "cache": "Cache read",
+      "embedding": "Embedding",
+      "visual": "Visual retrieval",
+      "evidence": "Evidence retrieval",
+      "generation": "Generation",
+      "validation": "Validation"
     }
   }
 }

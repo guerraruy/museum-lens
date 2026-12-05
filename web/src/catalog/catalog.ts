@@ -6,7 +6,7 @@ import { subjects, type Filters, type Subject } from "./filters";
 import type { CatalogObject, GalleryResults, ObjectDetails, Photo, SubjectCover } from "./types";
 
 const pageSize = 12;
-const activeRelease = cache(async () => {
+export const activeRelease = cache(async () => {
   const { rows } = await getPool().query<{ release_id: string }>("SELECT release_id FROM active_release");
   return rows[0]?.release_id;
 });
@@ -21,7 +21,7 @@ function recordId(slug: string) {
   return null;
 }
 
-function normalizeQuery(value: string) {
+export function normalizeQuery(value: string) {
   return value.normalize("NFKD").toLowerCase().replace(/\p{M}/gu, "")
     .replace(/[^a-z0-9]+/g, " ").trim();
 }
@@ -55,7 +55,7 @@ const objectsSql = `
   WHERE e.release_id = $1 AND p.locale = $2 AND e.role = 'visual' AND e.record_id = ANY($3::text[])
   ORDER BY array_position($3::text[], e.record_id)`;
 
-async function objectsById(release: string, locale: Locale, ids: string[]) {
+export async function objectsById(release: string, locale: Locale, ids: string[]) {
   if (!ids.length) return [];
   const { rows } = await getPool().query<Omit<CatalogObject, "slug">>(objectsSql, [release, locale, ids]);
   return rows.map(mapObject);
@@ -84,12 +84,34 @@ export async function getHomeCollection(locale: Locale) {
   return { featured, themes, total: rows.length };
 }
 
+// Keep catalog and semantic filters identical, including institution families and date ranges.
+export function objectFacetSql(first: number) {
+  const [category, museum, period, nature] = [first, first + 1, first + 2, first + 3].map((n) => `$${n}`);
+  return `(${category}::text IS NULL OR EXISTS (SELECT 1 FROM entry_categories c
+           WHERE c.release_id = e.release_id AND c.record_id = e.record_id AND c.category_id = ${category}))
+    AND (${museum}::text IS NULL OR coalesce(i.parent_id, i.id) = ${museum})
+    AND (${period}::text IS NULL OR
+      CASE WHEN ${period} = 'undated' THEN e.period_start_year IS NULL
+           ELSE e.period_start_year <= ${period}::int + 99 AND e.period_end_year >= ${period}::int END)
+    AND (${nature}::text IS NULL OR coalesce(e.nature, 'unknown') = ${nature})`;
+}
+
+export function facetParameters(filters: Filters) {
+  return [filters.category, filters.museum, filters.period, filters.nature];
+}
+
 const lexicalMatches = `
-  WITH catalog AS (
+  WITH exact_terms AS (
+    SELECT DISTINCT rt.record_id FROM record_terms rt
+    JOIN release_entries e USING (release_id, record_id)
+    WHERE rt.release_id = $1 AND e.role = 'visual' AND (rt.locale IS NULL OR rt.locale = $2)
+      AND (rt.normalized_term = $3 OR (
+        rt.term_type = 'title' AND $3 ~ '^[a-z][a-z0-9]*( [a-z0-9]+){0,4}$' AND $3 ~ '[0-9]'
+        AND position(' ' || $3 || ' ' IN ' ' || rt.normalized_term || ' ') > 0
+      ))
+  ), catalog AS (
     SELECT e.record_id, e.feature_rank, p.title,
-           EXISTS (SELECT 1 FROM record_terms rt
-                  WHERE rt.release_id = e.release_id AND rt.record_id = e.record_id
-                    AND (rt.locale IS NULL OR rt.locale = p.locale) AND rt.normalized_term = $3) AS exact,
+           EXISTS (SELECT 1 FROM exact_terms t WHERE t.record_id = e.record_id) AS exact,
            CASE WHEN $3 <> '' THEN to_tsvector(
              'simple', translate(lower(concat_ws(' ', p.title, p.summary, p.historical_context, terms.words)),
                'àáâãäèéêëìíîïòóôõöùúûüçñ', 'aaaaaeeeeiiiiooooouuuucn')
@@ -102,13 +124,7 @@ const lexicalMatches = `
         AND (rt.locale IS NULL OR rt.locale = p.locale)
     ) terms ON true
     WHERE e.release_id = $1 AND p.locale = $2 AND e.role = 'visual'
-      AND ($4::text IS NULL OR EXISTS (SELECT 1 FROM entry_categories c
-        WHERE c.release_id = e.release_id AND c.record_id = e.record_id AND c.category_id = $4))
-      AND ($5::text IS NULL OR coalesce(i.parent_id, i.id) = $5)
-      AND ($6::text IS NULL OR
-        CASE WHEN $6 = 'undated' THEN e.period_start_year IS NULL
-             ELSE e.period_start_year <= $6::int + 99 AND e.period_end_year >= $6::int END)
-      AND ($7::text IS NULL OR coalesce(e.nature, 'unknown') = $7)
+      AND ${objectFacetSql(4)}
   ), matches AS (
     SELECT *, CASE WHEN $3 <> '' THEN ts_rank(keywords, plainto_tsquery('simple', $3)) ELSE 0 END AS rank
     FROM catalog
@@ -116,34 +132,44 @@ const lexicalMatches = `
   )`;
 
 function matchParameters(release: string, locale: Locale, filters: Filters, query: string) {
-  const normalized = normalizeQuery(query);
+  const normalized = normalizeQuery(query.replace(/^dm-(\d+)$/iu, "deutsches-museum:$1"));
   return [
-    release, locale, normalized, filters.category, filters.museum, filters.period, filters.nature,
+    release, locale, normalized, ...facetParameters(filters),
     Boolean(query.trim() && !normalized),
   ];
 }
 
-const pagedMatches = `${lexicalMatches}
-  SELECT (SELECT count(*) FROM matches)::int AS total, ARRAY(
-    SELECT record_id FROM matches ORDER BY exact DESC, rank DESC, feature_rank NULLS LAST, title, record_id
+const pagedMatches = `${lexicalMatches}, selection AS (
+    SELECT * FROM matches
+    WHERE NOT ($11::boolean AND EXISTS (SELECT 1 FROM exact_terms)) OR exact
+  )
+  SELECT (SELECT count(*) FROM selection)::int AS total,
+    EXISTS (SELECT 1 FROM exact_terms) AS exact, ARRAY(
+    SELECT record_id FROM selection ORDER BY exact DESC, rank DESC, feature_rank NULLS LAST, title, record_id
     LIMIT $9 OFFSET $10
   ) AS ids`;
+
+export async function findCatalogMatches(release: string, locale: Locale, filters: Filters, query: string, preferExact = false) {
+  const { rows: [match] } = await getPool().query<{ total: number; ids: string[]; exact: boolean }>(
+    pagedMatches,
+    [...matchParameters(release, locale, filters, query), pageSize, (filters.page - 1) * pageSize, preferExact],
+  );
+  return { ...match, pageSize };
+}
 
 export async function searchCatalog(locale: Locale, filters: Filters, query = ""): Promise<GalleryResults> {
   const release = await activeRelease();
   if (!release) return { objects: [], total: 0, pageSize };
-  const { rows: [match] } = await getPool().query<{ total: number; ids: string[] }>(pagedMatches, [
-    ...matchParameters(release, locale, filters, query), pageSize, (filters.page - 1) * pageSize,
-  ]);
-  return { objects: await objectsById(release, locale, match.ids), total: match.total, pageSize };
+  const { ids, total } = await findCatalogMatches(release, locale, filters, query);
+  return { objects: await objectsById(release, locale, ids), total, pageSize };
 }
 
-export async function getRandomObject(locale: Locale, filters: Filters, query: string) {
+export async function getRandomObject(locale: Locale, filters: Filters, query: string, exactOnly = false) {
   const release = await activeRelease();
   if (!release) return { slug: null };
   const { rows } = await getPool().query<{ record_id: string }>(
-    `${lexicalMatches} SELECT record_id FROM matches ORDER BY random() LIMIT 1`,
-    matchParameters(release, locale, filters, query),
+    `${lexicalMatches} SELECT record_id FROM matches WHERE NOT $9::boolean OR exact ORDER BY random() LIMIT 1`,
+    [...matchParameters(release, locale, filters, query), exactOnly],
   );
   return { slug: rows[0] ? objectSlug(rows[0].record_id) : null };
 }

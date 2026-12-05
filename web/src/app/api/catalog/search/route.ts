@@ -9,15 +9,16 @@ const schema = z.object({
   filters: filterSchema,
   query: z.string().trim().max(queryLimit),
   operation: z.enum(["search", "random"]).default("search"),
+  exact: z.boolean().optional(),
 }).refine(({ operation, query }) => operation === "random" || query.length > 0);
 const headers = { "Cache-Control": "no-store" };
 
 export async function POST(request: Request) {
   const input = schema.safeParse(await request.json().catch(() => null));
   if (!input.success) return NextResponse.json({ error: "invalid_input" }, { status: 400, headers });
-  const { locale, filters, query, operation } = input.data;
-  const read = operation === "random" ? getRandomObject : searchCatalog;
-  const result = await read(locale, filters, query).catch(reportCatalogError);
+  const { locale, filters, query, operation, exact } = input.data;
+  const read = operation === "random" ? getRandomObject(locale, filters, query, exact) : searchCatalog(locale, filters, query);
+  const result = await read.catch(reportCatalogError);
   if (!result) return NextResponse.json({ error: "catalog_unavailable" }, { status: 503, headers });
   return NextResponse.json(result, { headers });
 }

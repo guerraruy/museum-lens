@@ -4,51 +4,61 @@ import { ArrowLeft, ArrowRight, Search, SlidersHorizontal } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { facets, filterPath, filterSchema, museums, natures, periods, subjects, type Filters } from "@/catalog/filters";
+import type { DiscoveryResult } from "@/discovery/contracts";
 import type { GalleryResults } from "@/catalog/types";
 import { getPathname, Link, usePathname, useRouter } from "@/i18n/navigation";
 import { CatalogSearch, rememberCatalogQuery, takeCatalogQuery } from "./catalog-search";
+import { DiscoveryDetails, DiscoveryNotes } from "./discovery-notes";
 import { ObjectCard } from "./object-card";
 import { RandomObject } from "./random-object";
 
 const choices = { category: subjects, museum: museums, period: periods, nature: natures };
 
-export function ExploreGallery({ initial, filters }: { initial: GalleryResults | null; filters: Filters }) {
+export function ExploreGallery({ initial, filters, introduction }: {
+  initial: GalleryResults | null; filters: Filters; introduction: { title: string; text: string };
+}) {
   const t = useTranslations("Catalog");
+  const discovery = useTranslations("Discovery");
   const locale = useLocale();
   const router = useRouter();
   const pathname = usePathname();
   const filterUrl = filterPath(filters);
   const [query, setQuery] = useState("");
   const [draft, setDraft] = useState("");
-  const [response, setResponse] = useState<{ key: string; result: GalleryResults | null }>();
-  const requestKey = JSON.stringify([locale, filterUrl, query]);
+  const [mode, setMode] = useState<"auto" | "catalog" | "cached">("auto");
+  const [attempt, setAttempt] = useState(0);
+  const [response, setResponse] = useState<{ key: string; result: DiscoveryResult | null }>();
+  const requestKey = JSON.stringify([locale, filterUrl, query, mode, attempt]);
   const searching = Boolean(query);
   const pending = searching && response?.key !== requestKey;
-  const results = searching ? (pending ? undefined : response?.result) : initial;
+  const result = pending ? undefined : searching ? response?.result : undefined;
+  const results = searching ? (result ? result.gallery : result) : initial;
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
-      const term = takeCatalogQuery();
+      const next = takeCatalogQuery();
+      const term = next?.term ?? "";
       rememberCatalogQuery(term);
       setQuery(term);
       setDraft(term);
+      setMode(next?.mode ?? "auto");
     });
     return () => cancelAnimationFrame(frame);
   }, []);
 
   useEffect(() => {
-    const [requestLocale, path, term] = JSON.parse(requestKey) as [string, string, string];
+    const [requestLocale, path, term, requestMode] = JSON.parse(requestKey) as [string, string, string, string];
     if (!term) return;
     const params = new URL(path, "http://localhost").searchParams;
     const controller = new AbortController();
-    fetch("/api/catalog/search", {
+    fetch("/api/discovery", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ locale: requestLocale, filters: Object.fromEntries(params), query: term }),
+      body: JSON.stringify({ locale: requestLocale, filters: Object.fromEntries(params), query: term, mode: requestMode }),
       signal: controller.signal,
     }).then(async (reply) => {
-      if (!reply.ok) throw new Error("Catalog request failed.");
-      const result: GalleryResults = await reply.json();
+      if (!reply.ok) throw new Error("Discovery request failed.");
+      const result: DiscoveryResult = await reply.json();
       if (!controller.signal.aborted) setResponse({ key: requestKey, result });
     }).catch(() => {
       if (!controller.signal.aborted) setResponse({ key: requestKey, result: null });
@@ -59,7 +69,14 @@ export function ExploreGallery({ initial, filters }: { initial: GalleryResults |
   function search(term: string) {
     setQuery(term);
     setDraft(term);
+    setMode("auto");
     rememberCatalogQuery(term);
+    if (filters.page > 1) router.replace(filterPath({ ...filters, page: 1 }), { scroll: false });
+  }
+
+  function switchMode(next: "catalog" | "auto") {
+    setMode(next);
+    setAttempt((previous) => previous + 1);
     if (filters.page > 1) router.replace(filterPath({ ...filters, page: 1 }), { scroll: false });
   }
 
@@ -69,9 +86,14 @@ export function ExploreGallery({ initial, filters }: { initial: GalleryResults |
 
   return (
     <>
+      {!searching && <header className="wrap gallery-intro">
+        <h1>{introduction.title}</h1>
+        <p className="page-intro">{introduction.text}</p>
+      </header>}
       <div className="explore-toolbar">
         <div className="wrap">
-          <CatalogSearch value={draft} onChange={setDraft} onSearch={search} />
+          <CatalogSearch value={draft} onChange={setDraft} onSearch={search}
+            suggestions={searching ? [] : [discovery("suggestion1"), discovery("suggestion2"), discovery("suggestion3")]} />
           <p>{t("searchHelp")}</p>
         </div>
       </div>
@@ -105,19 +127,28 @@ export function ExploreGallery({ initial, filters }: { initial: GalleryResults |
         <section className="museum-results" aria-labelledby="results-title" aria-busy={pending}>
           <div className="results-heading">
             <div>
-              <h2 id="results-title">{searching ? t("searchResults") : t("collection")}</h2>
+              {searching ? <h1 id="results-title">{discovery("results")}</h1> : <h2 id="results-title">{t("collection")}</h2>}
+              {result && <p className="discovery-strategy">{discovery(`strategies.${result.strategy}`)}</p>}
             </div>
             <div className="results-actions">
-              <p className="object-meta" role="status">{pending ? t("loading") : results && t("count", { count: results.total })}</p>
-              {results && results.total > 0 && <RandomObject key={requestKey} filters={filters} query={query} />}
+              <p className="object-meta" role="status">{pending ? discovery("loading") : results && t("count", { count: results.total })}</p>
+              {results && results.total > 0 && <RandomObject key={requestKey} filters={filters} query={query}
+                exact={result?.strategy === "exact"}
+                visible={result?.strategy === "grounded" || result?.strategy === "semantic" ? result.gallery.objects : undefined} />}
             </div>
           </div>
+          {result && <DiscoveryNotes result={result} query={query} search={search} searchCatalog={() => switchMode("catalog")}
+            retry={() => switchMode("auto")} browse={() => search("")} />}
           {results === null && <p className="empty-gallery" role="status">{t("unavailable")}</p>}
+          {result && <DiscoveryDetails result={result} />}
+          {result && (result.strategy === "semantic" || result.strategy === "grounded") && !result.state && (!result.answer || result.answer.status === "answered") && (
+            <button type="button" className="text-link discovery-catalog-switch" onClick={() => switchMode("catalog")}>{discovery("useCatalog")}</button>
+          )}
           {results && (results.objects.length ? (
             <div className="museum-grid">
               {results.objects.map((object, index) => <ObjectCard key={object.id} object={object} priority={index < 3} />)}
             </div>
-          ) : (
+          ) : !result?.answer && (
             <div className="empty-gallery">
               <Search size={25} aria-hidden />
               <h3>{results.total ? t("pageMissing") : t("noMatches")}</h3>
