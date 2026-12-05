@@ -32,11 +32,17 @@ As faixas em dias-pessoa são referências de esforço para implementação, rev
 
 ## M0 — Foundation
 
+**Estado.** Concluído tecnicamente. A revisão visual pelo proprietário está pendente. [Execução local](../README.md)
+
 **Objetivo e dependências.** Inicializar o monólito local quando houver autorização para começar M0, usando a interface e os estudos da base aprovada como referência.
 
 **Entregáveis e tarefas.** Aplicação em `web/`, módulos, scripts de desenvolvimento e nomes de variáveis documentados sem valores reais. App Router, TypeScript strict, versões estáveis fixadas em lockfile, rotas `en`, `it` e `pt-br`, seletor de bandeiras, dois temas e tokens visuais. Preparar PostgreSQL local com pgvector, migrações reproduzíveis e uma fixture pequena. Adicionar workflow inicial com instalação determinística, lint, tipos, build e aplicação das migrações em banco descartável. Testar a fundação com cliente de IA simulado ou desativado.
 
 **Aceitação.** Em ambiente limpo, a pessoa consegue iniciar a aplicação, abrir a navegação base nos três idiomas, alternar e recarregar os temas, executar migrações uma vez e reaplicá-las com segurança, e carregar a fixture. CI localmente reproduzível passa. O Next.js usa `web/` como raiz e ignora a credencial offline da raiz do repositório. O histórico e o conteúdo de `prototype/` e `research/` são preservados.
+
+**Resultados.** Instalação limpa, tipos, lint e build passaram com Node.js 24. O Chromium confirmou a navegação nos três idiomas, a persistência de idioma e tema e a apresentação em desktop e celular, com movimento reduzido e sem transbordamento a 320 px. Em um PostgreSQL 17.11 descartável com pgvector 0.8.7, a primeira execução aplicou duas migrações e a segunda aplicou zero. A fixture CC0 do Hubble pôde ser carregada duas vezes e consultada pela conta de leitura com as três apresentações e as duas variantes da fotografia. O Next.js ignorou a variável de teste inserida na raiz. A verificação do bundle público e do histórico não encontrou credenciais, e o protótipo e a pesquisa foram preservados.
+
+**Decisões de implementação.** TypeScript 6.0.3 em modo strict atende à faixa suportada pelo lint. A navegação serve uma amostra estática do Hubble. As migrações estabelecem o catálogo versionado, a mídia e o armazenamento vetorial. O schema de exposições e os contratos de cache e consumo entram com seus respectivos módulos.
 
 **Autorizações.** O início do M0 depende de solicitação do proprietário. A etapa pode ser concluída com dependências públicas e PostgreSQL local. Acesso à Neon, vinculação ao GitHub, criação de remoto, publicação, DNS e gasto de API ficam para os marcos correspondentes. Usar ferramentas locais já disponíveis e solicitar acesso ao sistema quando uma instalação necessária o exigir.
 

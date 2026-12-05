@@ -1,0 +1,8 @@
+\getenv reader_password CATALOG_READER_PASSWORD
+
+CREATE ROLE museumlens_reader LOGIN PASSWORD :'reader_password';
+REVOKE TEMPORARY ON DATABASE museumlens FROM PUBLIC;
+REVOKE CREATE ON SCHEMA public FROM PUBLIC;
+GRANT USAGE ON SCHEMA public TO museumlens_reader;
+
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO museumlens_reader;

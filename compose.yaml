@@ -1,0 +1,23 @@
+name: museum-lens
+
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.7-pg17-bookworm
+    environment:
+      POSTGRES_DB: museumlens
+      POSTGRES_USER: museumlens_migrator
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run npm run db:setup inside web}
+      CATALOG_READER_PASSWORD: ${CATALOG_READER_PASSWORD:?Run npm run db:setup inside web}
+    ports:
+      - "127.0.0.1:${MUSEUMLENS_DB_PORT:-55432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./db/local/initialize.sql:/docker-entrypoint-initdb.d/10-museumlens.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "museumlens_migrator", "-d", "museumlens"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  postgres-data:

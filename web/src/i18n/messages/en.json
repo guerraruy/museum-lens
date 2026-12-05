@@ -1,0 +1,44 @@
+{
+  "Site": {
+    "home": "Home",
+    "explore": "Explore",
+    "exhibitions": "Exhibitions",
+    "about": "About",
+    "navigation": "Main navigation",
+    "menu": "Menu",
+    "language": "Language",
+    "lightTheme": "Light theme",
+    "skip": "Skip to content",
+    "independent": "An independent museum of science and technology.",
+    "sources": "Sources and credits"
+  },
+  "Home": {
+    "scope": "Science, technology and inventions",
+    "heading": "Curiosity changed",
+    "emphasis": "the world.",
+    "intro": "Discover the history of science and technology through objects from the Smithsonian Open Access collections.",
+    "explore": "Explore the collection",
+    "source": "Smithsonian Open Access"
+  },
+  "Object": {
+    "title": "Hubble Space Telescope model",
+    "alt": "Tilted Hubble model with two rectangular solar arrays on a dark background.",
+    "summary": "A 1:5 model of Hubble’s support systems module, made by the contractor that built the flight spacecraft.",
+    "date": "Donated in 1983",
+    "source": "View the original record"
+  },
+  "Explore": {
+    "title": "Explore the collection",
+    "intro": "Start with one object from the Smithsonian’s National Air and Space Museum."
+  },
+  "Exhibitions": {
+    "title": "Exhibitions",
+    "intro": "The MuseumLens AI exhibitions are in preparation. You can already see an object from the Smithsonian collection."
+  },
+  "About": {
+    "title": "About MuseumLens AI",
+    "intro": "MuseumLens AI is an independent digital museum dedicated to the history of science, technology and inventions.",
+    "credits": "The Hubble model photograph comes from the Smithsonian’s National Air and Space Museum. The Smithsonian made it available under CC0.",
+    "license": "Read the CC0 terms"
+  }
+}

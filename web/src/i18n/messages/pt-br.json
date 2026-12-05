@@ -1,0 +1,44 @@
+{
+  "Site": {
+    "home": "Início",
+    "explore": "Explorar",
+    "exhibitions": "Exposições",
+    "about": "Sobre",
+    "navigation": "Navegação principal",
+    "menu": "Menu",
+    "language": "Idioma",
+    "lightTheme": "Tema claro",
+    "skip": "Ir ao conteúdo",
+    "independent": "Um museu independente de ciência e tecnologia.",
+    "sources": "Fontes e créditos"
+  },
+  "Home": {
+    "scope": "Ciência, tecnologia e invenções",
+    "heading": "A curiosidade",
+    "emphasis": "mudou o mundo.",
+    "intro": "Descubra a história da ciência e da tecnologia por meio de objetos das coleções do Smithsonian Open Access.",
+    "explore": "Explore a coleção",
+    "source": "Smithsonian Open Access"
+  },
+  "Object": {
+    "title": "Modelo do Telescópio Espacial Hubble",
+    "alt": "Modelo do Hubble inclinado, com dois painéis solares retangulares sobre fundo escuro.",
+    "summary": "Modelo em escala 1:5 do módulo de suporte do Hubble, construído pela contratada responsável pelo telescópio de voo.",
+    "date": "Doado em 1983",
+    "source": "Veja o registro original"
+  },
+  "Explore": {
+    "title": "Explore a coleção",
+    "intro": "Comece com um objeto do National Air and Space Museum do Smithsonian."
+  },
+  "Exhibitions": {
+    "title": "Exposições",
+    "intro": "As exposições do MuseumLens AI estão em preparação. Você já pode conhecer um objeto da coleção do Smithsonian."
+  },
+  "About": {
+    "title": "Sobre o MuseumLens AI",
+    "intro": "O MuseumLens AI é um museu digital independente dedicado à história da ciência, da tecnologia e das invenções.",
+    "credits": "A fotografia do modelo do Hubble vem do National Air and Space Museum do Smithsonian. A instituição disponibilizou a imagem sob CC0.",
+    "license": "Consulte os termos da CC0"
+  }
+}

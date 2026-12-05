@@ -1,0 +1,49 @@
+{
+  "name": "museum-lens-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1",
+    "lint": "eslint .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "db:setup": "node scripts/setup-local-db.mjs",
+    "db:start": "docker compose --env-file ../db/local/.env -f ../compose.yaml up -d --wait",
+    "db:stop": "docker compose --env-file ../db/local/.env -f ../compose.yaml down",
+    "db:migrate": "node --env-file-if-exists=../db/local/.env scripts/database.mjs migrate",
+    "db:fixture": "node --env-file-if-exists=../db/local/.env scripts/database.mjs fixture",
+    "db:check": "node --env-file-if-exists=.env.local --conditions=react-server scripts/database.mjs check"
+  },
+  "dependencies": {
+    "lucide-react": "1.88.0",
+    "next": "16.5.0",
+    "next-intl": "4.16.3",
+    "pg": "8.23.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "0.0.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@next/eslint-plugin-next": "16.5.0",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "24.19.4",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "eslint": "10.16.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.15.0",
+    "node-pg-migrate": "9.0.1",
+    "postcss": "8.5.34",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0"
+  }
+}

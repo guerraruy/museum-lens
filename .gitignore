@@ -1,2 +1,7 @@
 .DS_Store
 /.env.local
+
+# Local configuration and generated credentials
+.env
+.env.*
+!.env.example
