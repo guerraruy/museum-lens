@@ -59,17 +59,21 @@ def obj(properties):
     return {"type": "object", "properties": properties, "required": list(properties), "additionalProperties": False}
 
 
-def translation_request(facts):
+def translation_request(facts, *, strict_values=True):
     text = {"type": "string"}
+    def exact(values):
+        return {**text, "enum": list(values)} if strict_values else text
+
     presentation = obj({**dict.fromkeys(("title", "summary", "date", "alt"), text),
-                        "evidence": {"type": "array", "items": text}})
-    result = obj({"record_id": text, "attribution": text,
+                        "evidence": {"type": "array", "items": exact(facts["source"])}})
+    result = obj({"record_id": exact([facts["record_id"]]), "attribution": exact([facts["attribution"]]),
                   "presentations": obj(dict.fromkeys(LOCALES, presentation))})
     return {
         "model": TRANSLATION_MODEL, "store": False, "service_tier": "default",
         "reasoning": {"effort": "none"}, "max_output_tokens": 650,
         "instructions": INSTRUCTIONS, "input": canonical(facts),
-        "text": {"format": {"type": "json_schema", "name": "museum_presentation_v1",
+        "text": {"format": {"type": "json_schema",
+                            "name": "museum_presentation_v2" if strict_values else "museum_presentation_v1",
                             "schema": result, "strict": True}},
     }
 
@@ -246,18 +250,31 @@ def execute(ledger, job, limit):
         raise ValueError(f"{label} returned no usage. Its reservation is held for reconciliation.")
     try:
         output = decode_output(endpoint, result, context)
-    except (KeyError, TypeError, ValueError, OverflowError, struct.error):
+    except (KeyError, TypeError, ValueError, OverflowError, struct.error) as error:
         ledger.settle(key, endpoint, usage, result.get("id"), None)
-        raise ValueError(f"{label} returned unusable output. Reported usage was recorded.") from None
+        directory = WORK / "rejected-responses"
+        directory.mkdir(exist_ok=True)
+        audit = {"status": result.get("status"), "incomplete_details": result.get("incomplete_details"),
+                 "output": result.get("output"), "reason": str(error)}
+        write_output(directory / f"{key}.json", canonical(audit) + "\n")
+        raise ValueError(f"{label} returned unusable output. Reported usage was recorded. {error}") from None
     ledger.settle(key, endpoint, usage, result.get("id"), output)
     if ledger.total() > limit:
         raise ValueError("Reported spend exceeded the reservation. Processing is suspended.")
     return output
 
 
-def pilot_jobs(candidate):
+def pilot_jobs(candidate, ledger=None):
     items = {item["source_key"]: item for item in candidate["records"]}
-    return [translation_job(job_facts(items[key]), key) for key in PILOT]
+    jobs = []
+    for label in PILOT:
+        facts = job_facts(items[label])
+        legacy = ("responses", label, translation_request(facts, strict_values=False), facts)
+        prior = ledger.db.execute("SELECT state FROM operations WHERE key=?", (job_key(legacy),)).fetchone() if ledger else None
+        # Preserve reconciled successful work and uncertain attempts. A settled
+        # rejected legacy response gets one corrected schema, with a new hash.
+        jobs.append(legacy if prior and prior["state"] != "rejected" else translation_job(facts, label))
+    return jobs
 
 
 def translation_job(facts, label):
@@ -280,7 +297,7 @@ def embedding_jobs(candidate):
 
 def require_pilot_review(ledger, candidate, review):
     checks = read(review)
-    for job in pilot_jobs(candidate):
+    for job in pilot_jobs(candidate, ledger):
         key = job_key(job)
         if checks.get(key) != "accepted" or not ledger.db.execute(
                 "SELECT 1 FROM operations WHERE key=? AND state='completed'", (key,)).fetchone():
@@ -315,15 +332,14 @@ def main():
     sample = read(args.candidate)
     if args.operation == "pilot":
         args.ceiling_usd = min(args.ceiling_usd, 20_000_000)
-        jobs = pilot_jobs(sample)
-    else:
+        jobs = pilot_jobs(sample, ledger)
+    elif args.operation == "translate":
         require_pilot_review(ledger, sample, args.review)
-        if args.operation == "translate":
-            if args.facts is None:
-                parser.error("Translation expansion requires reviewed --facts.")
-            jobs = [translation_job(facts, facts["record_id"]) for facts in read(args.facts)]
-        else:
-            jobs = embedding_jobs(sample)
+        if args.facts is None:
+            parser.error("Translation expansion requires reviewed --facts.")
+        jobs = [translation_job(facts, facts["record_id"]) for facts in read(args.facts)]
+    else:
+        jobs = embedding_jobs(sample)
     rows = []
     for job in jobs:
         output = execute(ledger, job, args.ceiling_usd)

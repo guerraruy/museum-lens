@@ -36,19 +36,17 @@ The visitor app reads the active release with its read-only PostgreSQL account. 
 
 ## Development release coverage
 
-Release `local-79b989f25d06e4d8` retains each approved sample record, photo, and presentation unchanged. It adds eight Deutsches Museum objects from the verified research selection and twelve complementary records from the frozen evaluation corpus.
+The active release, `local-f7fbf3a2c5946bd1`, retains all 44 approved illustrated objects and all 18 complementary records from `local-79b989f25d06e4d8`. It adds seven canonical source vectors and preserves every record revision, presentation, and media association. The indexed package is retained locally as `development-indexed.json`. The unindexed development package and the original 36-object sample remain available for rollback.
 
 | Institution | Illustrated | Complementary | Illustrated vectors | Complementary vectors |
 | --- | ---: | ---: | ---: | ---: |
-| Smithsonian | 26 | 11 | 22 | 11 |
-| Deutsches Museum | 18 | 7 | 15 | 7 |
-| **Total** | **44** | **18** | **37** | **18** |
+| Smithsonian | 26 | 11 | 26 | 11 |
+| Deutsches Museum | 18 | 7 | 18 | 7 |
+| **Total** | **44** | **18** | **44** | **18** |
 
 All 44 illustrated objects have English, Italian, and Brazilian Portuguese presentations. The release contains 44 covers, 16 alternate views, 180 localized photo descriptions, 120 WebP derivatives totaling 8.98 MB, and the same two verified external 3D links. The A. Lange & Söhne marine chronometer uses the verified research preview because the IIIF service rejected the larger size. Its supplied photo credit, license and derivative URL are retained.
 
-The additional vector gaps are the Deprez–d’Arsonval galvanometer (`dm:615761`), Carl Zeiss Ultraphot camera microscope (`dm:699168`), and the gear-cutting machine for sextants (`dm:713843`). The gap records remain navigable in the catalog. All twelve new evidence records had exact cached vectors.
-
-The release was activated, rolled back to the 36-object sample, verified through the visitor gallery, and reactivated. Both release packages and their local photos were retained.
+The release reuses 55 exact cached vectors. Seven new vectors cover the four Smithsonian sample gaps, the Deprez–d’Arsonval galvanometer (`dm:615761`), the Carl Zeiss Ultraphot camera microscope (`dm:699168`), and the sextant gear-cutting machine (`dm:713843`). Each paid embedding matched the canonical UTF-8 SHA-256, used `text-embedding-3-large` at 1,536 dimensions, and was stored as Float32. PostgreSQL verified all 62 vectors and the media checksums before activation.
 
 ## Approved sample coverage
 
@@ -74,29 +72,47 @@ The cache supplied 32 of 36 whole-record illustrated vectors and all six complem
 
 The frozen research has 34,904 preliminarily eligible illustrated candidates, with 29,327 Deutsches Museum and 2,513 Smithsonian candidates after exploratory diversity limits. Within that pool, the frozen evaluation already has 2,000 illustrated candidates, 1,000 per institution. All 2,000 have matching model, dimension, Float32 byte length, API origin, and canonical SHA-256 in the local cache. Each candidate still needs its photo, rights, identity, presentation, and suitability checked before activation. [Collection supply](../research/collection-expansion/REPORT.md#expansion-scenarios) · [Evaluation corpus](../research/retrieval-evaluation/REPORT.md)
 
-Use the frozen split as a cost baseline. Retaining all 44 approved development objects within 2,000 keeps 37 overlapping records and replaces seven frozen slots with the other local objects. That leaves approximately 1,956 records to prepare, comprising 974 Smithsonian and 982 Deutsches Museum objects. The 132 local presentations are ready to carry forward when their evidence stays unchanged. Allow for 5,868 remaining localized presentations, with original English titles or fields reused when suitable. Budget for 1,993 reusable illustrated vectors and seven gaps if the retained hashes stay unchanged. Allow for 2,553 embedding tokens for those gaps. The full frozen illustrated corpus totals 716,830 embedding tokens if all vectors ever need regeneration.
+Use the frozen split as a cost baseline. Retaining all 44 approved development objects within 2,000 keeps 37 overlapping records and replaces seven frozen slots with the other local objects. That leaves approximately 1,956 records to prepare, comprising 974 Smithsonian and 982 Deutsches Museum objects. The 132 local presentations are ready to carry forward when their evidence stays unchanged. Allow for 5,868 remaining localized presentations, with original English titles or fields reused when suitable. All seven existing gaps have been filled with 2,553 reported embedding tokens. Under this selection assumption, all 2,000 vectors would be available from the research cache and completed preparation ledger, subject to unchanged canonical hashes. The full frozen illustrated corpus totals 716,830 embedding tokens if all vectors ever need regeneration.
 
 | Estimate | Basis | Approximate cost |
 | --- | --- | ---: |
 | Translation input | 694,000 source tokens plus 250 per record for instructions, output schema and photo observations, about **1.18M input tokens** | US$0.12 Standard |
 | Translation output | **0.50–0.67M tokens**, based on the sample's localized title, short summary, date and alt text plus structured field references and headroom | US$0.25–0.34 Standard |
-| Embedding gaps | **2,553 input tokens**, one vector for each unmatched canonical record | US$0.00033 Standard |
-| Expected API total | Luna Standard translation, plus the embedding gaps | **US$0.37–0.46** |
-| Expected API total with Batch translation | Luna Batch translation, plus Standard embedding of the gaps | **US$0.18–0.23** |
+| Existing gaps, settled | **2,553 input tokens**, seven new vectors | US$0.00033189 Standard |
+| Standard translation forecast before the pilot | Luna Standard translation for the planned expansion | **US$0.37–0.46** |
 
-The token counts use the frozen tokenizer as a planning proxy. Official rates checked December 5, 2026 are US$0.10 input and US$0.50 output per million short-context tokens for GPT-6 Luna Standard, with half those rates for Batch. The Standard embedding rate is US$0.13 per million tokens for `text-embedding-3-large`. A 25% translation contingency brings Batch to approximately US$0.23–0.29, before any substitution work. If 10% of records require replacements with uncached text at the frozen mean length, plan for roughly 72,000 additional embedding input tokens, or about US$0.01 Standard. Estimates exclude editorial labor, photo storage and transfer, regional pricing uplifts, and any tax. [GPT-6 Luna pricing](https://developers.openai.com/api/docs/models/gpt-6-luna) · [Embedding pricing](https://developers.openai.com/api/docs/models/text-embedding-3-large)
+The token counts use the frozen tokenizer as a planning proxy. Official rates checked December 5, 2026 are US$0.10 input and US$0.50 output per million short-context tokens for GPT-6 Luna Standard, with half those rates for Batch. The Standard embedding rate is US$0.13 per million tokens for `text-embedding-3-large`. If 10% of records require replacements with uncached text at the frozen mean length, plan for roughly 72,000 additional embedding input tokens, or about US$0.01 Standard. Estimates exclude editorial labor, photo storage and transfer, regional pricing uplifts, and any tax. [GPT-6 Luna pricing](https://developers.openai.com/api/docs/models/gpt-6-luna) · [Embedding pricing](https://developers.openai.com/api/docs/models/text-embedding-3-large)
 
 The 44 development covers use 6.97 MB across two variants per photo. The full development release, including 16 alternate views, uses 8.98 MB. At the observed mean, 2,000 covers project to **317 MB** in local WebP derivatives, or **408 MB** at the development release's rate of alternate photography. Allow roughly **0.5–0.65 GB** for public-ready variants depending on the selected images. Source downloads and archived release copies require separate working storage. Vector payloads for 2,000 records occupy about 12.3 MB before PostgreSQL overhead.
 
 At scale, verify the photo is the correct specimen and view, remove unsuitable duplicates, preserve qualified dates and object nature, and retain asset-specific credits and licenses. Include ShareAlike and attribution review of the German adaptations, any relevant database rights and media service conditions, and independent approval where third-party material appears. Sparse records can use concise presentations based on verified metadata. Complementary evidence remains outside the translation estimate. [Rights inventory](../research/collection-expansion/sources-and-licenses.json)
 
-## Paid translation pilot for owner approval
+## Authorized translation pilot
 
-Use eight already reviewed objects, one per theme and four per source language. Use Hubble, Morse–Vail, Wright Flyer, and the Bond chronometer from the Smithsonian. Use the IBM scanning tunneling microscope replica, pacemaker replica, Zuse Z 22, and KUKA robot from the Deutsches Museum. These exercise long and sparse records, technical terms, qualified events, names and identifiers, and CC0 and CC BY-SA attribution.
+The owner authorized **US$0.60 total** with a **US$0.02 pilot sublimit**. The pilot used Standard GPT-6 Luna with reasoning disabled and no tools. The estimate before dispatch was US$0.008342 in conservative reservations for eight payloads. One initial response for the Morse–Vail key failed output validation and was settled before one corrected attempt. The corrected schema binds the record ID, attribution, and permissible source references to the input values.
 
-Reserve up to **US$0.02** in the separate offline preparation project for one Standard GPT-6 Luna request per object, with reasoning disabled and no tools. The initial token forecast was 12,000 input and 4,000 output tokens overall, or about US$0.0032 at the published rates. The implemented byte-based reservation for all eight exact pilot payloads is US$0.008342, including the output ceilings and provider framing margin. Give the model real source fields and vetted descriptions of visible photographic details. The English instructions should request visitor copy specifically in English, Italian, and Brazilian Portuguese, preserve uncertainty and catalog roles, and require a source field for supported claims. Use the candidate's presentation fields and keep the photographic alt text tied to the selected asset. Record request IDs, model, input hash, prompt and schema versions, reserved amount, and reported usage in the offline ledger. Reconcile uncertain attempts before any retry.
+Eight final responses passed structural checks. Each was reviewed in English, Italian, and Brazilian Portuguese against the original source fields, date roles, and approved photo observations.
 
-Compare all outputs against the original evidence and manual reference presentations. Stop for a material error in specimen identity, nature, dates, source attribution or visible details, or exhausted pilot allowance. Use the measured output and review to check the existing ceiling before continuing with Standard translation. The pilot and expansion amounts require explicit owner authorization. No authorization was recorded for this delivery. The pilot therefore has no provider output or quality result, and calculated API expenditure and pending reservations are both US$0.00.
+| Object | Review outcome |
+| --- | --- |
+| Hubble scale model | Preserved scale, module identity, contractor, and the 1983 donation date. The approved Portuguese wording for the solar panels remains more idiomatic. |
+| Morse–Vail telegraph key | The corrected response preserved Alfred Vail's role and the museum's uncertainty about the first line. |
+| Wright Flyer | Preserved the original aircraft, Kitty Hawk, and the December 1903 flight. |
+| Bond marine chronometer | Preserved the approximate date and identified the priority claim as tradition. |
+| IBM scanning tunneling microscope replica | Preserved replica status, the date of the original design, and the scanning tunneling terminology. |
+| First implantable pacemaker replica | **Material error across all three locales.** The response assigned Siemens-Elema's production credit from the replica record to the original 1958 device. The narrative credits development and prototyping to Rune Elmqvist and Åke Senning. |
+| Zuse Z 22 | Preserved the magnetic drum and ferrite-core memory from sparse metadata. |
+| KUKA industrial robot | Preserved the identity and 1998 catalog date from sparse metadata. |
+
+The pilot failed the factual quality gate. The approved manual labels remain published, and bulk translation stopped at that gate. A corrected pilot should supply scoped evidence that distinguishes the exhibited specimen, its maker, the historical original, and the role of each date. The seven independent embeddings for the already approved collection were completed.
+
+| API operation | Reported input tokens | Reported output tokens | Calculated cost |
+| --- | ---: | ---: | ---: |
+| Translation pilot, including the settled rejected response | 11,831 | 3,391 | US$0.00287860 |
+| Seven missing embeddings | 2,553 | 0 | US$0.00033189 |
+| **Total** | **14,384** | **3,391** | **US$0.00321049** |
+
+All requests were settled from provider-reported usage at Standard list rates. There are zero pending reservations. [Translation pricing](https://developers.openai.com/api/docs/models/gpt-6-luna) · [Embedding pricing](https://developers.openai.com/api/docs/models/text-embedding-3-large)
 
 ### Offline ledger and guarded commands
 
@@ -108,6 +124,6 @@ python3 scripts/collection/paid_prepare.py inspect
 python3 -m unittest discover -s scripts/collection -p test_paid_prepare.py
 ```
 
-Once spending is explicitly authorized, set `MUSEUMLENS_PREPARATION_API_KEY` for the offline project or use the existing offline key from the repository root's ignored `.env.local`. Run `paid_prepare.py pilot --ceiling-usd <authorized-total>`. It applies a maximum US$0.02 pilot sublimit and exports the results for review with the eight request hashes. Review each result across all three locales, including the cited evidence and photograph observations. Store the accepted review as an ignored `pilot-review.json` mapping each of the eight request hashes to `"accepted"`.
+Once spending is explicitly authorized, set `MUSEUMLENS_PREPARATION_API_KEY` for the offline project or use the existing offline key from the repository root's ignored `.env.local`. Run `paid_prepare.py pilot --ceiling-usd <authorized-total>`. It applies a maximum US$0.02 pilot sublimit and exports the results for review with the eight request hashes. Review each result across all three locales, including the cited evidence and photograph observations. Record each outcome in the ignored `pilot-review.json`, keyed by the exact request hash. The translation command requires `"accepted"` for all eight entries.
 
-After the pilot passes, `translate --ceiling-usd <authorized-total> --facts <reviewed-facts.json>` accepts a JSON array with the same fact fields used by the pilot. Preserve the deterministic identity, date role and attribution when adding reviewed presentations to the release. `embed --ceiling-usd <authorized-total> --candidate <candidate.json> --output-candidate <new-candidate.json>` attaches only missing, reconciled Float32 vectors to a separate candidate. Both commands require the eight accepted pilot results in the ledger. The balance applies to the whole offline project, including prior settled charges and pending reservations. The public application's budget and provider access are independent.
+After the pilot passes, `translate --ceiling-usd <authorized-total> --facts <reviewed-facts.json>` accepts a JSON array with the same fact fields used by the pilot. Preserve the deterministic identity, date role and attribution when adding reviewed presentations to the release. `embed --ceiling-usd <authorized-total> --candidate <candidate.json> --output-candidate <new-candidate.json>` attaches only missing, reconciled Float32 vectors to a separate candidate. The embedding command can fill gaps for already approved canonical records independently of the presentation review. The balance applies to the whole offline project, including prior settled charges and pending reservations. The public application's budget and provider access are independent.

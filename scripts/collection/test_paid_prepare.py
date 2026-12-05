@@ -3,7 +3,9 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from paid_prepare import Ledger, check_translation, execute, job_key, reserve_cost, translation_job
+from paid_prepare import (
+    Ledger, check_translation, execute, job_key, pilot_jobs, reserve_cost, translation_job, translation_request,
+)
 
 
 class OfflineLedgerTest(unittest.TestCase):
@@ -50,6 +52,21 @@ class OfflineLedgerTest(unittest.TestCase):
             self.ledger.reserve(self.key, self.job, self.limit)
         self.assertEqual(self.ledger.db.execute("SELECT count(*) FROM operations").fetchone()[0], 1)
 
+
+    def test_pilot_repair_preserves_pending_attempt_and_uses_a_new_hash_after_settlement(self):
+        label = self.facts["record_id"]
+        legacy = ("responses", label, translation_request(self.facts, strict_values=False), self.facts)
+        key = job_key(legacy)
+        self.ledger.reserve(key, legacy, self.limit)
+        candidate = {"records": [{"source_key": label}]}
+        with patch("paid_prepare.PILOT", (label,)), patch("paid_prepare.job_facts", return_value=self.facts):
+            self.assertEqual(pilot_jobs(candidate, self.ledger), [legacy])
+            self.ledger.settle(key, "responses", {"input_tokens": 10, "output_tokens": 5}, "test-response", None)
+            corrected, = pilot_jobs(candidate, self.ledger)
+            self.assertNotEqual(job_key(corrected), key)
+            schema = corrected[2]["text"]["format"]["schema"]["properties"]
+            self.assertEqual(schema["record_id"]["enum"], [label])
+            self.assertEqual(schema["attribution"]["enum"], ["CC0"])
 
     def test_presentation_contract_requires_three_locales_and_supplied_evidence(self):
         presentation = {"title": "Title", "summary": "Summary", "date": "Date", "alt": "Alt",

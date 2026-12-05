@@ -48,7 +48,7 @@ The person-day ranges estimate implementation, focused review, and expected adju
 
 ## M1 — Collection Pipeline
 
-**Status.** The local development release has 44 illustrated objects and 18 complementary records, preserves all 36 approved sample objects, and has passed an activation and rollback rehearsal. All illustrated records have three presentations and licensed local photos. The release includes 55 eligible cached vectors, two verified external 3D viewers, and seven documented illustrated vector gaps. The offline spending ledger and pilot request contract are implemented. The paid pilot and the approximately 2,000-object expansion remain pending explicit offline API authorization and successful pilot review. Hosted storage validation is deferred. [Local commands, coverage, and expansion estimate](COLLECTION.md)
+**Status.** The active local release preserves 44 illustrated objects, 18 complementary records, 132 localized presentations, and two verified external 3D viewers. All 62 records now have canonical vectors, with 55 reused and seven generated on the authorized offline budget. The eight-object translation pilot failed the factual quality gate when a replica maker was attributed to the historical original. Automated expansion toward 2,000 objects remains pending a corrected pilot. Hosted storage validation is deferred. [Local commands, pilot review, and expenditure](COLLECTION.md)
 
 **Goal and dependencies.** Turn local materials into importable releases and publish an initial representative sample locally. The import uses the M0 data contract. Reading and projecting the inputs can begin once that contract is defined.
 
