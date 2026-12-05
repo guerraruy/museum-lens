@@ -4,7 +4,7 @@ import unittest
 from unittest.mock import patch
 
 from paid_prepare import (
-    Ledger, check_translation, execute, job_key, pilot_jobs, reserve_cost, translation_job, translation_request,
+    Ledger, check_translation, execute, job_key, reserve_cost, translation_job,
 )
 
 
@@ -53,20 +53,26 @@ class OfflineLedgerTest(unittest.TestCase):
         self.assertEqual(self.ledger.db.execute("SELECT count(*) FROM operations").fetchone()[0], 1)
 
 
-    def test_pilot_repair_preserves_pending_attempt_and_uses_a_new_hash_after_settlement(self):
+    def test_pilot_sublimit_includes_settled_earlier_rounds(self):
         label = self.facts["record_id"]
-        legacy = ("responses", label, translation_request(self.facts, strict_values=False), self.facts)
-        key = job_key(legacy)
-        self.ledger.reserve(key, legacy, self.limit)
-        candidate = {"records": [{"source_key": label}]}
-        with patch("paid_prepare.PILOT", (label,)), patch("paid_prepare.job_facts", return_value=self.facts):
-            self.assertEqual(pilot_jobs(candidate, self.ledger), [legacy])
-            self.ledger.settle(key, "responses", {"input_tokens": 10, "output_tokens": 5}, "test-response", None)
-            corrected, = pilot_jobs(candidate, self.ledger)
-            self.assertNotEqual(job_key(corrected), key)
-            schema = corrected[2]["text"]["format"]["schema"]["properties"]
-            self.assertEqual(schema["record_id"]["enum"], [label])
-            self.assertEqual(schema["attribution"]["enum"], ["CC0"])
+        with patch("paid_prepare.PILOT", (label,)):
+            self.ledger.reserve(self.key, self.job, self.limit)
+            self.ledger.settle(self.key, "responses", {"input_tokens": 0, "output_tokens": 39999}, "first", None)
+            corrected = translation_job({**self.facts, "display_date": "Date not established"}, label)
+            with self.assertRaisesRegex(ValueError, "cumulative pilot sublimit"):
+                self.ledger.reserve(job_key(corrected), corrected, 600_000_000)
+
+    def test_corrected_pilot_payload_is_locked_to_scoped_entities(self):
+        self.facts["source"] = {
+            "replica": {"entity": "specimen", "role": "object nature", "value": "replica"},
+            "inventor": {"entity": "referent", "role": "developer", "value": "Catalog name"},
+        }
+        _, _, body, _ = translation_job(self.facts, self.facts["record_id"])
+        self.assertIn("Never transfer makers", body["instructions"])
+        schema = body["text"]["format"]["schema"]["properties"]
+        self.assertEqual(schema["record_id"]["enum"], [self.facts["record_id"]])
+        self.assertEqual(schema["presentations"]["properties"]["en"]["properties"]["evidence"]["items"]["enum"],
+                         ["replica", "inventor"])
 
     def test_presentation_contract_requires_three_locales_and_supplied_evidence(self):
         presentation = {"title": "Title", "summary": "Summary", "date": "Date", "alt": "Alt",

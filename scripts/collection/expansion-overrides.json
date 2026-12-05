@@ -1,0 +1,61 @@
+{
+  "deutsches-museum:590531": {
+    "source": "Title, LIDO production roles for original and replica, and the original note on the Campani transmitted-light microscope.",
+    "presentations": {
+      "en": {
+        "title": "Replica of Giuseppe Campani’s microscope",
+        "alt": "Replica of Giuseppe Campani’s microscope"
+      }
+    }
+  },
+  "deutsches-museum:601457": {
+    "source": "Original title and LIDO manufacturer credit T. Ertel & Sohn.",
+    "presentations": {
+      "en": {
+        "title": "Angle mirror by Ertel & Sohn",
+        "summary": "An original metal angle mirror by Ertel & Sohn.",
+        "alt": "Angle mirror by Ertel & Sohn"
+      }
+    }
+  },
+  "deutsches-museum:694095": {
+    "source": "The original catalog note distinguishes the BMW chassis from the streamlined body built by Wendler.",
+    "presentations": {
+      "en": {
+        "title": "BMW 328 with Wendler streamlined body",
+        "summary": "Wendler built the streamlined body for this BMW 328.",
+        "alt": "BMW 328 with Wendler streamlined body"
+      },
+      "it": {
+        "title": "BMW 328 con carrozzeria aerodinamica Wendler",
+        "summary": "Wendler realizzò la carrozzeria aerodinamica di questa BMW 328.",
+        "alt": "BMW 328 con carrozzeria aerodinamica Wendler"
+      },
+      "pt-br": {
+        "title": "BMW 328 com carroceria aerodinâmica Wendler",
+        "summary": "A Wendler construiu a carroceria aerodinâmica deste BMW 328.",
+        "alt": "BMW 328 com carroceria aerodinâmica Wendler"
+      }
+    }
+  },
+  "deutsches-museum:724403": {
+    "source": "The catalog title describes a replica of the Kranaosphinctes ammonite and gives the age of the represented fossil.",
+    "presentations": {
+      "en": {
+        "title": "Replica of the Kranaosphinctes ammonite fossil",
+        "summary": "This plaster replica represents a Kranaosphinctes ammonite fossil dated to 157 million years ago.",
+        "alt": "Replica of the Kranaosphinctes ammonite fossil"
+      },
+      "it": {
+        "title": "Replica del fossile di ammonite Kranaosphinctes",
+        "summary": "Questa replica in gesso raffigura un fossile di ammonite Kranaosphinctes risalente a 157 milioni di anni fa.",
+        "alt": "Replica del fossile di ammonite Kranaosphinctes"
+      },
+      "pt-br": {
+        "title": "Réplica do fóssil de amonita Kranaosphinctes",
+        "summary": "Esta réplica de gesso representa um fóssil de amonita Kranaosphinctes datado de 157 milhões de anos atrás.",
+        "alt": "Réplica do fóssil de amonita Kranaosphinctes"
+      }
+    }
+  }
+}

@@ -6,7 +6,7 @@ An independent digital museum of the history of science, technology, and inventi
 
 Use Node.js 24 LTS (see `.nvmrc`), npm, and Docker with Docker Compose v2 running. The visitor catalog reads from the active release in PostgreSQL.
 
-To try the 44-object development release with the existing research caches, follow the [local collection instructions](docs/COLLECTION.md). For a clean checkout with only the Hubble fixture, run these commands from the repository root.
+To try the 1,974-object development release with the local preparation caches, follow the [local collection instructions](docs/COLLECTION.md). For a clean checkout with only the Hubble fixture, run these commands from the repository root.
 
 ```sh
 cd web

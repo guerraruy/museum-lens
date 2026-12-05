@@ -141,7 +141,15 @@ async function validateRelease(client, release) {
     assert.deepEqual(row.categories, item.categories.toSorted(), id);
     const expectedVector = release.vectors[row.text_sha256];
     assert.equal(Boolean(expectedVector), item.embedding_reused || item.embedding_origin === "generated", id);
-    if (expectedVector) assert.deepEqual(JSON.parse(row.vector).map(Math.fround), expectedVector, id);
+    if (expectedVector) {
+      // JSON serialization can normalize -0 to +0. The sign of zero has no
+      // effect on a vector's numeric values or cosine distance.
+      assert.deepEqual(
+        JSON.parse(row.vector).map((value) => Math.fround(value) + 0),
+        expectedVector.map((value) => value + 0),
+        id,
+      );
+    }
     // Shared vector storage may already contain the exact eligible hash from an earlier release.
     if (row.role === "evidence_only") {
       assert.equal(row.presentations, null, id);

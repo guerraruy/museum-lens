@@ -34,9 +34,25 @@ Validation checks the candidate's persisted roles, IDs, revisions, field coverag
 
 The visitor app reads the active release with its read-only PostgreSQL account. Explore uses shareable filter and pagination URLs. Conventional searches send the text in a POST body and keep it in memory during the search flow. The UI supports search across the localized title, summary and catalog terms, with exact matches ranked first. Random discovery uses the same filtered set and can pick from any page of the results. Complementary records retain their original language and are outside the illustrated gallery and object routes.
 
+## Expanded local release
+
+Release `local-0ef8906d5f56bce8` adds 1,930 illustrated records to the 44-object approved baseline. It preserves all 62 baseline records exactly, including their presentations, source revisions, cached vectors, and media associations.
+
+| Institution | Illustrated | Complementary | Canonical vectors |
+| --- | ---: | ---: | ---: |
+| Smithsonian | 988 | 11 | 999 |
+| Deutsches Museum | 986 | 7 | 993 |
+| **Total** | **1,974** | **18** | **1,992** |
+
+All 1,974 illustrated objects have English, Italian, and Brazilian Portuguese presentations, for a total of 5,922. Each new record reuses a whole-record vector whose model, dimension, Float32 format, and SHA-256 match the frozen research input. The seven vectors generated earlier for the 44-object release remain in use. The expansion incurred zero new embedding charges.
+
+The 3,980 local WebP variants occupy **211,970,912 bytes**, approximately **212 MB**. This includes 1,974 cover photos and 16 previously approved alternate views, each with a large and compact variant. The screened source derivatives occupy about 174 MiB in the working cache. Screening excluded 32 candidates for duplicate photo assignments, unsuitable dimensions, or museum delivery errors. All admitted records have a decoded image and per-resource license evidence. The two verified Smithsonian 3D views remain available.
+
+The approximately 2,000-object target is fulfilled locally. Generated labels favor documented specimen identity, materials, and scoped dates. Visitors can follow the link to the original source for fuller context. Hosted image storage remains deferred.
+
 ## Development release coverage
 
-The active release, `local-f7fbf3a2c5946bd1`, retains all 44 approved illustrated objects and all 18 complementary records from `local-79b989f25d06e4d8`. It adds seven canonical source vectors and preserves every record revision, presentation, and media association. The indexed package is retained locally as `development-indexed.json`. The unindexed development package and the original 36-object sample remain available for rollback.
+The approved baseline release, `local-f7fbf3a2c5946bd1`, retains all 44 illustrated objects and all 18 complementary records from `local-79b989f25d06e4d8`. It adds seven canonical source vectors and preserves every record revision, presentation, and media association. The indexed package is retained locally as `development-indexed.json`. The unindexed development package and the original 36-object sample remain available for rollback.
 
 | Institution | Illustrated | Complementary | Illustrated vectors | Complementary vectors |
 | --- | ---: | ---: | ---: | ---: |
@@ -114,16 +130,50 @@ The pilot failed the factual quality gate. The approved manual labels remain pub
 
 All requests were settled from provider-reported usage at Standard list rates. There are zero pending reservations. [Translation pricing](https://developers.openai.com/api/docs/models/gpt-6-luna) · [Embedding pricing](https://developers.openai.com/api/docs/models/text-embedding-3-large)
 
+## Corrected pilot and expansion
+
+The previous pacemaker request was reconstructed and its SHA-256 verified against the ledger. It contained a single header with the replica's type, Siemens-Elema's production line, and `Production / 1958`. The same evidence bundle contained the narrative about the original device and displayed 1958 as the first implantation. The request marked the object as a replica and supplied an unassigned date role. The prompt's general separation instruction left individual fields unbound to an entity. The model joined the manufacturer line to the original device. Ambiguous source scoping was the primary cause.
+
+The corrected request gives each claim a named entity and role. Pilot facts distinguish the photographed specimen from a historical referent. Scope-ambiguous claims are omitted from the label input. For the pacemaker, the corrected source names the replica and separates the original's developers and first implantation. The canonical source and its embedding hash were left unchanged.
+
+All eight corrected GPT-6 Luna responses passed factual review in English, Italian, and Brazilian Portuguese. The pacemaker and IBM microscope retained replica status, and historical details referred explicitly to the originals. The Hubble model retained the model-specific fabricator and donation date. The Morse–Vail key and Bond chronometer retained their uncertainty. The Wright Flyer retained its documented original flight and developers. Zuse and KUKA labels stayed within their sparse evidence. The corrected round cost **US$0.00203100**, bringing cumulative pilot spending to **US$0.00490960** against the **US$0.02** pilot limit.
+
+Expansion uses a conservative scope for catalog titles, recorded materials, and unambiguous specimen manufacture dates. The original source documents and contextual sections remain attached to their revisions. Stable date templates retain exact, approximate, before, after, and decade qualifiers where supported. The first 24 expansion responses were checked across all 16 institution–theme pairs and additional model, replica, patent model, and prototype examples. Interim and final reviews checked more translated records, including replicas with named referents and qualified dates. The Campani microscope label now describes a replica of Campani's microscope. The Ertel label retains the company's name, and the BMW 328 label assigns the streamlined body to Wendler. The Kranaosphinctes label attaches the fossil age to the represented specimen. These four targeted editorial amendments carry their source references.
+
+| API operation | Reported input tokens | Reported output tokens | Calculated cost |
+| --- | ---: | ---: | ---: |
+| Original pilot, including the settled rejected response | 11,831 | 3,391 | US$0.00287860 |
+| Corrected pilot | 5,970 | 2,868 | US$0.00203100 |
+| Earlier seven missing embeddings | 2,553 | 0 | US$0.00033189 |
+| 1,930 expansion labels | 1,302,889 | 557,607 | US$0.40909240 |
+| **Cumulative total** | **1,323,243** | **563,866** | **US$0.41433389** |
+
+All requests settled under the **US$0.60** ceiling. The ledger contains zero pending reservations and retains the original pilot charges. Calculations use provider-reported usage at Standard list rates. [GPT-6 Luna pricing](https://developers.openai.com/api/docs/models/gpt-6-luna) · [Embedding pricing](https://developers.openai.com/api/docs/models/text-embedding-3-large)
+
 ### Offline ledger and guarded commands
 
-From the repository root, `plan` and `inspect` run without an API credential. Use the same ignored `preparation-ledger.sqlite` across restarts. It tracks exact request payload hashes, reservations, settled input and output tokens, billed estimates, and provider IDs. Cached responses can be read without contacting the provider. Requests with uncertain outcomes retain their reservations until reconciled against provider records. Rejected outputs retain settled usage. The command does not automatically retry either case.
+From the repository root, `plan` and `inspect` run without an API credential. Reuse the ignored `preparation-ledger.sqlite` across restarts. It tracks exact request payload hashes, reservations, settled input and output tokens, calculated charges, and provider IDs. Completed responses replay from the ledger. Requests with uncertain outcomes retain their reservations until reconciled against provider records. Rejected outputs retain settled usage. The command does not automatically retry either case. The ledger applies the **US$0.60** overall ceiling and the **US$0.02** cumulative translation pilot sublimit independently, including earlier requests.
 
 ```sh
-python3 scripts/collection/paid_prepare.py plan --candidate scripts/collection/.cache/development.json
+python3 scripts/collection/paid_prepare.py plan --candidate scripts/collection/.cache/development-indexed.json
 python3 scripts/collection/paid_prepare.py inspect
 python3 -m unittest discover -s scripts/collection -p test_paid_prepare.py
 ```
 
-Once spending is explicitly authorized, set `MUSEUMLENS_PREPARATION_API_KEY` for the offline project or use the existing offline key from the repository root's ignored `.env.local`. Run `paid_prepare.py pilot --ceiling-usd <authorized-total>`. It applies a maximum US$0.02 pilot sublimit and exports the results for review with the eight request hashes. Review each result across all three locales, including the cited evidence and photograph observations. Record each outcome in the ignored `pilot-review.json`, keyed by the exact request hash. The translation command requires `"accepted"` for all eight entries.
+With a valid offline credential and explicit spending authorization, `paid_prepare.py pilot --ceiling-usd 0.60 --candidate scripts/collection/.cache/development-indexed.json` produces the corrected, scoped request set. Record human review in the ignored `pilot-review.json` keyed by exact request hash. Translation expansion requires `"accepted"` for all eight entries in the current request set. The embedding operation can fill gaps for already approved canonical records independently of the presentation review.
 
-After the pilot passes, `translate --ceiling-usd <authorized-total> --facts <reviewed-facts.json>` accepts a JSON array with the same fact fields used by the pilot. Preserve the deterministic identity, date role and attribution when adding reviewed presentations to the release. `embed --ceiling-usd <authorized-total> --candidate <candidate.json> --output-candidate <new-candidate.json>` attaches only missing, reconciled Float32 vectors to a separate candidate. The embedding command can fill gaps for already approved canonical records independently of the presentation review. The balance applies to the whole offline project, including prior settled charges and pending reservations. The public application's budget and provider access are independent.
+The release can be rebuilt from the read-only research data and the local preparation caches. Screening records exclusions, photo download and derivative stages reuse their local receipts, and translation replays completed approved-scope requests by hash. Keep the candidate package, local images, and ledger when retaining a release for rollback.
+
+```sh
+.venv/bin/python scripts/collection/expand.py screen
+.venv/bin/python scripts/collection/expand.py facts
+.venv/bin/python scripts/collection/expand.py media
+.venv/bin/python scripts/collection/paid_prepare.py translate --ceiling-usd 0.60 \
+  --candidate scripts/collection/.cache/development-indexed.json \
+  --facts scripts/collection/.cache/expansion/facts.json --workers 16
+.venv/bin/python scripts/collection/expand.py release
+npm --prefix web run collection -- import ../scripts/collection/.cache/expanded.json
+npm --prefix web run collection -- activate ../scripts/collection/.cache/expanded.json
+```
+
+Restart the local production server after generating the new photo files so it recognizes them. The previous vetted `development-indexed.json` remains usable with the same activation command. Keep the offline API credential separate from the public application's budget and provider access.

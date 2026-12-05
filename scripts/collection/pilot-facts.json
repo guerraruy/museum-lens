@@ -1,0 +1,67 @@
+{
+  "si:nasm_A19830233000": {
+    "subject": "the cataloged 1:5 scale model of the Hubble Space Telescope support systems module",
+    "date_role": "donation of the cataloged model",
+    "source": {
+      "note_1_model": {"entity": "specimen", "role": "scale and subject", "value": "A 1:5 scale model depicting the Hubble Space Telescope support systems module."},
+      "note_1_maker": {"entity": "specimen", "role": "fabricator of the model", "value": "Lockheed Missile and Space Company fabricated the model."}
+    }
+  },
+  "si:nmah_1096762": {
+    "subject": "the cataloged Morse–Vail telegraph key",
+    "date_role": "cataloged year of manufacture",
+    "source": {
+      "note_1_maker": {"entity": "specimen", "role": "maker", "value": "Alfred Vail made this key as an improvement on Samuel Morse’s original transmitter."},
+      "note_1_provenance": {"entity": "specimen", "role": "qualified provenance", "value": "The catalog says the key is believed to be from the first Baltimore–Washington telegraph line."}
+    }
+  },
+  "si:nasm_A19610048000": {
+    "subject": "the original Wright Flyer aircraft",
+    "date_role": "catalog date and first flight year",
+    "source": {
+      "note_1_development": {"entity": "specimen", "role": "developers", "value": "The aircraft was developed by Wilbur and Orville Wright."},
+      "note_1_flight": {"entity": "specimen", "role": "first flight", "value": "Orville Wright piloted its first powered flight at Kitty Hawk, North Carolina, on December 17, 1903."}
+    }
+  },
+  "si:nmah_856140": {
+    "subject": "the cataloged Bond Marine Chronometer",
+    "date_role": "approximate manufacturing date range",
+    "source": {
+      "note_2_maker": {"entity": "specimen", "role": "maker", "value": "Boston clockmaker William Cranch Bond constructed the chronometer during the War of 1812."},
+      "note_2_tradition": {"entity": "specimen", "role": "qualified historical claim", "value": "Tradition identifies this chronometer as the first seagoing chronometer made in America."}
+    }
+  },
+  "dm:715691": {
+    "subject": "the cataloged replica of IBM’s first scanning tunneling microscope prototype",
+    "referent": "the original IBM scanning tunneling microscope prototype",
+    "date_role": "date of the original design, distinct from any replica manufacture date",
+    "source": {
+      "header_nature": {"entity": "specimen", "role": "object nature", "value": "The exhibited object is a replica of the first prototype."},
+      "note_1_principle": {"entity": "referent", "role": "operating principle", "value": "The original design uses the tunneling current between a fine tip and a sample surface to trace its structure."}
+    }
+  },
+  "dm:707236": {
+    "subject": "the cataloged replica of the first implantable pacemaker",
+    "referent": "the original implantable pacemaker developed by Rune Elmqvist and Åke Senning",
+    "date_role": "first implantation of the original pacemaker",
+    "source": {
+      "header_nature": {"entity": "specimen", "role": "object nature", "value": "The exhibited item is a replica."},
+      "note_1_developers": {"entity": "referent", "role": "developers of the original", "value": "Rune Elmqvist and Åke Senning began developing the implantable pacemaker in 1956."},
+      "note_1_implant": {"entity": "referent", "role": "first implantation of the original", "value": "The first implantation took place at Karolinska Hospital in Stockholm in October 1958."}
+    }
+  },
+  "dm:572993": {
+    "subject": "the cataloged Zuse Z 22 computer system",
+    "date_role": "cataloged year of manufacture",
+    "source": {
+      "header_title": {"entity": "specimen", "role": "documented components", "value": "This Zuse Z 22 computer system has a magnetic drum and ferrite-core memory."}
+    }
+  },
+  "dm:722327": {
+    "subject": "the cataloged KUKA industrial robot",
+    "date_role": "cataloged year of manufacture",
+    "source": {
+      "header_title": {"entity": "specimen", "role": "identity", "value": "The Deutsches Museum catalog identifies the object as a KUKA industrial robot."}
+    }
+  }
+}
