@@ -2,21 +2,23 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import { getPool } from "@/data/pool";
 import { embeddingModel, generationModel, pricingVersion, tokenLimits } from "./config";
-import type { CachedDiscovery, Usage } from "./contracts";
+import type { Metrics, Stage, Usage } from "./contracts";
 
 type Step = "embedding" | "generation";
-type Run = { key: string; owner: string };
+export type Run = { key: string; owner: string };
 export type Receipt = { usage?: Usage; providerId?: string };
 
 const leaseSeconds = 120;
 // Amounts are integer nano-USD. Reservations include regional and prompt cache write headroom.
-const reservation = {
+export const reservation = {
   embedding: tokenLimits.embedding * 143,
   generation: tokenLimits.input * 138 + tokenLimits.output * 550,
 };
 
-export async function readCache(key: string) {
-  const { rows } = await getPool().query<{ payload: CachedDiscovery; createdAt: Date }>(
+type CacheEntry<T> = { payload: T; createdAt: Date };
+
+export async function readCache<T>(key: string) {
+  const { rows } = await getPool().query<CacheEntry<T>>(
     `SELECT payload, created_at AS "createdAt" FROM discovery_cache
      WHERE key_digest = $1 AND expires_at > now()`, [key],
   );
@@ -39,19 +41,55 @@ export async function closeRun(run: Run) {
   await getPool().query("DELETE FROM discovery_runs WHERE key_digest = $1 AND owner = $2", [run.key, run.owner]);
 }
 
-export async function writeCache(run: Run, release: string, value: CachedDiscovery) {
-  const days = value.answer && value.answer.status !== "answered" ? 1 : 7;
-  await getPool().query(
-    `INSERT INTO discovery_cache (key_digest, release_id, payload, expires_at)
-     SELECT key_digest, $3, $4, now() + $5 * interval '1 day' FROM discovery_runs
+export async function writeCache(
+  run: Run, release: string, value: object, days: number, visit?: { digest: string; locale: string },
+) {
+  const result = await getPool().query(
+    `INSERT INTO discovery_cache (key_digest, release_id, payload, expires_at, visit_digest, locale)
+     SELECT key_digest, $3, $4, now() + $5 * interval '1 day', $6, $7 FROM discovery_runs
      WHERE key_digest = $1 AND owner = $2 AND expires_at > now()
      ON CONFLICT (key_digest) DO UPDATE SET payload = excluded.payload,
        created_at = now(), expires_at = excluded.expires_at`,
-    [run.key, run.owner, release, JSON.stringify(value), days],
+    [run.key, run.owner, release, JSON.stringify(value), days, visit?.digest, visit?.locale],
   );
+  return Boolean(result.rowCount);
 }
 
-export async function reserveAttempt(run: Run, step: Step, ceiling: number) {
+export async function readVisit<T>(digest: string, release: string) {
+  const { rows } = await getPool().query<CacheEntry<T> & { locale: string }>(
+    `SELECT payload, created_at AS "createdAt", locale FROM discovery_cache
+     WHERE visit_digest = $1 AND release_id = $2 AND expires_at > now()
+     ORDER BY created_at ASC`, [digest, release],
+  );
+  return rows;
+}
+
+export function measureRun(metrics: Metrics) {
+  return async function measure<T>(stage: Stage, action: () => T | Promise<T>) {
+    const start = performance.now();
+    try { return await action(); }
+    finally { metrics.latency[stage] = (metrics.latency[stage] ?? 0) + Math.round(performance.now() - start); }
+  };
+}
+
+export async function paidStep<T>(
+  run: Run, step: Step, ceiling: number, metrics: Metrics,
+  invoke: (observe: (receipt: Receipt) => void) => Promise<T>,
+  maximum = reservation[step],
+) {
+  const attempt = await reserveAttempt(run, step, ceiling, maximum);
+  if (!attempt) return { admitted: false as const };
+  let receipt: Receipt = {};
+  try {
+    const value = await measureRun(metrics)(step, () => invoke((observed) => { receipt = observed; }));
+    return { admitted: true as const, value };
+  } finally {
+    if (receipt.usage) metrics.usage[step] = receipt.usage;
+    await settleAttempt(attempt, step, receipt);
+  }
+}
+
+export async function reserveAttempt(run: Run, step: Step, ceiling: number, maximum = reservation[step]) {
   const client = await getPool().connect();
   try {
     await client.query("BEGIN");
@@ -62,14 +100,14 @@ export async function reserveAttempt(run: Run, step: Step, ceiling: number) {
        FROM discovery_attempts`, [ceiling],
     );
     let id: string | undefined;
-    if (!budget.discrepancy && Number(budget.remaining) >= reservation[step]) {
+    if (!budget.discrepancy && Number(budget.remaining) >= maximum) {
       const result = await client.query<{ id: string }>(
         `INSERT INTO discovery_attempts (id, key_digest, step, model, pricing_version, reserved_nanos)
          SELECT $3, key_digest, $4, $5, $6, $7 FROM discovery_runs
          WHERE key_digest = $1 AND owner = $2 AND expires_at > now()
          ON CONFLICT DO NOTHING RETURNING id`,
         [run.key, run.owner, randomUUID(), step, step === "embedding" ? embeddingModel : generationModel,
-          pricingVersion, reservation[step]],
+          pricingVersion, maximum],
       );
       id = result.rows[0]?.id;
     }

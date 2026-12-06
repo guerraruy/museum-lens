@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 import { facets } from "@/catalog/filters";
 import type { DiscoveryResult, ExecutionRecord, Metrics, Stage } from "@/discovery/contracts";
 
-const stages: Stage[] = ["catalog", "cache", "embedding", "visual", "evidence", "generation", "validation"];
+const stages: Stage[] = ["catalog", "cache", "vector_cache", "embedding", "visual", "evidence", "generation", "validation"];
 
 function measuredStages(metrics: Metrics) {
   return stages.flatMap((stage) => {
@@ -19,7 +19,7 @@ function Fact({ label, children }: { label: string; children: ReactNode }) {
   return <div><dt>{label}</dt><dd>{children}</dd></div>;
 }
 
-function ExecutionStages({ metrics }: { metrics: Metrics }) {
+function ExecutionStages({ metrics, exhibition }: { metrics: Metrics; exhibition: boolean }) {
   const t = useTranslations("Discovery");
   const measured = measuredStages(metrics);
   if (!measured.length) return null;
@@ -32,7 +32,7 @@ function ExecutionStages({ metrics }: { metrics: Metrics }) {
           {measured.map(({ stage, duration }) => (
             <li key={stage}>
               <span className="rag-stage-node" aria-hidden />
-              <div><strong>{t(`stages.${stage}`)}</strong><p>{t(`panel.steps.${stage}`)}</p></div>
+              <div><strong>{t(`stages.${stage}`)}</strong><p>{t(exhibition && stage === "generation" ? "panel.exhibitionGeneration" : `panel.steps.${stage}`)}</p></div>
               <span className="rag-number">{t("milliseconds", { count: duration })}</span>
             </li>
           ))}
@@ -156,7 +156,10 @@ function RetrievalRecords({ metrics, records }: { metrics: Metrics; records?: Re
   );
 }
 
-export function DiscoveryDetails({ result }: { result: DiscoveryResult }) {
+export function DiscoveryDetails({ result, exhibition }: {
+  result: Pick<DiscoveryResult, "technical"> & Partial<Pick<DiscoveryResult, "strategy" | "answer" | "state">>;
+  exhibition?: { title: string; response: string };
+}) {
   const t = useTranslations("Discovery");
   const catalog = useTranslations("Catalog");
   const format = useFormatter();
@@ -168,20 +171,20 @@ export function DiscoveryDetails({ result }: { result: DiscoveryResult }) {
     const value = technical.filters[facet];
     return value ? `${catalog(`facets.${facet}`)} · ${catalog(`choices.${value}`)}` : [];
   });
-  const response = state ? t(`states.${state}.title`) : answer ? t(`answers.${answer.status}.title`)
-    : t(strategy === "semantic" ? "panel.visualResponse" : "panel.catalogResponse");
+  const response = exhibition?.response ?? (state ? t(`states.${state}.title`) : answer ? t(`answers.${answer.status}.title`)
+    : t(strategy === "semantic" ? "panel.visualResponse" : "panel.catalogResponse"));
 
   return (
     <details className="discovery-technical">
       <summary className="rag-toggle">
         <span className="rag-toggle-icon"><Workflow size={19} aria-hidden /></span>
-        <span><strong>{t(strategy === "grounded" ? "technical" : "panel.searchTitle")}</strong>
+        <span><strong>{exhibition?.title ?? t(strategy === "grounded" ? "technical" : "panel.searchTitle")}</strong>
           <small>{t("panel.subtitle")}</small></span>
         <ChevronDown size={18} className="rag-chevron" aria-hidden />
       </summary>
       <div className="rag-body">
         <dl className="rag-facts">
-          <Fact label={t("strategy")}>{t(`strategies.${strategy}`)}</Fact>
+          {strategy && <Fact label={t("strategy")}>{t(`strategies.${strategy}`)}</Fact>}
           <Fact label={t("panel.response")}>{response}</Fact>
           <Fact label={t("cache")}>{technical.cache ? t(`cacheState.${technical.cache}`) : t("panel.cacheNotChecked")}</Fact>
         </dl>
@@ -201,13 +204,14 @@ export function DiscoveryDetails({ result }: { result: DiscoveryResult }) {
             <dl className="rag-facts">
               {metrics.embedding && <Fact label={t("embeddingModel")}>
                 <code>{metrics.embedding.model}</code><small>{t("dimensions", { count: metrics.embedding.dimensions })}</small>
+                {metrics.embedding.reused && <small>{t("panel.vectorReused")}</small>}
               </Fact>}
               {metrics.generation && <Fact label={t("generativeModel")}><code>{metrics.generation.model}</code></Fact>}
               {metrics.validation && <Fact label={t("referenceValidation")}>{t(`panel.validation.${metrics.validation}`)}</Fact>}
             </dl>
           )}
           {metrics.validation && <p className="rag-caption rag-validation">{t(metrics.validation)}</p>}
-          <ExecutionStages metrics={metrics} />
+          <ExecutionStages metrics={metrics} exhibition={Boolean(exhibition)} />
           <TokenUsage usage={metrics.usage} />
           <RetrievalRecords metrics={metrics} records={technical.records} />
         </div>

@@ -1,4 +1,5 @@
 import "server-only";
+import type { ChatPromptTemplate } from "@langchain/core/prompts";
 import { OpenAIEmbeddings, ChatOpenAI } from "@langchain/openai";
 import { getEncoding } from "js-tiktoken";
 import { z } from "zod";
@@ -63,17 +64,17 @@ export function discoveryProvider(apiKey: string, transport: typeof fetch = fetc
         configuration: configuration(true, observe),
       }).embedQuery(query);
     },
-    async generate({ messages, schema }: PreparedGeneration, observe: (receipt: Receipt) => void) {
+    async generate({ messages, schema, outputLimit = tokenLimits.output, name = "museum_discovery" }: PreparedGeneration, observe: (receipt: Receipt) => void) {
       let completed = false;
       const model = new ChatOpenAI({
         apiKey, model: generationModel, useResponsesApi: true, reasoning: { effort: "none" },
-        maxTokens: tokenLimits.output, timeout, maxRetries: 0, zdrEnabled: true,
+        maxTokens: outputLimit, timeout, maxRetries: 0, zdrEnabled: true,
         service_tier: "default",
         configuration: configuration(false, observe, (payload) => {
           completed = z.object({ status: z.literal("completed") }).safeParse(payload).success;
         }),
       });
-      const output = model.withStructuredOutput(schema, { name: "museum_discovery", method: "jsonSchema",
+      const output = model.withStructuredOutput(schema, { name, method: "jsonSchema",
         strict: true, includeRaw: true });
       const response = await output.invoke(messages);
       return completed ? response.parsed : undefined;
@@ -92,7 +93,7 @@ function schemaForGallery(objects: GroundingObject[]) {
   });
 }
 
-type PreparedGeneration = { messages: GroundingMessages; schema: ReturnType<typeof schemaForGallery> };
+type PreparedGeneration = { messages: GroundingMessages; schema: z.ZodObject; outputLimit?: number; name?: string };
 
 export async function prepareGeneration(
   input: { query: string; language: string; objects: GroundingObject[] }, selected: ScopedPassage[],
@@ -100,8 +101,15 @@ export async function prepareGeneration(
   const schema = schemaForGallery(input.objects);
   const promptInput = { query: input.query, language: input.language,
     objects: JSON.stringify(input.objects.map(({ id, title, nature, date }) => [id, title.slice(0, 86), nature, date])) };
+  return packGeneration(groundingPrompt, promptInput, schema, selected, tokenLimits.input);
+}
+
+export async function packGeneration(
+  prompt: ChatPromptTemplate, promptInput: Record<string, string>,
+  schema: z.ZodObject, selected: ScopedPassage[], inputLimit: number,
+) {
   // UTF-8 bytes conservatively bound text tokens, with headroom for the message envelope.
-  const baseline = await groundingPrompt.invoke({ ...promptInput, context: "" });
+  const baseline = await prompt.invoke({ ...promptInput, context: "" });
   const baseBytes = Buffer.byteLength(JSON.stringify(baseline.toChatMessages().map(({ content }) => content)))
     + Buffer.byteLength(JSON.stringify(z.toJSONSchema(schema))) + 600;
   const passages: ScopedPassage[] = [];
@@ -111,14 +119,14 @@ export async function prepareGeneration(
     const { id, recordId, sourceTitle, role, text } = passage;
     const fields = [id, recordId, sourceTitle, role, text];
     const length = Buffer.byteLength(JSON.stringify(JSON.stringify(fields))) + 1;
-    if (bytes + length <= tokenLimits.input) {
+    if (bytes + length <= inputLimit) {
       bytes += length;
       passages.push(passage);
       context.push(fields);
     }
   }
   if (!passages.length) return;
-  const messages = await groundingPrompt.invoke({ ...promptInput, context: JSON.stringify(context) });
+  const messages = await prompt.invoke({ ...promptInput, context: JSON.stringify(context) });
   return { messages, passages, schema };
 }
 

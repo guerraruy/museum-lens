@@ -36,7 +36,59 @@
   },
   "Exhibitions": {
     "title": "Exposições",
-    "intro": "As exposições do MuseumLens AI estão em preparação. Você já pode explorar a coleção do museu."
+    "headline": "Que história você quer explorar?",
+    "intro": "Visite uma exposição com curadoria ou monte um percurso sobre um tema de sua escolha.",
+    "browse": "Ver exposições",
+    "builder": "Crie sua própria exposição",
+    "help": "Escreva sobre qualquer tema com suas próprias palavras. O MuseumLens procura objetos com fotos e monta um percurso com as fontes disponíveis.",
+    "topic": "O tema da sua exposição",
+    "create": "Montar exposição",
+    "suggestions": "Precisa de inspiração?",
+    "editorial": "Exposições com curadoria",
+    "editorialLabel": "Exposição com curadoria",
+    "personalized": "Exposição personalizada",
+    "themes": "Filtrar exposições por tema",
+    "all": "Todos os temas",
+    "editorialUnavailable": "As exposições com curadoria estão temporariamente indisponíveis.",
+    "visit": "Visitar exposição",
+    "objectCount": "{count, plural, one {# objeto} other {# objetos}}",
+    "minutes": "Cerca de {count, number} min",
+    "start": "Iniciar a visita",
+    "sources": "Fontes",
+    "introSources": "Fontes da introdução",
+    "outline": "Nesta exposição",
+    "progress": "Progresso da visita",
+    "visited": "{position, number} de {total, number} etapas",
+    "finished": "Visita concluída",
+    "stage": "Etapa {position, number} de {total, number}",
+    "conclusion": "Conclusão",
+    "related": "Continue explorando",
+    "limitations": "Limites do percurso",
+    "selection": "Objetos para explorar",
+    "convert": "Transformar esta descoberta em uma exposição",
+    "carried": "Da página Explorar · {count, plural, one {# objeto} other {# objetos}}",
+    "building": "Buscando objetos e conferindo as fontes da sua visita…",
+    "invalid": "Digite um tema sem links, dados de contato ou quebras de linha.",
+    "technical": "Como esta exposição foi criada",
+    "generateLanguage": "Gerar o percurso em português",
+    "expired": "Esta visita expirou",
+    "expiredHelp": "As visitas personalizadas são temporárias. Você pode criar outra exposição ou visitar uma exposição com curadoria.",
+    "topics": {
+      "one": "Calculadoras mecânicas",
+      "two": "Instrumentos de navegação celeste",
+      "three": "Primeiros voos e motores a jato"
+    },
+    "states": {
+      "tour": "Exposição pronta",
+      "translation": "Os objetos estão disponíveis em português. Você pode gerar o percurso em português quando quiser.",
+      "insufficient_evidence": "As fontes não sustentam um percurso coerente. Explore os objetos disponíveis ou tente um tema mais específico.",
+      "out_of_scope": "O tema está fora do acervo de ciência e tecnologia. Experimente outro assunto.",
+      "invalid_context": "O contexto desta descoberta não está mais disponível. Volte à página Explorar ou edite o tema para iniciar uma nova visita.",
+      "unavailable": "A criação personalizada está temporariamente indisponível. As exposições com curadoria estão abertas.",
+      "busy": "A visita está sendo preparada. Tente novamente daqui a pouco.",
+      "budget": "O limite local de gastos com IA foi atingido. Você ainda pode visitar as exposições com curadoria.",
+      "generation_unavailable": "O MuseumLens não conseguiu montar um percurso com referências válidas. Explore os objetos ou tente outro tema."
+    }
   },
   "About": {
     "title": "Sobre o MuseumLens AI",
@@ -206,7 +258,9 @@
       "de": "Alemão"
     },
     "answers": {
-      "partial": { "title": "Resposta parcial do acervo" },
+      "partial": {
+        "title": "Resposta parcial do acervo"
+      },
       "answered": {
         "title": "Dos registros do acervo"
       },
@@ -253,7 +307,8 @@
       "visual": "Busca de objetos",
       "evidence": "Busca de evidências",
       "generation": "Geração baseada nas fontes",
-      "validation": "Validação das referências"
+      "validation": "Validação das referências",
+      "vector_cache": "Busca do vetor da consulta"
     },
     "panel": {
       "searchTitle": "Como esta busca funcionou",
@@ -293,8 +348,11 @@
         "visual": "Ordenou os objetos ilustrados por similaridade.",
         "evidence": "Recuperou registros para fundamentar a resposta.",
         "generation": "Elaborou uma resposta com base nas evidências recuperadas.",
-        "validation": "Verificou a estrutura da resposta e os vínculos com as fontes."
-      }
+        "validation": "Verificou a estrutura da resposta e os vínculos com as fontes.",
+        "vector_cache": "Buscou um vetor compatível já armazenado."
+      },
+      "vectorReused": "Vetor da consulta reutilizado",
+      "exhibitionGeneration": "Montou o percurso com as fontes disponíveis."
     }
   }
 }

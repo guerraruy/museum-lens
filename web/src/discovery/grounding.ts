@@ -53,7 +53,7 @@ function windows(text: string, language: SourceMetadata["language"], limit: numb
   return excerpts;
 }
 
-export function selectPassages(documents: Document<SourceMetadata>[], query: string) {
+export function selectPassages(documents: Document<SourceMetadata>[], query: string, prioritizeNarrative = false) {
   const normalized = normalizeQuery(query);
   const terms = [...new Set(normalized.split(" ").filter((word) => word.length >= 3 && !stopWords.has(word)))];
   const titleWords = documents.map(({ metadata }) => new Set(normalizeQuery(metadata.title).split(" ")));
@@ -75,7 +75,8 @@ export function selectPassages(documents: Document<SourceMetadata>[], query: str
       windows(text, metadata.language, limit).map((part, i) => {
         const words = new Set(normalizeQuery(part).split(" "));
         return { ...source, field: `${field} · ${note + 1}.${paragraph + 1}.${i + 1}`, text: part,
-          score: titleScore + terms.filter((term) => words.has(term)).length };
+          score: titleScore + terms.filter((term) => words.has(term)).length
+            + (prioritizeNarrative ? Math.min(words.size, 65) / 24 : 0) };
       })).sort((a, b) => b.score - a.score);
     return { catalog, notes, isRepresentation, year };
   });
@@ -115,10 +116,10 @@ export function selectPassages(documents: Document<SourceMetadata>[], query: str
   return passages;
 }
 
-const distinct = (list: string[]) => new Set(list).size === list.length;
-const safeText = (text: string, max: number) =>
+export const distinct = (list: string[]) => new Set(list).size === list.length;
+export const safeText = (text: string, max: number) =>
   text.trim().length > 0 && text.length <= max && !/(?:https?:\/\/|www\.|\b(?:smithsonian|deutsches-museum):)/iu.test(text);
-const years = (value: string) => value.match(/\b[12]\d{3}\b/g) ?? [];
+export const years = (value: string): string[] => value.match(/\b[12]\d{3}\b/g) ?? [];
 const sourceHosts = new Set(["n2t.net", "digital.deutsches-museum.de"]);
 
 export function resolveReferences(

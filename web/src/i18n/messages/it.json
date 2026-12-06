@@ -36,7 +36,59 @@
   },
   "Exhibitions": {
     "title": "Mostre",
-    "intro": "Le mostre di MuseumLens AI sono in preparazione. Puoi già esplorare la collezione del museo."
+    "headline": "Quale storia vuoi esplorare?",
+    "intro": "Segui un percorso a cura del museo oppure crea una visita su un tema a tua scelta.",
+    "browse": "Sfoglia le mostre",
+    "builder": "Crea la tua mostra",
+    "help": "Scrivi qualsiasi tema con parole tue. MuseumLens cercherà oggetti illustrati e costruirà un percorso a partire dalle fonti disponibili.",
+    "topic": "Il tema della tua mostra",
+    "create": "Crea la mostra",
+    "suggestions": "Qualche idea",
+    "editorial": "Mostre curate",
+    "editorialLabel": "Mostra curata",
+    "personalized": "Mostra personalizzata",
+    "themes": "Filtra le mostre per tema",
+    "all": "Tutti i temi",
+    "editorialUnavailable": "Le mostre curate sono temporaneamente indisponibili.",
+    "visit": "Visita la mostra",
+    "objectCount": "{count, plural, one {# oggetto} other {# oggetti}}",
+    "minutes": "Circa {count, number} min",
+    "start": "Inizia la visita",
+    "sources": "Fonti",
+    "introSources": "Fonti dell’introduzione",
+    "outline": "In questa mostra",
+    "progress": "Avanzamento della visita",
+    "visited": "{position, number} di {total, number} tappe",
+    "finished": "Visita completata",
+    "stage": "Tappa {position, number} di {total, number}",
+    "conclusion": "Conclusione",
+    "related": "Continua a esplorare",
+    "limitations": "Limiti del percorso",
+    "selection": "Oggetti da esplorare",
+    "convert": "Trasforma questa scoperta in una mostra",
+    "carried": "Da Esplora · {count, plural, one {# oggetto} other {# oggetti}}",
+    "building": "Ricerca degli oggetti e controllo delle fonti per la tua visita…",
+    "invalid": "Inserisci un tema senza indirizzi web, recapiti o interruzioni di riga.",
+    "technical": "Come è stata creata la mostra",
+    "generateLanguage": "Genera il percorso in italiano",
+    "expired": "Questa visita è scaduta",
+    "expiredHelp": "Le visite personalizzate sono temporanee. Puoi creare un’altra mostra o visitare una mostra curata.",
+    "topics": {
+      "one": "Calcolatrici meccaniche",
+      "two": "Strumenti di navigazione astronomica",
+      "three": "Primi voli e motori a reazione"
+    },
+    "states": {
+      "tour": "Mostra pronta",
+      "translation": "Gli oggetti sono disponibili in italiano. Puoi generare il percorso in italiano quando vuoi.",
+      "insufficient_evidence": "Le fonti non bastano per costruire un percorso coerente. Esplora gli oggetti disponibili o prova un tema più specifico.",
+      "out_of_scope": "Il tema esula dalla collezione di scienza e tecnologia. Prova con un altro argomento.",
+      "invalid_context": "Il contesto della scoperta non è più disponibile. Torna a Esplora o modifica il tema per iniziare una nuova visita.",
+      "unavailable": "La creazione personalizzata è temporaneamente indisponibile. Le mostre curate sono aperte.",
+      "busy": "La visita è in preparazione. Riprova tra poco.",
+      "budget": "Il budget locale per l’IA è esaurito. Puoi ancora visitare le mostre curate.",
+      "generation_unavailable": "MuseumLens non è riuscito a preparare un percorso con fonti valide. Esplora gli oggetti o prova un altro tema."
+    }
   },
   "About": {
     "title": "Il progetto MuseumLens AI",
@@ -206,7 +258,9 @@
       "de": "Tedesco"
     },
     "answers": {
-      "partial": { "title": "Risposta parziale dalle schede" },
+      "partial": {
+        "title": "Risposta parziale dalle schede"
+      },
       "answered": {
         "title": "Dalle schede della collezione"
       },
@@ -253,7 +307,8 @@
       "visual": "Ricerca di oggetti",
       "evidence": "Ricerca delle fonti",
       "generation": "Generazione basata sulle fonti",
-      "validation": "Verifica dei riferimenti"
+      "validation": "Verifica dei riferimenti",
+      "vector_cache": "Ricerca del vettore della domanda"
     },
     "panel": {
       "searchTitle": "Come ha funzionato la ricerca",
@@ -293,8 +348,11 @@
         "visual": "Ha ordinato gli oggetti illustrati per similarità.",
         "evidence": "Ha recuperato le schede da usare come fonti.",
         "generation": "Ha formulato una risposta basata sulle fonti recuperate.",
-        "validation": "Ha verificato la struttura della risposta e i riferimenti alle fonti."
-      }
+        "validation": "Ha verificato la struttura della risposta e i riferimenti alle fonti.",
+        "vector_cache": "Ha cercato un vettore compatibile già disponibile."
+      },
+      "vectorReused": "Vettore della domanda riutilizzato",
+      "exhibitionGeneration": "Ha composto il percorso con le fonti disponibili."
     }
   }
 }

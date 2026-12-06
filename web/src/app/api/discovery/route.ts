@@ -5,6 +5,7 @@ import { filterSchema, queryLimit } from "@/catalog/filters";
 import { loopback } from "@/discovery/config";
 import { executionRecords } from "@/discovery/retrieval";
 import { discover } from "@/discovery/service";
+import { issueContext } from "@/exhibitions/context";
 import { routing } from "@/i18n/routing";
 
 const schema = z.strictObject({
@@ -31,6 +32,10 @@ export async function POST(request: Request) {
   const result = await discover(locale, filters, query, localRequest ? mode : "catalog").catch(reportCatalogError);
   if (!result) return NextResponse.json({ error: "catalog_unavailable" }, { status: 503, headers });
   const { release, historical, current } = result.technical;
+  if (release && localRequest && (result.strategy === "semantic" || result.strategy === "grounded")
+    && result.answer?.status !== "out_of_scope" && result.answer?.status !== "clarification") {
+    result.exhibitionContext = issueContext(release, query, filters, result.gallery.objects.map(({ id }) => id));
+  }
   if (release) {
     result.technical.records = await executionRecords(release, locale, historical?.metrics ?? current)
       .catch(reportCatalogError) ?? undefined;

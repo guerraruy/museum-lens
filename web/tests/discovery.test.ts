@@ -6,6 +6,8 @@ import { getPool } from "../src/data/pool";
 import { dimensions, embeddingModel, generationModel, loopback } from "../src/discovery/config";
 import type { DiscoveryResult } from "../src/discovery/contracts";
 import { discoveryProvider } from "../src/discovery/provider";
+import { issueContext } from "../src/exhibitions/context";
+import { createExhibition } from "../src/exhibitions/service";
 import { discover } from "../src/discovery/service";
 
 const database = new URL(process.env.DATABASE_URL ?? "postgresql://localhost/museumlens");
@@ -57,7 +59,7 @@ function mockProvider(vector: number[], fixture?: Fixture, delay?: () => Promise
     assert.deepEqual(body.reasoning, { effort: "none" });
     assert.equal(body.store, false);
     assert.equal(body.service_tier, "default");
-    assert.equal(body.max_output_tokens, 900);
+    assert.equal(body.max_output_tokens, body.text.format.name === "museum_exhibition" ? 1_750 : 900);
     assert.equal(body.text.format.type, "json_schema");
     assert.equal(body.text.format.strict, true);
     assert.ok(!body.tools?.length);
@@ -236,6 +238,51 @@ test("clarification, scope and insufficient-evidence results retain their contra
   const translatedView = await discover("pt-br", filters, cases[0].query, "cached", { config, provider: mock.provider });
   assert.equal(translatedView.state, "ready");
   assert.deepEqual(mock.requests, []);
+});
+
+test("exhibition conversion validates transferred context and reuses the query vector and saved tour", async () => {
+  const mock = mockProvider(await storedVector(morse), (passages, visualIds) => {
+    const [first, second] = visualIds.map((id) => passages.find((entry) => entry.recordId === id));
+    assert.ok(first && second);
+    const claim = (text: string, ...evidenceIds: string[]) => ({ text, evidenceIds });
+    return {
+      status: "tour",
+      title: "Signals over wires",
+      introduction: claim("Two objects illustrate telegraph technology.", first.id, second.id),
+      stages: [
+        { objectId: first.recordId, heading: "First object", claims: [claim("This record describes a telegraph object.", first.id)], connection: null },
+        { objectId: second.recordId, heading: "Second object", claims: [claim("This record describes a second object.", second.id)],
+          connection: claim("Compare the two telegraph records.", first.id, second.id) },
+      ],
+      conclusion: claim("The records describe two distinct items.", first.id, second.id),
+      limitation: "",
+    };
+  });
+  const topic = "Show me telegraph instruments for sending electrical signals";
+  const applied = { page: 1, category: "communication" as const };
+  const discovery = await discover("en", applied, topic, "auto", { config, provider: mock.provider });
+  assert.equal(discovery.strategy, "semantic");
+  assert.ok(discovery.technical.release);
+  const context = issueContext(discovery.technical.release, topic, applied,
+    discovery.gallery.objects.map(({ id }) => id), config.cacheSecret);
+  assert.ok(context);
+  const input = { locale: "en" as const, topic, filters: { category: applied.category }, context };
+  const tampered = await createExhibition({ ...input, topic: topic + " by radio" }, { config, provider: mock.provider });
+  assert.equal(tampered.state, "invalid_context");
+  assert.deepEqual(mock.requests, ["/v1/embeddings"]);
+
+  const result = await createExhibition(input, { config, provider: mock.provider });
+  assert.deepEqual(mock.errors, []);
+  assert.equal(result.state, "tour");
+  assert.equal(result.tour?.stages.length, 2);
+  assert.equal(result.tour?.references.length, 2);
+  assert.equal(result.technical.current.embedding?.reused, true);
+  assert.ok(result.visit);
+  const replay = await createExhibition(input, { config: { ...config, enabled: false }, provider: mock.provider });
+  assert.equal(replay.technical.cache, "hit");
+  assert.equal(replay.visit, result.visit);
+  assert.deepEqual(replay.tour, result.tour);
+  assert.deepEqual(mock.requests, ["/v1/embeddings", "/v1/responses"]);
 });
 
 test("concurrent requests are deduplicated and a provider failure with unknown usage keeps its reservation", { timeout: 10_000 }, async () => {

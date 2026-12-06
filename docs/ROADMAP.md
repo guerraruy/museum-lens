@@ -60,7 +60,7 @@ The person-day ranges estimate implementation, focused review, and expected adju
 
 ## M2 — Digital Museum
 
-**Status.** The local M2 visitor workflow satisfies the catalog acceptance criteria. The approved Hubble homepage leads into highlights, eight themes, and a paginated gallery. Conventional search and random discovery use the active filters. Localized object pages include photo enlargement, related records, credits, and verified external 3D links. About, Architecture, Privacy, and Sources, Credits, and Licensing are available in all three languages. The two owner-requested usability corrections passed desktop and mobile checks in both themes. Exhibition tours remain in M4. [Try the local museum](../README.md#running-locally)
+**Status.** The local M2 visitor workflow satisfies the catalog acceptance criteria. The approved Hubble homepage leads into highlights, eight themes, and a paginated gallery. Conventional search and random discovery use the active filters. Localized object pages include photo enlargement, related records, credits, and verified external 3D links. About, Architecture, Privacy, and Sources, Credits, and Licensing are available in all three languages. The two owner-requested usability corrections passed desktop and mobile checks in both themes. Exhibition tours are tracked under M4. [Try the local museum](../README.md#running-locally)
 
 **Goal and dependencies.** Deliver a complete museum visit using the M0 foundation and the initial M1 sample. Collection expansion continues while the screens are built.
 
@@ -84,13 +84,15 @@ The person-day ranges estimate implementation, focused review, and expected adju
 
 ## M4 — Exhibitions
 
+**Status.** The local catalog has four editorial tours with localized narratives, photographs, sources, and scroll-based progress. Visitors can create a temporary exhibition from a topic, suggestion, or discovery. Local technical checks and source review are recorded in the exhibition guide. Owner visual acceptance is pending. [M4 implementation and pilot](EXHIBITIONS.md)
+
 **Goal and dependencies.** Deliver editorial and custom exhibitions using the same tour format. Start editorial tours on the M2 foundation and incorporate generation after M3.
 
 **Deliverables and tasks.** A thematic editorial catalog, an initial collection based on the approved references and reviewed in three languages, and tours with steps, progress, navigation, and photographs. Implement generation from a topic and conversion of queries with their filters. Reuse retrieval, passage selection, validation, instrumentation, and caching for narrative and connections. Use short tours only when the connection can be explained with evidence. When evidence is scarce, offer a path to the catalog.
 
 **Acceptance.** The owner can visit an editorial exhibition with AI disabled, navigate steps by mouse or keyboard on desktop and mobile, and see progress under reduced motion. In the pilot, the owner starts with a free-form topic or discovery and receives distinct objects, valid references, and a narrative covering four to eight objects when the evidence supports it. A short case remains coherent without padding. A case with inadequate evidence offers visual results or a way to reframe the topic. References support the transitions and facts about the correct specimen. Visual review covers the cover, tour, progress, and creation page.
 
-**Authorizations.** Editorial review of tours and attributions before publication. The paid demonstration uses a pilot allowance explicitly authorized for the operation or requires a separate cap. Simulated and editorial tours remain available during validation.
+**Authorizations.** Editorial review of tours and attributions before publication. The owner extended the existing cumulative US$0.10 local development authorization to the M4 pilot. Discovery and exhibition calls use the same ledger. Public operating limits remain in M5.
 
 ## M5 — Public AI Access
 

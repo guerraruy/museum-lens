@@ -36,6 +36,21 @@ function ClaimSource({ references }: { references: Reference[] }) {
   );
 }
 
+export function ClaimSources({ references, evidenceIds }: { references: Reference[]; evidenceIds: string[] }) {
+  const t = useTranslations("Discovery");
+  const groups = new Map<string, Reference[]>();
+  for (const id of evidenceIds) {
+    const reference = references.find((source) => source.id === id);
+    if (!reference) continue;
+    groups.set(reference.recordId, [...(groups.get(reference.recordId) ?? []), reference]);
+  }
+  if (!groups.size) return null;
+  return <ul className="discovery-sources" aria-label={t("sources")} role="list">
+    {[...groups].map(([recordId, passages]) =>
+      <li key={recordId}><ClaimSource references={passages} /></li>)}
+  </ul>;
+}
+
 export function DiscoveryNotes({
   result, query, search, searchCatalog, retry, browse,
 }: {
@@ -48,7 +63,6 @@ export function DiscoveryNotes({
 }) {
   const t = useTranslations("Discovery");
   const { answer, state } = result;
-  const references = new Map(answer?.references.map((reference) => [reference.id, reference]));
   const hasClaims = answer?.status === "answered" || answer?.status === "partial";
   const style = hasClaims ? "discovery-answer" : "discovery-status";
   if (!state && !answer) return null;
@@ -59,23 +73,12 @@ export function DiscoveryNotes({
       {state && <p>{t(`states.${state}.body`)}</p>}
       {answer && hasClaims && (
         <ul className="discovery-claims">
-          {answer.claims.map((claim, index) => {
-            const sources = new Map<string, Reference[]>();
-            for (const id of claim.evidenceIds) {
-              const reference = references.get(id);
-              if (!reference) continue;
-              sources.set(reference.recordId, [...(sources.get(reference.recordId) ?? []), reference]);
-            }
-            return (
-              <li key={index}>
-                <p>{claim.text}</p>
-                <ul className="discovery-sources" aria-label={t("sources")}>
-                  {[...sources].map(([recordId, passages]) =>
-                    <li key={recordId}><ClaimSource references={passages} /></li>)}
-                </ul>
-              </li>
-            );
-          })}
+          {answer.claims.map((claim, index) => (
+            <li key={index}>
+              <p>{claim.text}</p>
+              <ClaimSources references={answer.references} evidenceIds={claim.evidenceIds} />
+            </li>
+          ))}
         </ul>
       )}
       {answer?.status === "partial" && <p className="discovery-limitation">

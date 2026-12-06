@@ -61,6 +61,17 @@ export async function objectsById(release: string, locale: Locale, ids: string[]
   return rows.map(mapObject);
 }
 
+export async function filteredObjectsById(release: string, locale: Locale, ids: string[], filters: Filters) {
+  const { rows } = await getPool().query<{ id: string }>(
+    `SELECT e.record_id AS id FROM release_entries e
+     JOIN records r ON r.id = e.record_id JOIN institutions i ON i.id = r.institution_id
+     WHERE e.release_id = $1 AND e.record_id = ANY($2::text[]) AND e.role = 'visual'
+       AND ${objectFacetSql(3)} ORDER BY array_position($2::text[], e.record_id)`,
+    [release, ids, ...facetParameters(filters)],
+  );
+  return objectsById(release, locale, rows.map(({ id }) => id));
+}
+
 export async function getHomeCollection(locale: Locale) {
   const release = await activeRelease();
   if (!release) return { featured: [], themes: [], total: 0 };

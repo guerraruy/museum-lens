@@ -30,7 +30,7 @@ export type Reference = {
 
 export type Answer = z.infer<typeof responseSchema> & { references: Reference[] };
 export type Strategy = "exact" | "catalog" | "semantic" | "grounded";
-export type Stage = "catalog" | "cache" | "embedding" | "visual" | "evidence" | "generation" | "validation";
+export type Stage = "catalog" | "cache" | "vector_cache" | "embedding" | "visual" | "evidence" | "generation" | "validation";
 export type Usage = {
   input: number;
   output?: number;
@@ -38,7 +38,7 @@ export type Usage = {
   cacheWriteInput?: number;
 };
 export type Metrics = {
-  embedding?: { model: string; dimensions: number };
+  embedding?: { model: string; dimensions: number; reused?: boolean };
   generation?: { model: string };
   latency: Partial<Record<Stage, number>>;
   usage: Partial<Record<"embedding" | "generation", Usage>>;
@@ -61,6 +61,7 @@ export type DiscoveryResult = {
   strategy: Strategy;
   state?: "ready" | "unavailable" | "busy" | "budget" | "generation_unavailable";
   answer?: Answer;
+  exhibitionContext?: { ids: string[]; signature: string };
   technical: {
     filters: Omit<Filters, "page">;
     release: string | null;

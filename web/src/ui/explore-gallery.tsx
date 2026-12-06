@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, Search, SlidersHorizontal } from "lucide-react";
+import { ArrowLeft, ArrowRight, Layers3, Search, SlidersHorizontal } from "lucide-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { facets, filterPath, filterSchema, museums, natures, periods, subjects, type Filters } from "@/catalog/filters";
@@ -10,6 +10,7 @@ import { getPathname, Link, usePathname, useRouter } from "@/i18n/navigation";
 import { CatalogSearch, rememberCatalogQuery, takeCatalogQuery } from "./catalog-search";
 import { DiscoveryDetails } from "./discovery-details";
 import { DiscoveryNotes } from "./discovery-notes";
+import { carryExhibitionTopic } from "./exhibition-builder";
 import { ObjectCard } from "./object-card";
 import { RandomObject } from "./random-object";
 
@@ -21,6 +22,7 @@ export function ExploreGallery({ initial, filters, introduction }: {
 }) {
   const t = useTranslations("Catalog");
   const discovery = useTranslations("Discovery");
+  const exhibitions = useTranslations("Exhibitions");
   const locale = useLocale();
   const format = useFormatter();
   const router = useRouter();
@@ -190,6 +192,12 @@ export function ExploreGallery({ initial, filters, introduction }: {
           </div>
           {result && <DiscoveryNotes result={result} query={query} search={search} searchCatalog={() => switchMode("catalog")}
             retry={() => switchMode("auto")} browse={() => search("")} />}
+          {result?.exhibitionContext && <div className="discovery-exhibition-action">
+            <Link href="/exhibitions#exhibition-builder" className="museum-button" onNavigate={() => {
+              const { category, museum, period, nature } = filters;
+              carryExhibitionTopic({ topic: query, filters: { category, museum, period, nature }, context: result.exhibitionContext });
+            }}><Layers3 size={16} aria-hidden />{exhibitions("convert")}</Link>
+          </div>}
           {results === null && <p className="empty-gallery" role="status">{t("unavailable")}</p>}
           {result && <DiscoveryDetails result={result} />}
           {result && (result.strategy === "semantic" || result.strategy === "grounded") && !result.state && (!result.answer || (result.answer.status === "answered" || result.answer.status === "partial")) && (

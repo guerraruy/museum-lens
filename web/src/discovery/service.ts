@@ -4,10 +4,11 @@ import { activeRelease, findCatalogMatches, normalizeQuery, objectsById } from "
 import { facets, type Filters } from "@/catalog/filters";
 import type { Locale } from "@/i18n/routing";
 import { dimensions, discoveryConfig, embeddingModel, generationModel, promptVersion, schemaVersion, searchVersion } from "./config";
-import type { Answer, CachedDiscovery, DiscoveryResult, Metrics, Stage } from "./contracts";
+import type { Answer, CachedDiscovery, DiscoveryResult, Metrics } from "./contracts";
 import { resolveReferences, selectPassages, validateAnswer, visitorLanguage } from "./grounding";
-import { closeRun, openRun, readCache, reserveAttempt, settleAttempt, writeCache, type Receipt } from "./ledger";
+import { closeRun, measureRun, openRun, paidStep, readCache, writeCache } from "./ledger";
 import { discoveryProvider, prepareGeneration, queryFits, type DiscoveryProvider } from "./provider";
+import { canonicalQuery, queryEmbedding } from "./query-embedding";
 import { anchorsForQuery, retrieveEvidence, retrieveVisual, sourceRecords } from "./retrieval";
 
 type Options = { config?: ReturnType<typeof discoveryConfig>; provider?: DiscoveryProvider };
@@ -40,16 +41,12 @@ function reportFailure(error: unknown) {
 }
 
 export async function discover(locale: Locale, filters: Filters, input: string, mode: "auto" | "catalog" | "cached", options: Options = {}): Promise<DiscoveryResult> {
-  const query = input.normalize("NFC").trim().replace(/\s+/gu, " ");
+  const query = canonicalQuery(input);
   const applied = Object.fromEntries(facets.flatMap((facet) => filters[facet] ? [[facet, filters[facet]]] : []));
   const release = await activeRelease() ?? null;
   const metrics: Metrics = { latency: {}, usage: {} };
   const technical: DiscoveryResult["technical"] = { filters: applied, release, current: metrics };
-  async function measure<T>(stage: Stage, action: () => T | Promise<T>) {
-    const start = performance.now();
-    try { return await action(); }
-    finally { metrics.latency[stage] = (metrics.latency[stage] ?? 0) + Math.round(performance.now() - start); }
-  }
+  const measure = measureRun(metrics);
   if (!release) return { strategy: "catalog", gallery: { objects: [], total: 0, pageSize: 12 }, technical };
   const matches = await measure("catalog", () => findCatalogMatches(release, locale, filters, query, mode !== "catalog"));
 
@@ -88,7 +85,7 @@ export async function discover(locale: Locale, filters: Filters, input: string, 
   }
 
   async function cachedResult() {
-    const hit = await measure("cache", () => readCache(key));
+    const hit = await measure("cache", () => readCache<CachedDiscovery>(key));
     if (!hit) {
       technical.cache = "miss";
       return;
@@ -119,27 +116,10 @@ export async function discover(locale: Locale, filters: Filters, input: string, 
       if (completed) return completed;
 
       const provider = options.provider ?? discoveryProvider(config.apiKey);
-      async function paid<T>(step: "embedding" | "generation", invoke: (observe: (receipt: Receipt) => void) => Promise<T>) {
-        const attempt = await reserveAttempt(run!, step, config.ceiling);
-        if (!attempt) return { admitted: false as const };
-        let receipt: Receipt = {};
-        try {
-          const value = await measure(step, () => invoke((observed) => { receipt = observed; }));
-          return { admitted: true as const, value };
-        } finally {
-          if (receipt.usage) metrics.usage[step] = receipt.usage;
-          await settleAttempt(attempt, step, receipt);
-        }
-      }
-
       const anchor = await anchorsForQuery(release, locale, filters, query);
-      const embedding = await paid("embedding", (observe) => {
-        metrics.embedding = { model: embeddingModel, dimensions };
-        return provider.embed(query, observe);
-      });
-      if (!embedding.admitted) return catalog("budget");
-      const vector = embedding.value;
-      if (vector.length !== dimensions || !vector.every(Number.isFinite) || !vector.some(Boolean)) return catalog("unavailable");
+      const embedding = await queryEmbedding(release, query, config, provider, metrics);
+      if ("state" in embedding) return catalog(embedding.state);
+      const { vector } = embedding;
 
       const retrieval = { release, locale, filters, vector, ...anchor };
       const visual = await measure("visual", () => retrieveVisual.invoke(retrieval));
@@ -147,7 +127,7 @@ export async function discover(locale: Locale, filters: Filters, input: string, 
       const visualIds = visual.map(({ recordId }) => recordId);
       const value: CachedDiscovery = { strategy: "semantic", visualIds, metrics };
       if (intent !== "grounding") {
-        await writeCache(run, release, value);
+        await writeCache(run, release, value, 7);
         return semanticResult(value);
       }
 
@@ -165,7 +145,7 @@ export async function discover(locale: Locale, filters: Filters, input: string, 
           language: visitorLanguage(locale), query, objects: visualObjects,
         }, candidates);
         if (!grounded) return semanticResult(value, undefined, "generation_unavailable");
-        const generation = await paid("generation", (observe) => {
+        const generation = await paidStep(run, "generation", config.ceiling, metrics, (observe) => {
           metrics.generation = { model: generationModel };
           return provider.generate(grounded, observe);
         });
@@ -181,7 +161,7 @@ export async function discover(locale: Locale, filters: Filters, input: string, 
         metrics.cited = references.map(({ id, recordId }) => ({ id, recordId }));
         const complete: CachedDiscovery = { strategy: "grounded", visualIds, answer: output, metrics,
           passages: references.map(({ id, recordId, field, excerpt }) => ({ id, recordId, field, text: excerpt })) };
-        await writeCache(run, release, complete);
+        await writeCache(run, release, complete, output.status === "answered" ? 7 : 1);
         return semanticResult(complete, answer);
       } catch (error) {
         reportFailure(error);

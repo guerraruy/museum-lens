@@ -10,6 +10,8 @@ export const promptVersion = "museum-grounding-v5";
 export const schemaVersion = "discovery-v3";
 export const tokenLimits = { embedding: 320, input: 8_000, output: 900 };
 
+export const exhibitionLimits = { input: 10_000, output: 1_750 };
+
 const pilotMax = 100_000_000;
 const budgetFormat = z.string().regex(/^(?:0|[1-9]\d*)(?:\.\d{1,9})?$/);
 export const loopback = new Set(["127.0.0.1", "localhost", "[::1]"]);

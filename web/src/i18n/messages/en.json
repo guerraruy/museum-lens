@@ -36,7 +36,59 @@
   },
   "Exhibitions": {
     "title": "Exhibitions",
-    "intro": "MuseumLens AI’s exhibitions are in preparation. You can already explore the museum collection."
+    "headline": "What story will you explore?",
+    "intro": "Follow a curated route through the collection or build a visit around a topic you choose.",
+    "browse": "Browse exhibitions",
+    "builder": "Create your own exhibition",
+    "help": "Enter any topic in your own words. MuseumLens will look for illustrated objects and build a visit from the available sources.",
+    "topic": "Your exhibition topic",
+    "create": "Create exhibition",
+    "suggestions": "Try an idea",
+    "editorial": "Editorial exhibitions",
+    "editorialLabel": "Editorial exhibition",
+    "personalized": "Personalized exhibition",
+    "themes": "Filter exhibitions by theme",
+    "all": "All themes",
+    "editorialUnavailable": "Editorial exhibitions are temporarily unavailable.",
+    "visit": "Visit exhibition",
+    "objectCount": "{count, plural, one {# object} other {# objects}}",
+    "minutes": "About {count, number} min",
+    "start": "Start the visit",
+    "sources": "Sources",
+    "introSources": "Introduction sources",
+    "outline": "In this exhibition",
+    "progress": "Exhibition progress",
+    "visited": "{position, number} of {total, number} stops",
+    "finished": "Visit complete",
+    "stage": "Stop {position, number} of {total, number}",
+    "conclusion": "Conclusion",
+    "related": "Continue exploring",
+    "limitations": "Scope of the visit",
+    "selection": "Objects to explore",
+    "convert": "Transform this discovery into an exhibition",
+    "carried": "From Explore · {count, plural, one {# object} other {# objects}}",
+    "building": "Finding objects and checking references for your visit…",
+    "invalid": "Enter a topic without a URL, contact details, or line breaks.",
+    "technical": "How this exhibition was created",
+    "generateLanguage": "Generate the narrative in English",
+    "expired": "This visit has expired",
+    "expiredHelp": "Personalized visits are temporary. You can create another exhibition or visit a curated one.",
+    "topics": {
+      "one": "Mechanical calculators",
+      "two": "Celestial navigation instruments",
+      "three": "Early flight and jet engines"
+    },
+    "states": {
+      "tour": "Exhibition ready",
+      "translation": "The objects are available in English. You can generate the narrative in English when you’re ready.",
+      "insufficient_evidence": "The sources couldn’t support a coherent visit. Explore the objects below if available, or try a more specific topic.",
+      "out_of_scope": "This topic falls outside the science and technology collection. Try another topic.",
+      "invalid_context": "This discovery context is no longer available. Return to Explore or edit the topic to start a new visit.",
+      "unavailable": "Personalized creation is temporarily unavailable. Editorial exhibitions are open.",
+      "busy": "This visit is being prepared. Try again in a moment.",
+      "budget": "The local AI budget has been reached. You can still visit the editorial exhibitions.",
+      "generation_unavailable": "MuseumLens couldn’t prepare a narrative with valid references. You can explore the selection or try another topic."
+    }
   },
   "About": {
     "title": "About MuseumLens AI",
@@ -206,7 +258,9 @@
       "de": "German"
     },
     "answers": {
-      "partial": { "title": "Partial answer from the collection" },
+      "partial": {
+        "title": "Partial answer from the collection"
+      },
       "answered": {
         "title": "From the collection records"
       },
@@ -253,7 +307,8 @@
       "visual": "Visual retrieval",
       "evidence": "Evidence retrieval",
       "generation": "Grounded generation",
-      "validation": "Reference validation"
+      "validation": "Reference validation",
+      "vector_cache": "Query vector lookup"
     },
     "panel": {
       "searchTitle": "How this search worked",
@@ -293,8 +348,11 @@
         "visual": "Ranked illustrated objects by similarity.",
         "evidence": "Retrieved records for grounding.",
         "generation": "Drafted an answer using the retrieved evidence.",
-        "validation": "Checked the response structure and source references."
-      }
+        "validation": "Checked the response structure and source references.",
+        "vector_cache": "Checked for a compatible stored query vector."
+      },
+      "vectorReused": "Reused an existing query vector",
+      "exhibitionGeneration": "Composed the visit from the available evidence."
     }
   }
 }

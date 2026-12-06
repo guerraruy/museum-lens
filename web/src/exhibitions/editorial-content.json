@@ -1,0 +1,583 @@
+{
+  "revisions": {
+    "nmah_1096762": "c4efa03143f15e858461eb244c512c201be8f431d68be7ffadbeba00087d32d1",
+    "nmah_689864": "3ad9841f7810a3750da938d5669d180184f7f7b1c0b3213191862fbd563b2655",
+    "nmah_855475": "9e4c895f33ea0a64f9be9510cb7414c3337fc9c91d0253230bf260a82e37e04d",
+    "nmah_690692": "018153b937fa79b05627f3204b715669fbf91f0046b472217b4969a26ac00bda",
+    "nmah_1127592": "098c198da53cc0b2975e4a18dde3e20830033347df8321539cae65fb72993e63",
+    "nmah_690752": "e58f40f4f061c0b6257533a2b87a3d4bed1537923d96f5eae371068ed7f94090",
+    "nmah_856140": "e448785477881215bbf4964364f04e8eff627efe6b58dc1b4a5897f7761138c7",
+    "nmah_1167860": "cc8cf086f4cabd4ca18554a918d6a2284a35f971c6b40b36eff0c9dc7a6a2d89",
+    "nasm_A19500075025": "3b46bd74b4224e3c752440c9301140513828ba523d47377c5016ff1be8705979",
+    "nasm_A19610048000": "def8170a10ead3e1c4604b6673ba927764cfac2e54efec321c921440261cb52a",
+    "nasm_A19500082000": "cfb44170b3a583049ae0e46a1b0d9983314484015cc3f88f98fb38186ce0c86a",
+    "nasm_A19650240000": "7973bbc8fe9a9185bce3bd5f3b0f38b3811c5e2db617866db7050556d3f06ab9"
+  },
+  "tours": [
+    {
+      "slug": "electric-message",
+      "title": [
+        "From electric messages to the human voice",
+        "Dal messaggio elettrico alla voce umana",
+        "Da mensagem elétrica à voz humana"
+      ],
+      "category": "communication",
+      "cover": "nmah_1096762",
+      "introduction": {
+        "text": [
+          "Three objects tell a story of sending signals, carrying speech across a wire and giving sound a physical trace.",
+          "Tre oggetti raccontano come si inviavano segnali, si trasmetteva la voce su un filo e si dava al suono una traccia fisica.",
+          "Três objetos contam a história do envio de sinais, da transmissão da voz por um fio e de como o som ganhou um registro físico."
+        ],
+        "evidence": [
+          "nmah_1096762:0",
+          "nmah_689864:0",
+          "nmah_855475:0"
+        ]
+      },
+      "stages": [
+        {
+          "id": "nmah_1096762",
+          "heading": [
+            "A message becomes a signal",
+            "Un messaggio diventa segnale",
+            "Uma mensagem se torna sinal"
+          ],
+          "claims": [
+            {
+              "text": [
+                "Alfred Vail made this key as an improvement on Samuel Morse’s transmitter. The catalogue says it is believed to come from the first Baltimore–Washington telegraph line, where the system was demonstrated successfully in 1844.",
+                "Alfred Vail costruì questo tasto per migliorare il trasmettitore di Samuel Morse. La scheda lo attribuisce con cautela alla prima linea Baltimora–Washington, sulla quale il sistema fu dimostrato con successo nel 1844.",
+                "Alfred Vail construiu esta chave como um aperfeiçoamento do transmissor de Samuel Morse. A ficha a associa, com ressalva, à primeira linha Baltimore–Washington, onde o sistema foi demonstrado com sucesso em 1844."
+              ],
+              "evidence": [
+                "nmah_1096762:0"
+              ]
+            },
+            {
+              "text": [
+                "The key was part of a system that sent coded electrical signals along a wire. The same system also provided a way to receive and interpret those signals.",
+                "Il tasto faceva parte di un sistema che inviava segnali elettrici codificati lungo un filo. Il sistema permetteva anche di ricevere e interpretare quei segnali.",
+                "A chave fazia parte de um sistema que enviava sinais elétricos codificados por um fio. O sistema também permitia receber e interpretar esses sinais."
+              ],
+              "evidence": [
+                "nmah_1096762:0"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nmah_689864",
+          "heading": [
+            "A voice travels by wire",
+            "Una voce viaggia sul filo",
+            "A voz viaja por um fio"
+          ],
+          "claims": [
+            {
+              "text": [
+                "Bell showed this and several other experimental telephones at the Philadelphia Centennial Exposition in 1876. The museum associates this object with his patent “Improvement in Telegraphy”.",
+                "Bell presentò questo e altri telefoni sperimentali all’Esposizione del centenario di Filadelfia nel 1876. Il museo associa l’oggetto al suo brevetto «Improvement in Telegraphy».",
+                "Bell mostrou este e outros telefones experimentais na Exposição do Centenário da Filadélfia em 1876. O museu associa o objeto à sua patente “Improvement in Telegraphy”."
+              ],
+              "evidence": [
+                "nmah_689864:0",
+                "nmah_689864:1"
+              ]
+            },
+            {
+              "text": [
+                "Sound made a parchment diaphragm vibrate. Its metal plate varied the current in an electromagnet. At the other end of the wire, a receiver’s diaphragm vibrated and recreated the sound.",
+                "Il suono faceva vibrare una membrana di pergamena. La sua piastra metallica variava la corrente nell’elettromagnete. All’altro capo del filo, la membrana del ricevitore vibrava ricreando il suono.",
+                "O som fazia vibrar um diafragma de pergaminho. Sua placa metálica variava a corrente em um eletroímã. Na outra ponta do fio, o diafragma do receptor vibrava e recriava o som."
+              ],
+              "evidence": [
+                "nmah_689864:3"
+              ]
+            }
+          ],
+          "connection": {
+            "text": [
+              "A telegraph wire carried coded signals. Bell used a wire to carry changes in current caused by the sound of a voice.",
+              "Il filo del telegrafo trasportava segnali codificati. Bell usò un filo per trasmettere le variazioni di corrente provocate dal suono della voce.",
+              "O fio do telégrafo levava sinais codificados. Bell usou um fio para transmitir as variações de corrente provocadas pelo som da voz."
+            ],
+            "evidence": [
+              "nmah_1096762:0",
+              "nmah_689864:3"
+            ]
+          }
+        },
+        {
+          "id": "nmah_855475",
+          "heading": [
+            "Sound leaves a trace",
+            "Il suono lascia una traccia",
+            "O som deixa um rastro"
+          ],
+          "claims": [
+            {
+              "text": [
+                "Edison invented the phonograph in 1877. This surviving example is dated 1878. The museum describes an unmarked, hand-driven machine without a speaking horn.",
+                "Edison inventò il fonografo nel 1877. Questo esemplare è datato 1878. Il museo descrive una macchina priva di marchi, azionata a mano e senza tromba parlante.",
+                "Edison inventou o fonógrafo em 1877. Este exemplar é de 1878. O museu descreve uma máquina sem marca, acionada à mão e sem corneta para falar."
+              ],
+              "evidence": [
+                "nmah_855475:0",
+                "nmah_855475:2",
+                "nmah_855475:date"
+              ]
+            },
+            {
+              "text": [
+                "A stylus attached to a diaphragm indented foil wrapped around a rotating drum. During playback the stylus traced those indentations and made the diaphragm vibrate again.",
+                "Una puntina collegata a una membrana incideva la stagnola avvolta su un tamburo rotante. In riproduzione, la puntina seguiva le impronte e faceva vibrare di nuovo la membrana.",
+                "Uma agulha ligada a um diafragma marcava a folha metálica enrolada em um tambor giratório. Na reprodução, a agulha seguia essas marcas e fazia o diafragma vibrar novamente."
+              ],
+              "evidence": [
+                "nmah_855475:0"
+              ]
+            }
+          ],
+          "connection": {
+            "text": [
+              "In Bell’s receiver, variations in current became sound again. The phonograph made a physical trace of sound that could be played back later.",
+              "Nel ricevitore di Bell le variazioni di corrente tornavano a essere suono. Il fonografo lasciava una traccia fisica del suono che si poteva riascoltare.",
+              "No receptor de Bell, as variações de corrente voltavam a ser som. O fonógrafo registrava o som em marcas que podiam ser reproduzidas mais tarde."
+            ],
+            "evidence": [
+              "nmah_689864:3",
+              "nmah_855475:0"
+            ]
+          }
+        }
+      ],
+      "conclusion": {
+        "text": [
+          "Each device changed what could travel beyond the speaker or operator. The key sent a code, the telephone carried changes in sound, and the phonograph let a listener hear recorded sound later.",
+          "Ogni apparecchio ha cambiato ciò che poteva arrivare oltre la persona che parlava o lo azionava. Il tasto inviava un codice, il telefono trasmetteva le variazioni del suono e il fonografo permetteva di riascoltare una registrazione.",
+          "Cada aparelho mudou o que podia chegar além de quem falava ou o operava. A chave enviava um código, o telefone transmitia variações do som e o fonógrafo permitia ouvir a gravação mais tarde."
+        ],
+        "evidence": [
+          "nmah_1096762:0",
+          "nmah_689864:3",
+          "nmah_855475:0"
+        ]
+      }
+    },
+    {
+      "slug": "art-of-calculation",
+      "title": [
+        "The art of calculation",
+        "L’arte di calcolare",
+        "A arte de calcular"
+      ],
+      "category": "computing",
+      "cover": "nmah_690692",
+      "introduction": {
+        "text": [
+          "Follow three approaches to mechanical calculation, from stepped drums to circular scales and pinwheels.",
+          "Segui tre approcci al calcolo meccanico, dai tamburi a gradini alle scale circolari e alle ruote mobili.",
+          "Conheça três maneiras de calcular com mecanismos, dos tambores escalonados às escalas circulares e rodas de pinos."
+        ],
+        "evidence": [
+          "nmah_690692:0",
+          "nmah_1127592:0",
+          "nmah_690752:0"
+        ]
+      },
+      "stages": [
+        {
+          "id": "nmah_690692",
+          "heading": [
+            "Setting digits in brass",
+            "Impostare le cifre nell’ottone",
+            "Ajustando dígitos no latão"
+          ],
+          "claims": [
+            {
+              "text": [
+                "The museum describes this object as the oldest surviving example of the machine built under Charles Xavier Thomas’s 1820 patents. Later Thomas arithmometers became commercially successful.",
+                "Il museo lo descrive come il più antico esemplare superstite della macchina costruita secondo i brevetti di Charles Xavier Thomas del 1820. Gli aritmometri di Thomas ebbero poi successo commerciale.",
+                "O museu o descreve como o mais antigo exemplar sobrevivente da máquina construída sob as patentes de Charles Xavier Thomas, de 1820. Aritmômetros posteriores de Thomas alcançaram sucesso comercial."
+              ],
+              "evidence": [
+                "nmah_690692:0"
+              ]
+            },
+            {
+              "text": [
+                "Sliding levers entered digits on brass stepped drums. A movable carriage at the back contained windows for reading the digits on numeral wheels.",
+                "Le leve scorrevoli impostavano le cifre sui tamburi a gradini in ottone. Il carrello mobile posteriore aveva finestrelle per leggere le cifre sulle ruote numerate.",
+                "Alavancas deslizantes inseriam dígitos nos tambores escalonados de latão. Um carro móvel na parte de trás tinha janelas para ler os dígitos nas rodas numeradas."
+              ],
+              "evidence": [
+                "nmah_690692:1",
+                "nmah_690692:2",
+                "nmah_690692:3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nmah_1127592",
+          "heading": [
+            "Turning calendars into calculations",
+            "Calcolare con il calendario",
+            "Calculando com o calendário"
+          ],
+          "claims": [
+            {
+              "text": [
+                "Rotating one disc aligned calendar scales to give the interval between two dates. The other side carried logarithmic scales for calculations involving area, distance, weight and volume.",
+                "Ruotando un disco si allineavano le scale del calendario per ottenere l’intervallo fra due date. L’altro lato portava scale logaritmiche per calcoli di area, distanza, peso e volume.",
+                "Girar um disco alinhava as escalas do calendário para indicar o intervalo entre duas datas. O outro lado tinha escalas logarítmicas para cálculos de área, distância, peso e volume."
+              ],
+              "evidence": [
+                "nmah_1127592:0",
+                "nmah_1127592:1"
+              ]
+            }
+          ],
+          "connection": {
+            "text": [
+              "Thomas used drums to set digits. Fuller arranged the days of a year on circular scales, so turning a disc could reveal the interval between dates.",
+              "Thomas usava tamburi per impostare le cifre. Fuller dispose i giorni dell’anno su scale circolari, così bastava ruotare un disco per leggere l’intervallo tra due date.",
+              "Thomas usava tambores para ajustar dígitos. Fuller dispôs os dias do ano em escalas circulares, de modo que girar um disco revelasse o intervalo entre duas datas."
+            ],
+            "evidence": [
+              "nmah_690692:1",
+              "nmah_1127592:0"
+            ]
+          }
+        },
+        {
+          "id": "nmah_690752",
+          "heading": [
+            "Arithmetic with a crank",
+            "Aritmetica a manovella",
+            "Aritmética com uma manivela"
+          ],
+          "claims": [
+            {
+              "text": [
+                "Odhner showed his arithmometer at the 1893 World’s Fair in Chicago. The museum dates this example to the 1890s.",
+                "Odhner mostrò l’aritmometro all’Esposizione universale di Chicago del 1893. Il museo data questo esemplare agli anni 1890.",
+                "Odhner apresentou seu aritmômetro na Exposição Universal de Chicago em 1893. O museu situa este exemplar na década de 1890."
+              ],
+              "evidence": [
+                "nmah_690752:0",
+                "nmah_690752:1"
+              ]
+            },
+            {
+              "text": [
+                "Levers rotate the pinwheels to set a number. The digits marked next to the wheels show the number the operator has entered.",
+                "Le leve fanno ruotare le ruote a denti mobili per impostare un numero. Le cifre accanto alle ruote indicano il numero inserito dall’operatore.",
+                "As alavancas giram as rodas de pinos para ajustar um número. Os algarismos ao lado das rodas mostram o número inserido pelo operador."
+              ],
+              "evidence": [
+                "nmah_690752:1"
+              ]
+            }
+          ],
+          "connection": {
+            "text": [
+              "The circular slide rule reads quantities from scales. Like the Thomas machine, the Odhner requires the operator to set digits, using pinwheels.",
+              "Il regolo circolare permette di leggere le quantità sulle scale. Come nella macchina di Thomas, nell’Odhner l’operatore imposta le cifre, questa volta con ruote a denti mobili.",
+              "A régua circular permite ler quantidades nas escalas. Assim como na máquina de Thomas, no Odhner o operador ajusta os dígitos, dessa vez usando rodas de pinos."
+            ],
+            "evidence": [
+              "nmah_1127592:0",
+              "nmah_690692:1",
+              "nmah_690752:1"
+            ]
+          }
+        }
+      ],
+      "conclusion": {
+        "text": [
+          "A scale can make the distance between two dates readable at a glance. Stepped drums and pinwheels take a different approach, encoding individual digits in a mechanism.",
+          "Una scala può rendere immediatamente leggibile l’intervallo fra due date. I tamburi a gradini e le ruote a denti mobili seguono un altro principio, codificando le singole cifre in un meccanismo.",
+          "Uma escala pode tornar legível, de imediato, o intervalo entre duas datas. Tambores escalonados e rodas de pinos seguem outro princípio, codificando cada dígito em um mecanismo."
+        ],
+        "evidence": [
+          "nmah_1127592:0",
+          "nmah_690692:1",
+          "nmah_690752:1"
+        ]
+      }
+    },
+    {
+      "slug": "navigation-measurement",
+      "title": [
+        "Instruments for navigation and measurement",
+        "Strumenti per navigare e misurare",
+        "Instrumentos para navegar e medir"
+      ],
+      "category": "navigation",
+      "cover": "nmah_856140",
+      "introduction": {
+        "text": [
+          "From keeping time at sea to watching the ground from an aircraft, these instruments made position and motion measurable.",
+          "Dall’ora in mare all’osservazione del suolo da un aereo, questi strumenti permisero di misurare posizione e movimento.",
+          "Da marcação da hora no mar à observação do solo de um avião, estes instrumentos permitiram medir posição e movimento."
+        ],
+        "evidence": [
+          "nmah_856140:0",
+          "nmah_1167860:1",
+          "nasm_A19500075025:0"
+        ]
+      },
+      "stages": [
+        {
+          "id": "nmah_856140",
+          "heading": [
+            "Finding longitude with a clock",
+            "Trovare la longitudine con l’orologio",
+            "Encontrando a longitude com um relógio"
+          ],
+          "claims": [
+            {
+              "text": [
+                "The catalogue associates the instrument with Boston clockmaker William Cranch Bond and the War of 1812. It records a voyage to Sumatra in 1818 aboard the U.S. Navy vessel Cyrus.",
+                "La scheda collega lo strumento all’orologiaio di Boston William Cranch Bond e alla guerra del 1812. Registra un viaggio a Sumatra nel 1818 a bordo della nave statunitense Cyrus.",
+                "A ficha associa o instrumento ao relojoeiro de Boston William Cranch Bond e à Guerra de 1812. Ela registra uma viagem a Sumatra em 1818 a bordo do navio americano Cyrus."
+              ],
+              "evidence": [
+                "nmah_856140:1",
+                "nmah_856140:2"
+              ]
+            },
+            {
+              "text": [
+                "At sea, mariners could compare local time with the time at a known place. Each hour of difference corresponded to 15 degrees of longitude.",
+                "In mare si poteva confrontare l’ora locale con quella di un luogo noto. Ogni ora di differenza equivaleva a 15 gradi di longitudine.",
+                "No mar, navegadores podiam comparar a hora local com a hora de um lugar conhecido. Cada hora de diferença correspondia a 15 graus de longitude."
+              ],
+              "evidence": [
+                "nmah_856140:0"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nmah_1167860",
+          "heading": [
+            "Reading the Sun and the compass",
+            "Leggere il Sole e la bussola",
+            "Lendo o Sol e a bússola"
+          ],
+          "claims": [
+            {
+              "text": [
+                "Henry Ware made this patent model for Ralph Reeder’s “Mariner’s Time Compass”, patented in 1847. The museum reports that the invention did not become a commercial success.",
+                "Henry Ware costruì questo modello per la «Mariner’s Time Compass» di Ralph Reeder, brevettata nel 1847. Il museo riferisce che l’invenzione non ebbe successo commerciale.",
+                "Henry Ware fabricou este modelo da “Mariner’s Time Compass” de Ralph Reeder, patenteada em 1847. O museu informa que a invenção não teve sucesso comercial."
+              ],
+              "evidence": [
+                "nmah_1167860:0",
+                "nmah_1167860:1"
+              ]
+            },
+            {
+              "text": [
+                "In its day, Scientific American described the instrument as showing the local deviation of the compass needle, the Sun’s altitude and true time.",
+                "All’epoca Scientific American descrisse lo strumento come capace di mostrare la deviazione locale dell’ago magnetico, l’altezza del Sole e l’ora vera.",
+                "Na época, a Scientific American descreveu o instrumento como capaz de mostrar a variação local da agulha magnética, a altura do Sol e a hora verdadeira."
+              ],
+              "evidence": [
+                "nmah_1167860:1"
+              ]
+            }
+          ],
+          "connection": {
+            "text": [
+              "Bond’s chronometer kept a reference time. Reeder’s compass sought to bring more readings into one instrument, including the altitude of the Sun.",
+              "Il cronometro di Bond conservava un’ora di riferimento. La bussola di Reeder riuniva più letture in uno strumento, tra cui l’altezza del Sole.",
+              "O cronômetro de Bond conservava uma hora de referência. A bússola de Reeder buscava reunir mais leituras em um instrumento, entre elas a altura do Sol."
+            ],
+            "evidence": [
+              "nmah_856140:0",
+              "nmah_1167860:1"
+            ]
+          }
+        },
+        {
+          "id": "nasm_A19500075025",
+          "heading": [
+            "Watching for drift from above",
+            "Osservare la deriva dall’alto",
+            "Observando a deriva do alto"
+          ],
+          "claims": [
+            {
+              "text": [
+                "The B-3 drift meter evolved from earlier Gatty instruments. The Smithsonian records its use aboard bombers and transports when crews could see the ground or water clearly.",
+                "Il misuratore di deriva B-3 derivava dai precedenti strumenti Gatty. Lo Smithsonian ne documenta l’uso su bombardieri e aerei da trasporto quando gli equipaggi vedevano chiaramente il suolo o l’acqua.",
+                "O medidor de deriva B-3 evoluiu de instrumentos Gatty anteriores. O Smithsonian registra seu uso em bombardeiros e aviões de transporte quando a tripulação conseguia ver claramente o solo ou a água."
+              ],
+              "evidence": [
+                "nasm_A19500075025:0"
+              ]
+            }
+          ],
+          "connection": {
+            "text": [
+              "After measuring position at sea, the exhibition turns to the problem of observing drift from the air when the surface is visible.",
+              "Dalla misurazione della posizione in mare, la mostra passa all’osservazione della deriva in volo quando la superficie è visibile.",
+              "Da medição da posição no mar, a exposição passa à observação da deriva em voo quando a superfície está visível."
+            ],
+            "evidence": [
+              "nmah_1167860:1",
+              "nasm_A19500075025:0"
+            ]
+          }
+        }
+      ],
+      "conclusion": {
+        "text": [
+          "Navigators worked with what they could measure. A clock provided a reference time, Reeder’s design combined different readings, and the drift meter relied on a clear view of the surface.",
+          "Chi navigava si serviva di ciò che poteva misurare. Un orologio forniva un’ora di riferimento, lo strumento di Reeder riuniva diverse letture e il misuratore di deriva richiedeva una visuale nitida della superficie.",
+          "Navegadores usavam o que conseguiam medir. Um relógio fornecia uma hora de referência, o projeto de Reeder combinava leituras e o medidor de deriva dependia de uma visão clara da superfície."
+        ],
+        "evidence": [
+          "nmah_856140:0",
+          "nmah_1167860:1",
+          "nasm_A19500075025:0"
+        ]
+      }
+    },
+    {
+      "slug": "learning-to-fly",
+      "category": "transport",
+      "cover": "nasm_A19610048000",
+      "title": [
+        "Learning to fly",
+        "Imparare a volare",
+        "Aprender a voar"
+      ],
+      "introduction": {
+        "text": [
+          "A powered airplane, an experimental turbojet, and a demonstration helicopter show three ways to learn through flight testing.",
+          "Un aereo a motore, un turbogetto sperimentale e un elicottero dimostrativo mostrano tre modi di imparare con le prove di volo.",
+          "Um avião motorizado, um turbojato experimental e um helicóptero de demonstração mostram três maneiras de aprender com testes de voo."
+        ],
+        "evidence": [
+          "nasm_A19610048000:16",
+          "nasm_A19500082000:0",
+          "nasm_A19650240000:6"
+        ]
+      },
+      "stages": [
+        {
+          "id": "nasm_A19610048000",
+          "heading": [
+            "From gliding to powered flight",
+            "Dagli alianti all’aereo a motore",
+            "Dos planadores ao voo motorizado"
+          ],
+          "claims": [
+            {
+              "text": [
+                "The Wright brothers tested three full-size gliders before flight testing their powered aircraft. The museum records their successful powered flights at Kitty Hawk, North Carolina, on December 17, 1903.",
+                "I fratelli Wright collaudarono tre alianti a grandezza naturale prima di provare l’aereo a motore. Il museo documenta i voli riusciti a Kitty Hawk, in Carolina del Nord, il 17 dicembre 1903.",
+                "Os irmãos Wright testaram três planadores em escala natural antes dos ensaios com o avião motorizado. O museu registra os voos bem-sucedidos em Kitty Hawk, na Carolina do Norte, em 17 de dezembro de 1903."
+              ],
+              "evidence": [
+                "nasm_A19610048000:2",
+                "nasm_A19610048000:8"
+              ]
+            },
+            {
+              "text": [
+                "The brothers used wind-tunnel experiments and test flights to guide design decisions. The museum identifies these methods as foundations of modern aeronautical engineering.",
+                "I fratelli usarono esperimenti in galleria del vento e prove di volo per orientare le scelte progettuali. Il museo riconosce in questi metodi alcune basi della moderna ingegneria aeronautica.",
+                "Os irmãos usaram experimentos em túnel de vento e ensaios de voo para orientar decisões de projeto. O museu identifica esses métodos como bases da engenharia aeronáutica moderna."
+              ],
+              "evidence": [
+                "nasm_A19610048000:1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nasm_A19500082000",
+          "heading": [
+            "A turbojet leaves the ground",
+            "Un turbogetto si stacca da terra",
+            "Um turbojato sai do chão"
+          ],
+          "claims": [
+            {
+              "text": [
+                "The W.1X was an experimental engine used in taxi trials that included brief hops. The museum distinguishes those trials from the official 1941 flight of the aircraft with the W.1 engine.",
+                "Il W.1X era un motore sperimentale usato nelle prove di rullaggio, con brevi distacchi da terra. Il museo distingue queste prove dal volo ufficiale del 1941 con il motore W.1.",
+                "O W.1X era um motor experimental usado em testes de táxi com breves saídas do solo. O museu distingue esses testes do voo oficial de 1941 com o motor W.1."
+              ],
+              "evidence": [
+                "nasm_A19500082000:0"
+              ]
+            }
+          ],
+          "connection": {
+            "text": [
+              "The Wrights tested a complete powered airplane. The W.1X record documents a different kind of trial, where a new engine made brief hops during taxi tests.",
+              "I Wright provarono un aereo a motore completo. La scheda del W.1X documenta un altro tipo di prova: i brevi distacchi da terra con un nuovo motore durante il rullaggio.",
+              "Os Wright testaram um avião motorizado completo. A ficha do W.1X documenta outro tipo de teste, em que um motor novo permitiu breves saídas do solo durante o táxi."
+            ],
+            "evidence": [
+              "nasm_A19610048000:16",
+              "nasm_A19500082000:0"
+            ]
+          }
+        },
+        {
+          "id": "nasm_A19650240000",
+          "heading": [
+            "Stabilizing a helicopter in flight",
+            "Stabilizzare un elicottero in volo",
+            "Estabilizando um helicóptero em voo"
+          ],
+          "claims": [
+            {
+              "text": [
+                "Arthur Young’s stabilizer bar on the rotor mast dampened oscillations. This aircraft, the Model 30 Ship 1A, was a demonstration prototype. The Model 47 was the production variant.",
+                "La barra stabilizzatrice di Arthur Young smorzava le oscillazioni del rotore. Il Model 30 Ship 1A qui esposto era un prototipo dimostrativo. La variante di serie fu il Model 47.",
+                "A barra estabilizadora de Arthur Young amortecia as oscilações do rotor. O Model 30 Ship 1A aqui exposto era um protótipo de demonstração. O Model 47 foi a variante de produção."
+              ],
+              "evidence": [
+                "nasm_A19650240000:1",
+                "nasm_A19650240000:3",
+                "nasm_A19650240000:6"
+              ]
+            }
+          ],
+          "connection": {
+            "text": [
+              "The turbojet trials explored how to get a new propulsion system airborne. In the Model 30, the rotor design addressed another problem: keeping a helicopter stable in flight.",
+              "Le prove del turbogetto esploravano come portare in volo un nuovo sistema di propulsione. Nel Model 30 il progetto del rotore affrontava un altro problema: la stabilità dell’elicottero in volo.",
+              "Os testes do turbojato investigaram como levar um novo sistema de propulsão ao ar. No Model 30, o projeto do rotor abordava outro problema: manter um helicóptero estável em voo."
+            ],
+            "evidence": [
+              "nasm_A19500082000:0",
+              "nasm_A19650240000:3"
+            ]
+          }
+        }
+      ],
+      "conclusion": {
+        "text": [
+          "A successful flight answers a particular question. These records make that question visible through the Wrights’ design tests, the W.1X taxi trials, and Arthur Young’s work on rotor stability.",
+          "Ogni prova di volo riuscita risponde a una domanda precisa. Queste schede la rendono visibile attraverso le prove dei Wright, il rullaggio con il W.1X e il lavoro di Arthur Young sulla stabilità del rotore.",
+          "Cada voo de teste bem-sucedido responde a uma pergunta específica. Essas fichas nos mostram a pergunta por trás dos testes dos Wright, dos ensaios de táxi com o W.1X e do trabalho de Arthur Young na estabilidade do rotor."
+        ],
+        "evidence": [
+          "nasm_A19610048000:1",
+          "nasm_A19500082000:0",
+          "nasm_A19650240000:3"
+        ]
+      }
+    }
+  ]
+}

@@ -25,7 +25,7 @@ export default async function LocaleLayout({
   params: Promise<{ locale: string }>;
 }) {
   const locale = await setLocaleFromParams(params);
-  const { Catalog, Discovery, Site } = await getMessages();
+  const { Catalog, Discovery, Exhibitions, Site } = await getMessages();
 
   return (
     <html lang={languages[locale].lang} data-theme="dark" suppressHydrationWarning>
@@ -34,7 +34,7 @@ export default async function LocaleLayout({
         <script dangerouslySetInnerHTML={{ __html: initializeTheme }} />
       </head>
       <body>
-        <NextIntlClientProvider locale={locale} messages={{ Catalog, Discovery, Site }}>
+        <NextIntlClientProvider locale={locale} messages={{ Catalog, Discovery, Exhibitions, Site }}>
           <SiteHeader />
           <main id="main" tabIndex={-1}>{children}</main>
           <SiteFooter />
