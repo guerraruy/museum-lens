@@ -68,6 +68,8 @@
     "page": "Page {page} of {pages}",
     "previous": "Previous",
     "next": "Next",
+    "previousPage": "Previous page",
+    "nextPage": "Next page",
     "viewObject": "View object",
     "breadcrumb": "Object navigation",
     "date": "Catalog date or event",

@@ -68,6 +68,8 @@
     "page": "Pagina {page} di {pages}",
     "previous": "Precedente",
     "next": "Successiva",
+    "previousPage": "Pagina precedente",
+    "nextPage": "Pagina successiva",
     "viewObject": "Vedi l’oggetto",
     "breadcrumb": "Navigazione della scheda",
     "date": "Data o evento in catalogo",
