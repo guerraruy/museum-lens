@@ -118,7 +118,7 @@ The person-day ranges estimate implementation, focused review, and expected adju
 
 ## M7 — Deployment
 
-**Status.** Protected evaluation is staged with the full launch release active in Frankfurt. The separate Neon media project passed the anonymous delivery pilot and holds all 10,000 verified image variants. Vercel Authentication restricts the staged application. M7 remains open for owner approval, public HTTPS cutover, and separately authorized production AI acceptance. [Production runbook](PRODUCTION.md)
+**Status.** The public museum is live at `museumlens.ruyguerra.dev` with application revision `a1e0f52` and collection release `local-8656081ace4d740b`. Focused public acceptance passed with AI disabled and zero paid attempts. Vercel Authentication still protects the evaluation and preview URLs. M7 remains open for separately authorized AI activation, minimal paid smoke tests, and final acceptance. [Production runbook](PRODUCTION.md)
 
 **Goal and dependencies.** Publish the approved collection release at `museumlens.ruyguerra.dev` with verifiable AI operation. It depends on M5, M6, and authorized infrastructure access.
 

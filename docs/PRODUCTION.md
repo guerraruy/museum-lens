@@ -1,6 +1,6 @@
 # Production runbook
 
-M7 is at the protected evaluation gate. Vercel Hobby built application commit `a1e0f524c2249eeda4515ea472a1f2014d1ec03a` from the linked private GitHub repository. The deployment is staged with Vercel Authentication Standard Protection and automatic production-domain assignment off. It reads the active launch release from Neon Free in Frankfurt. The public domain and production AI require owner approval. [Protected evaluation](https://museum-lens-5adiqwyf0-guerraruys-projects.vercel.app)
+The museum launched on December 6, 2026 on Vercel Hobby. Promoted deployment `dpl_HLJKgvL6BktSkvjdrbYN1Z17Btfp` runs application commit `a1e0f524c2249eeda4515ea472a1f2014d1ec03a` and reads the active Neon Free launch release in Frankfurt. Vercel Authentication protects the generated deployment URLs. Automatic production-domain assignment is off, and the default `.vercel.app` hostname redirects to the canonical domain. Production AI is disabled pending separate owner approval. [Public museum](https://museumlens.ruyguerra.dev) · [Protected evaluation](https://museum-lens-5adiqwyf0-guerraruys-projects.vercel.app)
 
 The launch manifest is `scripts/collection/.cache/launch.json`, with SHA-256 `8656081ace4d740b112a6b784bec6b5659bb937735783d0db16941dc0cbe3e0c`. It reproduces release `local-8656081ace4d740b` with 4,984 illustrated objects, 503 complementary records, 14,952 presentations, 5,487 existing vectors, and four revision-bound editorial tours. Keep the manifest and its 10,000 WebP variants in protected storage outside Git. [Collection provenance and local acceptance](COLLECTION.md#m6-local-launch-release)
 
@@ -54,7 +54,7 @@ If anonymous delivery, caching, measured transfer, or account restrictions make 
 
 After the selected pilot passes, upload the release files with the same metadata. For Neon, from the repository root use the following command and verify the hosted object count and total bytes, plus anonymous GETs and checksums for the pilot and a small set of additional variants. Keep existing immutable keys for rollback. Original source and asset credits, licenses, and associations travel with the collection.
 
-The completed hosted inventory matches all **10,000 WebP keys and sizes**, totaling **521,957,474 bytes (521.96 MB)**.
+The completed hosted inventory matches all **10,000 WebP keys and sizes**, totaling **521,957,474 bytes (521.96 MB)**. The upload credential can now be revoked in the `museumlens-media` production branch under **Credentials**. The app uses anonymous reads from the public bucket and has no storage credentials.
 
 ```sh
 aws s3 sync web/public/catalog-media/ s3://museumlens-photos/catalog-media/ \
@@ -70,12 +70,12 @@ Use the existing personal GitHub repository `guerraruy/museum-lens` and owner’
 | --- | --- |
 | `DATABASE_URL` | Sensitive, pooled Neon reader URL. Set in Production for the staged evaluation. Use an isolated database for any separate Preview environment that needs data. |
 | `MUSEUMLENS_MEDIA_BASE_URL` | Anonymous HTTPS directory that contains `catalog-media/`. |
-| `MUSEUMLENS_PUBLIC_ORIGIN` | Leave empty for evaluation. At publication, set `https://museumlens.ruyguerra.dev` in Production. |
+| `MUSEUMLENS_PUBLIC_ORIGIN` | Production uses `https://museumlens.ruyguerra.dev`. A pre-launch evaluation can leave this empty. |
 | `MUSEUMLENS_PUBLIC_AI_ENABLED` | Set `false` until AI activation is explicitly approved. |
 | `MUSEUMLENS_PUBLIC_VISITOR_SECRET` | Sensitive, server-only. Generate a 32-byte value with `openssl rand -hex 32`. Use a separate value if configuring a separate Preview. |
 | `MUSEUMLENS_PUBLIC_CACHE_SECRET` | Sensitive, server-only. Generate a second distinct 32-byte hex secret for Production. |
-| `MUSEUMLENS_PUBLIC_NETWORK` | Use `vercel-direct` for the direct Vercel evaluation with AI off. Verify the trusted header there and again through the final DNS-only hostname before enabling AI. |
-| `MUSEUMLENS_PUBLIC_API_KEY` | Sensitive, Production only. The owner adds the dedicated replacement key after authorization. |
+| `MUSEUMLENS_PUBLIC_NETWORK` | Production uses `vercel-direct`. Vercel receives public traffic directly through the DNS-only hostname. |
+| `MUSEUMLENS_PUBLIC_API_KEY` | Reserved for the owner-entered replacement key as a Secret in the Production environment. Unset at launch. |
 | `MIGRATION_DATABASE_URL`, `MUSEUMLENS_COLLECTION_DATABASE_URL`, `MUSEUMLENS_USAGE_ADMIN_DATABASE_URL` | Owner workstation only. Use direct URLs and the appropriate owner or importer role. |
 
 Keep the Vercel system environment variables enabled. Leave development and offline API credentials out of hosted environments. With the database switch off and the evaluation key absent, validate the unique deployment URL rejects anonymous access and works for the signed-in owner. Check home and filtered gallery in all three languages, pagination, a Deutsches Museum and a Smithsonian record, the light theme, mobile image enlargement, original references and licenses, editorial visits, the technical panel for a catalog search, and a discovery that falls back with AI off. Check security headers, signed cookie attributes, origin validation, and an empty production attempts ledger. Measure first database-backed response after Neon idles and several warm or concurrent reads. Inspect the Vercel function region and Neon pool metrics. Use one controlled pair of requests and the resulting pseudonymous admission counters to verify Vercel’s trusted header handling without recording the header value. [Vercel request headers](https://vercel.com/docs/headers/request-headers)
@@ -84,7 +84,9 @@ Hosted acceptance covered the English home and Smithsonian hero, Italian filteri
 
 After 335 seconds of inactivity, the protected home returned the complete collection in **1,125 ms to first byte**. Two warm reads took **200 ms and 138 ms**. The pooled SQL check showed that the Neon compute had started one second earlier. The production database switch was off and the paid-attempt count was zero after acceptance.
 
-After the owner approves the protected evaluation, set the canonical origin and stage the same application commit and collection revision again with AI off. Add only `museumlens.ruyguerra.dev` as a production domain and use the exact CNAME target Vercel provides, with Cloudflare **DNS only** so requests reach Vercel directly. Confirm the DNS record and certificate status, then promote the approved revision. Verify HTTPS, canonical and localized Open Graph metadata, reciprocal `hreflang`, `robots.txt`, and `sitemap.xml`. Confirm that free-form results stay in POST responses and temporary visits carry `noindex`. Use the protected deployment URL for owner checks.
+The `ruyguerra.dev` Cloudflare zone has a single launch record, a DNS-only CNAME from `museumlens` to `3a2d6c6f43b8e5e0.vercel-dns-017.com` with TTL Auto. Vercel verified the CNAME and issued the TLS certificate before promotion. Public acceptance confirmed unauthenticated HTTPS, the HTTP redirect, all three languages, gallery and editorial navigation, public WebP delivery, and the AI-disabled catalog fallback. Canonical and Open Graph URLs, localized `hreflang`, and `robots.txt` point to the public domain. The sitemap contains 14,985 localized canonical URLs. Temporary exhibitions carry `noindex`, and free-form results use POST. Both the original evaluation and the promoted deployment's generated URL still require Vercel sign-in. The production ledger recorded zero paid attempts after publication.
+
+For future releases, stage the approved application revision with the intended production environment and confirm its collection revision. Use the protected deployment URL for owner checks. Promote the approved deployment to the existing public domain and repeat the focused publication checks.
 
 ## AI controls and reconciliation
 
@@ -101,7 +103,7 @@ node --env-file=../db/local/.env.production --conditions=react-server --import t
   scripts/usage.ts disable --scope=production
 ```
 
-For activation after separate approval, install the key and set the Vercel flag to `true` for Production and redeploy. Verify both limits and the staged configuration while the database switch is still off. Run the same owner command with `enable` only after final AI authorization. Run the separately authorized minimal discovery and exhibition checks and verify ledger receipts. If an issue occurs, use `disable` immediately. Also return the Vercel flag to `false` before the next deployment. Confirm conventional browsing and editorial visits continue.
+The owner can enter the dedicated replacement key directly in **Vercel → museum-lens → Settings → Environment Variables** as `MUSEUMLENS_PUBLIC_API_KEY`, with type **Secret** and **Production** as the only target. Keep the environment and database switches off while preparing the key. After explicit activation approval, stage with `MUSEUMLENS_PUBLIC_AI_ENABLED=true` in Production, verify the limits and configuration, and promote the approved build. Run the same owner command with `enable` after verification. Run the separately authorized minimal discovery and exhibition checks and verify ledger receipts. If an issue occurs, use `disable` immediately. Also return the Vercel flag to `false` before the next deployment. Confirm conventional browsing and editorial visits continue.
 
 Use the same CLI with `pending` to list unknown reservations and `prune` for expired visitor and cache data. With the direct owner connection, use `reconcile --attempt=<uuid> --nanos=<integer> --evidence=<receipt>` only after verifying a specific dispatch charge. Use `review --attempt=<uuid> --evidence=<receipt>` after investigating a discrepancy or provider block. Keep unresolved reservations until there is per-attempt evidence. [Detailed Budget Guard commands](DISCOVERY.md#public-ai-access-and-owner-controls)
 

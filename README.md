@@ -2,7 +2,7 @@
 
 An independent digital museum of the history of science, technology, and inventions. Explore objects from Smithsonian Open Access and the Deutsches Museum through an illustrated gallery and editorial tours in English, Italian, and Brazilian Portuguese. MuseumLens uses Next.js, TypeScript, PostgreSQL, pgvector, and LangChain for source-grounded discovery and personalized exhibitions.
 
-The validated launch collection has 4,984 illustrated objects and 503 complementary sources. It is running in a protected Vercel evaluation with AI paused. Public launch is pending owner approval. [Production runbook](docs/PRODUCTION.md)
+The public museum has 4,984 illustrated objects, 503 complementary sources, and four editorial exhibitions. AI-assisted discovery and personalized exhibition generation are paused while production activation is pending. [Visit MuseumLens AI](https://museumlens.ruyguerra.dev) · [Production runbook](docs/PRODUCTION.md)
 
 ## Running locally
 
