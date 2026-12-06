@@ -1,6 +1,6 @@
 # Production runbook
 
-M7 is in preparation. Neon Free projects `museumlens-production` and `museumlens-media` exist in Frankfurt. The database uses PostgreSQL 17. The Vercel dashboard shows the owner’s Hobby scope. Hosted import, media qualification, and the protected Vercel evaluation are pending. The public domain and production AI are pending owner approval.
+M7 is at the protected evaluation gate. Vercel Hobby built application commit `a1e0f524c2249eeda4515ea472a1f2014d1ec03a` from the linked private GitHub repository. The deployment is staged with Vercel Authentication Standard Protection and automatic production-domain assignment off. It reads the active launch release from Neon Free in Frankfurt. The public domain and production AI require owner approval. [Protected evaluation](https://museum-lens-5adiqwyf0-guerraruys-projects.vercel.app)
 
 The launch manifest is `scripts/collection/.cache/launch.json`, with SHA-256 `8656081ace4d740b112a6b784bec6b5659bb937735783d0db16941dc0cbe3e0c`. It reproduces release `local-8656081ace4d740b` with 4,984 illustrated objects, 503 complementary records, 14,952 presentations, 5,487 existing vectors, and four revision-bound editorial tours. Keep the manifest and its 10,000 WebP variants in protected storage outside Git. [Collection provenance and local acceptance](COLLECTION.md#m6-local-launch-release)
 
@@ -13,7 +13,8 @@ Run these commands from `web/` with Node.js 24 and dependencies installed via `n
 ```sh
 node --env-file=../db/local/.env.production scripts/database.mjs migrate
 node --env-file=../db/local/.env.production scripts/database.mjs access
-node --env-file=../db/local/.env.production.roles scripts/collection.mjs +  --neon import ../scripts/collection/.cache/launch.json
+node --env-file=../db/local/.env.production.roles scripts/collection.mjs \
+  --neon import ../scripts/collection/.cache/launch.json
 ```
 
 The migrator owns the schema, the direct importer can write only collection tables, and the pooled reader can read the catalog and operate the online AI guard. The import commits an isolated staging release and can be retried after interruption. All records and vector values come from the reviewed package. The migrations create an empty online accounting environment with the public switch off. The source database, its query caches and identifiers, saved personalized exhibitions, and offline spending files stay local.
@@ -21,24 +22,31 @@ The migrator owns the schema, the direct importer can write only collection tabl
 Once the media upload is verified, activate the release and check the pooled connection.
 
 ```sh
-node --env-file=../db/local/.env.production.roles scripts/collection.mjs +  --neon activate ../scripts/collection/.cache/launch.json
+node --env-file=../db/local/.env.production.roles scripts/collection.mjs \
+  --neon activate ../scripts/collection/.cache/launch.json
 node --env-file=../db/local/.env.production.roles scripts/collection.mjs --neon inspect
-node --env-file=../db/local/.env.production.roles --conditions=react-server +  scripts/database.mjs check
+node --env-file=../db/local/.env.production.roles --conditions=react-server \
+  scripts/database.mjs check
 ```
 
 Activation verifies the imported release and local media hashes before updating `active_release` in one transaction. Record `pg_database_size(current_database())`, counts for the active release, and the hosted project’s PostgreSQL and public transfer usage in the Neon Console. Validate editorial tour references in the hosted application.
 
+The initial hosted activation validated all 5,487 records. PostgreSQL 17.12 with pgvector 0.8.7 reported **144,228,352 bytes (144.23 MB)** for the database. All six migrations were applied. Direct migrator and importer connections and the pooled reader negotiated verified TLS 1.3. The reader has read-only catalog access. The production accounting tables started empty, and the database AI switch is off.
+
 ## Media pilot and upload
 
-In `museumlens-media`, the bucket `museumlens-photos` needs **Public read** access. Create a branch-scoped `storage:write` credential for the upload. In the ignored `db/local/.env.media`, keep `AWS_ACCESS_KEY_ID` (the token ID), `AWS_SECRET_ACCESS_KEY`, `AWS_ENDPOINT_URL_S3`, and `AWS_REGION`. Load these variables in the uploader’s shell with a dedicated AWS CLI configuration that uses S3 path-style addressing. The front end needs only `MUSEUMLENS_MEDIA_BASE_URL`, the public HTTPS branch endpoint plus `/museumlens-photos/`. Revoke the upload credential when the upload is finished. [Neon buckets](https://neon.com/docs/storage/buckets) · [Storage credentials](https://neon.com/docs/storage/authentication)
+The selected provider is Neon Object Storage in the separate Frankfurt `museumlens-media` project. The bucket `museumlens-photos` has **Public read** access. Use a branch-scoped `storage:write` credential for uploads. In the ignored `db/local/.env.media`, keep `AWS_ACCESS_KEY_ID` (the token ID), `AWS_SECRET_ACCESS_KEY`, `AWS_ENDPOINT_URL_S3`, and `AWS_REGION`. Load these variables in the uploader’s shell with a dedicated AWS CLI configuration that uses S3 path-style addressing. Set `AWS_REQUEST_CHECKSUM_CALCULATION` and `AWS_RESPONSE_CHECKSUM_VALIDATION` to `when_required` for the Neon endpoint. The app uses only `MUSEUMLENS_MEDIA_BASE_URL`, the public HTTPS branch endpoint plus `/museumlens-photos/`. Revoke the upload credential when the upload is finished. [Neon buckets](https://neon.com/docs/storage/buckets) · [Storage credentials](https://neon.com/docs/storage/authentication)
 
 Select the compact and large variants of an illustrated Smithsonian record and a Deutsches Museum record from the launch manifest. Stage those existing files under `catalog-media/` in a temporary directory. Capture the media project’s Network transfer baseline. Using the upload credential, copy the pilot directory with the following options.
 
 ```sh
-aws s3 cp "$MUSEUMLENS_PILOT_DIR/catalog-media/" s3://museumlens-photos/catalog-media/ +  --recursive --content-type image/webp --cache-control 'public, max-age=31536000, immutable'
+aws s3 cp "$MUSEUMLENS_PILOT_DIR/catalog-media/" s3://museumlens-photos/catalog-media/ \
+  --recursive --content-type image/webp --cache-control 'public, max-age=31536000, immutable'
 ```
 
 Use the anonymous URLs in a fresh desktop and high-density mobile browser. Compare dimensions, SHA-256, MIME type and size to the manifest. Record `Cache-Control`, `ETag`, repeat browser transfer, and a conditional request if supported. Check the media project’s transfer meter after its reporting delay. Record the observed window and any rounding. A browser’s total page transfer includes HTML, JavaScript, and fonts. Count media-origin response bytes separately from browser cache hits and page totals.
+
+The pilot used both derivatives of the Smithsonian Hubble model (CC0) and the Deutsches Museum IBM 650 (CC BY-SA 4.0). All four anonymous GETs returned `image/webp`, the expected dimensions and SHA-256, and `Cache-Control: public, max-age=31536000, immutable`. They transferred **805,308 bytes of image bodies** from the Neon origin. Conditional requests returned `304` with empty bodies. The desktop Chromium pilot chose the 46,112-byte compact IBM image and the 3× mobile pilot chose the 242,948-byte large image. Chromium reported 46,409 and 243,462 bytes of cold image network transfer respectively, and zero on the repeat view. These measurements cover the sample image requests. A provider-metered delta for the individual pilot is unavailable from the Neon Free project usage API. [Neon consumption metrics](https://neon.com/platforms)
 
 Neon serves public buckets from their own region and counts image-origin transfer against the project’s 5 GB monthly allowance. An exhausted media project can stop serving images through the reset while the separate database project remains available. The previously measured 1.17 MB desktop and 2.65 MB high-density mobile visits imply roughly 4,270 or 1,885 cold visits if their entire page transfers were metered as image bytes. Those are conservative planning figures. Use observed media-origin bytes for the actual estimate. [Neon usage limits](https://neon.com/faqs/free-plan-limits-and-quotas) · [Object Storage delivery](https://neon.com/docs/storage/overview) · [Neon platform terms](https://neon.com/platform-terms)
 
@@ -46,8 +54,12 @@ If anonymous delivery, caching, measured transfer, or account restrictions make 
 
 After the selected pilot passes, upload the release files with the same metadata. For Neon, from the repository root use the following command and verify the hosted object count and total bytes, plus anonymous GETs and checksums for the pilot and a small set of additional variants. Keep existing immutable keys for rollback. Original source and asset credits, licenses, and associations travel with the collection.
 
+The completed hosted inventory matches all **10,000 WebP keys and sizes**, totaling **521,957,474 bytes (521.96 MB)**.
+
 ```sh
-aws s3 sync web/public/catalog-media/ s3://museumlens-photos/catalog-media/ +  --exclude '*' --include '*.webp' --content-type image/webp +  --cache-control 'public, max-age=31536000, immutable'
+aws s3 sync web/public/catalog-media/ s3://museumlens-photos/catalog-media/ \
+  --exclude '*' --include '*.webp' --content-type image/webp \
+  --cache-control 'public, max-age=31536000, immutable'
 ```
 
 ## Protected evaluation and publication
@@ -62,13 +74,17 @@ Use the existing personal GitHub repository `guerraruy/museum-lens` and owner’
 | `MUSEUMLENS_PUBLIC_AI_ENABLED` | Set `false` until AI activation is explicitly approved. |
 | `MUSEUMLENS_PUBLIC_VISITOR_SECRET` | Sensitive, server-only. Generate a 32-byte value with `openssl rand -hex 32`. Use a separate value if configuring a separate Preview. |
 | `MUSEUMLENS_PUBLIC_CACHE_SECRET` | Sensitive, server-only. Generate a second distinct 32-byte hex secret for Production. |
-| `MUSEUMLENS_PUBLIC_NETWORK` | Set `vercel-direct` only after verifying the Vercel network header on a direct protected deployment. |
+| `MUSEUMLENS_PUBLIC_NETWORK` | Use `vercel-direct` for the direct Vercel evaluation with AI off. Verify the trusted header there and again through the final DNS-only hostname before enabling AI. |
 | `MUSEUMLENS_PUBLIC_API_KEY` | Sensitive, Production only. The owner adds the dedicated replacement key after authorization. |
 | `MIGRATION_DATABASE_URL`, `MUSEUMLENS_COLLECTION_DATABASE_URL`, `MUSEUMLENS_USAGE_ADMIN_DATABASE_URL` | Owner workstation only. Use direct URLs and the appropriate owner or importer role. |
 
 Keep the Vercel system environment variables enabled. Leave development and offline API credentials out of hosted environments. With the database switch off and the evaluation key absent, validate the unique deployment URL rejects anonymous access and works for the signed-in owner. Check home and filtered gallery in all three languages, pagination, a Deutsches Museum and a Smithsonian record, the light theme, mobile image enlargement, original references and licenses, editorial visits, the technical panel for a catalog search, and a discovery that falls back with AI off. Check security headers, signed cookie attributes, origin validation, and an empty production attempts ledger. Measure first database-backed response after Neon idles and several warm or concurrent reads. Inspect the Vercel function region and Neon pool metrics. Use one controlled pair of requests and the resulting pseudonymous admission counters to verify Vercel’s trusted header handling without recording the header value. [Vercel request headers](https://vercel.com/docs/headers/request-headers)
 
-After the owner approves the protected evaluation, set the canonical origin and stage the same application commit and collection revision again with AI off. Add only `museumlens.ruyguerra.dev` as a production domain and use the exact CNAME target Vercel provides, with Cloudflare **DNS only** so requests reach Vercel directly. Verify HTTPS, canonical and localized Open Graph metadata, reciprocal `hreflang`, `robots.txt`, and `sitemap.xml`. Keep free-form results in POST responses and verify temporary visits carry `noindex`. Promote the approved revision. Use the existing production domain for public traffic and the protected deployment URL for owner checks.
+Hosted acceptance covered the English home and Smithsonian hero, Italian filtering and pagination, the Brazilian Portuguese IBM record and enlargement on mobile, both themes, all four editorial tours in the catalog, and the original citations in the telegraphy tour. Catalog discovery returned the pause notice and rendered its expandable technical panel. Vercel reported successful cold and warm discovery invocations in `fra1`. The evaluation disallows crawlers and marks temporary visits `noindex`. Cross-origin POSTs returned `403`. The signed visitor cookie had `Secure`, `HttpOnly`, `SameSite=Lax`, `Path=/`, and a 24-hour lifetime. Two direct requests with different client-supplied forwarding headers produced one shared network counter and two distinct visitor counters. Temporary test access was revoked, and anonymous requests to the evaluation URL redirect to Vercel authentication.
+
+After 335 seconds of inactivity, the protected home returned the complete collection in **1,125 ms to first byte**. Two warm reads took **200 ms and 138 ms**. The pooled SQL check showed that the Neon compute had started one second earlier. The production database switch was off and the paid-attempt count was zero after acceptance.
+
+After the owner approves the protected evaluation, set the canonical origin and stage the same application commit and collection revision again with AI off. Add only `museumlens.ruyguerra.dev` as a production domain and use the exact CNAME target Vercel provides, with Cloudflare **DNS only** so requests reach Vercel directly. Confirm the DNS record and certificate status, then promote the approved revision. Verify HTTPS, canonical and localized Open Graph metadata, reciprocal `hreflang`, `robots.txt`, and `sitemap.xml`. Confirm that free-form results stay in POST responses and temporary visits carry `noindex`. Use the protected deployment URL for owner checks.
 
 ## AI controls and reconciliation
 
@@ -79,8 +95,10 @@ The versioned migration sets US$0.50 per UTC day, US$5.00 per UTC month, 10 paid
 From `web/`, use the hosted role file for status and the owner connection for changes. The owner connection file can set `MUSEUMLENS_USAGE_ADMIN_DATABASE_URL` explicitly. When absent, the CLI uses that file’s `MIGRATION_DATABASE_URL`.
 
 ```sh
-node --env-file=../db/local/.env.production.roles --conditions=react-server --import tsx +  scripts/usage.ts status --scope=production
-node --env-file=../db/local/.env.production --conditions=react-server --import tsx +  scripts/usage.ts disable --scope=production
+node --env-file=../db/local/.env.production.roles --conditions=react-server --import tsx \
+  scripts/usage.ts status --scope=production
+node --env-file=../db/local/.env.production --conditions=react-server --import tsx \
+  scripts/usage.ts disable --scope=production
 ```
 
 For activation after separate approval, install the key and set the Vercel flag to `true` for Production and redeploy. Verify both limits and the staged configuration while the database switch is still off. Run the same owner command with `enable` only after final AI authorization. Run the separately authorized minimal discovery and exhibition checks and verify ledger receipts. If an issue occurs, use `disable` immediately. Also return the Vercel flag to `false` before the next deployment. Confirm conventional browsing and editorial visits continue.

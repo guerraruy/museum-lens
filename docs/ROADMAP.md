@@ -118,7 +118,7 @@ The person-day ranges estimate implementation, focused review, and expected adju
 
 ## M7 — Deployment
 
-**Status.** In preparation. The Frankfurt Neon Free database project and separate media pilot project exist. The production-oriented build and local reconstruction of the exact launch release passed. Hosted import, media qualification, and protected Vercel evaluation are pending. The public domain and production AI remain behind the owner approval gate. [Production runbook](PRODUCTION.md)
+**Status.** Protected evaluation is staged with the full launch release active in Frankfurt. The separate Neon media project passed the anonymous delivery pilot and holds all 10,000 verified image variants. Vercel Authentication restricts the staged application. M7 remains open for owner approval, public HTTPS cutover, and separately authorized production AI acceptance. [Production runbook](PRODUCTION.md)
 
 **Goal and dependencies.** Publish the approved collection release at `museumlens.ruyguerra.dev` with verifiable AI operation. It depends on M5, M6, and authorized infrastructure access.
 

@@ -73,3 +73,8 @@ Desktop.ini
 
 # Local collection photo derivatives
 /web/public/catalog-media/
+
+# Production credentials
+/db/local/.env.production
+/db/local/.env.production.roles
+/db/local/.env.media
