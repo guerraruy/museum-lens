@@ -2,7 +2,7 @@
 
 An independent digital museum of the history of science, technology, and inventions. Explore objects from Smithsonian Open Access and the Deutsches Museum through an illustrated gallery and editorial tours in English, Italian, and Brazilian Portuguese. MuseumLens uses Next.js, TypeScript, PostgreSQL, pgvector, and LangChain for source-grounded discovery and personalized exhibitions.
 
-The public museum has 4,984 illustrated objects, 503 complementary sources, and four editorial exhibitions. AI-assisted discovery and personalized exhibition generation are paused while production activation is pending. [Visit MuseumLens AI](https://museumlens.ruyguerra.dev) · [Production runbook](docs/PRODUCTION.md)
+The public museum has 4,984 illustrated objects, 503 complementary sources, and four editorial exhibitions. AI-assisted discovery and personalized exhibition generation are available within the public spending and visitor limits. [Visit MuseumLens AI](https://museumlens.ruyguerra.dev) · [Production runbook](docs/PRODUCTION.md)
 
 ## Running locally
 
@@ -28,7 +28,7 @@ To stop, press `Ctrl+C` in the Next.js terminal and run `npm run db:stop` in `we
 
 Home and Explore accept catalog terms and natural-language questions in all three visitor languages. The local app keeps conventional search available by default. To enable the authorized paid pilot, use the dedicated development project and follow the [discovery setup and evaluation guide](docs/DISCOVERY.md).
 
-Use the Budget Guard owner commands to inspect spend, pause new paid requests, and reconcile unknown charges. Public limits are ready for M7 activation. [Public access and owner controls](docs/DISCOVERY.md#public-ai-access-and-owner-controls)
+Use the Budget Guard owner commands to inspect spend, pause new paid requests, and reconcile unknown charges. [Public access and owner controls](docs/DISCOVERY.md#public-ai-access-and-owner-controls)
 
 ## Exhibitions
 

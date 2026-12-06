@@ -6,6 +6,10 @@ English is the canonical language for project documentation, source code and ide
 
 Preserve deliberate localization, original museum records, quotations, official credits, proper names, source identifiers, multilingual evaluation inputs, historical evidence, language-specific fixtures, approved prototype content and design references, and attribution and licensing requirements. Preserve frozen research artifacts and existing identifiers where renaming would break compatibility.
 
+## Credential handling
+
+Use authenticated CLI tools and operational scripts for credential-related work. Verify settings through metadata and let approved tools consume secrets directly. Target hosted projects explicitly to avoid linking workflows that download tokens. Never retrieve or print secret values, export hosted secrets, dump environments, enable authentication debugging, or use browser automation, desktop snapshots, screenshots, clipboard inspection, or graphical previews for credential work. Ask the owner to verify settings that cannot be checked safely. Credential creation and rotation belong to the owner.
+
 ## Development
 
 - Deliver coherent increments. Group work from the same workflow, proceed independently within the authorized scope, and involve the owner only for consequential decisions, external or financial authorization, or genuine blockers.
