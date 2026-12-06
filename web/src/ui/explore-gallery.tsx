@@ -183,12 +183,10 @@ export function ExploreGallery({ initial, filters, introduction }: {
               <p className="object-meta" role="status">{pending ? discovery("loading") : results && t("count", { count: results.total })}</p>
               {result && <p className="discovery-strategy">{discovery(`strategies.${result.strategy}`)}</p>}
             </div>
-            <div className="results-actions">
-              {pageControls("top")}
-              {results && results.total > 0 && <RandomObject key={requestKey} filters={filters} query={query}
-                exact={result?.strategy === "exact"}
-                visible={result?.strategy === "grounded" || result?.strategy === "semantic" ? result.gallery.objects : undefined} />}
-            </div>
+            {results && results.total > 0 && <RandomObject key={requestKey} filters={filters} query={query}
+              exact={result?.strategy === "exact"}
+              visible={result?.strategy === "grounded" || result?.strategy === "semantic" ? result.gallery.objects : undefined} />}
+            {pageControls("top")}
           </div>
           {result && <DiscoveryNotes result={result} query={query} search={search} searchCatalog={() => switchMode("catalog")}
             retry={() => switchMode("auto")} browse={() => search("")} />}
