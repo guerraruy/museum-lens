@@ -1,5 +1,87 @@
 # Local collection and expansion estimate
 
+## M6 launch preparation and catalog preview
+
+**Status on December 6, 2026.** The offline preparation key reached its provider-enforced monthly spend limit. M6 is open. The primary local museum retains `local-6151377d00ab5072`, with complete embedding coverage and its existing AI configuration. The isolated catalog preview, `local-ff3f188ccbd42e06`, contains 3,663 illustrated objects and 503 complementary records. Discovery and personalized generation are disabled in the preview while it has embedding gaps. All 2,426 records and vectors in the prior release carry forward exactly, including their localized presentations, media associations, and 12 source revisions used by the four editorial exhibitions.
+
+### Selection and review
+
+The launch selection clears 3,010 additional photographs for a potential 4,984 illustrated objects. It uses the two existing museum projections and the canonical whole-record format. The review sought substantial descriptions, distinct objects within a series, qualified dates, and photographs with explicit resource rights. It included sparse records where the photographed specimen adds value. It strengthened periods and techniques in astronomy, timekeeping, communications, computing, and other collections identified during discovery and exhibition work. The Smithsonian pool yielded six additional astronomy objects against a provisional 22. Photo availability and duplicate checks account for the difference.
+
+The catalog preview includes the 1,689 newly translated objects with settled responses. It has 10,989 presentations, with 3,663 each in English, Italian, and Brazilian Portuguese. The 51 reviewed complementary additions provide original-language evidence, including submarine and terrestrial communication methods, orbit calculation and tracking, clock and relay mechanisms, medical instrumentation, and electrical transmission. They reuse all 51 exact research vectors and have no presentations or media. The other 197 evaluated complementary sources were left out after screening for substantive novelty and reviewing context. Examples include repeated instrument descriptions, references without technical substance, and sources of limited relevance. [Complementary selection](../scripts/collection/launch-evidence.json)
+
+| Primary theme | Illustrated SI | Illustrated DM | Complementary SI | Complementary DM |
+| --- | ---: | ---: | ---: | ---: |
+| Astronomy and space exploration | 118 | 428 | 56 | 1 |
+| Physics and scientific instruments | 176 | 430 | 57 | 1 |
+| Medicine and biology | 159 | 422 | 54 | 2 |
+| Communication | 198 | 405 | 50 | 4 |
+| Computing and mathematics | 172 | 125 | 47 | 17 |
+| Transport and aviation | 240 | 126 | 60 | 18 |
+| Navigation and timekeeping | 192 | 123 | 64 | 1 |
+| Energy and industry | 228 | 121 | 56 | 15 |
+| **Total** | **1,483** | **2,180** | **444** | **59** |
+
+All included presentations passed the structured-output contract. A 32-image representative review covered both institutions and every theme. The factual review used original records and the submitted fields to check dates, makers, model status, and alt text. Editorial amendments restore the qualified Pepys attribution, distinguish Bronstrup's press from Ramage's design, assign the 1896 date to Langley's flight, identify the Lunar Reconnaissance Orbiter camera as a flight spare, and separate the SUMER qualification model from the instrument flown on SOHO. The canonical source text and revision hashes stayed intact. Some sparse records have short labels. [Reviewed amendments](../scripts/collection/launch-overrides.json)
+
+Photo selection rejected 194 visual candidates. Of those, 156 would have repeated titles or concentrated a series, 15 reused a photograph, 19 encountered museum HTTP errors, and four photographs were too small. Separately, 22 provider responses stopped at the configured output limit. Two bounded retry requests were refused by the key's hard limit. Their corresponding objects are counted with the unresolved translations. The preview excludes 1,301 pending and 20 rejected translation inputs.
+
+### Spending and recovery
+
+The preparation project confirmed access to `gpt-6-luna` and `text-embedding-3-large`. Standard preflight counted 3,010 missing label bundles and 3,010 missing whole-record vectors. The estimate used 2,976,763 translation input tokens, an output ceiling of 1,956,500 tokens, and 1,249,502 embedding tokens. The projection was US$1.43836156, or US$1.79795195 with 25% headroom. The offline ledger carried US$0.41433389 settled from M1. [Luna pricing](https://developers.openai.com/api/docs/models/gpt-6-luna) · [Embedding pricing](https://developers.openai.com/api/docs/models/text-embedding-3-large)
+
+| Offline preparation accounting | USD |
+| --- | ---: |
+| M6 settled from reported token usage | 0.47159150 |
+| Cumulative offline settled, including M1 | 0.88592539 |
+| Held M6 reservations for 1,301 unresolved attempts | 1.05675990 |
+| Remaining from the additional M6 allowance after settlements and holds | 0.47164860 |
+
+OpenAI returned `api_key_spend_limit_exceeded` when retrying two truncated labels. The earlier unresolved attempts remain in the ledger at their full reservations. The preparation runner now reports the bounded provider error code and stops after clustered uncertain requests. Recovery requires restored access on a dedicated offline key and provider reconciliation for the held attempts before any of those labels are retried. The launch still needs 1,321 label bundles and 3,010 illustrated vectors if all screened objects proceed. The provisional preview has 2,477 compatible vectors and no new vector charges. Its 1,689 unindexed illustrated objects require vectors before a full semantic release. [OpenAI error codes](https://developers.openai.com/api/docs/guides/error-codes)
+
+The approved M1 pilot and the prior presentation cache stay in place. The command uses Standard GPT-6 Luna with the approved structured label contract. An optional bounded retry keeps the same contract and raises only the output ceiling after confirmed output truncation. Embedding requests may group several complete documents. Each returned vector is bound to the exact canonical hash, model and dimension and stored as Float32. Resume with the existing ignored ledger and retained screening receipts. The `plan` command reads the ledger without dispatching API requests.
+
+```sh
+.venv/bin/python scripts/collection/launch.py screen
+.venv/bin/python scripts/collection/launch.py media
+.venv/bin/python scripts/collection/launch.py plan --ceiling-usd 2.41433389
+.venv/bin/python scripts/collection/launch.py preview
+```
+
+Use the preview package only in a local review database with AI disabled. Once the offline key and held attempts are resolved, use the guarded `translate`, `retry` and `embed` phases with the applicable cumulative ceiling. The `release` phase requires settled vectors for the admitted records and writes the regular `launch.json` package for transactional import, validation and activation. Keep `discovery.json` and its media for rollback.
+
+### Capacity and hosted readiness
+
+The preview uses **379,325,910 bytes** across 7,358 WebP files. The prior release uses **211,970,912 bytes** across 3,980 files, and every prior file is shared with the preview. The full screened photo set, including the prior release and approved alternate views, occupies **521,957,474 bytes** across 10,000 files. Variants retain the original proportions and include checksums, transformation metadata and asset-specific licenses. Unadmitted photos remain local for resumption.
+
+The isolated PostgreSQL 17 database holding the prior release and preview uses **114,841,267 bytes**. Physical table sizes include TOAST. PostgreSQL shares source revisions, media assets and vectors by their existing keys. Both release memberships and their presentations remain available for rollback.
+
+| PostgreSQL allocation | Bytes |
+| --- | ---: |
+| Stable records and source revisions, table storage | 22,396,928 |
+| Localized presentations, table storage | 12,263,424 |
+| Embeddings, table storage | 20,979,712 |
+| All indexes on public relations | 30,982,144 |
+
+A cold Chromium visit to Home, a 12-card gallery page, and one object with its related cards transferred **1.17 MB on desktop** and **2.65 MB on a high-density mobile viewport**. The script scrolled to load the relevant photographs, and the mobile browser selected larger responsive variants. Repeating the visit with the local browser cache transferred 7.5 KB and 8.7 KB respectively in revalidation traffic. If every visit were cold and hit the media origin, 5 GB would cover roughly 4,276 desktop or 1,889 mobile visits on those paths, or about 3,421 and 1,511 with 20% headroom. Actual origin usage depends on visitor paths and deployed cache behavior.
+
+Neon lists 1 GB of PostgreSQL storage, 100 CU-hours, and 5 GB of monthly public transfer per Free project. A separate Free media project has 5 GB of object storage and its own 5 GB monthly transfer allowance. Anonymous reads require a `public_read` bucket, and the media service serves from the project region without a built-in CDN. Provider terms and the source-specific CC0 and CC BY-SA 4.0 obligations apply. M7 must verify Free access in an available region, upload a small set with the correct MIME and cache headers, confirm anonymous browser delivery and origin metering, and measure hosted database and media transfer before a full upload. [Neon pricing](https://neon.com/pricing) · [Transfer limits](https://neon.com/faqs/free-plan-limits-and-quotas) · [Public buckets](https://neon.com/docs/storage/buckets) · [Platform terms](https://neon.com/platform-terms) · [Collection rights](../research/collection-expansion/sources-and-licenses.json)
+
+### Focused local validation
+
+The existing importer validated the isolated preview's 4,166 entries, including stable identifiers, source revisions, rights, translations, image hashes and eligible vectors. The preview pointer was rolled back to the prior release and promoted again with the same activation command. Chromium checked desktop and mobile Home, filtered pagination, random discovery, sample new objects, photo enlargement, related images and all four editorial tours. An Italian astronomy page contained six new objects, and conventional search found the pictured SUMER qualification model by its stable ID. A cached Portuguese timekeeping question still returned its grounded result on the primary release and missed in the isolated preview. The app retained the approved interface and artwork. The production build and the focused offline preparation checks passed. M6 used **US$0.00** in live development acceptance. The primary development ledger remains at **US$0.023618975**. Full-coverage discovery and personalized exhibition acceptance remain open.
+
+The following service timings use local PostgreSQL, one warm-up and ten sequential measurements per operation, with no paid models. The preview vector measurements apply to the 2,477 indexed records. The launch-scale test still needs the missing whole-record vectors.
+
+| Preview operation | p50 | p95 |
+| --- | ---: | ---: |
+| Homepage catalog data | 40 ms | 85 ms |
+| Filtered gallery page and cards | 54 ms | 152 ms |
+| Keyword search and cards | 388 ms | 431 ms |
+| Exact cosine visual ranking | 29 ms | 36 ms |
+| Exact cosine evidence ranking and passages | 36 ms | 54 ms |
+| Exact cosine visual ranking with Computing and Deutsches Museum filters | 37 ms | 42 ms |
+
 ## Prepare and activate the collection
 
 Run from the repository root with Node.js 24 LTS, PostgreSQL from Compose, and a Python environment with Pillow. The M0 fixture stays available to clean checkouts and CI. The sample uses the local research projections, curated records, and read-only SQLite cache already assembled for this project.

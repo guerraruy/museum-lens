@@ -75,16 +75,29 @@ export async function filteredObjectsById(release: string, locale: Locale, ids: 
 export async function getHomeCollection(locale: Locale) {
   const release = await activeRelease();
   if (!release) return { featured: [], themes: [], total: 0 };
-  const { rows } = await getPool().query<{ id: string; category: Subject; feature_rank: number | null }>(
-    `SELECT record_id AS id, primary_category_id AS category, feature_rank
-     FROM release_entries WHERE release_id = $1 AND role = 'visual'
-     ORDER BY feature_rank NULLS LAST, record_id`, [release],
+  const { rows: [home] } = await getPool().query<{
+    total: number;
+    featured: string[];
+    first: string | null;
+    covers: Partial<Record<Subject, string>> | null;
+  }>(
+    `WITH visual AS (
+       SELECT record_id, primary_category_id, feature_rank FROM release_entries
+       WHERE release_id = $1 AND role = 'visual'
+     ), theme_covers AS (
+       SELECT DISTINCT ON (primary_category_id) primary_category_id, record_id
+       FROM visual WHERE primary_category_id IS NOT NULL
+       ORDER BY primary_category_id, feature_rank NULLS LAST, record_id
+     )
+     SELECT count(*)::int AS total, min(record_id) AS first,
+       ARRAY(SELECT record_id FROM visual WHERE feature_rank IS NOT NULL ORDER BY feature_rank, record_id) AS featured,
+       (SELECT jsonb_object_agg(primary_category_id, record_id) FROM theme_covers) AS covers
+     FROM visual`, [release],
   );
-  const featureIds = rows.filter((row) => row.feature_rank !== null).map((row) => row.id);
-  if (!featureIds.length && rows[0]) featureIds.push(rows[0].id);
+  const featureIds = home.featured.length || !home.first ? home.featured : [home.first];
   const themeIds = subjects.flatMap((id) => {
-    const cover = rows.find((row) => row.category === id);
-    return cover ? [cover.id] : [];
+    const cover = home.covers?.[id];
+    return cover ? [cover] : [];
   });
   const objects = await objectsById(release, locale, [...new Set([...featureIds, ...themeIds])]);
   const featured = featureIds.flatMap((id) => objects.find((object) => object.id === id) ?? []);
@@ -92,7 +105,7 @@ export async function getHomeCollection(locale: Locale) {
     const cover = objects.find((object) => object.id === id);
     return cover ? [{ id: cover.category, name: cover.categoryName, photo: cover.photo }] : [];
   });
-  return { featured, themes, total: rows.length };
+  return { featured, themes, total: home.total };
 }
 
 // Keep catalog and semantic filters identical, including institution families and date ranges.

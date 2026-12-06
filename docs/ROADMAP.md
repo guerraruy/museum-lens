@@ -106,6 +106,8 @@ The person-day ranges estimate implementation, focused review, and expected adju
 
 ## M6 — Collection Expansion
 
+**Status.** The local catalog preview contains 3,663 illustrated objects and 503 complementary records. The full screening cleared photography for 4,984 illustrated objects. The dedicated offline key reached its provider spend cap during translation. Reconciliation, remaining labels and vectors, full-scale semantic acceptance, and activation into the primary local museum are pending. The primary release retains complete vector coverage and the previous local AI configuration. [M6 preparation, preview, and accounting](COLLECTION.md#m6-launch-preparation-and-catalog-preview)
+
 **Goal and dependencies.** Prepare a release candidate with approximately 5,000 illustrated objects using the M1 pipeline and usage signals from the visiting and discovery milestones.
 
 **Deliverables and tasks.** Expand across subjects, institutions, and eras, reviewing series, photographs, provenance, and licenses. Add supplementary sources where evidence gaps were observed. Estimate translation in advance and generate vectors only for representations missing from the cache, within the authorized cap. Measure database storage across versions, compute use, photo and variant sizes in bytes, transfer per warm and cold session, and cache behavior at the public destination. Rehearse publishing and rolling back a release.

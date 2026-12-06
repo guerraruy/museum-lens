@@ -1,10 +1,13 @@
+import hashlib
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
+from urllib.error import URLError
 
 from paid_prepare import (
-    Ledger, check_translation, execute, job_key, reserve_cost, translation_job,
+    DIMENSIONS, EMBEDDING_MODEL, Ledger, check_translation, decode_output, execute,
+    grouped_embedding_jobs, job_key, reserve_cost, run_translations, translation_job,
 )
 
 
@@ -52,6 +55,19 @@ class OfflineLedgerTest(unittest.TestCase):
             self.ledger.reserve(self.key, self.job, self.limit)
         self.assertEqual(self.ledger.db.execute("SELECT count(*) FROM operations").fetchone()[0], 1)
 
+    def test_expansion_stops_after_clustered_uncertain_requests(self):
+        ledger = Ledger(self.path.parent / "preparation-ledger.sqlite")
+        self.addCleanup(ledger.db.close)
+        jobs = [translation_job({**self.facts, "record_id": f"test:{index}"}, f"test:{index}")
+                for index in range(3)]
+        with patch("paid_prepare.WORK", self.path.parent), patch("paid_prepare.api_key", return_value="sk-test"), \
+                patch("paid_prepare.build_opener") as transport:
+            transport.return_value.open.side_effect = URLError("test transport failure")
+            with self.assertRaisesRegex(ValueError, "await reconciliation"):
+                run_translations(ledger, jobs, self.limit * 10, 2, continue_with_pending=True)
+        rows = ledger.db.execute("SELECT label, state FROM operations ORDER BY label").fetchall()
+        self.assertEqual([tuple(row) for row in rows], [("test:0", "pending"), ("test:1", "pending")])
+
 
     def test_pilot_sublimit_includes_settled_earlier_rounds(self):
         label = self.facts["record_id"]
@@ -86,6 +102,24 @@ class OfflineLedgerTest(unittest.TestCase):
         del output["presentations"]["pt-br"]
         with self.assertRaisesRegex(ValueError, "exactly the required locales"):
             check_translation(self.facts, output)
+
+
+class GroupedEmbeddingsTest(unittest.TestCase):
+    def test_hash_association_and_index_validation(self):
+        texts = ["First complete catalog record.", "Second complete catalog record."]
+        hashes = [hashlib.sha256(text.encode()).hexdigest() for text in texts]
+        candidate = {"records": [{"revision": {"original_text": text, "text_sha256": key}}
+                                 for text, key in zip(texts, hashes, strict=True)], "vectors": {}}
+        job, = grouped_embedding_jobs(candidate)
+        self.assertEqual(job[2]["input"], texts)
+        self.assertEqual(job[3], hashes)
+        first, second = [1.0] * DIMENSIONS, [0.5] * DIMENSIONS
+        result = {"model": EMBEDDING_MODEL, "data": [{"index": 1, "embedding": second},
+                                                    {"index": 0, "embedding": first}]}
+        self.assertEqual(decode_output("embeddings", result, hashes), dict(zip(hashes, [first, second], strict=True)))
+        result["data"][0]["index"] = 0
+        with self.assertRaisesRegex(ValueError, "indices"):
+            decode_output("embeddings", result, hashes)
 
 
 if __name__ == "__main__":

@@ -10,7 +10,7 @@ from pathlib import Path
 import re
 import sqlite3
 import struct
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 WORK = Path(__file__).resolve().parent / ".cache"
@@ -22,6 +22,9 @@ EMBEDDING_MODEL = "text-embedding-3-large"
 DIMENSIONS = 1536
 # Standard prices checked on December 5, 2026. Units are nanodollars per token.
 RATES = {"responses": (100, 500), "embeddings": (130, 0)}
+# A small group of complete documents may share one Standard embedding request.
+# Results remain keyed by their individual canonical content hashes.
+EMBEDDING_BATCH_SIZE = 24
 PILOT = (
     "si:nasm_A19830233000", "si:nmah_1096762", "si:nasm_A19610048000", "si:nmah_856140",
     "dm:715691", "dm:707236", "dm:572993", "dm:722327",
@@ -119,21 +122,28 @@ def check_translation(facts, result):
 
 def decode_output(endpoint, result, context):
     if endpoint == "embeddings":
-        data, = result["data"]
-        vector = data["embedding"]
-        if result["model"] != EMBEDDING_MODEL or data["index"] != 0 or len(vector) != DIMENSIONS:
-            raise ValueError("Unexpected embedding model, index, or dimensions.")
-        float_format = f"<{DIMENSIONS}f"
-        values = struct.unpack(float_format, struct.pack(float_format, *vector))
-        if not all(math.isfinite(value) for value in values) or not any(values):
-            raise ValueError("Unexpected Float32 embedding values.")
-        return list(values)
+        expected = len(context) if context else 1
+        data = sorted(result["data"], key=lambda item: item["index"])
+        if result["model"] != EMBEDDING_MODEL or [item["index"] for item in data] != list(range(expected)):
+            raise ValueError("Unexpected embedding model or indices.")
+        vectors = [float32_vector(item["embedding"]) for item in data]
+        return dict(zip(context, vectors, strict=True)) if context else vectors[0]
     if result.get("status") != "completed":
         raise ValueError("The response was incomplete.")
     texts = [part["text"] for item in result["output"] if item.get("type") == "message"
              for part in item["content"] if part["type"] == "output_text"]
     raw, = texts
     return check_translation(context, json.loads(raw))
+
+
+def float32_vector(vector):
+    if len(vector) != DIMENSIONS:
+        raise ValueError("Unexpected embedding dimensions.")
+    float_format = f"<{DIMENSIONS}f"
+    values = struct.unpack(float_format, struct.pack(float_format, *vector))
+    if not all(math.isfinite(value) for value in values) or not any(values):
+        raise ValueError("Unexpected Float32 embedding values.")
+    return list(values)
 
 
 def reserve_cost(endpoint, body):
@@ -252,6 +262,14 @@ def execute(ledger, job, limit):
         with build_opener(NoRedirect()).open(request, timeout=60) as response:
             ledger.track(key, response.headers.get("x-request-id"))
             result = json.load(response)
+    except HTTPError as error:
+        ledger.track(key, error.headers.get("x-request-id"))
+        try:
+            code = json.loads(error.read(4096)).get("error", {}).get("code")
+        except (AttributeError, OSError, ValueError):
+            code = None
+        detail = f" ({code})" if isinstance(code, str) and re.fullmatch(r"[a-z0-9_]{1,60}", code) else ""
+        raise ValueError(f"{label} received HTTP {error.code}{detail}. Its reservation is held for reconciliation.") from None
     except URLError as error:
         ledger.track(key, getattr(error, "headers", {}).get("x-request-id") if hasattr(error, "headers") else None)
         raise ValueError(f"{label} has an uncertain request. Its reservation is held for reconciliation.") from None
@@ -300,6 +318,15 @@ def embedding_jobs(candidate):
     return list(tasks.values())
 
 
+def grouped_embedding_jobs(candidate):
+    singles = embedding_jobs(candidate)
+    for start in range(0, len(singles), EMBEDDING_BATCH_SIZE):
+        group = singles[start:start + EMBEDDING_BATCH_SIZE]
+        hashes = [job[1] for job in group]
+        model = {**group[0][2], "input": [job[2]["input"] for job in group]}
+        yield "embeddings", hashes[0], model, hashes
+
+
 def require_pilot_review(ledger, candidate, review):
     checks = read(review)
     for job in pilot_jobs(candidate):
@@ -309,17 +336,20 @@ def require_pilot_review(ledger, candidate, review):
             raise ValueError("Expansion requires accepted review of all eight recorded pilot responses.")
 
 
-def run_translations(ledger, jobs, limit, workers):
+def run_translations(ledger, jobs, limit, workers, continue_with_pending=False):
     ledger.db.execute("PRAGMA journal_mode=WAL")
 
     def run(job):
         connection = Ledger(WORK / "preparation-ledger.sqlite")
         try:
-            return execute(connection, job, limit), None
+            previous = connection.db.execute("SELECT state FROM operations WHERE key=?", (job_key(job),)).fetchone()
+            return execute(connection, job, limit), None, None
         except ValueError as error:
             row = connection.db.execute("SELECT state FROM operations WHERE key=?", (job_key(job),)).fetchone()
             if row and row["state"] == "rejected":
-                return None, str(error)
+                return None, str(error), "rejected"
+            if row and row["state"] == "pending" and continue_with_pending:
+                return None, str(error), "pending" if not previous else None
             raise
         finally:
             connection.db.close()
@@ -329,16 +359,20 @@ def run_translations(ledger, jobs, limit, workers):
     with ThreadPoolExecutor(max_workers=workers) as pool:
         for index in range(0, len(jobs), workers):
             group = jobs[index:index + workers]
-            for job, (output, error) in zip(group, pool.map(run, group), strict=True):
+            uncertain = 0
+            for job, (output, error, state) in zip(group, pool.map(run, group), strict=True):
                 if error:
-                    rejected += 1
+                    rejected += state == "rejected"
+                    uncertain += state == "pending"
                     print(error, flush=True)
                 else:
                     rows.append({"key": job_key(job), "label": job[1], "result": output})
             if rejected >= 3 and rejected * 10 > index + len(group):
                 raise ValueError("Repeated unusable responses. Review the saved results before continuing.")
+            if uncertain >= 2:
+                raise ValueError("Multiple new requests in one group await reconciliation. Processing is suspended.")
             if index == 0 or (index // workers) % 8 == 0 or index + len(group) == len(jobs):
-                print(f"Processed {index + len(group)}/{len(jobs)} labels. "
+                print(f"Processed {index + len(group)}/{len(jobs)} requests. "
                       f"Ledger balance {money(ledger.total())}, including pending reservations.", flush=True)
     return rows
 

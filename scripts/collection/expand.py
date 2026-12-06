@@ -123,6 +123,19 @@ def sources_for(entries):
             for museum in HOSTS}
 
 
+def screen_photo(entry, row):
+    museum = entry["id"][:2]
+    if not row["title"].strip() or len(row["title"]) > 235:
+        raise ValueError("Catalog title unsuitable for a short label")
+    if entry["metadata_license"] != LICENSES["CC0" if museum == "si" else "CC BY-SA 4.0"]:
+        raise ValueError("Metadata rights outside the release policy")
+    if (museum == "si" and row["metadata_access"] != "CC0") or (
+        museum == "dm" and (row["metadata_license"] != BY_SA or row["language"] != "de" or not row["metadata_credit"])
+    ):
+        raise ValueError("Source projection has missing or conflicting metadata rights")
+    return source_photo(entry, row)
+
+
 def screen():
     base, entries = base_and_candidates()
     sources = sources_for(entries)
@@ -134,15 +147,7 @@ def screen():
         museum = entry["id"][:2]
         row = sources[museum][entry["original_id"]]
         try:
-            if not row["title"].strip() or len(row["title"]) > 235:
-                raise ValueError("Catalog title unsuitable for a short label")
-            if entry["metadata_license"] != LICENSES["CC0" if museum == "si" else "CC BY-SA 4.0"]:
-                raise ValueError("Metadata rights outside the release policy")
-            if (museum == "si" and row["metadata_access"] != "CC0") or (
-                museum == "dm" and (row["metadata_license"] != BY_SA or row["language"] != "de" or not row["metadata_credit"])
-            ):
-                raise ValueError("Source projection has missing or conflicting metadata rights")
-            photo = source_photo(entry, row)
+            photo = screen_photo(entry, row)
             if photo["url"] in used_urls:
                 raise ValueError("Source photograph is already assigned to another exhibited record")
             used_urls.add(photo["url"])
@@ -375,6 +380,36 @@ def display_fields(presentation, scoped, locale):
     return fields
 
 
+def apply_translation(item, selection, facts, translated, media, key_hash, amendment=None):
+    amendment = amendment or {}
+    corrected = amendment.get("presentations", {})
+    presentations = {locale: display_fields(presentation, facts, locale)
+                     for locale, presentation in translated.items()}
+    for locale, fields in corrected.items():
+        presentations[locale].update(fields)
+    selection["presentations"] = presentations
+    prepare_presentations(item, selection, item["revision"]["original_fields"]["projection"])
+    for presentation in item["presentations"]:
+        locale = presentation["locale"]
+        presentation["translation_version"] = "luna-scoped-v3"
+        presentation["field_provenance"].update(
+            {"summary": translated[locale]["evidence"], "method": "luna-scoped-v3", "job_key": key_hash,
+             "date": "cataloged specimen manufacture" if facts["date_role"] else "no scoped specimen date",
+             "alt": "catalog title of photograph subject"}
+        )
+        for field in corrected.get(locale, {}):
+            presentation["field_provenance"][field] = amendment["source"]
+    record_id = item["record"]["id"]
+    if media["link"]["record_id"] != record_id:
+        raise ValueError(f"{record_id} has a photograph assigned to a different specimen")
+    media["alts"] = [
+        {"record_id": record_id, "asset_id": media["asset"]["id"],
+         "locale": locale, "alt_text": presentation["alt"]}
+        for locale, presentation in presentations.items()
+    ]
+    item["media"] = [media]
+
+
 def build_release(cut):
     package = read(ACTIVE_SAMPLE)
     scoped = {facts["record_id"]: facts for facts in read(FACTS)}
@@ -407,33 +442,8 @@ def build_release(cut):
                 excluded[key] = "Provider response failed translation validation"
                 continue
             translated = ledger.cached(key_hash, item["record"]["id"])["presentations"]
-            presentations = {locale: display_fields(presentation, facts, locale)
-                             for locale, presentation in translated.items()}
-            amendment = overrides.get(item["record"]["id"], {})
-            corrected = amendment.get("presentations", {})
-            for locale, fields in corrected.items():
-                presentations[locale].update(fields)
-            selection["presentations"] = presentations
-            prepare_presentations(item, selection, row)
-            for presentation in item["presentations"]:
-                refs = translated[presentation["locale"]]["evidence"]
-                presentation["translation_version"] = "luna-scoped-v3"
-                presentation["field_provenance"].update(
-                    {"summary": refs, "method": "luna-scoped-v3", "job_key": key_hash,
-                     "date": "cataloged specimen manufacture" if facts["date_role"] else "no scoped specimen date",
-                     "alt": "catalog title of photograph subject"}
-                )
-                for field in corrected.get(presentation["locale"], {}):
-                    presentation["field_provenance"][field] = amendment["source"]
-            media = prepared_media(screen_row)
-            if media["link"]["record_id"] != item["record"]["id"]:
-                raise ValueError(f"{key} has a photograph assigned to a different specimen")
-            media["alts"] = [
-                {"record_id": item["record"]["id"], "asset_id": media["asset"]["id"],
-                 "locale": locale, "alt_text": presentation["alt"]}
-                for locale, presentation in presentations.items()
-            ]
-            item["media"] = [media]
+            apply_translation(item, selection, facts, translated, prepared_media(screen_row), key_hash,
+                              overrides.get(item["record"]["id"]))
             vector = embedding(db, item["revision"]["text_sha256"])
             if vector is None:
                 raise ValueError(f"Expected reusable vector unavailable for {key}")

@@ -1,0 +1,43 @@
+{
+  "smithsonian:nmah_1057276": {
+    "source": "Smithsonian nmah_1057276 · narrative on the maker and owner",
+    "presentations": {
+      "en": {"summary": "The London instrument maker William Hasledine Pepys made this set, or parts of it. It belonged to Charles McKnight, a physician who served in the Continental Army during the American Revolution. At the time, trephination was used to treat head wounds."},
+      "it": {"summary": "Il fabbricante londinese di strumenti chirurgici William Hasledine Pepys realizzò questo set, o parte dei suoi strumenti. Appartenne a Charles McKnight, medico dell’esercito continentale durante la Rivoluzione americana. All’epoca la trepanazione era usata per curare le ferite alla testa."},
+      "pt-br": {"summary": "O fabricante londrino de instrumentos cirúrgicos William Hasledine Pepys fez este conjunto, ou parte dele. O conjunto pertenceu a Charles McKnight, médico do Exército Continental durante a Revolução Americana. Na época, a trepanação era usada para tratar ferimentos na cabeça."}
+    }
+  },
+  "smithsonian:nmah_1198598": {
+    "source": "Smithsonian nmah_1198598 · narrative distinguishes Ramage’s design from Bronstrup’s construction",
+    "presentations": {
+      "en": {"summary": "Frederick Bronstrup made this press in Philadelphia after 1850. Its distinctive A-frame follows a design by Adam Ramage, whose business Bronstrup took over after Ramage’s death."},
+      "it": {"summary": "Frederick Bronstrup costruì questa pressa a Filadelfia dopo il 1850. Il caratteristico telaio ad A riprende un progetto di Adam Ramage, alla cui morte Bronstrup rilevò l’attività."},
+      "pt-br": {"summary": "Frederick Bronstrup fabricou esta prensa na Filadélfia depois de 1850. A estrutura em forma de A segue um projeto de Adam Ramage, cuja oficina Bronstrup assumiu após a morte de Ramage."}
+    }
+  },
+  "smithsonian:nasm_A19050001000": {
+    "source": "Smithsonian NASM A19050001000 · narrative dates the first successful flight and describes the craft",
+    "presentations": {
+      "en": {"summary": "This unpiloted flying machine was built at the Smithsonian Institution for Samuel Pierpont Langley’s experiments. The steam-powered Aerodrome No. 5 made its first successful flight on May 6, 1896.", "date": "First successful flight on May 6, 1896"},
+      "it": {"summary": "Questo velivolo senza pilota fu costruito allo Smithsonian Institution per gli esperimenti di Samuel Pierpont Langley. L’Aerodrome n. 5, azionato da un motore a vapore, compì il primo volo riuscito il 6 maggio 1896.", "date": "Primo volo riuscito il 6 maggio 1896"},
+      "pt-br": {"summary": "Esta aeronave não tripulada foi construída na Smithsonian Institution para os experimentos de Samuel Pierpont Langley. O Aerodrome nº 5, movido a vapor, realizou seu primeiro voo bem-sucedido em 6 de maio de 1896.", "date": "Primeiro voo bem-sucedido em 6 de maio de 1896"}
+    }
+  },
+  "smithsonian:nasm_A20160054000": {
+    "source": "Smithsonian NASM A20160054000 · description identifies the flight spare and the camera’s optical properties",
+    "presentations": {
+      "en": {"title": "LROC Narrow Angle Camera, flight spare", "summary": "Malin Space Science Systems built this flight spare, identical to the narrow-angle camera aboard the Lunar Reconnaissance Orbiter. The design combines a CCD sensor with a 700 mm focal-length telescope to produce black-and-white lunar images at a resolution of less than one metre.", "alt": "LROC Narrow Angle Camera flight spare"},
+      "it": {"title": "Camera a campo stretto LROC, esemplare di riserva", "summary": "Malin Space Science Systems costruì questo esemplare di riserva, identico alla camera a campo stretto a bordo del Lunar Reconnaissance Orbiter. Il progetto abbina un sensore CCD a un telescopio con lunghezza focale di 700 mm per ottenere immagini della Luna in bianco e nero con risoluzione inferiore a un metro.", "alt": "Esemplare di riserva della camera a campo stretto LROC"},
+      "pt-br": {"title": "Câmera de ângulo estreito LROC, unidade reserva", "summary": "A Malin Space Science Systems fabricou esta unidade reserva, idêntica à câmera de ângulo estreito a bordo do Lunar Reconnaissance Orbiter. O projeto combina um sensor CCD com um telescópio de 700 mm de distância focal para produzir imagens da Lua em preto e branco com resolução inferior a um metro.", "alt": "Unidade reserva da câmera de ângulo estreito LROC"}
+    }
+  },
+  "deutsches-museum:729393": {
+    "source": "Deutsches Museum LIDO 729393 · catalog title, production data and SUMER description",
+    "nature": "model",
+    "presentations": {
+      "en": {"title": "SUMER vacuum ultraviolet telescope and spectrometer, qualification model", "summary": "The Max Planck Institute for Aeronomy made this qualification model of SUMER. The flight instrument, a telescope and spectrometer for studying the Sun’s atmosphere, is part of the SOHO spacecraft launched in 1995."},
+      "it": {"title": "Telescopio e spettrometro SUMER per l’ultravioletto da vuoto, modello di qualificazione", "summary": "Il Max-Planck-Institut für Aeronomie realizzò questo modello di qualificazione di SUMER. Lo strumento di volo, un telescopio e spettrometro per studiare l’atmosfera del Sole, fa parte della sonda SOHO lanciata nel 1995."},
+      "pt-br": {"title": "Telescópio e espectrômetro SUMER para ultravioleta no vácuo, modelo de qualificação", "summary": "O Max-Planck-Institut für Aeronomie fabricou este modelo de qualificação do SUMER. O instrumento de voo, um telescópio e espectrômetro para estudar a atmosfera do Sol, integra a sonda SOHO lançada em 1995."}
+    }
+  }
+}
