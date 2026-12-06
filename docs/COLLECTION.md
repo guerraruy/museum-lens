@@ -2,7 +2,7 @@
 
 ## M6 launch preparation and catalog preview
 
-**Status on December 6, 2026.** The offline preparation key reached its provider-enforced monthly spend limit. M6 is open. The primary local museum retains `local-6151377d00ab5072`, with complete embedding coverage and its existing AI configuration. The isolated catalog preview, `local-ff3f188ccbd42e06`, contains 3,663 illustrated objects and 503 complementary records. Discovery and personalized generation are disabled in the preview while it has embedding gaps. All 2,426 records and vectors in the prior release carry forward exactly, including their localized presentations, media associations, and 12 source revisions used by the four editorial exhibitions.
+**Status on December 6, 2026.** The owner raised the offline key's provider limit to US$3.00. M6 remains open while unresolved requests hold part of the US$2.00 local allowance. The primary local museum retains `local-6151377d00ab5072`, with complete embedding coverage and its existing AI configuration. The isolated catalog preview, `local-ff3f188ccbd42e06`, contains 3,663 illustrated objects and 503 complementary records. Discovery and personalized generation are disabled in the preview while it has embedding gaps. All 2,426 records and vectors in the prior release carry forward exactly, including their localized presentations, media associations, and 12 source revisions used by the four editorial exhibitions.
 
 ### Selection and review
 
@@ -24,7 +24,7 @@ The catalog preview includes the 1,689 newly translated objects with settled res
 
 All included presentations passed the structured-output contract. A 32-image representative review covered both institutions and every theme. The factual review used original records and the submitted fields to check dates, makers, model status, and alt text. Editorial amendments restore the qualified Pepys attribution, distinguish Bronstrup's press from Ramage's design, assign the 1896 date to Langley's flight, identify the Lunar Reconnaissance Orbiter camera as a flight spare, and separate the SUMER qualification model from the instrument flown on SOHO. The canonical source text and revision hashes stayed intact. Some sparse records have short labels. [Reviewed amendments](../scripts/collection/launch-overrides.json)
 
-Photo selection rejected 194 visual candidates. Of those, 156 would have repeated titles or concentrated a series, 15 reused a photograph, 19 encountered museum HTTP errors, and four photographs were too small. Separately, 22 provider responses stopped at the configured output limit. Two bounded retry requests were refused by the key's hard limit. Their corresponding objects are counted with the unresolved translations. The preview excludes 1,301 pending and 20 rejected translation inputs.
+Photo selection rejected 194 visual candidates. Of those, 156 would have repeated titles or concentrated a series, 15 reused a photograph, 19 encountered museum HTTP errors, and four photographs were too small. The preview excludes 1,321 translation inputs. At preview creation, 1,301 had pending reservations and 20 had rejected output. The pending count included two bounded retries that were subsequently reconciled as pre-inference refusals.
 
 ### Spending and recovery
 
@@ -34,12 +34,45 @@ The preparation project confirmed access to `gpt-6-luna` and `text-embedding-3-l
 | --- | ---: |
 | M6 settled from reported token usage | 0.47159150 |
 | Cumulative offline settled, including M1 | 0.88592539 |
-| Held M6 reservations for 1,301 unresolved attempts | 1.05675990 |
-| Remaining from the additional M6 allowance after settlements and holds | 0.47164860 |
+| Reservations released after proving two pre-inference refusals | 0.00196070 |
+| Held M6 reservations for 1,299 unresolved attempts | 1.05479920 |
+| Remaining from the additional M6 allowance after settlements and holds | 0.47360930 |
 
-OpenAI returned `api_key_spend_limit_exceeded` when retrying two truncated labels. The earlier unresolved attempts remain in the ledger at their full reservations. The preparation runner now reports the bounded provider error code and stops after clustered uncertain requests. Recovery requires restored access on a dedicated offline key and provider reconciliation for the held attempts before any of those labels are retried. The launch still needs 1,321 label bundles and 3,010 illustrated vectors if all screened objects proceed. The provisional preview has 2,477 compatible vectors and no new vector charges. Its 1,689 unindexed illustrated objects require vectors before a full semantic release. [OpenAI error codes](https://developers.openai.com/api/docs/guides/error-codes)
+The audit matched two HTTP 429 `api_key_spend_limit_exceeded` messages in `launch-retry.log` to their retry payload hashes, request IDs and UTC timestamps in the ledger. Neither received an inference response or usage. The enforced limit refused them before inference. Their zero-charge adjustments preserve the original attempt rows, request IDs and reservation amounts. The 1,689 usable responses and 22 truncated responses keep their original reported charges. Among the 1,299 still-held attempts, 1,283 have a provider request ID without a recorded HTTP status or error code, and 16 lack a provider request ID. The earlier handler collapsed those failures into a generic error, so the exact onset of enforcement cannot be established from the log. Missing IDs and aggregate spend do not establish non-consumption. No additional attempt was proven never dispatched among the held rows. The other 20 bounded label retries and all 126 planned embedding batches had no ledger attempt and were never dispatched. [OpenAI error codes](https://developers.openai.com/api/docs/guides/error-codes) · [Spend limits and enforcement](https://developers.openai.com/api/docs/guides/spend-limits)
 
-The approved M1 pilot and the prior presentation cache stay in place. The command uses Standard GPT-6 Luna with the approved structured label contract. An optional bounded retry keeps the same contract and raises only the output ceiling after confirmed output truncation. Embedding requests may group several complete documents. Each returned vector is bound to the exact canonical hash, model and dimension and stored as Float32. Resume with the existing ignored ledger and retained screening receipts. The `plan` command reads the ledger without dispatching API requests.
+The offline runner now stops accepting new dispatches on explicit spending or authorization failures and records the provider status and bounded error code. It preserves completed work and settles each in-flight request against its own evidence. The pause persists across translation and embedding commands until acknowledged. A temporary rate-limit response is distinct from a financial pause, and the runner does not retry transport errors automatically. The online Budget Guard already disabled SDK retries and accounted for individual unknown attempts. It now also blocks new paid attempts in the affected accounting scope after a recorded provider spend or authorization failure. The existing usage `pending`, `reconcile` and `review` commands expose, settle and clear that block. The correction made zero paid calls.
+
+The launch needs 1,321 label bundles and 3,010 illustrated vectors. The remaining requests total 1,317,113 estimated Luna input tokens, up to 864,150 Luna output tokens and 1,249,502 embedding input tokens. Standard rates checked December 6, 2026 are US$0.10 input and US$0.50 output per million Luna tokens and US$0.13 per million embedding input tokens. Using the observed German label output mean for the 1,299 first-pass replacements and the full 900-token limit for the 22 truncation retries gives **US$0.56538506 expected**. At the configured output ceilings the estimate is **US$0.72622156**, or **US$0.90777695 with 25% headroom**. Under the current holds even the expected total exceeds the available allowance. The fully screened release should wait for request-level reconciliation and a passing plan. The preview has 2,477 compatible vectors and its 1,689 unindexed illustrated objects require vectors before a full semantic release. [Luna pricing](https://developers.openai.com/api/docs/models/gpt-6-luna) · [Embedding pricing](https://developers.openai.com/api/docs/models/text-embedding-3-large)
+
+Keep the owner-confirmed **US$3.00 monthly hard limit** on the existing `research` key. The ledger records US$0.88592539 for M1 and M6 in the December UTC window. The earlier retrieval research calculated another US$0.285943 using the repository's offline credential configuration. Verify that usage is attributed to the same key before combining it with the preparation ledger. A US$3.00 limit leaves the conservative finish allowance if verified month-to-date key usage is at most US$2.09222305 and the project and organization have sufficient capacity. The separate local M6 authorization stays at **US$2.00 additional**, or **US$2.41433389 cumulatively** for the preparation ledger. [Earlier retrieval research accounting](../research/retrieval-evaluation/REPORT.md#cost-and-dimensional-equivalence)
+
+### Evidence and resumption
+
+In the OpenAI API dashboard, identify the project containing the API key named `research` and record the project ID and API-key ID from its key settings. Use the organization's Usage and Spend views for December 2026 in UTC to check month-to-date usage. For the incident, filter Usage to that project and key, GPT-6 Luna, Standard, and December 6 from 17:13 to 17:44 UTC if the filters are available. The still-held attempts were reserved from 17:17:12 to 17:39:25 UTC. Export request-level logs with timestamps, request IDs, HTTP status, provider error codes, response IDs and reported input and output tokens if available. If the dashboard only exposes aggregate usage or the logs omit failed or `store: false` requests, ask OpenAI Support to establish the disposition and token usage for each request in the local audit export. For attempts without an ID, provide UTC timestamps, model, endpoint and key ID. Retain the holds when Support cannot confirm the disposition. Share identifiers and receipts through the support channel without sending the key secret or request content. [OpenAI usage dashboard guide](https://help.openai.com/en/articles/10478918-reviewing-api-usage-and-costs) · [Usage API aggregation fields](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/usage/methods/completions)
+
+The local `launch-reconciliation-2026-12-06.json` records the two verified adjustments and is already applied. The audit export below refreshes the unresolved list. For additional evidence, supply a local JSON array with `key`, `request_id` (null if absent), `outcome`, and `evidence` referencing the individual receipt or support finding. Use `not_processed` for a proven pre-inference rejection, `not_dispatched` for affirmative evidence of no dispatch, or `reported_usage` with `input_tokens` and `output_tokens` when usage is confirmed and the cached output is unavailable. Reconciliation appends the adjustment and leaves the original attempt intact. A replacement keeps the exact payload and receives a new attempt identifier.
+
+```sh
+.venv/bin/python scripts/collection/paid_prepare.py inspect \
+  --audit-output scripts/collection/.cache/launch-unresolved.jsonl
+.venv/bin/python scripts/collection/paid_prepare.py reconcile --reconciliation-file /path/to/verified-evidence.json
+.venv/bin/python scripts/collection/launch.py plan --ceiling-usd 2.41433389
+```
+
+Once the remaining attempts are reconciled and the plan fits, acknowledge any persisted provider pause using the operator confirmation. Run the paid stages in order only when explicitly continuing preparation. The retry stage keeps the approved structured label contract and raises the output ceiling only after confirmed truncation. The embedding stage groups complete documents and stores each returned vector as Float32 under its exact model, dimension and canonical hash. Keep the approved M1 pilot, cached results and screened assets.
+
+```sh
+.venv/bin/python scripts/collection/paid_prepare.py resume \
+  --evidence 'Verified research key access and December allowance in the owning project'
+.venv/bin/python scripts/collection/launch.py translate --ceiling-usd 2.41433389
+.venv/bin/python scripts/collection/launch.py retry --ceiling-usd 2.41433389
+.venv/bin/python scripts/collection/launch.py embed --ceiling-usd 2.41433389
+.venv/bin/python scripts/collection/launch.py release
+```
+
+The `release` phase writes the fully indexed `launch.json` package for the existing transactional import, validation and activation. Keep `discovery.json` and its media for rollback. The current isolated preview and fully indexed primary release remain available throughout preparation.
+
+For fresh local review only, the following commands can recreate a catalog preview from the retained receipts, files and settled labels. The existing preview is already prepared.
 
 ```sh
 .venv/bin/python scripts/collection/launch.py screen
@@ -48,7 +81,7 @@ The approved M1 pilot and the prior presentation cache stay in place. The comman
 .venv/bin/python scripts/collection/launch.py preview
 ```
 
-Use the preview package only in a local review database with AI disabled. Once the offline key and held attempts are resolved, use the guarded `translate`, `retry` and `embed` phases with the applicable cumulative ceiling. The `release` phase requires settled vectors for the admitted records and writes the regular `launch.json` package for transactional import, validation and activation. Keep `discovery.json` and its media for rollback.
+Use the preview package only in a local review database with AI disabled.
 
 ### Capacity and hosted readiness
 

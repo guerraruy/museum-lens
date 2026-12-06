@@ -42,10 +42,11 @@ try {
       if (command === "status") {
         const window = utcWindow(now);
         const amounts = await windowAmounts(client, scope, now);
-        const { rows: [total] } = await client.query<{ settled: string; unknown: string; discrepancies: number }>(
+        const { rows: [total] } = await client.query<{ settled: string; unknown: string; discrepancies: number; blocks: number }>(
           `SELECT coalesce(sum(settled_nanos), 0)::text AS settled,
                   coalesce(sum(reserved_nanos) FILTER (WHERE settled_at IS NULL), 0)::text AS unknown,
-                  count(*) FILTER (WHERE settled_nanos > reserved_nanos AND reviewed_at IS NULL)::int AS discrepancies
+                  count(*) FILTER (WHERE settled_nanos > reserved_nanos AND reviewed_at IS NULL)::int AS discrepancies,
+                  count(*) FILTER (WHERE usage ? 'providerBlock' AND reviewed_at IS NULL)::int AS blocks
            FROM discovery_attempts WHERE scope = $1`, [scope],
         );
         const budgets = [["day", window.day, control.daily_nanos], ["month", window.month, control.monthly_nanos]] as const;
@@ -57,7 +58,7 @@ try {
           return { period, startsUtc: starts, settledUsd: usd(settled), unknownUsd: usd(unknown),
             reservedUsd: usd(held), ...(scope === "production" && { limitUsd: usd(limit), remainingUsd: usd(remaining) }) };
         });
-        console.log({ scope, databaseSwitchEnabled: control.enabled, discrepancies: total.discrepancies,
+        console.log({ scope, databaseSwitchEnabled: control.enabled, discrepancies: total.discrepancies, providerBlocks: total.blocks,
           unsettledAllTimeUsd: usd(total.unknown) });
         console.table(periods);
         if (scope === "development") {
@@ -74,9 +75,11 @@ try {
       } else if (command === "pending") {
         const { rows } = await client.query(
           `SELECT id, step, model, pricing_version, started_at, provider_id, provider_request_id,
+                  usage->>'providerBlock' AS provider_block,
                   reserved_nanos, settled_nanos, settled_at
            FROM discovery_attempts WHERE scope = $1
-             AND (settled_at IS NULL OR (settled_nanos > reserved_nanos AND reviewed_at IS NULL))
+             AND (settled_at IS NULL OR (reviewed_at IS NULL AND
+                  (settled_nanos > reserved_nanos OR usage ? 'providerBlock')))
            ORDER BY started_at`, [scope],
         );
         console.table(rows);
@@ -108,7 +111,8 @@ try {
           : await client.query<{ started_at: Date }>(
             `UPDATE discovery_attempts SET reviewed_at = clock_timestamp(),
                reconciliation_note = concat_ws(' / ', reconciliation_note, $3::text)
-             WHERE scope = $1 AND id = $2 AND settled_nanos > reserved_nanos AND reviewed_at IS NULL
+             WHERE scope = $1 AND id = $2 AND settled_at IS NOT NULL AND reviewed_at IS NULL
+               AND (settled_nanos > reserved_nanos OR usage ? 'providerBlock')
              RETURNING started_at`, [scope, id, evidence],
           );
         if (!result.rows[0]) throw new Error("No eligible attempt found. Pending attempts must be at least two minutes old.");

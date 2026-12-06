@@ -11,6 +11,12 @@ import type { Receipt } from "./ledger";
 const baseURL = "https://api.openai.com/v1";
 const timeout = 22_000;
 const count = z.number().int().min(0).max(10_000_000);
+const financialCodes = new Set([
+  "api_key_spend_limit_exceeded", "project_spend_limit_exceeded", "organization_spend_limit_exceeded",
+  "organization_usage_limit_exceeded", "credit_balance_exhausted", "billing_hard_limit_reached",
+  "usage_limit_exceeded", "insufficient_quota",
+]);
+const errorReceipt = z.object({ error: z.object({ code: z.string().nullish(), type: z.string().nullish() }) });
 const responseReceipt = z.object({
   id: z.string().optional(),
   usage: z.object({
@@ -50,7 +56,14 @@ export function discoveryProvider(apiKey: string, transport: typeof fetch = fetc
       const response = await transport(input, { ...init, redirect: "error", cache: "no-store" });
       // Record usage independently of LangChain's parsing, including refused or invalid output.
       const payload: unknown = await response.clone().json().catch(() => undefined);
-      observe(readReceipt(payload, embedding, response.headers.get("x-request-id")));
+      const receipt = readReceipt(payload, embedding, response.headers.get("x-request-id"));
+      if (!response.ok) {
+        const error = errorReceipt.safeParse(payload).data?.error;
+        const code = error?.code ?? error?.type;
+        if (code && financialCodes.has(code)) receipt.providerBlock = code;
+        else if ([401, 402, 403].includes(response.status)) receipt.providerBlock = `http_${response.status}`;
+      }
+      observe(receipt);
       inspect?.(payload);
       return response;
     };

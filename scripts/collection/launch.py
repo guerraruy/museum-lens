@@ -207,10 +207,10 @@ def complementary(base, reviewed, entries, rows):
         yield item
 
 
-def retry_job(job, rejected):
-    key = job_key(job)
+def retry_job(job, ledger):
+    key = ledger.effective_key(job_key(job))
     audit = WORK / 'rejected-responses' / f'{key}.json'
-    if key not in rejected or not audit.is_file():
+    if ledger.state(job_key(job)) != 'rejected' or not audit.is_file():
         return None
     output = read(audit)
     if (output.get('incomplete_details') or {}).get('reason') != 'max_output_tokens':
@@ -229,19 +229,19 @@ def launch_inputs(ledger, phase):
     visuals = [prepare_visual(row, sources[row['entry']['id'][:2]][row['entry']['original_id']]) for row in screened]
     evidence = list(complementary(base, reviewed, complementary_entries, sources))
     translations = [translation_job(facts, item['record']['id']) for item, _, facts in visuals]
-    states = {row['key']: row['state'] for row in ledger.db.execute('SELECT key, state FROM operations')}
-    rejected = {key for key, state in states.items() if state == 'rejected'}
-    if phase in ('retry', 'embed', 'release', 'preview'):
-        if phase != 'preview':
-            require(all(job_key(job) in states for job in translations), 'Run the initial launch translations first.')
-        retries = [retry_job(job, rejected) for job in translations]
-        if phase != 'retry':
-            translations = [retry if retry and job_key(retry) in states else job
-                            for job, retry in zip(translations, retries, strict=True)]
-    else:
-        retries = []
-    unavailable = rejected | {key for key, state in states.items() if state == 'pending'}
-    records = [item for (item, _, _), job in zip(visuals, translations, strict=True) if job_key(job) not in unavailable]
+    settled = ('completed', 'rejected')
+    if phase in ('retry', 'embed', 'release'):
+        require(all(ledger.state(job_key(job)) in settled for job in translations),
+                'Settle or reconcile all initial launch translations and complete any replacements first.')
+    retries = [retry_job(job, ledger) for job in translations]
+    if phase in ('plan', 'embed', 'release', 'preview'):
+        translations = [retry if retry and (phase != 'preview' or ledger.state(job_key(retry))) else job
+                        for job, retry in zip(translations, retries, strict=True)]
+    if phase in ('embed', 'release'):
+        require(all(ledger.state(job_key(job)) in settled for job in translations),
+                'Complete the bounded launch translation retries before embedding or releasing the collection.')
+    records = [item for (item, _, _), job in zip(visuals, translations, strict=True)
+               if phase == 'plan' or ledger.state(job_key(job)) not in ('rejected', 'pending')]
     records.extend(evidence)
     vectors = {}
     with sqlite3.connect(f'{EVIDENCE_CACHE.as_uri()}?mode=ro', uri=True) as cache:
@@ -256,7 +256,7 @@ def launch_inputs(ledger, phase):
     return base, screened, visuals, evidence, vectors, translations, embeds, [retry for retry in retries if retry]
 
 
-def plan_jobs(visuals, translations, embeds, ledger, limit):
+def plan_jobs(visuals, translations, embeds, ledger, limit, planning_only=False):
     # Use the frozen research tokenizer as a planning proxy for Responses, and
     # as the embedding tokenizer for the unchanged whole-record inputs.
     os.environ.setdefault('TIKTOKEN_CACHE_DIR', str(SIZING / '.cache/tokenizer'))
@@ -265,11 +265,11 @@ def plan_jobs(visuals, translations, embeds, ledger, limit):
     tokenize = tiktoken.get_encoding('cl100k_base').encode_ordinary
     estimated = Counter()
     for endpoint, label, body, _ in [*translations, *embeds]:
-        state = ledger.db.execute('SELECT state FROM operations WHERE key=?',
-                                  (job_key((endpoint, label, body, None)),)).fetchone()
-        if state:
-            if state['state'] == 'pending':
-                require(endpoint == 'responses', f'Uncertain embedding operation {label} needs reconciliation.')
+        state = ledger.state(job_key((endpoint, label, body, None)))
+        if state == 'pending':
+            estimated['pending'] += 1
+            require(planning_only, f'Uncertain offline operation {label} needs reconciliation before dispatch.')
+        if state in ('completed', 'rejected'):
             continue
         if endpoint == 'responses':
             estimated['labels'] += 1
@@ -291,7 +291,11 @@ def plan_jobs(visuals, translations, embeds, ledger, limit):
     print(f'Estimated translation input {estimated["input"]:,}, maximum output {estimated["output"]:,}, '
           f'embedding input {estimated["embedding_input"]:,}. Standard projection {money(projection)}. '
           f'With 25% headroom {money(padded)}. Remaining authorization {money(available)}.', flush=True)
-    require(padded <= available, 'Projected Standard processing with headroom exceeds the authorized ceiling.')
+    if planning_only:
+        print(f'{estimated["pending"]} matching attempts still require reconciliation. '
+              f'Full projection with headroom {"fits" if padded <= available else "exceeds"} the available allowance.')
+    else:
+        require(padded <= available, 'Projected Standard processing with headroom exceeds the authorized ceiling.')
 
 
 def assemble(base, screened, visuals, evidence, vectors, translations, embeds, ledger, preview=False):
@@ -299,23 +303,23 @@ def assemble(base, screened, visuals, evidence, vectors, translations, embeds, l
     amendments = read(AMENDMENTS)
     prepared = []
     for job in embeds:
-        state = ledger.db.execute('SELECT state FROM operations WHERE key=?', (job_key(job),)).fetchone()
-        if preview and (not state or state['state'] != 'completed'):
+        state = ledger.state(job_key(job))
+        if preview and state != 'completed':
             continue
         output = ledger.cached(job_key(job), job[1])
         require(output is not None, f'Missing settled embeddings starting at {job[1]}.')
         vectors.update(output)
     for screen_row, (item, selection, facts), job in zip(screened, visuals, translations, strict=True):
-        key = job_key(job)
-        state = ledger.db.execute('SELECT state FROM operations WHERE key=?', (key,)).fetchone()
-        if preview and (not state or state['state'] != 'completed'):
-            status = state['state'] if state else 'missing'
+        key = ledger.effective_key(job_key(job))
+        state = ledger.state(job_key(job))
+        if preview and state != 'completed':
+            status = state or 'missing'
             excluded[item['source_key']] = f'Translation {status}; eligible for later review outside this preview'
             continue
-        if state and state['state'] == 'rejected':
+        if state == 'rejected':
             excluded[item['source_key']] = 'Provider response failed translation validation'
             continue
-        if state and state['state'] == 'pending':
+        if state == 'pending':
             excluded[item['source_key']] = 'Translation request unresolved and its spending reservation retained'
             continue
         output = ledger.cached(key, job[1])
@@ -367,7 +371,8 @@ def main():
         if args.ceiling_usd is None:
             parser.error('Planning and paid execution require --ceiling-usd.')
         jobs = retries if args.phase == 'retry' else translations
-        plan_jobs(visuals, jobs, embeds, ledger, args.ceiling_usd)
+        plan_jobs(visuals, [] if args.phase == 'embed' else jobs, embeds, ledger, args.ceiling_usd,
+                  planning_only=args.phase == 'plan')
         if args.phase == 'translate':
             require_pilot_review(ledger, base, WORK / 'pilot-review.json')
             run_translations(ledger, translations, args.ceiling_usd, args.workers, continue_with_pending=True)

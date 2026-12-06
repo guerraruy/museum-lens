@@ -8,7 +8,7 @@ import type { Metrics, Stage, Usage } from "./contracts";
 
 type Step = "embedding" | "generation";
 export type Run = { key: string; owner: string; scope: AccountingScope };
-export type Receipt = { usage?: Usage; providerId?: string; requestId?: string };
+export type Receipt = { usage?: Usage; providerId?: string; requestId?: string; providerBlock?: string };
 export type Payment = {
   config: DiscoveryConfig;
   operation: Run;
@@ -169,7 +169,7 @@ export async function reserveAttempt(
     const blocked = await client.query(
       `SELECT 1 FROM discovery_attempts
        WHERE scope = $1 AND (
-         (settled_nanos > reserved_nanos AND reviewed_at IS NULL)
+         (reviewed_at IS NULL AND (settled_nanos > reserved_nanos OR usage ? 'providerBlock'))
          OR (step = $2 AND (operation_id = $3 OR (key_digest = $4 AND settled_at IS NULL)))
        ) LIMIT 1`, [config.scope, step, operation.owner, lease.key],
     );
@@ -201,6 +201,7 @@ export async function reserveAttempt(
 
 export async function settleAttempt(config: DiscoveryConfig, id: string, step: Step, receipt: Receipt) {
   const usage = receipt.usage;
+  const recorded = receipt.providerBlock ? { ...usage, providerBlock: receipt.providerBlock } : usage;
   const cached = usage?.cachedInput ?? 0;
   const written = usage?.cacheWriteInput ?? 0;
   const standard = usage && (step === "embedding"
@@ -215,9 +216,12 @@ export async function settleAttempt(config: DiscoveryConfig, id: string, step: S
          settled_at = CASE WHEN $7::bigint IS NOT NULL THEN clock_timestamp() END
        WHERE scope = $1 AND id = $2 AND step = $3 AND settled_at IS NULL
        RETURNING started_at, settled_nanos > reserved_nanos AS discrepancy`,
-      [config.scope, id, step, receipt.providerId, receipt.requestId, usage ? JSON.stringify(usage) : null, nanos ?? null],
+      [config.scope, id, step, receipt.providerId, receipt.requestId, recorded ? JSON.stringify(recorded) : null, nanos ?? null],
     );
     if (attempt?.discrepancy) console.warn("MuseumLens AI usage exceeded its reservation.", { scope: config.scope, id });
+    if (attempt && receipt.providerBlock) console.warn("MuseumLens AI provider blocked paid dispatch.", {
+      scope: config.scope, id, code: receipt.providerBlock,
+    });
     if (!attempt || nanos === undefined || !config.publicWindows) return;
     const control = await readControls(client, config.scope);
     if (control) return recordWarning(client, config.scope, attempt.started_at, control.monthly_nanos);

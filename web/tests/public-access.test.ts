@@ -5,8 +5,8 @@ import { NextRequest } from "next/server";
 import { Pool } from "pg";
 import { getPool } from "../src/data/pool";
 import { dimensions, discoveryConfig, embeddingModel, loopback, type DiscoveryConfig } from "../src/discovery/config";
-import { closeRun, openRun, reserveAttempt, settleAttempt, type Payment } from "../src/discovery/ledger";
-import type { DiscoveryProvider } from "../src/discovery/provider";
+import { closeRun, openRun, paidStep, reserveAttempt, settleAttempt, type Payment } from "../src/discovery/ledger";
+import { discoveryProvider, type DiscoveryProvider } from "../src/discovery/provider";
 import { POST as postDiscovery } from "../src/app/api/discovery/route";
 import { discover } from "../src/discovery/service";
 import { usageTransaction, windowAmounts } from "../src/discovery/usage";
@@ -81,6 +81,29 @@ async function newOperation(visitor = digest(), kind: Payment["kind"] = "discove
 async function exposure(now = new Date()) {
   return usageTransaction("test", (client) => windowAmounts(client, "test", now));
 }
+
+test("provider spend rejection blocks later paid operations across the accounting scope", async () => {
+  let dispatches = 0;
+  const provider = discoveryProvider("test-only", async () => {
+    dispatches += 1;
+    const code = dispatches === 1 ? "rate_limit_exceeded" : "project_spend_limit_exceeded";
+    return Response.json({ error: { code } }, { status: 429, headers: { "x-request-id": `mock-limit-${dispatches}` } });
+  });
+  for (const expected of ["provider_unavailable", "provider_unavailable", "unavailable"]) {
+    const payment = await newOperation();
+    const result = await paidStep(payment.operation, "embedding", payment, { latency: {}, usage: {} },
+      (observe) => provider.embed("A museum object", observe));
+    assert.deepEqual(result, { admitted: false, state: expected });
+    await closeRun(payment.operation);
+  }
+  assert.equal(dispatches, 2);
+  const { rows } = await admin.query(`SELECT provider_request_id, usage->>'providerBlock' AS block, settled_at
+    FROM discovery_attempts WHERE scope = 'test' ORDER BY started_at`);
+  assert.deepEqual(rows, [
+    { provider_request_id: "mock-limit-1", block: null, settled_at: null },
+    { provider_request_id: "mock-limit-2", block: "project_spend_limit_exceeded", settled_at: null },
+  ]);
+});
 
 test("embedding-only discoveries and personalized exhibitions have separate allowances; valid cache hits remain free", async () => {
   const { provider, calls } = simulatedProvider(await vector());
