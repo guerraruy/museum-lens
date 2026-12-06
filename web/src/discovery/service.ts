@@ -145,13 +145,12 @@ export async function discover(locale: Locale, filters: Filters, input: string, 
       const visualObjects = await objectsById(release, locale, visualIds);
       try {
         const grounded = await prepareGeneration({
-          language: visitorLanguage(locale), query,
-          objects: JSON.stringify(visualObjects.map(({ id, title, nature }) => [id, title.slice(0, 100), nature])),
+          language: visitorLanguage(locale), query, objects: visualObjects,
         }, candidates);
         if (!grounded) return semanticResult(value, undefined, "generation_unavailable");
         const generation = await paid("generation", (observe) => {
           metrics.generation = { model: generationModel };
-          return provider.generate(grounded.messages, observe);
+          return provider.generate(grounded, observe);
         });
         if (!generation.admitted) return semanticResult(value, undefined, "budget");
         const answer = await measure("validation", () => validateAnswer(
@@ -163,7 +162,7 @@ export async function discover(locale: Locale, filters: Filters, input: string, 
         const { references, ...output } = answer;
         metrics.cited = references.map(({ id, recordId }) => ({ id, recordId }));
         const complete: CachedDiscovery = { strategy: "grounded", visualIds: answer.objectIds, answer: output, metrics,
-          passages: grounded.passages.filter(({ id }) => references.some((reference) => reference.id === id)) };
+          passages: references.map(({ id, recordId, field, excerpt }) => ({ id, recordId, field, text: excerpt })) };
         await writeCache(run, release, complete);
         return semanticResult(complete, answer);
       } catch (error) {

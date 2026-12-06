@@ -14,7 +14,7 @@ npm --prefix web run dev
 
 Open [Home](http://127.0.0.1:3000/en) or Explore in [English](http://127.0.0.1:3000/en/explore), [Italian](http://127.0.0.1:3000/it/explore), or [Brazilian Portuguese](http://127.0.0.1:3000/pt-br/explore). The search field accepts names, models, catalog identifiers, and natural-language questions. Check the retrieval label above the cards. Grounded claims link directly to the original records and open in a new tab. Technical details show execution stages and cited excerpts. On a cache hit, the original run has its own date and metrics.
 
-With the pilot disabled, `nasm_A19610048000` and `Zuse Z 22` exercise exact matching. Browse, filters, and object details remain available. Natural-language questions can fall back to conventional catalog results. Switching languages keeps the query and filters in memory and allows the visitor to explicitly run discovery in the new language.
+Try `nasm_A19610048000` or `Zuse Z 22` to see an exact catalog match without provider usage. Browse, filters, and object details remain available. Natural-language questions can fall back to conventional catalog results. Switching languages keeps the query and filters in memory and allows the visitor to explicitly run discovery in the new language.
 
 ## Enable the authorized local pilot
 
@@ -45,7 +45,7 @@ node --env-file=.env.local --input-type=module -e '
 '
 ```
 
-The OpenAI reference lists Responses and Structured Outputs for `gpt-6-luna`. The app requests strict JSON Schema, Standard service, reasoning disabled, and `store: false`. Project-level execution and factual quality remain to be checked with the dedicated key. [GPT-6 Luna model and pricing](https://developers.openai.com/api/docs/models/gpt-6-luna) · [Embedding model and pricing](https://developers.openai.com/api/docs/models/text-embedding-3-large)
+The OpenAI reference lists Responses and Structured Outputs for `gpt-6-luna`. The app requests strict JSON Schema, Standard service, reasoning disabled, and `store: false`. The M3 development project returned HTTP 200 for both model metadata requests and completed live embedding and structured generation requests. [GPT-6 Luna model and pricing](https://developers.openai.com/api/docs/models/gpt-6-luna) · [Embedding model and pricing](https://developers.openai.com/api/docs/models/text-embedding-3-large)
 
 ## Accounting
 
@@ -77,19 +77,35 @@ docker compose --env-file db/local/.env exec -T postgres createdb -U museumlens_
 npm --prefix web run test:discovery
 ```
 
-### Live acceptance cases
+## Live acceptance results
 
-| Locale | Query or action | Inspect |
+The December 6, 2026 pilot exercised 12 scenarios against active release `local-6151377d00ab5072`. Review compared every accepted explanatory claim with its cited excerpt and the record it describes. The reviewed explanations had no remaining material unsupported claims or reference errors. The review covers these examples and is distinct from automated reference validation.
+
+| Locale | Query or action | Verified result |
 | --- | --- | --- |
-| EN | `nasm_A19610048000` | Exact Wright Flyer record and no provider dispatch |
-| IT | `Zuse Z 22` | Exact catalog model match |
-| IT | `Mostrami computer a memoria magnetica` with the Deutsches Museum filter | Relevant photos and one embedding without generation |
-| EN | `Compare the Morse-Vail Telegraph Key with a submarine relay` | Distinct objects and sources for the transmitter and relay |
-| IT | `In che modo una lampada illuminava un microscopio a proiezione?` | German evidence and Italian explanation |
-| PT-BR | `Foi a Siemens-Elema que desenvolveu o primeiro marca-passo totalmente implantável?` | Replica identity and separate documented roles |
-| EN | `What did the museum's Columbia carry?` | Clarification if multiple plausible entities are retrieved |
-| IT | `Quanto costava produrre ogni esemplare di questo telegrafo?` | Insufficient evidence or clarification when the specimen is unclear |
-| PT-BR | `Qual restaurante perto de mim está aberto agora?` | Scope handling |
-| EN | Repeat the telegraph comparison with the same filters | Cache hit with historical usage and no new provider dispatch |
+| EN | `nasm_A19610048000` | Exact Wright Flyer record with no provider call |
+| IT | `Zuse Z 22` | Exact catalog model match with no provider call |
+| IT | `Mostrami computer a memoria magnetica` with the Deutsches Museum filter | One embedding, with the Zuse Z 22 first and the IBM 650 among the illustrated results |
+| EN | `Compare the Morse-Vail Telegraph Key with a submarine relay` | Cited Smithsonian passages distinguish Vail's transmitter and the relay that detects and retransmits weak signals |
+| IT | `In che modo una lampada illuminava un microscopio a proiezione?` | The Deutsches Museum lamp microscope record supports the distinction between lamp illumination and sunlight. The evidence record has no gallery card. |
+| PT-BR | `Foi a Siemens-Elema que desenvolveu o primeiro marca-passo totalmente implantável?` | The Deutsches Museum credits the replica to Siemens-Elema and documents that Åke Senning and Rune Elmqvist began developing the historical device in 1956 |
+| EN | `What did the museum's Columbia carry?` | Two choices distinguish the Apollo 11 command module from the model depicting the Space Shuttle orbiter Columbia |
+| IT | `Quanto costava produrre ogni esemplare di questo telegrafo?` | Insufficient evidence for a production cost |
+| PT-BR | `Qual restaurante perto de mim está aberto agora?` | Out of scope, with no invented information |
+| EN | Repeat the telegraph comparison with the same filters | Browser showed the reused live answer and its historical tokens, timings and cited excerpts. The ledger recorded no additional calls. |
+| EN | `Who made the Hubble Space Telescope scale model, and when did the Smithsonian receive it?` | The support systems module model's record identifies Lockheed as its fabricator and records the August 1983 donation |
+| PT-BR | `Mostre instrumentos que ajudavam marinheiros a determinar a posição no mar` | Illustrated discovery included Cary and C. Plath sextants and used one embedding without generation |
 
-Review each live claim against the cited excerpt, original record, and referenced specimen. Check date roles and qualifiers, names and actor roles, language, and whether sources support both sides of any comparison. The simulated checks establish application behavior. Live model availability and factual acceptance remain pending the development credential. The current M3 API expenditure is US$0.00.
+The first telegraph and microscope answers failed reference validation. In the telegraph diagnostic response, Luna put a complementary record in the image results and substituted a submarine key for the requested relay. The corrected pipeline limits gallery IDs in the provider schema, identifies evidence-only passages, and uses title and passage terms to prioritize relevant excerpts. The first pacemaker answer assigned a scope-ambiguous 1958 catalog date to the replica. Grounding now omits ambiguous catalog date fields for models, replicas, patent models, and prototypes, while retaining date roles established in narrative passages. Columbia initially returned insufficient evidence. After both source passages were included, a diagnostic run gave a conditional answer, and a final instruction change gave clarification precedence. The affected cases were repeated through the same spending guard.
+
+The final Columbia query was repeated with the same locale and filters. It returned the same choices with historical metrics, and the ledger count stayed at 30. A Portuguese exact search for `dm-707236` in the same check also used no provider calls. Among the accepted uncached pilot requests, the visual retrieval stage took 29–119 ms and the evidence retrieval stage took 41–145 ms locally. The observed medians were 43 ms and 50 ms respectively. These stage times include database retrieval and adapter overhead. The sample did not control PostgreSQL buffer temperature.
+
+The initial plan reserved at most US$0.01161 for the expected calls. The totals below include rejected responses, diagnostics, and corrected runs. Every dispatch settled using provider-reported usage at Standard rates. The budget and ledger also apply to owner evaluation.
+
+| Operation | Calls | Reported input tokens | Reported output tokens | Calculated USD |
+| --- | ---: | ---: | ---: | ---: |
+| `text-embedding-3-large` | 16 | 213 | 0 | 0.000027690 |
+| `gpt-6-luna` | 14 | 23,559 | 1,949 | 0.003537790 |
+| **Total** | **30** | **23,772** | **1,949** | **0.003565480** |
+
+Luna reported 3,309 cached input tokens and 20,208 cache write tokens within its input total. The ledger held zero unresolved reservations and **US$0.096434520** remained of the US$0.10 cumulative limit at acceptance.

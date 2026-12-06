@@ -72,7 +72,7 @@ The person-day ranges estimate implementation, focused review, and expected adju
 
 ## M3 — Intelligent Discovery
 
-**Status.** The local implementation is available with conventional search and a tested discovery path. The active release has 1,974 illustrated objects and 452 complementary records. Simulated provider responses exercise the LangChain integration, retrieval, citations, visitor states, caching, and accounting. Live Luna acceptance is pending dedicated development project access and factual review. The owner authorized a cumulative US$0.10 for the local M3 pilot. Actual API expenditure for M3 is US$0.00. [Pilot setup and cases](DISCOVERY.md) · [Collection release](COLLECTION.md#intelligent-discovery-release)
+**Status.** Local implementation and live acceptance complete. The dedicated development project ran both approved models against 1,974 illustrated objects and 452 complementary records. The 12-scenario pilot verified discovery in three languages, evidence from both institutions, specimen attribution, ambiguity, abstention, and cache accounting. Focused corrections addressed gallery ID validation, ambiguous dates, and competing referents. The app is running locally for owner evaluation. [Live results and configuration](DISCOVERY.md#live-acceptance-results) · [Collection release](COLLECTION.md#intelligent-discovery-release)
 
 **Goal and dependencies.** Make semantic discovery deliver visible value to the catalog. It uses the essential M2 screens, M1 records and vectors, and the M5 Budget Guard brought forward before the first paid online test.
 
@@ -80,7 +80,7 @@ The person-day ranges estimate implementation, focused review, and expected adju
 
 **Acceptance.** In all three languages, demonstrate an exact match without a paid call, a natural-language query that retrieves illustrated objects, an answer grounded in EN/DE originals, and ambiguous, out-of-scope, and insufficient-evidence cases, with verifiable objects and citations. Show that supplementary sources can ground answers while remaining outside gallery results. Independent review by claim, specimen, and passage accepts zero material errors in grounding, identity, object nature, or citation. The technical panel demonstrates the steps, the source of the result, and available metrics, including cache status. Record initial warm and cold SQL p50/p95 latencies separately from the earlier local evaluation.
 
-**Authorizations.** The local M3 pilot may use query embeddings, grounded discovery generation, and justified bounded retries within US$0.10. The development credential is separate from offline preparation and the public operating budget. Project access and live acceptance remain pending.
+**Authorizations.** Local M3 requests use the US$0.10 cumulative development cap and a dedicated credential. The pilot settled US$0.003565480 using provider-reported usage. US$0.096434520 remained for owner evaluation at acceptance. The development ledger is separate from offline preparation and the public operating budget.
 
 ## M4 — Exhibitions
 

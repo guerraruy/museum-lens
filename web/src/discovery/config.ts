@@ -6,7 +6,7 @@ export const dimensions = 1536;
 export const generationModel = "gpt-6-luna";
 export const pricingVersion = "openai-standard-2026-12-06";
 export const searchVersion = "exact-cosine-v1";
-export const promptVersion = "museum-grounding-v1";
+export const promptVersion = "museum-grounding-v3";
 export const schemaVersion = "discovery-v2";
 export const tokenLimits = { embedding: 320, input: 8_000, output: 900 };
 
