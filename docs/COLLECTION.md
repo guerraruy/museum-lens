@@ -1,8 +1,52 @@
 # Local collection and expansion estimate
 
+## M6 local launch release
+
+Release `local-8656081ace4d740b` contains **4,984 illustrated objects**, **503 complementary records**, and **14,952 localized presentations**, one per illustrated object in English, Italian, and Brazilian Portuguese. It includes every screened object. The retained release `local-6151377d00ab5072` shares its 2,426 records and source revisions with the launch release. All 12 editorial source revision hashes match.
+
+| Primary theme | Illustrated SI | Illustrated DM | Complementary SI | Complementary DM |
+| --- | ---: | ---: | ---: | ---: |
+| Astronomy and space exploration | 118 | 434 | 56 | 1 |
+| Physics and scientific instruments | 176 | 430 | 57 | 1 |
+| Medicine and biology | 159 | 431 | 54 | 2 |
+| Communication | 198 | 443 | 50 | 4 |
+| Computing and mathematics | 172 | 452 | 47 | 17 |
+| Transport and aviation | 241 | 386 | 60 | 18 |
+| Navigation and timekeeping | 192 | 473 | 64 | 1 |
+| Energy and industry | 228 | 451 | 56 | 15 |
+| **Total** | **1,484** | **3,500** | **444** | **59** |
+
+All 5,487 canonical documents have one `text-embedding-3-large` vector with 1,536 Float32 dimensions. M6 used 2,477 compatible vectors from the previous release and research cache, and added 3,010 new vectors. The complementary records remain in their original languages and carry no illustrated presentation.
+
+A focused review checked eight of the resumed labels in all three visitor languages against their source facts. The final package corrects the Anzani engine's three-cylinder fan arrangement and identifies the brass timepiece as a piece worn around the neck. These edits use the existing presentation overrides and preserve the source texts, hashes, photographs and translations of the previous release. [Reviewed amendments](../scripts/collection/launch-overrides.json)
+
+The launch release and retained release share a single set of **10,000 WebP derivatives totaling 521,957,474 bytes**. The earlier exclusions remain documented in the screening receipt. The isolated preview and its database remain available. Hosted infrastructure validation is scheduled for M7.
+
+PostgreSQL validated all 5,487 entries in the activation transaction before moving the primary pointer to `local-8656081ace4d740b`. The previous release remains published and can be restored using `npm --prefix web run collection -- activate ../scripts/collection/.cache/discovery.json`. The local primary database occupies **182,269,619 bytes**, including the retained releases and other existing local history. It grew by 93,782,016 bytes from the pre-import measurement. Table sizes include TOAST.
+
+| Primary PostgreSQL allocation | Bytes |
+| --- | ---: |
+| Stable records and source revisions, table storage | 28,418,048 |
+| Localized presentations, table storage | 19,693,568 |
+| Embeddings, table storage | 46,358,528 |
+| All indexes on public relations | 48,807,936 |
+
+Focused HTTP checks loaded Home with the new count, an Italian gallery page with the expanded German computing facet, and the Brazilian Portuguese Blériot record and its responsive WebP. Exact cosine retrieval used all 5,487 canonical vectors. Local service timings use one warm-up and ten sequential measurements per operation.
+
+| Launch operation | p50 | p95 |
+| --- | ---: | ---: |
+| Homepage catalog data | 57 ms | 67 ms |
+| Filtered gallery page and cards | 97 ms | 100 ms |
+| Keyword search and cards | 601 ms | 686 ms |
+| Exact cosine visual ranking | 77 ms | 94 ms |
+| Exact cosine evidence ranking and passages | 91 ms | 174 ms |
+| Exact cosine visual ranking with Computing and Deutsches Museum filters | 85 ms | 87 ms |
+
+All four editorial exhibitions resolved with their original references in each locale. The focused Portuguese timekeeping question returned a grounded partial answer with three claims and six references. The previous release's cached result missed on the new release, and repeating the accepted result hit the new cache. The Portuguese astronomy exhibition passed validation with four stops and four references. The reviewed claims preserve the identity and scope of the cited museum objects. The checks settled **US$0.001001755** in the separate local development ledger, bringing its cumulative settled total to **US$0.024620730**. The production AI switch remained disabled.
+
 ## M6 launch preparation and catalog preview
 
-**Status on December 6, 2026.** The owner raised the offline key's provider limit to US$3.00. M6 remains open while unresolved requests hold part of the US$2.00 local allowance. The primary local museum retains `local-6151377d00ab5072`, with complete embedding coverage and its existing AI configuration. The isolated catalog preview, `local-ff3f188ccbd42e06`, contains 3,663 illustrated objects and 503 complementary records. Discovery and personalized generation are disabled in the preview while it has embedding gaps. All 2,426 records and vectors in the prior release carry forward exactly, including their localized presentations, media associations, and 12 source revisions used by the four editorial exhibitions.
+During offline preparation, the `research` key reached its earlier US$1.00 provider limit. The isolated catalog preview, `local-ff3f188ccbd42e06`, made 3,663 illustrated objects and 503 complementary records available for review while the remaining work was pending. Discovery and personalized generation are disabled in that preview. The previous fully indexed release is `local-6151377d00ab5072`. All 2,426 records and vectors in that release carry forward exactly, including their localized presentations, media associations, and the 12 source revisions used by the four editorial exhibitions.
 
 ### Selection and review
 
@@ -30,7 +74,7 @@ Photo selection rejected 194 visual candidates. Of those, 156 would have repeate
 
 The preparation project confirmed access to `gpt-6-luna` and `text-embedding-3-large`. Standard preflight counted 3,010 missing label bundles and 3,010 missing whole-record vectors. The estimate used 2,976,763 translation input tokens, an output ceiling of 1,956,500 tokens, and 1,249,502 embedding tokens. The projection was US$1.43836156, or US$1.79795195 with 25% headroom. The offline ledger carried US$0.41433389 settled from M1. [Luna pricing](https://developers.openai.com/api/docs/models/gpt-6-luna) · [Embedding pricing](https://developers.openai.com/api/docs/models/text-embedding-3-large)
 
-| Offline preparation accounting | USD |
+| Offline accounting at the initial reconciliation | USD |
 | --- | ---: |
 | M6 settled from reported token usage | 0.47159150 |
 | Cumulative offline settled, including M1 | 0.88592539 |
@@ -42,31 +86,44 @@ The audit matched two HTTP 429 `api_key_spend_limit_exceeded` messages in `launc
 
 The offline runner now stops accepting new dispatches on explicit spending or authorization failures and records the provider status and bounded error code. It preserves completed work and settles each in-flight request against its own evidence. The pause persists across translation and embedding commands until acknowledged. A temporary rate-limit response is distinct from a financial pause, and the runner does not retry transport errors automatically. The online Budget Guard already disabled SDK retries and accounted for individual unknown attempts. It now also blocks new paid attempts in the affected accounting scope after a recorded provider spend or authorization failure. The existing usage `pending`, `reconcile` and `review` commands expose, settle and clear that block. The correction made zero paid calls.
 
-The launch needs 1,321 label bundles and 3,010 illustrated vectors. The remaining requests total 1,317,113 estimated Luna input tokens, up to 864,150 Luna output tokens and 1,249,502 embedding input tokens. Standard rates checked December 6, 2026 are US$0.10 input and US$0.50 output per million Luna tokens and US$0.13 per million embedding input tokens. Using the observed German label output mean for the 1,299 first-pass replacements and the full 900-token limit for the 22 truncation retries gives **US$0.56538506 expected**. At the configured output ceilings the estimate is **US$0.72622156**, or **US$0.90777695 with 25% headroom**. Under the current holds even the expected total exceeds the available allowance. The fully screened release should wait for request-level reconciliation and a passing plan. The preview has 2,477 compatible vectors and its 1,689 unindexed illustrated objects require vectors before a full semantic release. [Luna pricing](https://developers.openai.com/api/docs/models/gpt-6-luna) · [Embedding pricing](https://developers.openai.com/api/docs/models/text-embedding-3-large)
+At reconciliation, 1,321 label bundles and 3,010 illustrated vectors remained. The owner subsequently reported **US$1.17** in MuseumLens project expenditure and **US$1.20** in organization expenditure against a **US$100.00** organization limit for November 30 through December 6, 2026. The reported totals were 3,663 requests and 1,285 API errors. The project expenditure served as the conservative provider-side baseline for the **US$3.00** hard cap on the `research` key. The dashboard aggregates left the request-level ledger unchanged.
 
-Keep the owner-confirmed **US$3.00 monthly hard limit** on the existing `research` key. The ledger records US$0.88592539 for M1 and M6 in the December UTC window. The earlier retrieval research calculated another US$0.285943 using the repository's offline credential configuration. Verify that usage is attributed to the same key before combining it with the preparation ledger. A US$3.00 limit leaves the conservative finish allowance if verified month-to-date key usage is at most US$2.09222305 and the project and organization have sufficient capacity. The separate local M6 authorization stays at **US$2.00 additional**, or **US$2.41433389 cumulatively** for the preparation ledger. [Earlier retrieval research accounting](../research/retrieval-evaluation/REPORT.md#cost-and-dimensional-equivalence)
+The owner replaced the internal M6 ceiling with **US$2.50 additional**, or **US$2.91433389 cumulatively** with the existing M1 ledger. At restart, **US$0.97360930** was available after settlements and holds. The resumed plan estimated 1,343,093 Luna input tokens, at most 955,080 Luna output tokens, and 1,249,502 embedding input tokens. Standard pricing yielded **US$0.77428456** at the planned output caps, or **US$0.96785570** with 25% headroom. The 1,299 authorized replacements retained their original scoped facts and received a 720-token cap and a concise-summary instruction. The 22 earlier truncations kept their approved 900-token retry cap. [Luna pricing](https://developers.openai.com/api/docs/models/gpt-6-luna) · [Embedding pricing](https://developers.openai.com/api/docs/models/text-embedding-3-large)
+
+| Offline accounting after resumed preparation | USD |
+| --- | ---: |
+| 1,299 authorized label replacements | 0.35548370 |
+| 22 bounded label retries | 0.00846850 |
+| 3,010 document vectors in 126 embedding requests | 0.16243526 |
+| **Additional settled after resumption** | **0.52638746** |
+| **Total M6 settled** | **0.99797896** |
+| Cumulative settled including M1 | 1.41231285 |
+| Original reservations still held | 1.05479920 |
+| **Remaining M6 allowance after settlements and holds** | **0.44722184** |
+
+The provider supplied usage for every resumed request. All 1,321 labels and 3,010 vectors completed. The 1,299 original reservations remain held at their original amounts, as separate attempts from the settled replacements. No financial or authorization error occurred during resumption.
 
 ### Evidence and resumption
 
 In the OpenAI API dashboard, identify the project containing the API key named `research` and record the project ID and API-key ID from its key settings. Use the organization's Usage and Spend views for December 2026 in UTC to check month-to-date usage. For the incident, filter Usage to that project and key, GPT-6 Luna, Standard, and December 6 from 17:13 to 17:44 UTC if the filters are available. The still-held attempts were reserved from 17:17:12 to 17:39:25 UTC. Export request-level logs with timestamps, request IDs, HTTP status, provider error codes, response IDs and reported input and output tokens if available. If the dashboard only exposes aggregate usage or the logs omit failed or `store: false` requests, ask OpenAI Support to establish the disposition and token usage for each request in the local audit export. For attempts without an ID, provide UTC timestamps, model, endpoint and key ID. Retain the holds when Support cannot confirm the disposition. Share identifiers and receipts through the support channel without sending the key secret or request content. [OpenAI usage dashboard guide](https://help.openai.com/en/articles/10478918-reviewing-api-usage-and-costs) · [Usage API aggregation fields](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/usage/methods/completions)
 
-The local `launch-reconciliation-2026-12-06.json` records the two verified adjustments and is already applied. The audit export below refreshes the unresolved list. For additional evidence, supply a local JSON array with `key`, `request_id` (null if absent), `outcome`, and `evidence` referencing the individual receipt or support finding. Use `not_processed` for a proven pre-inference rejection, `not_dispatched` for affirmative evidence of no dispatch, or `reported_usage` with `input_tokens` and `output_tokens` when usage is confirmed and the cached output is unavailable. Reconciliation appends the adjustment and leaves the original attempt intact. A replacement keeps the exact payload and receives a new attempt identifier.
+The local `launch-reconciliation-2026-12-06.json` records the two verified adjustments and is already applied. The audit export below refreshes the unresolved list. For additional evidence, supply a local JSON array with `key`, `request_id` (null if absent), `outcome`, and `evidence` referencing the individual receipt or support finding. Use `not_processed` for a proven pre-inference rejection, `not_dispatched` for affirmative evidence of no dispatch, or `reported_usage` with `input_tokens` and `output_tokens` when usage is confirmed and the cached output is unavailable. Reconciliation appends the adjustment and leaves the original attempt intact. Replay after reconciliation keeps the exact payload and receives a new attempt identifier.
 
 ```sh
 .venv/bin/python scripts/collection/paid_prepare.py inspect \
   --audit-output scripts/collection/.cache/launch-unresolved.jsonl
 .venv/bin/python scripts/collection/paid_prepare.py reconcile --reconciliation-file /path/to/verified-evidence.json
-.venv/bin/python scripts/collection/launch.py plan --ceiling-usd 2.41433389
+.venv/bin/python scripts/collection/launch.py plan --ceiling-usd 2.91433389 --replace-unresolved
 ```
 
-Once the remaining attempts are reconciled and the plan fits, acknowledge any persisted provider pause using the operator confirmation. Run the paid stages in order only when explicitly continuing preparation. The retry stage keeps the approved structured label contract and raises the output ceiling only after confirmed truncation. The embedding stage groups complete documents and stores each returned vector as Float32 under its exact model, dimension and canonical hash. Keep the approved M1 pilot, cached results and screened assets.
+Run the paid stages in order when the plan fits and the owner has authorized continuation. Acknowledge any persisted provider pause with the operator confirmation. The replacement flag links one new attempt to each original unresolved attempt and keeps the original reserve in the cumulative balance. A linked replacement cannot receive another replacement. The retry stage keeps the approved structured label contract and raises the output ceiling after confirmed truncation on an original attempt. The embedding stage groups complete documents and stores each returned vector as Float32 under its exact model, dimension and canonical hash. Keep the approved M1 pilot, cached results and screened assets.
 
 ```sh
 .venv/bin/python scripts/collection/paid_prepare.py resume \
   --evidence 'Verified research key access and December allowance in the owning project'
-.venv/bin/python scripts/collection/launch.py translate --ceiling-usd 2.41433389
-.venv/bin/python scripts/collection/launch.py retry --ceiling-usd 2.41433389
-.venv/bin/python scripts/collection/launch.py embed --ceiling-usd 2.41433389
+.venv/bin/python scripts/collection/launch.py translate --ceiling-usd 2.91433389 --replace-unresolved
+.venv/bin/python scripts/collection/launch.py retry --ceiling-usd 2.91433389
+.venv/bin/python scripts/collection/launch.py embed --ceiling-usd 2.91433389
 .venv/bin/python scripts/collection/launch.py release
 ```
 
@@ -77,7 +134,7 @@ For fresh local review only, the following commands can recreate a catalog previ
 ```sh
 .venv/bin/python scripts/collection/launch.py screen
 .venv/bin/python scripts/collection/launch.py media
-.venv/bin/python scripts/collection/launch.py plan --ceiling-usd 2.41433389
+.venv/bin/python scripts/collection/launch.py plan --ceiling-usd 2.91433389
 .venv/bin/python scripts/collection/launch.py preview
 ```
 
@@ -102,7 +159,7 @@ Neon lists 1 GB of PostgreSQL storage, 100 CU-hours, and 5 GB of monthly public 
 
 ### Focused local validation
 
-The existing importer validated the isolated preview's 4,166 entries, including stable identifiers, source revisions, rights, translations, image hashes and eligible vectors. The preview pointer was rolled back to the prior release and promoted again with the same activation command. Chromium checked desktop and mobile Home, filtered pagination, random discovery, sample new objects, photo enlargement, related images and all four editorial tours. An Italian astronomy page contained six new objects, and conventional search found the pictured SUMER qualification model by its stable ID. A cached Portuguese timekeeping question still returned its grounded result on the primary release and missed in the isolated preview. The app retained the approved interface and artwork. The production build and the focused offline preparation checks passed. M6 used **US$0.00** in live development acceptance. The primary development ledger remains at **US$0.023618975**. Full-coverage discovery and personalized exhibition acceptance remain open.
+The existing importer validated the isolated preview's 4,166 entries, including stable identifiers, source revisions, rights, translations, image hashes and eligible vectors. The preview pointer was rolled back to the prior release and promoted again with the same activation command. Chromium checked desktop and mobile Home, filtered pagination, random discovery, sample new objects, photo enlargement, related images and all four editorial tours. An Italian astronomy page contained six new objects, and conventional search found the pictured SUMER qualification model by its stable ID. A cached Portuguese timekeeping question returned its grounded result on the preceding primary release and missed in the isolated preview. The app retained the approved interface and artwork. The production build and the focused offline preparation checks passed. The preview checks added no development spend. The primary development ledger held **US$0.023618975** pending the launch release checks.
 
 The following service timings use local PostgreSQL, one warm-up and ten sequential measurements per operation, with no paid models. The preview vector measurements apply to the 2,477 indexed records. The launch-scale test still needs the missing whole-record vectors.
 

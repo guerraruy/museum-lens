@@ -148,6 +148,25 @@ class OfflineLedgerTest(unittest.TestCase):
         self.assertEqual(tuple(rows[0]), (self.key, self.limit, "req-offline"))
         self.assertNotEqual(rows[1]["key"], self.key)
 
+    def test_one_replacement_retains_parent_hold_and_preserves_completed_output(self):
+        self.ledger.reserve(self.key, self.job, self.limit)
+        endpoint, label, request, context = self.job
+        replacement = endpoint, label, {**request, "max_output_tokens": 720}, context
+        key = job_key(replacement)
+        self.ledger.authorize_replacements([(self.key, key)], "test authorization")
+        self.assertEqual(self.ledger.total(), self.limit)
+        self.assertEqual(self.ledger.effective_key(self.key), key)
+        self.assertIsNone(self.ledger.state(self.key))
+        self.ledger.reserve(key, replacement, self.limit * 3)
+        self.assertEqual(self.ledger.total(), self.limit + reserve_cost(replacement[0], replacement[2]))
+        with self.assertRaisesRegex(ValueError, "cannot receive another replacement"):
+            self.ledger.authorize_replacements([(key, "third")], "test authorization")
+        self.ledger.settle(key, "responses", {"input_tokens": 20, "output_tokens": 10}, "completed", {"label": "ready"})
+        self.assertEqual(self.ledger.cached(self.key, self.job[1]), {"label": "ready"})
+        self.assertEqual(self.ledger.total(), self.limit + 7000)
+        rows = self.ledger.db.execute("SELECT key, state FROM operations ORDER BY rowid").fetchall()
+        self.assertEqual([tuple(row) for row in rows], [(self.key, "pending"), (key, "completed")])
+
     def test_financial_signal_during_reservation_never_sends_the_request(self):
         gate = DispatchGate()
         reserve = self.ledger.reserve

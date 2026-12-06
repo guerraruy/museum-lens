@@ -183,8 +183,37 @@ class Ledger:
             blocking INTEGER NOT NULL, created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
             resumed TEXT, resume_evidence TEXT
         )""")
+        self.db.execute("""CREATE TABLE IF NOT EXISTS replacements (
+            key TEXT PRIMARY KEY REFERENCES operations(key), replacement_key TEXT NOT NULL UNIQUE,
+            authorization TEXT NOT NULL, created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+        )""")
+
+    def replacement_key(self, key):
+        row = self.db.execute("SELECT replacement_key FROM replacements WHERE key=?", (key,)).fetchone()
+        return row["replacement_key"] if row else None
+
+    def authorize_replacements(self, pairs, authorization):
+        with self.db:
+            self.db.execute("BEGIN IMMEDIATE")
+            self.require_unpaused()
+            for key, replacement in pairs:
+                if self.replacement_key(key) == replacement:
+                    continue
+                if self.effective_key(key) != key or self.state(key) != "pending":
+                    raise ValueError("Only an original unresolved attempt may receive one replacement.")
+                if self.db.execute("SELECT 1 FROM replacements WHERE replacement_key=?", (key,)).fetchone():
+                    raise ValueError("An authorized replacement cannot receive another replacement.")
+                if key == replacement or self.state(replacement) is not None:
+                    raise ValueError("An authorized replacement needs a distinct, unused request key.")
+                self.db.execute("INSERT INTO replacements (key, replacement_key, authorization) VALUES (?,?,?)",
+                                (key, replacement, authorization))
 
     def effective_key(self, key):
+        replacement = self.replacement_key(key)
+        if replacement:
+            return replacement
+        if self.db.execute("SELECT 1 FROM replacements WHERE replacement_key=?", (key,)).fetchone():
+            return key
         # A reconciled dispatch remains in the audit trail while the same
         # payload can be reserved under a distinct attempt identifier.
         while self.db.execute("SELECT 1 FROM reconciliations WHERE key=?", (key,)).fetchone():
@@ -374,6 +403,8 @@ def execute(ledger, job, limit, gate=None):
     cached = ledger.cached(payload_key, label)
     if cached is not None:
         return cached
+    if ledger.replacement_key(payload_key):
+        raise ValueError(f"{label} requires its authorized replacement request payload.")
     gate = gate or DispatchGate()
     # Check credentials before reserving an unsent request.
     try:

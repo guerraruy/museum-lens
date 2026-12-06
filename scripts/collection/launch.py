@@ -208,7 +208,10 @@ def complementary(base, reviewed, entries, rows):
 
 
 def retry_job(job, ledger):
-    key = ledger.effective_key(job_key(job))
+    original_key = job_key(job)
+    if ledger.replacement_key(original_key):
+        return None
+    key = ledger.effective_key(original_key)
     audit = WORK / 'rejected-responses' / f'{key}.json'
     if ledger.state(job_key(job)) != 'rejected' or not audit.is_file():
         return None
@@ -219,7 +222,14 @@ def retry_job(job, ledger):
     return endpoint, label, {**request, 'max_output_tokens': 900}, facts
 
 
-def launch_inputs(ledger, phase):
+def replacement_job(job):
+    endpoint, label, request, facts = job
+    instructions = request['instructions'] + (' Keep each localized summary to at most 40 words. '
+                                               'Put source keys only in the evidence arrays.')
+    return endpoint, label, {**request, 'instructions': instructions, 'max_output_tokens': 720}, facts
+
+
+def launch_inputs(ledger, phase, replace_unresolved=False):
     base = read(BASE)
     screened = read(SCREENING)
     reviewed = read(REVIEWED_EVIDENCE)
@@ -237,6 +247,17 @@ def launch_inputs(ledger, phase):
     if phase in ('plan', 'embed', 'release', 'preview'):
         translations = [retry if retry and (phase != 'preview' or ledger.state(job_key(retry))) else job
                         for job, retry in zip(translations, retries, strict=True)]
+    replacements = []
+    if phase in ('plan', 'translate'):
+        for index, job in enumerate(translations):
+            key = job_key(job)
+            recorded = ledger.replacement_key(key)
+            if recorded or (replace_unresolved and ledger.state(key) == 'pending' and ledger.effective_key(key) == key):
+                replacement = replacement_job(job)
+                require(not recorded or recorded == job_key(replacement), f'Replacement request changed for {job[1]}.')
+                if not recorded:
+                    replacements.append((key, job_key(replacement)))
+                translations[index] = replacement
     if phase in ('embed', 'release'):
         require(all(ledger.state(job_key(job)) in settled for job in translations),
                 'Complete the bounded launch translation retries before embedding or releasing the collection.')
@@ -253,7 +274,7 @@ def launch_inputs(ledger, phase):
                 item['embedding_reused'] = True
     require(all(item.get('embedding_reused') for item in evidence), 'Reviewed complementary evidence must have cached vectors.')
     embeds = list(grouped_embedding_jobs({'records': records, 'vectors': vectors}))
-    return base, screened, visuals, evidence, vectors, translations, embeds, [retry for retry in retries if retry]
+    return base, screened, visuals, evidence, vectors, translations, embeds, [retry for retry in retries if retry], replacements
 
 
 def plan_jobs(visuals, translations, embeds, ledger, limit, planning_only=False):
@@ -352,7 +373,11 @@ def main():
     parser.add_argument('phase', choices=('screen', 'media', 'plan', 'translate', 'retry', 'embed', 'release', 'preview'))
     parser.add_argument('--ceiling-usd', type=ceiling, help='Cumulative authorized offline ceiling, including earlier requests.')
     parser.add_argument('--workers', type=int, choices=range(1, 25), default=16)
+    parser.add_argument('--replace-unresolved', action='store_true',
+                        help='Plan or authorize one replacement per original unresolved launch label while retaining its hold.')
     args = parser.parse_args()
+    if args.replace_unresolved and args.phase not in ('plan', 'translate'):
+        parser.error('--replace-unresolved applies to the launch plan or initial translation stage.')
     if args.phase == 'screen':
         screen()
     elif args.phase == 'media':
@@ -363,18 +388,25 @@ def main():
                     print(f'Prepared {index}/{len(screened)} photographs', flush=True)
     else:
         ledger = Ledger(LEDGER)
-        base, screened, visuals, evidence, vectors, translations, embeds, retries = launch_inputs(ledger, args.phase)
+        base, screened, visuals, evidence, vectors, translations, embeds, retries, replacements = launch_inputs(
+            ledger, args.phase, args.replace_unresolved)
         if args.phase in ('release', 'preview'):
             assemble(base, screened, visuals, evidence, vectors, translations, embeds, ledger,
                      preview=args.phase == 'preview')
             return
         if args.ceiling_usd is None:
             parser.error('Planning and paid execution require --ceiling-usd.')
+        if args.phase == 'plan' and replacements:
+            print(f'Planned {len(replacements)} replacements. Their original reservations are included in the balance.',
+                  flush=True)
         jobs = retries if args.phase == 'retry' else translations
         plan_jobs(visuals, [] if args.phase == 'embed' else jobs, embeds, ledger, args.ceiling_usd,
                   planning_only=args.phase == 'plan')
         if args.phase == 'translate':
             require_pilot_review(ledger, base, WORK / 'pilot-review.json')
+            if replacements:
+                ledger.authorize_replacements(replacements, 'Owner authorized up to one M6 replacement per unresolved operation.')
+                print(f'Authorized {len(replacements)} replacements. Original reservations remain held.', flush=True)
             run_translations(ledger, translations, args.ceiling_usd, args.workers, continue_with_pending=True)
         elif args.phase == 'retry':
             require_pilot_review(ledger, base, WORK / 'pilot-review.json')

@@ -31,6 +31,20 @@
       "pt-br": {"title": "Câmera de ângulo estreito LROC, unidade reserva", "summary": "A Malin Space Science Systems fabricou esta unidade reserva, idêntica à câmera de ângulo estreito a bordo do Lunar Reconnaissance Orbiter. O projeto combina um sensor CCD com um telescópio de 700 mm de distância focal para produzir imagens da Lua em preto e branco com resolução inferior a um metro.", "alt": "Unidade reserva da câmera de ângulo estreito LROC"}
     }
   },
+  "deutsches-museum:500462": {
+    "source": "Deutsches Museum LIDO 500462 · engine specification describes a three-cylinder fan arrangement",
+    "presentations": {
+      "en": {"summary": "The catalog records a Blériot XI aircraft with an Anzani Type W engine. The air-cooled engine has three cylinders in a fan arrangement and is rated at 25 metric horsepower (18 kW)."},
+      "it": {"summary": "Il catalogo descrive un aereo Blériot XI con motore Anzani di tipo W. Il motore, raffreddato ad aria, ha tre cilindri disposti a ventaglio e sviluppa 25 CV (18 kW)."},
+      "pt-br": {"summary": "O catálogo registra um avião Blériot XI com motor Anzani tipo W. O motor é refrigerado a ar, tem três cilindros dispostos em leque e desenvolve 25 cv (18 kW)."}
+    }
+  },
+  "deutsches-museum:599709": {
+    "source": "Deutsches Museum LIDO 599709 · Halsuhr identifies a piece worn around the neck",
+    "presentations": {
+      "en": {"title": "Box-shaped pendant timepiece with sundial and compass", "summary": "An original brass timepiece worn around the neck, with a sundial and compass in a box-shaped case.", "alt": "Box-shaped brass pendant timepiece with sundial and compass"}
+    }
+  },
   "deutsches-museum:729393": {
     "source": "Deutsches Museum LIDO 729393 · catalog title, production data and SUMER description",
     "nature": "model",
