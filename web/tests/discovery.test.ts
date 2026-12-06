@@ -64,11 +64,12 @@ function mockProvider(vector: number[], fixture?: Fixture, delay?: () => Promise
     const messages = body.input.flatMap((message: { content?: { text?: string }[] | string }) =>
       typeof message.content === "string" ? message.content : (message.content ?? []).map(({ text }) => text ?? ""));
     const prompt = messages.join("\n");
-    const candidates = prompt.match(/Illustrated candidates: (.+)/u);
-    const sources = prompt.match(/Original source passages: (.+)/u);
+    const candidates = prompt.match(/Illustrated candidates .*?: (.+)/u);
+    const sources = prompt.match(/Original source passages .*?: (.+)/u);
     assert.ok(candidates && sources);
     const visualIds = JSON.parse(candidates[1]).map((row: string[]) => row[0]);
-    const output = fixture(JSON.parse(sources[1]), visualIds, prompt);
+    const passages = JSON.parse(sources[1]).map(([id, recordId, , , text]: string[]) => ({ id, recordId, text }));
+    const output = fixture(passages, visualIds, prompt);
     return Response.json({
       id: "resp_mock", object: "response", created_at: 1, model: generationModel, status: "completed",
       service_tier: "default",
@@ -135,23 +136,28 @@ test("grounded reply cites the correct illustrated and complementary records and
     assert.ok(transmitter && receiver, JSON.stringify(passages.map(({recordId, text}) => [recordId,text.slice(0,120)])));
     assert.ok(visualIds.includes(morse) && !visualIds.includes(relay));
     return {
-      status: "answered", objectIds: [morse], alternatives: [],
+      status: "partial", excludedObjectIds: [visualIds.at(-1)!, visualIds.at(-1)!], limitation: "The records describe these two devices.", alternatives: [],
       claims: [
         { text: "Alfred Vail made this key as an improvement on Samuel Morse’s transmitter, for a system that sent coded electrical signals along a wire.",
           evidenceIds: [transmitter.id], subjectRecordIds: [morse] },
         { text: "The submarine relay detected weak pulses and retransmitted them using a local power source.",
           evidenceIds: [receiver.id], subjectRecordIds: [relay] },
+        { text: "The two devices were made in 2001.", evidenceIds: ["E999"], subjectRecordIds: [relay] },
       ],
     };
   });
-  const query = "Compare the Morse-Vail Telegraph Key with a submarine relay";
+  const query = "Compare the Morse-Vail Telegraph Key with a submarine relay before 1900";
   const firstRun = await discover("en", filters, query, "auto", { config, provider: mock.provider });
   assert.deepEqual(mock.errors, []);
   assert.equal(firstRun.strategy, "grounded");
-  assert.equal(firstRun.technical.current.validation, "passed");
+  assert.equal(firstRun.technical.current.validation, "claims_omitted");
+  assert.equal(firstRun.answer?.claims.length, 2);
   assert.equal(firstRun.technical.current.usage.generation?.output, 50);
   assert.deepEqual(firstRun.answer?.references.map(({ recordId }) => recordId).sort(), [morse, relay].sort());
-  assert.equal(firstRun.gallery.objects.length, 1);
+  assert.equal(firstRun.answer?.status, "partial");
+  assert.equal(firstRun.gallery.objects[0]?.id, morse);
+  assert.deepEqual(firstRun.gallery.objects.map(({ id }) => id),
+    firstRun.technical.current.visual?.slice(0, -1).map(({ recordId }) => recordId));
   assert.ok(firstRun.answer?.references.every(({ url }) => url.startsWith("https://n2t.net/")));
   assert.deepEqual(mock.requests, ["/v1/embeddings", "/v1/responses"]);
 
@@ -169,13 +175,13 @@ test("grounded reply cites the correct illustrated and complementary records and
 test("German source grounds a Brazilian Portuguese correction and an invented reference is rejected", async () => {
   const vector = await storedVector(pacemaker);
   const localized = mockProvider(vector, (passages, _visualIds, prompt) => {
-    assert.match(prompt, /visitor-facing text in Brazilian Portuguese/u);
-    assert.match(prompt, /historical referent are separate entities/u);
+    assert.match(prompt, /Answer in Brazilian Portuguese/u);
+    assert.match(prompt, /Never transfer attributes between a cataloged specimen and the original/u);
     const developers = passages.find(({ recordId, text }) => recordId === pacemaker && text.includes("Rune Elmqvist"));
     const specimen = passages.find(({ recordId, text }) => recordId === pacemaker && text.includes("Nachbildung"));
     assert.ok(developers && specimen);
     return {
-      status: "answered", objectIds: [pacemaker], alternatives: [],
+      status: "answered", excludedObjectIds: [], limitation: "", alternatives: [],
       claims: [{ text: "Åke Senning e Rune Elmqvist desenvolveram o primeiro marca-passo totalmente implantável. O objeto no museu é uma réplica.",
         evidenceIds: [developers.id, specimen.id], subjectRecordIds: [pacemaker] }],
     };
@@ -186,11 +192,14 @@ test("German source grounds a Brazilian Portuguese correction and an invented re
   assert.deepEqual(localized.errors, []);
   assert.equal(result.answer?.status, "answered");
   assert.equal(result.answer?.references[0]?.language, "de");
+  assert.equal(result.answer?.references[0]?.sourceId, "707236");
+  assert.ok(result.answer?.references[0]?.localizedTitle);
+  assert.match(result.answer?.references[0]?.datasetDoi ?? "", /^https:\/\/doi.org\/10\./u);
   assert.equal(result.gallery.objects[0]?.nature, "replica");
   await savePreview("pt-br", result);
 
   const invalid = mockProvider(vector, () => ({
-    status: "answered", objectIds: [pacemaker], alternatives: [],
+    status: "answered", excludedObjectIds: [], limitation: "", alternatives: [],
     claims: [{ text: "A Siemens-Elema criou o original em 2001.", evidenceIds: ["E999"], subjectRecordIds: [pacemaker] }],
   }));
   const rejected = await discover("pt-br", filters, query, "auto", { config, provider: invalid.provider });
@@ -198,6 +207,7 @@ test("German source grounds a Brazilian Portuguese correction and an invented re
   assert.equal(rejected.technical.current.validation, "rejected");
   assert.equal(rejected.technical.current.usage.generation?.output, 50);
   assert.equal(rejected.answer, undefined);
+  assert.ok(rejected.gallery.total > 0);
 });
 
 test("clarification, scope and insufficient-evidence results retain their contract", async () => {
@@ -209,7 +219,7 @@ test("clarification, scope and insufficient-evidence results retain their contra
   ] as const;
   for (const { query, status } of cases) {
     const mock = mockProvider(vector, (_passages, visualIds) => ({
-      status, objectIds: [], claims: [],
+      status, excludedObjectIds: [], limitation: "", claims: [],
       alternatives: status === "clarification" ? [
         { label: "Chiave telegrafica Morse–Vail", recordIds: [visualIds[0]] },
         { label: "Un altro trasmettitore Morse", recordIds: [visualIds[1]] },
@@ -218,6 +228,8 @@ test("clarification, scope and insufficient-evidence results retain their contra
     const result = await discover("it", filters, query, "auto", { config, provider: mock.provider });
     assert.equal(result.answer?.status, status);
     assert.deepEqual(result.answer?.references, []);
+    if (status === "out_of_scope") assert.equal(result.gallery.total, 0);
+    else assert.equal(result.gallery.objects[0]?.id, morse);
     assert.deepEqual(mock.requests, ["/v1/embeddings", "/v1/responses"]);
   }
   const mock = mockProvider([]);

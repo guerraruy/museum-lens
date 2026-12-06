@@ -50,7 +50,8 @@
     "searchHelp": "Usa parole tue, oppure cerca per nome o numero d’inventario.",
     "searchResults": "Risultati nel catalogo",
     "collection": "Oggetti della collezione",
-    "count": "{count, plural, one {# oggetto} other {# oggetti}}",
+    "photoUnavailable": "Fotografia non disponibile",
+    "count": "{count, plural, =1 {# oggetto} other {# oggetti}}",
     "filters": "Filtra gli oggetti",
     "all": "Tutti",
     "applyFilters": "Applica filtri",
@@ -190,7 +191,19 @@
         "body": "Avvia la ricerca intelligente per trovare oggetti e fonti nella lingua selezionata. I risultati del catalogo sono già disponibili."
       }
     },
+    "omittedClaims": "Alcuni dettagli sono stati omessi perché i passaggi citati non sostenevano i riferimenti o le date indicate.",
+    "claims_omitted": "Le affermazioni mostrate hanno superato la verifica strutturale. Le altre sono state omesse.",
+    "limitations": "Che cosa resta da chiarire.",
+    "sourceRecord": "Scheda {id}",
+    "originalTitle": "Titolo originale della scheda",
+    "visitSource": "Apri la scheda originale",
+    "datasetDoi": "DOI del dataset di origine",
+    "sourceLanguages": {
+      "en": "Inglese",
+      "de": "Tedesco"
+    },
     "answers": {
+      "partial": { "title": "Risposta parziale dalle schede" },
       "answered": {
         "title": "Dalle schede della collezione"
       },
@@ -204,7 +217,7 @@
       },
       "insufficient_evidence": {
         "title": "Le schede offrono informazioni limitate",
-        "body": "Prova una domanda più specifica o esplora gli oggetti per approfondire."
+        "body": "Le schede disponibili non consentono una spiegazione completa."
       }
     },
     "technical": "Dettagli tecnici",

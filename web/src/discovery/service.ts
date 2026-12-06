@@ -13,6 +13,14 @@ import { anchorsForQuery, retrieveEvidence, retrieveVisual, sourceRecords } from
 type Options = { config?: ReturnType<typeof discoveryConfig>; provider?: DiscoveryProvider };
 const explanatory = /\b(?:how|why|when|who|where|explain|compare|comparison|difference|differences|versus|vs|come|perche|quando|chi|dove|spiega|confronta|confronto|differenza|differenze|como|por que|quando|quem|onde|explique|compare|comparacao|diferenca|diferencas|funcionava|funciona|inventou)\b/u;
 const visualRequest = /^(?:show me|find|browse|search for|what are some|mostrami|cerca|trova|quali oggetti|encontre|mostre|procure|buscar|quais objetos)\b/u;
+const timeOrIdentifier = /\d|\b(?:before|after|until|prior|antes|depois|prima|dopo|precede)\b/u;
+const genericTitlePrefixes = new Set(["instrum", "tecnolo", "technol", "technic", "diferen", "differe", "compara", "evoluci", "histori", "inventi", "invenco"]);
+
+function relatedTitlePrefixes(query: string) {
+  if (timeOrIdentifier.test(query)) return new Set<string>();
+  return new Set(query.split(" ").filter((word) => word.length >= 7)
+    .map((word) => word.slice(0, 7)).filter((prefix) => !genericTitlePrefixes.has(prefix)));
+}
 
 export function discoveryIntent(query: string) {
   const normalized = normalizeQuery(query);
@@ -60,12 +68,21 @@ export async function discover(locale: Locale, filters: Filters, input: string, 
   const config = options.config ?? discoveryConfig();
   if (!config.cacheSecret) return catalog("unavailable");
 
+  // Keep the existing visual-only cache keys because their retrieval and payload are unchanged.
+  const versions = intent === "grounding" ? [promptVersion, schemaVersion] : ["museum-grounding-v3", "discovery-v2"];
   const key = createHmac("sha256", config.cacheSecret).update(JSON.stringify([
-    release, locale, applied, query, searchVersion, embeddingModel, dimensions, generationModel, promptVersion, schemaVersion,
+    release, locale, applied, query, searchVersion, embeddingModel, dimensions, generationModel, ...versions,
   ])).digest("hex");
 
   async function semanticResult(value: CachedDiscovery, answer?: Answer, state?: DiscoveryResult["state"]): Promise<DiscoveryResult> {
-    const objects = await objectsById(release!, locale, value.visualIds);
+    // Historical runs retain the full retrieved ranking even if they stored a filtered gallery.
+    const rankedIds = value.metrics.visual?.map(({ recordId }) => recordId) ?? value.visualIds;
+    const excluded = new Set(answer?.excludedObjectIds);
+    const topic = excluded.size ? relatedTitlePrefixes(normalizeQuery(query)) : new Set<string>();
+    const objects = answer?.status === "out_of_scope" ? [] : (
+      await objectsById(release!, locale, rankedIds)
+    ).filter(({ id, title }) => !excluded.has(id)
+      || normalizeQuery(title).split(" ").some((word) => topic.has(word.slice(0, 7))));
     return { strategy: value.strategy, state, answer, technical,
       gallery: { objects, total: objects.length, pageSize: matches.pageSize } };
   }
@@ -80,7 +97,7 @@ export async function discover(locale: Locale, filters: Filters, input: string, 
     let answer: Answer | undefined;
     if (value.answer) {
       const passages = value.passages ?? [];
-      const references = await resolveReferences(passages, await sourceRecords(release!, passages.map(({ recordId }) => recordId)));
+      const references = resolveReferences(passages, await sourceRecords(release!, passages.map(({ recordId }) => recordId), locale));
       if (!references) return;
       answer = { ...value.answer, references };
     }
@@ -124,7 +141,7 @@ export async function discover(locale: Locale, filters: Filters, input: string, 
       const vector = embedding.value;
       if (vector.length !== dimensions || !vector.every(Number.isFinite) || !vector.some(Boolean)) return catalog("unavailable");
 
-      const retrieval = { release, filters, vector, ...anchor };
+      const retrieval = { release, locale, filters, vector, ...anchor };
       const visual = await measure("visual", () => retrieveVisual.invoke(retrieval));
       metrics.visual = visual;
       const visualIds = visual.map(({ recordId }) => recordId);
@@ -138,7 +155,7 @@ export async function discover(locale: Locale, filters: Filters, input: string, 
       metrics.evidence = evidence.ranks;
       const candidates = selectPassages(evidence.documents, query);
       if (!candidates.length) {
-        const empty: Answer = { status: "insufficient_evidence", claims: [], alternatives: [], objectIds: visualIds, references: [] };
+        const empty: Answer = { status: "insufficient_evidence", claims: [], alternatives: [], excludedObjectIds: [], limitation: "", references: [] };
         return semanticResult(value, empty);
       }
 
@@ -153,15 +170,16 @@ export async function discover(locale: Locale, filters: Filters, input: string, 
           return provider.generate(grounded, observe);
         });
         if (!generation.admitted) return semanticResult(value, undefined, "budget");
-        const answer = await measure("validation", () => validateAnswer(
+        const validated = await measure("validation", () => validateAnswer(
           generation.value, grounded.passages, visualIds, evidence.documents.map(({ metadata }) => metadata),
         ));
-        metrics.validation = answer ? "passed" : "rejected";
-        if (!answer) return semanticResult(value, undefined, "generation_unavailable");
+        metrics.validation = validated ? (validated.claimsOmitted ? "claims_omitted" : "passed") : "rejected";
+        if (!validated) return semanticResult(value, undefined, "generation_unavailable");
 
+        const { answer } = validated;
         const { references, ...output } = answer;
         metrics.cited = references.map(({ id, recordId }) => ({ id, recordId }));
-        const complete: CachedDiscovery = { strategy: "grounded", visualIds: answer.objectIds, answer: output, metrics,
+        const complete: CachedDiscovery = { strategy: "grounded", visualIds, answer: output, metrics,
           passages: references.map(({ id, recordId, field, excerpt }) => ({ id, recordId, field, text: excerpt })) };
         await writeCache(run, release, complete);
         return semanticResult(complete, answer);

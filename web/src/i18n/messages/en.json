@@ -50,7 +50,8 @@
     "searchHelp": "Ask in your own words, or enter an object name or inventory number.",
     "searchResults": "Catalog search results",
     "collection": "Collection objects",
-    "count": "{count, plural, one {# object} other {# objects}}",
+    "photoUnavailable": "Photograph unavailable",
+    "count": "{count, plural, =1 {# object} other {# objects}}",
     "filters": "Filter objects",
     "all": "All",
     "applyFilters": "Apply filters",
@@ -190,7 +191,19 @@
         "body": "Run discovery to look for related objects and evidence in the selected language. Catalog results are available now."
       }
     },
+    "omittedClaims": "Some details were omitted because their cited passages did not support the references or dates given.",
+    "claims_omitted": "The displayed claims passed the structural checks. Other claims were omitted.",
+    "limitations": "What the records leave open.",
+    "sourceRecord": "Source record {id}",
+    "originalTitle": "Original catalog title",
+    "visitSource": "Open original record",
+    "datasetDoi": "Source dataset DOI",
+    "sourceLanguages": {
+      "en": "English",
+      "de": "German"
+    },
     "answers": {
+      "partial": { "title": "Partial answer from the collection" },
       "answered": {
         "title": "From the collection records"
       },
@@ -204,7 +217,7 @@
       },
       "insufficient_evidence": {
         "title": "The records provide limited evidence",
-        "body": "Try a narrower question or explore the objects for more context."
+        "body": "The available records do not support a complete explanation."
       }
     },
     "technical": "Technical details",

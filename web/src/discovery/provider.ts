@@ -4,7 +4,7 @@ import { getEncoding } from "js-tiktoken";
 import { z } from "zod";
 import { dimensions, embeddingModel, generationModel, tokenLimits } from "./config";
 import { responseSchema } from "./contracts";
-import { groundingPrompt, type Passage } from "./grounding";
+import { groundingPrompt, type ScopedPassage } from "./grounding";
 import type { Receipt } from "./ledger";
 
 const baseURL = "https://api.openai.com/v1";
@@ -82,44 +82,43 @@ export function discoveryProvider(apiKey: string, transport: typeof fetch = fetc
 }
 
 type GroundingMessages = Awaited<ReturnType<typeof groundingPrompt.invoke>>;
-type GroundingObject = { id: string; title: string; nature: string | null };
+type GroundingObject = { id: string; title: string; nature: string | null; date: string | null };
 
 function schemaForGallery(objects: GroundingObject[]) {
   const illustratedIds = objects.map(({ id }) => id);
-  const gallery = illustratedIds.length
-    ? z.array(z.enum(illustratedIds)).max(8)
-    : z.array(z.string()).max(0);
+  const gallery = illustratedIds.length ? z.array(z.enum(illustratedIds)) : z.array(z.string()).max(0);
   return responseSchema.extend({
-    status: responseSchema.shape.status.describe("Choose clarification before answering if distinct documented referents are plausible."),
-    objectIds: gallery.describe("Directly relevant illustrated object IDs. An empty list is allowed."),
-    claims: responseSchema.shape.claims.describe("Factual claims for answered only. Otherwise return an empty array."),
-    alternatives: responseSchema.shape.alternatives.describe("Two or three record-linked choices for clarification only."),
+    excludedObjectIds: gallery,
   });
 }
 
 type PreparedGeneration = { messages: GroundingMessages; schema: ReturnType<typeof schemaForGallery> };
 
 export async function prepareGeneration(
-  input: { query: string; language: string; objects: GroundingObject[] }, selected: Passage[],
+  input: { query: string; language: string; objects: GroundingObject[] }, selected: ScopedPassage[],
 ) {
   const schema = schemaForGallery(input.objects);
   const promptInput = { query: input.query, language: input.language,
-    objects: JSON.stringify(input.objects.map(({ id, title, nature }) => [id, title.slice(0, 100), nature])) };
+    objects: JSON.stringify(input.objects.map(({ id, title, nature, date }) => [id, title.slice(0, 86), nature, date])) };
   // UTF-8 bytes conservatively bound text tokens, with headroom for the message envelope.
   const baseline = await groundingPrompt.invoke({ ...promptInput, context: "" });
   const baseBytes = Buffer.byteLength(JSON.stringify(baseline.toChatMessages().map(({ content }) => content)))
     + Buffer.byteLength(JSON.stringify(z.toJSONSchema(schema))) + 600;
-  const passages: Passage[] = [];
+  const passages: ScopedPassage[] = [];
+  const context = [];
   let bytes = baseBytes + 2;
   for (const passage of selected) {
-    const length = Buffer.byteLength(JSON.stringify(JSON.stringify(passage))) + 1;
+    const { id, recordId, sourceTitle, role, text } = passage;
+    const fields = [id, recordId, sourceTitle, role, text];
+    const length = Buffer.byteLength(JSON.stringify(JSON.stringify(fields))) + 1;
     if (bytes + length <= tokenLimits.input) {
       bytes += length;
       passages.push(passage);
+      context.push(fields);
     }
   }
   if (!passages.length) return;
-  const messages = await groundingPrompt.invoke({ ...promptInput, context: JSON.stringify(passages) });
+  const messages = await groundingPrompt.invoke({ ...promptInput, context: JSON.stringify(context) });
   return { messages, passages, schema };
 }
 

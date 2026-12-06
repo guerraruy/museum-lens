@@ -50,7 +50,8 @@
     "searchHelp": "Use suas próprias palavras ou busque pelo nome ou número de inventário.",
     "searchResults": "Resultados do catálogo",
     "collection": "Objetos da coleção",
-    "count": "{count, plural, one {# objeto} other {# objetos}}",
+    "photoUnavailable": "Fotografia indisponível",
+    "count": "{count, plural, =1 {# objeto} other {# objetos}}",
     "filters": "Filtrar objetos",
     "all": "Todas as opções",
     "applyFilters": "Aplicar filtros",
@@ -190,7 +191,19 @@
         "body": "Inicie a busca inteligente para encontrar objetos e fontes no idioma selecionado. Os resultados do catálogo já estão disponíveis."
       }
     },
+    "omittedClaims": "Alguns detalhes foram omitidos porque os trechos citados não sustentavam as referências ou datas apresentadas.",
+    "claims_omitted": "As afirmações exibidas passaram pela verificação estrutural. As demais foram omitidas.",
+    "limitations": "O que os registros não esclarecem.",
+    "sourceRecord": "Registro {id}",
+    "originalTitle": "Título original do catálogo",
+    "visitSource": "Abrir registro original",
+    "datasetDoi": "DOI do conjunto de dados de origem",
+    "sourceLanguages": {
+      "en": "Inglês",
+      "de": "Alemão"
+    },
     "answers": {
+      "partial": { "title": "Resposta parcial do acervo" },
       "answered": {
         "title": "Dos registros do acervo"
       },
@@ -204,7 +217,7 @@
       },
       "insufficient_evidence": {
         "title": "Os registros oferecem evidências limitadas",
-        "body": "Faça uma pergunta mais específica ou explore os objetos para saber mais."
+        "body": "Os registros disponíveis não sustentam uma explicação completa."
       }
     },
     "technical": "Detalhes técnicos",

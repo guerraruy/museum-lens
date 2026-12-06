@@ -4,8 +4,9 @@ import type { GalleryResults } from "@/catalog/types";
 
 const ids = z.array(z.string());
 export const responseSchema = z.strictObject({
-  status: z.enum(["answered", "clarification", "out_of_scope", "insufficient_evidence"]),
-  objectIds: ids,
+  status: z.enum(["answered", "partial", "clarification", "out_of_scope", "insufficient_evidence"]),
+  excludedObjectIds: ids,
+  limitation: z.string(),
   claims: z.array(z.strictObject({ text: z.string(), evidenceIds: ids, subjectRecordIds: ids })),
   alternatives: z.array(z.strictObject({ label: z.string(), recordIds: ids })),
 });
@@ -13,7 +14,9 @@ export const responseSchema = z.strictObject({
 export type Reference = {
   id: string;
   recordId: string;
-  title: string;
+  sourceId: string;
+  originalTitle: string;
+  localizedTitle: string | null;
   institution: string;
   language: "en" | "de";
   url: string;
@@ -22,6 +25,7 @@ export type Reference = {
   credit: string | null;
   license: string;
   licenseUrl: string;
+  datasetDoi: string | null;
 };
 
 export type Answer = z.infer<typeof responseSchema> & { references: Reference[] };
@@ -42,7 +46,7 @@ export type Metrics = {
   visual?: { recordId: string; similarity: number }[];
   evidence?: { recordId: string; similarity: number; role: "visual" | "evidence_only" }[];
   cited?: { id: string; recordId: string }[];
-  validation?: "passed" | "rejected";
+  validation?: "passed" | "claims_omitted" | "rejected";
 };
 
 export type DiscoveryResult = {

@@ -3,10 +3,8 @@
 import { BookOpen, ChevronDown, ExternalLink as ExternalIcon } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { facets, queryLimit } from "@/catalog/filters";
-import type { DiscoveryResult, Metrics, Stage } from "@/discovery/contracts";
+import type { DiscoveryResult, Metrics, Reference, Stage } from "@/discovery/contracts";
 import { Link } from "@/i18n/navigation";
-import { CatalogPhoto } from "./catalog-photo";
-import { objectHref } from "./object-card";
 import { ExternalLink } from "./external-link";
 
 const stages: Stage[] = ["catalog", "cache", "embedding", "visual", "evidence", "generation", "validation"];
@@ -80,14 +78,36 @@ export function DiscoveryDetails({ result }: { result: DiscoveryResult }) {
           <h3>{t("cachedMetrics", { date: format.dateTime(new Date(technical.historical.createdAt), { dateStyle: "medium", timeStyle: "short" }) })}</h3>
           <ExecutionMetrics metrics={technical.historical.metrics} />
         </>}
-        {result.answer?.references.map((reference) => (
-          <details className="discovery-excerpt" key={reference.id}>
-            <summary><span>{reference.id} · <span lang={reference.language}>{reference.title}</span></span><ChevronDown size={14} aria-hidden /></summary>
-            <blockquote lang={reference.language}>{reference.excerpt}</blockquote>
-            <p>{reference.field} · {reference.institution}{reference.credit && ` · ${reference.credit}`} · <ExternalLink
-              className="text-link" href={reference.licenseUrl}>{reference.license}</ExternalLink></p>
-          </details>
+
+      </div>
+    </details>
+  );
+}
+
+function ClaimSource({ references }: { references: Reference[] }) {
+  const t = useTranslations("Discovery");
+  const source = references[0];
+  return (
+    <details className="discovery-source">
+      <summary>
+        <span>{source.localizedTitle ?? t("sourceRecord", { id: source.sourceId })}
+          <small>{source.institution} · {t(`sourceLanguages.${source.language}`)}</small>
+        </span>
+        <ChevronDown size={16} aria-hidden />
+      </summary>
+      <div className="discovery-source-body">
+        <p><strong>{t("originalTitle")}</strong> <span lang={source.language}>{source.originalTitle}</span></p>
+        <p>{t("sourceRecord", { id: source.sourceId })} · {source.institution} · {t(`sourceLanguages.${source.language}`)}</p>
+        {references.map(({ id, excerpt, field }) => (
+          <figure key={id}><blockquote lang={source.language}>{excerpt}</blockquote><figcaption>{field}</figcaption></figure>
         ))}
+        <p>{source.credit && <>{source.credit} · </>}
+          <ExternalLink className="text-link" href={source.licenseUrl}>{source.license}</ExternalLink>
+        </p>
+        <div className="discovery-actions">
+          <ExternalLink className="text-link" href={source.url}>{t("visitSource")}<ExternalIcon size={14} aria-hidden /></ExternalLink>
+          {source.datasetDoi && <ExternalLink className="text-link" href={source.datasetDoi}>{t("datasetDoi")}<ExternalIcon size={14} aria-hidden /></ExternalLink>}
+        </div>
       </div>
     </details>
   );
@@ -106,46 +126,39 @@ export function DiscoveryNotes({
   const t = useTranslations("Discovery");
   const { answer, state } = result;
   const references = new Map(answer?.references.map((reference) => [reference.id, reference]));
-  const featured = answer?.status === "answered" && result.gallery.objects[0];
-  const style = state || (answer && answer.status !== "answered") ? "discovery-status" : "discovery-answer";
+  const hasClaims = answer?.status === "answered" || answer?.status === "partial";
+  const style = hasClaims ? "discovery-answer" : "discovery-status";
   if (!state && !answer) return null;
   return (
-    <section className={featured ? `${style} discovery-answer-with-photo` : style} aria-labelledby="discovery-note-title" aria-live="polite">
+    <section className={style} aria-labelledby="discovery-note-title" aria-live="polite">
       <div className="discovery-note-heading"><BookOpen size={19} aria-hidden />
         <h3 id="discovery-note-title">{state ? t(`states.${state}.title`) : t(`answers.${answer!.status}.title`)}</h3></div>
       {state && <p>{t(`states.${state}.body`)}</p>}
-      {answer?.status === "answered" && (
+      {answer && hasClaims && (
         <ul className="discovery-claims">
           {answer.claims.map((claim, index) => {
-            const sources = new Map(claim.evidenceIds.flatMap((id) => {
+            const sources = new Map<string, Reference[]>();
+            for (const id of claim.evidenceIds) {
               const reference = references.get(id);
-              return reference ? [[reference.recordId, reference] as const] : [];
-            }));
+              if (!reference) continue;
+              sources.set(reference.recordId, [...(sources.get(reference.recordId) ?? []), reference]);
+            }
             return (
               <li key={index}>
                 <p>{claim.text}</p>
                 <ul className="discovery-sources" aria-label={t("sources")}>
-                  {[...sources.values()].map((reference) => (
-                    <li key={reference.recordId}>
-                      <ExternalLink className="text-link" href={reference.url}>
-                        <span><span lang={reference.language}>{reference.title}</span><small>{reference.institution} · {reference.language.toUpperCase()} · {reference.license}</small></span>
-                        <ExternalIcon size={13} aria-hidden />
-                      </ExternalLink>
-                    </li>
-                  ))}
+                  {[...sources].map(([recordId, passages]) =>
+                    <li key={recordId}><ClaimSource references={passages} /></li>)}
                 </ul>
               </li>
             );
           })}
         </ul>
       )}
-      {featured && (
-        <Link className="discovery-featured" href={objectHref(featured.slug)}>
-          <CatalogPhoto photo={featured.photo} sizes="(max-width: 700px) 65vw, 260px" />
-          <span>{featured.title}<small>{featured.museumCode} · {featured.photo.license}</small></span>
-        </Link>
-      )}
-      {answer && answer.status !== "answered" && <p>{t(`answers.${answer.status}.body`)}</p>}
+      {answer?.status === "partial" && <p className="discovery-limitation">
+        <strong>{t("limitations")}</strong> {answer.limitation || t("omittedClaims")}
+      </p>}
+      {answer && !hasClaims && <p>{t(`answers.${answer.status as "clarification" | "out_of_scope" | "insufficient_evidence"}.body`)}</p>}
       {answer?.status === "clarification" && <div className="discovery-actions">
         {answer.alternatives.map(({ label, recordIds }) => {
           const detail = ` — ${label.slice(0, 85)}`;
@@ -154,7 +167,7 @@ export function DiscoveryNotes({
             onClick={() => search(refinement)}>{label}</button>;
         })}
       </div>}
-      {(state || (answer && answer.status !== "answered")) && <div className="discovery-actions">
+      {(state || (answer && !hasClaims)) && <div className="discovery-actions">
         {(state === "busy" || state === "ready") && <button className="museum-button" type="button" onClick={retry}>{t(state === "ready" ? "runDiscovery" : "retry")}</button>}
         {result.strategy !== "exact" && result.strategy !== "catalog" &&
           <button className="museum-button" type="button" onClick={searchCatalog}>{t("useCatalog")}</button>}

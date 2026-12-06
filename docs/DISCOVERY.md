@@ -12,7 +12,7 @@ npm --prefix web run db:migrate
 npm --prefix web run dev
 ```
 
-Open [Home](http://127.0.0.1:3000/en) or Explore in [English](http://127.0.0.1:3000/en/explore), [Italian](http://127.0.0.1:3000/it/explore), or [Brazilian Portuguese](http://127.0.0.1:3000/pt-br/explore). The search field accepts names, models, catalog identifiers, and natural-language questions. Check the retrieval label above the cards. Grounded claims link directly to the original records and open in a new tab. Technical details show execution stages and cited excerpts. On a cache hit, the original run has its own date and metrics.
+Open [Home](http://127.0.0.1:3000/en) or Explore in [English](http://127.0.0.1:3000/en/explore), [Italian](http://127.0.0.1:3000/it/explore), or [Brazilian Portuguese](http://127.0.0.1:3000/pt-br/explore). The search field accepts names, models, catalog identifiers, and natural-language questions. Check the retrieval label above the cards. Expand the source beneath a claim to read the original excerpt, credits and license. The external record and dataset DOI open in new tabs. Technical details show execution stages and cited record identifiers. On a cache hit, the original run has its own date and metrics.
 
 Try `nasm_A19610048000` or `Zuse Z 22` to see an exact catalog match without provider usage. Browse, filters, and object details remain available. Natural-language questions can fall back to conventional catalog results. Switching languages keeps the query and filters in memory and allows the visitor to explicitly run discovery in the new language.
 
@@ -109,3 +109,37 @@ The initial plan reserved at most US$0.01161 for the expected calls. The totals 
 | **Total** | **30** | **23,772** | **1,949** | **0.003565480** |
 
 Luna reported 3,309 cached input tokens and 20,208 cache write tokens within its input total. The ledger held zero unresolved reservations and **US$0.096434520** remained of the US$0.10 cumulative limit at acceptance.
+
+
+## Owner acceptance corrections
+
+M3 passed the initial technical live pilot. Owner acceptance remains pending review of the corrected experience.
+
+The owner queries reached the existing semantic retrieval correctly. The cached traces for all three empty galleries contained relevant illustrated candidates. The answer model selected the galleries, so an empty selection erased the visual results even when PostgreSQL had retrieved useful objects. The grounding context also held only one to three source passages for these broad questions. For communication before radio, Luna saw only a Marconi passage despite the retrieval finding wired telegraphs and relay evidence. For timekeeping, earlier context omitted the atomic clock evidence and several useful mechanisms. The optics comparison was supported by a contextual passage in the record for an IBM scanning tunneling microscope replica, which the first answer did not use. These rejections were returned as insufficient evidence and passed structural validation.
+
+The gallery now starts from the illustrated ranking and applies scope exclusions separately from the answer. A repeated exclusion is deduplicated and cannot invalidate the citations. Localized title matches can retain directly related objects when a broad query has no explicit date or identifier constraint. Out-of-scope answers clear the related gallery. If one claim fails structural or reference checks, the claims that pass can appear as a partial answer. The evidence adapter still uses the same query vector and exact cosine retrieval. It fetches up to 18 evidence records and packs shorter original passages, with a different period represented when the retrieved records support a chronology. The prompt invites synthesis, explicit limits, and documented time phases. Corrected grounded results use a new cache version. Compatible visual cache entries and the accounting ledger were retained.
+
+| Owner query topic | Before | Corrected live outcome |
+| --- | --- | --- |
+| Computer storage before integrated circuits | Two statements and one illustrated object | Four objects, led by the IBM 650 (`deutsches-museum:577320`). The answer explains drums, punched-card input and output, the 1958 core expansion and later tape and disk options. The Smithsonian's IBM/360 Model 20 core memory record (`smithsonian:nmah_334397`) gives a dated illustration of magnetic cores. |
+| Inventions that helped make aviation possible | Three objects. The answer panel featured the 1914–1918 turnbuckle. | Five objects, led by the 1903 Wright Flyer (`smithsonian:nasm_A19610048000`). The answer places the Wrights' glider tests and fixed-pitch propeller in the development of the Flyer, and describes the Wright Type A, RAF-1a, and turnbuckles as later examples. |
+| Instruments used to study light | Twelve results. Three photographs had not loaded when Chromium took a full-page screenshot. | Twelve cached results. All 24 responsive asset URLs returned WebP successfully and all twelve images decoded on normal scroll before the correction. The bounded search gallery now requests all photos up front, with a consistent uncropped viewport. |
+| Evolution of timekeeping instruments | Insufficient evidence and zero objects | Partial answer and three illustrated objects. It cites an equatorial sundial (`deutsches-museum:599074`), Riefler precision pendulum clock (`deutsches-museum:717664`), time-signal recorder (`deutsches-museum:711642`), and complementary postwar atomic clock evidence (`smithsonian:nmah_850829`). The answer identifies the missing steps in a continuous chronology. |
+| Long-distance communication before radio | Insufficient evidence and zero objects | Nine illustrated results. The cited Morse message, telegraph apparatus, and submarine relay records (`smithsonian:nmah_713485`, `smithsonian:nmah_881808`, `smithsonian:nmah_1193926`) support transmission by wire and retransmission of weakened signals. The illustrated 1858/59 Atlantic cable sample (`deutsches-museum:622668`) supplies additional catalog context. |
+| Optical versus electron microscopes | Insufficient evidence and zero objects | Twelve related illustrated instruments. The Deutsches Museum's IBM tunneling-microscope replica record (`deutsches-museum:715691`) explains the difference in resolution using optical versus electron wavelengths. The replica is cataloged as a scanning tunneling microscope. The photographed records illustrate optical or related instruments. |
+
+Review checked the final claims against the actual cited passages and preserved the distinction between historical dates and dates of cataloged specimens. The selected records support specific developments and mechanisms. They give a partial history of timekeeping and leave some microscope differences, including sample preparation and observing conditions, open. A focused out-of-scope control returned no gallery.
+
+Each claim now has expandable local source details. They show the localized title when published, the original title and excerpt, source language, institution, source identifier, license and credit. The original record link and the Deutsches Museum dataset DOI are separate new-tab links. Source details use the stored release data, so a temporary external catalog outage does not prevent visitors from reading the cited passage.
+
+Focused validation passed the production build and type check, lint, and the affected simulated grounding, reference, and abstention tests. Chromium verified desktop and mobile layouts in both themes, all twelve decoded light-instrument photos, a forced response failure for both image variants, source expansion with distinct links, and counts in all three languages. The final six owner searches replayed from cache without additional provider calls.
+
+| Development accounting | Calculated USD |
+| --- | ---: |
+| Initial technical pilot | 0.003565480 |
+| Owner queries before the correction | 0.001319620 |
+| Additional diagnosis and verification of corrections | 0.005169965 |
+| **Cumulative after corrections** | **0.010055065** |
+| **Remaining from the US$0.10 ceiling** | **0.089944935** |
+
+The cumulative total covers 73 provider attempts, with zero unsettled reservations.

@@ -17,6 +17,9 @@ export type SourceMetadata = {
   role: Role;
   similarity: number;
   title: string;
+  localizedTitle: string | null;
+  sourceId: string;
+  snapshot: string;
   nature: string | null;
   sourceType: string | null;
   institution: string;
@@ -30,6 +33,7 @@ export type SourceMetadata = {
 export type RankedRecord = { recordId: string; similarity: number; role: Role };
 type RetrievalInput = {
   release: string;
+  locale: Locale;
   filters: Filters;
   vector: number[];
   anchors: string[];
@@ -77,9 +81,9 @@ function rankRecords(purpose: "visual" | "grounding") {
        LIMIT $12`,
       [input.release, pgvector.toSql(input.vector.map(Math.fround)), embeddingModel, dimensions,
         ...facetParameters(input.filters), purpose === "visual", input.anchors, input.identifiers,
-        purpose === "visual" ? 12 : 14],
+        purpose === "visual" ? 12 : 18],
     );
-    return { release: input.release, ranks: rows };
+    return { release: input.release, locale: input.locale, ranks: rows };
   });
 }
 
@@ -87,24 +91,26 @@ export const retrieveVisual = rankRecords("visual").pipe(RunnableLambda.from(({ 
 
 type SourceRow = Omit<SourceMetadata, "similarity"> & { originalText: string };
 
-export async function sourceRecords(release: string, ids: string[]) {
+export async function sourceRecords(release: string, ids: string[], locale?: Locale) {
   if (!ids.length) return [];
   const { rows } = await getPool().query<SourceRow>(
     `SELECT e.record_id AS "recordId", e.role, e.nature, e.source_type AS "sourceType",
        s.id AS "revisionId", s.revision_hash AS "revisionHash", s.original_text AS "originalText",
        coalesce(s.original_fields->'projection'->>'title', r.source_record_id) AS title,
        s.original_fields->'sections' AS sections, i.official_name AS institution, s.original_language AS language,
-       s.citation_url AS url, s.credit, s.license_code AS license, s.license_url AS "licenseUrl"
+       s.citation_url AS url, s.credit, s.license_code AS license, s.license_url AS "licenseUrl",
+       r.source_record_id AS "sourceId", s.source_snapshot AS snapshot, p.title AS "localizedTitle"
      ${sharedJoins}
+     LEFT JOIN presentations p ON p.release_id = e.release_id AND p.record_id = e.record_id AND p.locale = $3
      WHERE e.release_id = $1 AND e.record_id = ANY($2::text[])
-     ORDER BY array_position($2::text[], e.record_id)`, [release, ids],
+     ORDER BY array_position($2::text[], e.record_id)`, [release, ids, locale],
   );
   return rows;
 }
 
 const rankEvidence = rankRecords("grounding");
-export const retrieveEvidence = rankEvidence.pipe(RunnableLambda.from(async ({ release, ranks }) => {
-  const rows = await sourceRecords(release, ranks.map(({ recordId }) => recordId));
+export const retrieveEvidence = rankEvidence.pipe(RunnableLambda.from(async ({ release, locale, ranks }) => {
+  const rows = await sourceRecords(release, ranks.map(({ recordId }) => recordId), locale);
   const similarities = new Map(ranks.map(({ recordId, similarity }) => [recordId, similarity]));
   const documents = rows.map(({ originalText, ...metadata }) => new Document<SourceMetadata>({
     id: metadata.revisionId, pageContent: originalText,

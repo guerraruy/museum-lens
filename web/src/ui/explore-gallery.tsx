@@ -141,14 +141,14 @@ export function ExploreGallery({ initial, filters, introduction }: {
             retry={() => switchMode("auto")} browse={() => search("")} />}
           {results === null && <p className="empty-gallery" role="status">{t("unavailable")}</p>}
           {result && <DiscoveryDetails result={result} />}
-          {result && (result.strategy === "semantic" || result.strategy === "grounded") && !result.state && (!result.answer || result.answer.status === "answered") && (
+          {result && (result.strategy === "semantic" || result.strategy === "grounded") && !result.state && (!result.answer || (result.answer.status === "answered" || result.answer.status === "partial")) && (
             <button type="button" className="text-link discovery-catalog-switch" onClick={() => switchMode("catalog")}>{discovery("useCatalog")}</button>
           )}
           {results && (results.objects.length ? (
             <div className="museum-grid">
-              {results.objects.map((object, index) => <ObjectCard key={object.id} object={object} priority={index < 3} />)}
+              {results.objects.map((object, index) => <ObjectCard key={object.id} object={object} priority={index < 3} eager={searching} />)}
             </div>
-          ) : !result?.answer && (
+          ) : (!result?.answer || result.answer.status === "insufficient_evidence") && (
             <div className="empty-gallery">
               <Search size={25} aria-hidden />
               <h3>{results.total ? t("pageMissing") : t("noMatches")}</h3>

@@ -7,12 +7,15 @@ export function objectHref(slug: string) {
   return `/objects/${slug}` as const;
 }
 
-export function ObjectCard({ object, priority = false }: { object: CatalogObject; priority?: boolean }) {
+export function ObjectCard({ object, priority = false, eager = false }: {
+  object: CatalogObject; priority?: boolean; eager?: boolean;
+}) {
   return (
     <article className="museum-card">
       <Link href={objectHref(object.slug)} aria-label={object.title}>
         <div className="museum-card-photo">
-          <CatalogPhoto photo={object.photo} sizes="(max-width: 640px) 92vw, (max-width: 1220px) 40vw, 340px" priority={priority} />
+          <CatalogPhoto photo={object.photo} sizes="(max-width: 640px) 92vw, (max-width: 1220px) 40vw, 340px"
+            priority={priority} eager={eager} />
         </div>
         <div className="museum-card-copy">
           <p className="object-meta">{object.date ? `${object.date} · ` : ""}{object.museumCode}</p>
