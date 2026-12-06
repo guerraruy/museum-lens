@@ -1002,36 +1002,106 @@ button, select, summary { cursor: pointer; }
 .exhibition-builder h2 { font-size: clamp(1.55rem, 2.8vw, 2.45rem); }
 
 .exhibition-stack {
+  container-type: inline-size;
+  justify-self: center;
+  width: 100%;
+  max-width: 33rem;
+  --exhibition-warm-rim: #edbe77;
+  --exhibition-cool-rim: #75bcd6;
+  --exhibition-rim-glow: 24%;
+  --exhibition-ground: rgb(3 9 15 / 70%);
+}
+
+:root[data-theme="light"] .exhibition-stack {
+  --exhibition-warm-rim: #a57740;
+  --exhibition-cool-rim: #5b889b;
+  --exhibition-rim-glow: 9%;
+  --exhibition-ground: rgb(38 54 68 / 33%);
+}
+
+.exhibition-stack-scene {
   position: relative;
-  min-height: clamp(10rem, 15vw, 15rem);
+  min-height: clamp(8.5rem, 62cqi, 18rem);
+  perspective: 120cqi;
+  perspective-origin: 50% 45%;
   isolation: isolate;
 }
 
-.exhibition-stack > div {
+.exhibition-stack-scene::before {
+  content: "";
   position: absolute;
-  display: grid;
-  place-items: center;
-  inset-block-start: 50%;
-  inset-inline-start: 50%;
-  width: 52%;
-  aspect-ratio: 1.24;
-  padding: 0.35rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--photo-background);
-  box-shadow: 0 0.65rem 1.6rem rgb(0 0 0 / 24%);
-  transform: translate(-84%, -44%) rotate(-12deg);
+  inset: auto -3% 0;
+  height: 24%;
+  background:
+    radial-gradient(ellipse at 41% 41%, color-mix(in srgb, var(--exhibition-warm-rim) var(--exhibition-rim-glow), transparent), transparent 49%),
+    radial-gradient(ellipse at 50% 49%, var(--exhibition-ground), transparent 73%);
+}
+
+.exhibition-stack-panels {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.exhibition-panel {
+  position: absolute;
+  left: 50%;
+  bottom: 12%;
+  height: var(--panel-height);
+  aspect-ratio: 0.7;
   overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--muted) 55%, var(--border));
+  border-radius: clamp(0.35rem, 2cqi, 0.75rem);
+  background: var(--photo-background);
+  box-shadow: 0 0.6rem 1rem -0.5rem var(--exhibition-ground);
+  backface-visibility: hidden;
+  transform-origin: center bottom;
+  transform: translateX(calc(-50% + var(--panel-offset))) translateZ(var(--panel-depth)) rotateY(var(--panel-angle));
 }
 
-.exhibition-stack > div:nth-child(2) {
-  z-index: 1;
-  border-color: color-mix(in srgb, var(--gold) 60%, var(--border));
-  transform: translate(-50%, -50%) rotate(-2deg);
+.exhibition-panel:nth-child(1),
+.exhibition-panel:nth-child(5) {
+  --panel-height: 36cqi;
+  --panel-depth: -20cqi;
 }
 
-.exhibition-stack > div:nth-child(3) { transform: translate(-14%, -48%) rotate(11deg); }
-.exhibition-stack picture, .exhibition-stack img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.exhibition-panel:nth-child(2),
+.exhibition-panel:nth-child(4) {
+  --panel-height: 44cqi;
+  --panel-depth: -8cqi;
+}
+
+.exhibition-panel:nth-child(1) { --panel-offset: -43cqi; --panel-angle: 28deg; }
+.exhibition-panel:nth-child(5) { --panel-offset: 43cqi; --panel-angle: -27deg; }
+
+.exhibition-panel:nth-child(2) {
+  --panel-offset: -24cqi;
+  --panel-angle: 31deg;
+  border-color: color-mix(in srgb, var(--exhibition-warm-rim) 62%, var(--border));
+}
+
+.exhibition-panel:nth-child(4) {
+  --panel-offset: 24cqi;
+  --panel-angle: -28deg;
+  border-color: color-mix(in srgb, var(--exhibition-cool-rim) 78%, var(--border));
+}
+
+.exhibition-panel:nth-child(3) {
+  --panel-height: 51cqi;
+  --panel-depth: 8cqi;
+  --panel-offset: 0px;
+  --panel-angle: 25deg;
+  border-color: transparent;
+  background: linear-gradient(132deg, var(--exhibition-warm-rim) 14%, var(--exhibition-cool-rim) 64%, var(--exhibition-warm-rim)) border-box;
+  box-shadow:
+    0 0 1.15rem color-mix(in srgb, var(--exhibition-warm-rim) var(--exhibition-rim-glow), transparent),
+    0 0.65rem 1.2rem -0.4rem var(--exhibition-ground);
+}
+
+.exhibition-panel picture,
+.exhibition-panel img { display: block; width: 100%; height: 100%; }
+.exhibition-panel img { object-fit: cover; }
+
 .exhibition-form {
   display: flex;
   align-items: stretch;
@@ -1204,12 +1274,41 @@ button, select, summary { cursor: pointer; }
 .visit-object-copy .museum-button { justify-self: start; }
 .visit-object-copy > .object-meta { color: var(--gold); }
 .visit-connection {
-  padding: 0.75rem 0.9rem;
-  margin-bottom: 1.05rem;
-  border-inline-start: 2px solid var(--gold);
-  background: var(--surface);
-  border-radius: 0 0.5rem 0.5rem 0;
+  position: relative;
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  column-gap: clamp(0.65rem, 2vw, 1.15rem);
+  margin-block: 0 clamp(1.35rem, 3vw, 2.45rem);
 }
+.visit-connection::before {
+  content: "";
+  position: absolute;
+  inset-block: -0.85rem -0.35rem;
+  inset-inline-start: calc(1rem - 0.5px);
+  width: 1px;
+  background: linear-gradient(transparent, color-mix(in srgb, var(--gold) 48%, transparent) 27%, transparent);
+}
+.visit-connection-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  color: var(--gold);
+  border: 1px solid color-mix(in srgb, var(--gold) 48%, var(--border));
+  border-radius: 50%;
+  background: var(--background);
+}
+.visit-connection-copy { max-width: 62ch; min-width: 0; }
+.visit-connection-label {
+  margin-block: 0.35rem 0.35rem;
+  color: var(--gold);
+  font: 0.69rem/1.35 var(--font-mono);
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+.visit-connection-text { color: var(--ink); font-size: clamp(0.93rem, 1.5vw, 1.08rem); line-height: 1.65; }
+.visit-connection-copy .discovery-sources { margin-top: 0.65rem; }
 .visit-conclusion {
   display: grid;
   gap: 0.8rem;
@@ -1251,7 +1350,10 @@ button, select, summary { cursor: pointer; }
   .exhibitions-intro { display: grid; gap: 0.8rem; }
   .exhibitions-intro .museum-button { justify-self: start; }
   .exhibition-builder { grid-template-columns: minmax(0, 1fr); }
-  .exhibition-stack { display: none; }
+  .exhibition-stack {
+    grid-row: 2;
+    max-width: 25rem;
+  }
   .visit-opening-grid, .visit-stage-grid, .visit-stage:nth-of-type(even) .visit-stage-grid { grid-template-columns: minmax(0, 1fr); }
   .visit-opening-grid { grid-template-areas: "intro" "cover" "controls"; }
   .visit-stage:nth-of-type(even) .visit-object-photo { grid-column: auto; grid-row: auto; }

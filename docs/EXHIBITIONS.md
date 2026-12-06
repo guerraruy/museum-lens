@@ -40,12 +40,35 @@ The December 6, 2026 pilot used active release `local-6151377d00ab5072`. Review 
 
 The initial English run missed Bell’s existing mechanism passage, and the first Portuguese sea-navigation run included an aviation instrument. The review tightened scope and prioritized narrative evidence, then used a celestial-navigation suggestion that supports comparison across settings. Earlier Italian attempts included an adjacent memory technology or lost the IBM drum passage. The final focused handoff provided multiple excerpts per selected record, and structural validation checked model names such as Siemens 2002 separately from dates. Only affected cases were repeated. The ledger includes every dispatch, including rejected drafts and targeted retries.
 
-| Local online ledger | Embeddings | Generations | Settled USD |
+| Initial pilot ledger | Embeddings | Generations | Settled USD |
 | --- | ---: | ---: | ---: |
 | Before M4 | 43 | 38 | 0.011299620 |
 | Additional M4 | 8 | 15 | 0.008033475 |
-| Cumulative | 51 | 53 | 0.019333095 |
+| Cumulative at the end of the initial pilot | 51 | 53 | 0.019333095 |
 
 No outstanding reservations remained. The remaining cumulative allowance was **US$0.080666905**. The offline collection preparation ledger is separate. Public production AI remained disabled throughout.
 
-The production build, TypeScript, lint, runtime database smoke check, and seven simulated integration tests passed. Chromium verified the catalog and tour on desktop and mobile in both themes with AI disabled. Keyboard jumps, progress through the conclusion, reduced-motion behavior, original excerpts and new-tab links, the optional technical panel, and cache-only language switching were checked. Owner visual acceptance is pending.
+The production build, TypeScript, lint, runtime database smoke check, and seven simulated integration tests passed. Chromium verified the catalog and tour on desktop and mobile in both themes with AI disabled. Keyboard jumps, progress through the conclusion, reduced-motion behavior, original excerpts and new-tab links, the optional technical panel, and cache-only language switching were checked.
+
+## Owner-approved refinements
+
+The owner approved M4 in full, including the five-panel perspective artwork, the shared stage connections, and the corrected personalized astronomy exhibition. Editorial and personalized stage connections use a localized label, a linked-ring icon, a fine gold line, and expandable sources.
+
+The December 6, 2026 investigation matched the reported Brazilian Portuguese astronomy request to its HMAC-keyed ledger entries. The owner run retrieved 12 illustrated objects, spent 2,212 input and 1,560 output tokens on generation, and left a reusable query vector. The rejected draft was never retained, so its specific validation error cannot be recovered. The reconstructed prompt offered ten selectable objects, but the context budget left excerpts for eight of them. A single failed check could also discard the whole draft under the previous validator.
+
+The generation schema offers only objects with evidence in the final prompt. When part of a draft fails validation, recovery can retain the longest continuous sequence of at least two valid stops with supported connections between them. The recovered visit uses neutral framing and cites only the retained claims and links. If no such sequence survives, the visitor gets a localized explanation and any relevant illustrated results. The prompt asks for direct curatorial language and distinguishes documented dates, contextual comparisons, and historical relationships. Previously validated compatible results retain their saved visit links and remain reusable until they expire.
+
+The targeted retry of “A evolução dos instrumentos utilizados para observar o universo” reused the embedding, passed structural checks, and produced four stops called “Do céu medido ao ultravioleta”. Its exhibited objects are Hartman's astrolabe, Fraunhofer's heliometer, a late seventeenth-century equatorial telescope mount, and a module of the Hopkins Ultraviolet Telescope. Human review checked chronology, specimen identity, and connections against the original English and German excerpts. The tour compares observing methods across periods.
+
+| Shared online ledger | USD |
+| --- | ---: |
+| Settled before the refinement, including owner queries | 0.022974050 |
+| One astronomy generation, with embedding reuse | 0.000644925 |
+| Cumulative settled | 0.023618975 |
+| Available under the US$0.10 ceiling | 0.076381025 |
+
+There are no pending reservations. Focused checks covered the two themes and viewport sizes, expandable sources, successful and legacy cache reuse, a recoverable broken link, rejection of invented IDs and unsupported dates, and the prior manufacturing-cost case with insufficient evidence.
+
+## Known limitations
+
+The active collection and the excerpts that fit the prompt define the scope of a personalized visit. Some topics support a shorter visit or an illustrated selection only. Structural validation checks references and date tokens, while factual interpretation still requires reading the cited passages. Rejected drafts are discarded, so historical ledger entries may show cost and token usage without identifying the failed check. Personalized generation runs in the local development environment under the shared spending ceiling.

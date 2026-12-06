@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowDown, ArrowLeft, ArrowRight, BookOpen, ChevronDown, Clock3, Layers3 } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, BookOpen, ChevronDown, Clock3, Layers3, Link2 } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { natures } from "@/catalog/filters";
@@ -94,8 +94,8 @@ export function ExhibitionVisit({ tour, cover, related = [], children, personali
         <div className="visit-opening-grid">
           <div className="visit-opening-copy">
             <p className="exhibition-eyebrow">{t(personalized ? "personalized" : "editorialLabel")}</p>
-            <h1>{tour.title}</h1>
-            <p>{tour.introduction.text}</p>
+            <h1>{tour.shortened ? t("shortenedTitle") : tour.title}</h1>
+            <p>{tour.shortened ? t("shortenedIntro") : tour.introduction.text}</p>
           </div>
           <ObjectPhoto object={cover} opening />
           <div className="visit-opening-controls">
@@ -104,10 +104,10 @@ export function ExhibitionVisit({ tour, cover, related = [], children, personali
               <VisitJump target={stop(1)} className="button-primary">{t("start")} <ArrowDown size={16} aria-hidden /></VisitJump>
               <VisitJump target="exhibition-sources" className="museum-button"><BookOpen size={16} aria-hidden />{t("sources")}</VisitJump>
             </div>
-            <details className="visit-intro-sources discovery-source">
+            {tour.introduction.evidenceIds.length > 0 && <details className="visit-intro-sources discovery-source">
               <summary>{t("introSources")}<ChevronDown size={16} aria-hidden /></summary>
               {evidence(tour.introduction)}
-            </details>
+            </details>}
           </div>
         </div>
       </div>
@@ -134,7 +134,14 @@ export function ExhibitionVisit({ tour, cover, related = [], children, personali
         {tour.stages.map(({ object, heading, claims, connection }, index) => <section
           className="visit-stage" id={stop(index + 1)} tabIndex={-1} aria-labelledby={`stage-title-${index}`}
           ref={(element) => { articles.current[index] = element; }} key={object.id}>
-          {connection && <div className="visit-connection"><p>{connection.text}</p>{evidence(connection)}</div>}
+          {connection && <div className="visit-connection">
+            <span className="visit-connection-icon" aria-hidden="true"><Link2 size={16} /></span>
+            <div className="visit-connection-copy">
+              <p className="visit-connection-label">{t("connection")}</p>
+              <p className="visit-connection-text">{connection.text}</p>
+              {evidence(connection)}
+            </div>
+          </div>}
           <div className="visit-stage-heading">
             <p className="exhibition-eyebrow">{t("stage", { position: index + 1, total })}</p>
             <h2 id={`stage-title-${index}`}>{heading}</h2>
@@ -152,7 +159,7 @@ export function ExhibitionVisit({ tour, cover, related = [], children, personali
         </section>)}
         <section className="visit-conclusion" id="conclusion" ref={conclusion} tabIndex={-1}>
           <h2>{t("conclusion")}</h2>
-          <p>{tour.conclusion.text}</p>
+          <p>{tour.shortened ? t("shortenedConclusion") : tour.conclusion.text}</p>
           {evidence(tour.conclusion)}
           {tour.limitation && <p className="visit-limitation"><strong>{t("limitations")}</strong> {tour.limitation}</p>}
         </section>

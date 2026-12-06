@@ -44,6 +44,7 @@ export type Narrative = z.infer<typeof narrativeSchema>;
 
 export type Tour = {
   title: string;
+  shortened?: boolean;
   introduction: TourClaim;
   stages: (Narrative["stages"][number] & { object: CatalogObject })[];
   conclusion: TourClaim;

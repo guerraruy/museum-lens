@@ -84,7 +84,7 @@ The person-day ranges estimate implementation, focused review, and expected adju
 
 ## M4 — Exhibitions
 
-**Status.** The local catalog has four editorial tours with localized narratives, photographs, sources, and scroll-based progress. Visitors can create a temporary exhibition from a topic, suggestion, or discovery. Local technical checks and source review are recorded in the exhibition guide. Owner visual acceptance is pending. [M4 implementation and pilot](EXHIBITIONS.md)
+**Status.** Complete and owner-approved. The local catalog has four editorial tours with localized narratives, photographs, sources, and scroll-based progress. Visitors can create a temporary exhibition from a topic, suggestion, or discovery. Final approval covers the five-panel perspective artwork, the shared stage connections, and the corrected four-stop astronomy exhibition. [M4 implementation and pilot](EXHIBITIONS.md)
 
 **Goal and dependencies.** Deliver editorial and custom exhibitions using the same tour format. Start editorial tours on the M2 foundation and incorporate generation after M3.
 

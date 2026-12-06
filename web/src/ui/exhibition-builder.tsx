@@ -4,7 +4,7 @@ import { ArrowRight, BookOpen, Layers3, LoaderCircle, Sparkles } from "lucide-re
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { facets, queryLimit } from "@/catalog/filters";
-import type { CatalogObject } from "@/catalog/types";
+import type { CatalogObject, Photo } from "@/catalog/types";
 import type { ExhibitionResult, Topic } from "@/exhibitions/contracts";
 import { Link, useRouter } from "@/i18n/navigation";
 import { CatalogPhoto } from "./catalog-photo";
@@ -122,7 +122,7 @@ function ResultNotice({ result }: { result: ExhibitionResult }) {
   </div>;
 }
 
-export function ExhibitionBuilder({ covers }: { covers: CatalogObject[] }) {
+export function ExhibitionBuilder({ artwork }: { artwork: Photo[] }) {
   const t = useTranslations("Exhibitions");
   const catalog = useTranslations("Catalog");
   const router = useRouter();
@@ -152,8 +152,14 @@ export function ExhibitionBuilder({ covers }: { covers: CatalogObject[] }) {
 
   return <>
     <section className="exhibition-builder" id="exhibition-builder" aria-labelledby="builder-heading" aria-busy={pending}>
-      {covers.length > 0 && <div className="exhibition-stack" aria-hidden="true">
-        {covers.slice(0, 3).map(({ id, photo }) => <div key={id}><CatalogPhoto photo={photo} decorative sizes="220px" /></div>)}
+      {artwork.length === 5 && <div className="exhibition-stack" aria-hidden="true">
+        <div className="exhibition-stack-scene">
+          <div className="exhibition-stack-panels">
+            {artwork.map((photo) => <div key={photo.id} className="exhibition-panel">
+              <CatalogPhoto photo={photo} decorative sizes="(max-width: 680px) 34vw, 180px" />
+            </div>)}
+          </div>
+        </div>
       </div>}
       <div className="exhibition-builder-copy">
         <h2 id="builder-heading">{t("builder")}</h2>

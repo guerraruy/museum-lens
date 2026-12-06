@@ -13,10 +13,11 @@ import { anchorsForQuery, executionRecords, retrieveEvidence, retrieveVisual, so
 import type { Locale } from "@/i18n/routing";
 import { verifyContext } from "./context";
 import type { ExhibitionInput, ExhibitionResult, Narrative } from "./contracts";
-import { assembleTour, exhibitionPromptVersion, exhibitionSchemaVersion, prepareExhibition, prepareTranslation, validateExhibition } from "./generation";
+import { assembleTour, compatibleExhibitionPromptVersion, exhibitionPromptVersion, exhibitionSchemaVersion, prepareExhibition, prepareTranslation, validateExhibition } from "./generation";
 
 type CachedExhibition = {
   narrative: Narrative;
+  shortened?: boolean;
   ids: string[];
   passages: Passage[];
   metrics: Metrics;
@@ -34,9 +35,12 @@ function narrativeKey(secret: string, visit: string, locale: Locale) {
   return digest(secret, ["exhibition-narrative", visit, locale]);
 }
 
-function keys(secret: string, release: string, input: ExhibitionInput, ids: string[], narrowContext: boolean) {
+function keys(
+  secret: string, release: string, input: ExhibitionInput, ids: string[], narrowContext: boolean,
+  promptVersion = exhibitionPromptVersion,
+) {
   const visit = digest(secret, ["personalized-exhibition", release, facetParameters({ ...input.filters, page: 1 }), input.topic, ids,
-    searchVersion, embeddingModel, dimensions, generationModel, exhibitionPromptVersion, exhibitionSchemaVersion,
+    searchVersion, embeddingModel, dimensions, generationModel, promptVersion, exhibitionSchemaVersion,
     ...(narrowContext ? ["focused-evidence-v2"] : [])]);
   return { visit, key: narrativeKey(secret, visit, input.locale) };
 }
@@ -46,7 +50,7 @@ async function restore(release: string, locale: Locale, value: CachedExhibition,
   const references = resolveReferences(value.passages,
     await sourceRecords(release, value.passages.map(({ recordId }) => recordId), locale));
   if (!references || selection.length !== value.ids.length) return;
-  const tour = assembleTour(value.narrative, selection, references);
+  const tour = assembleTour(value.narrative, selection, references, value.shortened);
   if (!tour && value.narrative.status === "tour") return;
   return { state: value.narrative.status, tour, selection, technical, limitation: value.narrative.limitation };
 }
@@ -101,13 +105,20 @@ export async function createExhibition(input: ExhibitionInput, options: Options 
   }
   const narrowContext = Boolean(context && context.ids.length <= 3);
   const { visit, key } = keys(config.cacheSecret, release, { ...input, topic }, context?.ids ?? [], narrowContext);
-  async function cached(): Promise<ExhibitionResult | undefined> {
-    const entry = await measure("cache", () => readCache<CachedExhibition>(key));
+  async function cached(includeCompatible = false): Promise<ExhibitionResult | undefined> {
+    let savedVisit = visit;
+    let entry = await measure("cache", () => readCache<CachedExhibition>(key));
+    if (!entry && includeCompatible) {
+      const prior = keys(config.cacheSecret, release!, { ...input, topic }, context?.ids ?? [],
+        narrowContext, compatibleExhibitionPromptVersion);
+      entry = await measure("cache", () => readCache<CachedExhibition>(prior.key));
+      savedVisit = prior.visit;
+    }
     technical.cache = entry ? "hit" : "miss";
     if (!entry) return;
     technical.historical = { createdAt: entry.createdAt.toISOString(), metrics: entry.payload.metrics };
     const restored = await restore(release!, locale, entry.payload, technical);
-    if (restored) return { ...restored, visit: restored.tour ? visit : undefined };
+    if (restored) return { ...restored, visit: restored.tour ? savedVisit : undefined };
     technical.cache = "miss";
     delete technical.historical;
   }
@@ -125,7 +136,7 @@ export async function createExhibition(input: ExhibitionInput, options: Options 
 
   try {
     if (config.cacheSecret) {
-      const hit = await cached();
+      const hit = await cached(true);
       if (hit) return hit;
     }
     if (!config.enabled) return catalogFallback("unavailable");
@@ -157,17 +168,17 @@ export async function createExhibition(input: ExhibitionInput, options: Options 
       }, exhibitionReservation);
       if (!generation.admitted) return fallback("budget");
       const checked = await measure("validation", () => validateExhibition(
-        generation.value, prepared.passages, ids, evidence.documents.map(({ metadata }) => metadata),
+        generation.value, prepared.passages, prepared.objectIds, evidence.documents.map(({ metadata }) => metadata), true,
       ));
-      current.validation = checked ? "passed" : "rejected";
+      current.validation = checked ? (checked.shortened ? "claims_omitted" : "passed") : "rejected";
       if (!checked) return fallback("generation_unavailable");
-      const { narrative, references } = checked;
+      const { narrative, references, shortened } = checked;
       current.cited = references.map(({ id, recordId }) => ({ id, recordId }));
       if (narrative.status === "out_of_scope") selection = [];
       const citedIds = new Set(references.map(({ id }) => id));
-      const tour = assembleTour(narrative, selection, references);
+      const tour = assembleTour(narrative, selection, references, shortened);
       const value: CachedExhibition = {
-        narrative, ids: selection.map(({ id }) => id), metrics: current, filters: applied,
+        narrative, shortened, ids: selection.map(({ id }) => id), metrics: current, filters: applied,
         passages: prepared.passages.filter(({ id }) => citedIds.has(id)).map(({ id, recordId, field, text }) =>
           ({ id, recordId, field, text })),
       };
