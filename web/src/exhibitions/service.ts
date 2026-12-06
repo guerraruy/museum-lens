@@ -6,8 +6,8 @@ import type { CatalogObject } from "@/catalog/types";
 import { dimensions, discoveryConfig, embeddingModel, exhibitionLimits, generationModel, searchVersion } from "@/discovery/config";
 import type { Metrics } from "@/discovery/contracts";
 import { resolveReferences, visitorLanguage, type Passage } from "@/discovery/grounding";
-import { closeRun, measureRun, openRun, paidStep, readCache, readVisit, writeCache } from "@/discovery/ledger";
-import { discoveryProvider, queryFits, type DiscoveryProvider } from "@/discovery/provider";
+import { closeRun, measureRun, openRun, paidStep, readCache, readVisit, writeCache, type Payment } from "@/discovery/ledger";
+import { discoveryProvider, queryFits, type DiscoveryOptions } from "@/discovery/provider";
 import { canonicalQuery, queryEmbedding } from "@/discovery/query-embedding";
 import { anchorsForQuery, executionRecords, retrieveEvidence, retrieveVisual, sourceRecords } from "@/discovery/retrieval";
 import type { Locale } from "@/i18n/routing";
@@ -23,7 +23,6 @@ type CachedExhibition = {
   metrics: Metrics;
   filters: Omit<Filters, "page">;
 };
-type Options = { config?: ReturnType<typeof discoveryConfig>; provider?: DiscoveryProvider };
 
 export const exhibitionReservation = exhibitionLimits.input * 138 + exhibitionLimits.output * 550;
 
@@ -61,8 +60,9 @@ export async function exhibitionMetrics(result: ExhibitionResult, locale: Locale
   return result;
 }
 
-export async function getPersonalVisit(visit: string, locale: Locale): Promise<ExhibitionResult | undefined> {
-  const { cacheSecret } = discoveryConfig();
+export async function getPersonalVisit(
+  visit: string, locale: Locale, { cacheSecret } = discoveryConfig(),
+): Promise<ExhibitionResult | undefined> {
   if (!cacheSecret || !/^[a-f0-9]{64}$/u.test(visit)) return;
   const release = await activeRelease();
   if (!release) return;
@@ -80,10 +80,13 @@ export async function getPersonalVisit(visit: string, locale: Locale): Promise<E
     return result && exhibitionMetrics({ ...result, visit }, locale);
   }
   const selection = await objectsById(release, locale, entry.payload.narrative.stages.map(({ objectId }) => objectId));
+  const passages = entry.payload.passages;
+  const references = resolveReferences(passages, await sourceRecords(release, passages.map(({ recordId }) => recordId), locale));
+  if (!references || selection.length !== entry.payload.narrative.stages.length) return;
   return { visit, state: "translation", selection, technical };
 }
 
-export async function createExhibition(input: ExhibitionInput, options: Options = {}): Promise<ExhibitionResult> {
+export async function createExhibition(input: ExhibitionInput, options: DiscoveryOptions = {}): Promise<ExhibitionResult> {
   const { locale, context } = input;
   const topic = canonicalQuery(input.topic);
   const filters = { ...input.filters, page: 1 };
@@ -135,20 +138,22 @@ export async function createExhibition(input: ExhibitionInput, options: Options 
   }
 
   try {
+    if (options.cacheAllowed === false) return catalogFallback("unavailable");
     if (config.cacheSecret) {
       const hit = await cached(true);
       if (hit) return hit;
     }
-    if (!config.enabled) return catalogFallback("unavailable");
+    if (!config.enabled) return catalogFallback("disabled");
     if (!queryFits(topic)) return catalogFallback("insufficient_evidence");
-    const run = await openRun(key);
+    const run = await openRun(key, config.scope);
     if (!run) return await cached() ?? catalogFallback("busy");
 
     try {
       const completed = await cached();
       if (completed) return completed;
       const provider = options.provider ?? discoveryProvider(config.apiKey);
-      const embedding = await queryEmbedding(release, topic, config, provider, current);
+      const payment: Payment = { config, operation: run, kind: "exhibition", visitor: options.visitor, deadline: options.deadline };
+      const embedding = await queryEmbedding(release, topic, payment, provider, current, exhibitionReservation);
       if ("state" in embedding) return catalogFallback(embedding.state);
       const anchor = await anchorsForQuery(release, locale, filters, topic);
       const retrieval = { release, locale, filters, vector: embedding.vector, ...anchor };
@@ -162,11 +167,11 @@ export async function createExhibition(input: ExhibitionInput, options: Options 
       current.evidence = evidence.ranks;
       const prepared = await prepareExhibition(topic, visitorLanguage(locale), selection, evidence.documents, narrowContext);
       if (!prepared) return fallback("insufficient_evidence");
-      const generation = await paidStep(run, "generation", config.ceiling, current, (observe) => {
+      const generation = await paidStep(run, "generation", payment, current, (observe) => {
         current.generation = { model: generationModel };
         return provider.generate({ ...prepared, name: "museum_exhibition", outputLimit: exhibitionLimits.output }, observe);
       }, exhibitionReservation);
-      if (!generation.admitted) return fallback("budget");
+      if (!generation.admitted) return fallback(generation.state);
       const checked = await measure("validation", () => validateExhibition(
         generation.value, prepared.passages, prepared.objectIds, evidence.documents.map(({ metadata }) => metadata), true,
       ));
@@ -194,28 +199,28 @@ export async function createExhibition(input: ExhibitionInput, options: Options 
   }
 }
 
-export async function translateExhibition(visit: string, locale: Locale): Promise<ExhibitionResult> {
-  const prior = await getPersonalVisit(visit, locale);
+export async function translateExhibition(visit: string, locale: Locale, options: DiscoveryOptions = {}): Promise<ExhibitionResult> {
+  const config = options.config ?? discoveryConfig();
+  const prior = options.cacheAllowed !== false && await getPersonalVisit(visit, locale, config);
   const empty: ExhibitionResult = {
     state: "unavailable", selection: [], technical: { release: null, current: { latency: {}, usage: {} }, filters: {} },
   };
-  const release = prior?.technical.release;
-  if (!prior || !release) return empty;
+  if (!prior || !prior.technical.release) return empty;
+  const release = prior.technical.release;
   if (prior.tour) return prior;
-  const config = discoveryConfig();
   const { technical, selection } = prior;
   const { current } = technical;
   const fallback = (state: ExhibitionResult["state"]): ExhibitionResult => ({ ...prior, state });
-  if (!config.enabled) return fallback("unavailable");
+  if (!config.enabled) return fallback("disabled");
 
   const key = narrativeKey(config.cacheSecret, visit, locale);
-  const run = await openRun(key);
-  if (!run) return await getPersonalVisit(visit, locale).then((result) => result?.tour ? result : fallback("busy"));
+  const run = await openRun(key, config.scope);
+  if (!run) return await getPersonalVisit(visit, locale, config).then((result) => result?.tour ? result : fallback("busy"));
   const measure = measureRun(current);
   try {
     const entries = await measure("cache", () => readVisit<CachedExhibition>(visit, release));
     const localized = entries.find((entry) => entry.locale === locale && entry.payload.narrative.status === "tour");
-    if (localized) return await getPersonalVisit(visit, locale) ?? fallback("unavailable");
+    if (localized) return await getPersonalVisit(visit, locale, config) ?? fallback("unavailable");
     const original = entries.find(({ payload }) => payload.narrative.status === "tour")?.payload;
     if (!original || selection.length !== original.narrative.stages.length) return fallback("unavailable");
     const records = await sourceRecords(release, original.passages.map(({ recordId }) => recordId), locale);
@@ -226,12 +231,13 @@ export async function translateExhibition(visit: string, locale: Locale): Promis
     });
     const prepared = await prepareTranslation(visitorLanguage(locale), original.narrative.title, selection, passages);
     if (!prepared) return fallback("generation_unavailable");
-    const provider = discoveryProvider(config.apiKey);
-    const generation = await paidStep(run, "generation", config.ceiling, current, (observe) => {
+    const provider = options.provider ?? discoveryProvider(config.apiKey);
+    const payment: Payment = { config, operation: run, kind: "exhibition", visitor: options.visitor, deadline: options.deadline };
+    const generation = await paidStep(run, "generation", payment, current, (observe) => {
       current.generation = { model: generationModel };
       return provider.generate({ ...prepared, name: "museum_exhibition", outputLimit: exhibitionLimits.output }, observe);
     }, exhibitionReservation);
-    if (!generation.admitted) return fallback("budget");
+    if (!generation.admitted) return fallback(generation.state);
     const ids = selection.map(({ id }) => id);
     const checked = await measure("validation", () => {
       const result = validateExhibition(generation.value, prepared.passages, ids,

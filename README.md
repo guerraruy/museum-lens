@@ -26,6 +26,8 @@ To stop, press `Ctrl+C` in the Next.js terminal and run `npm run db:stop` in `we
 
 Home and Explore accept catalog terms and natural-language questions in all three visitor languages. The local app keeps conventional search available by default. To enable the authorized paid pilot, use the dedicated development project and follow the [discovery setup and evaluation guide](docs/DISCOVERY.md).
 
+Use the Budget Guard owner commands to inspect spend, pause new paid requests, and reconcile unknown charges. Public limits are ready for M7 activation. [Public access and owner controls](docs/DISCOVERY.md#public-ai-access-and-owner-controls)
+
 ## Exhibitions
 
 The [local exhibitions catalog](http://127.0.0.1:3000/en/exhibitions) has four multilingual editorial visits and a topic-based builder. Intelligent discovery results can also start a personalized visit. [Exhibition tours, local validation, and spending](docs/EXHIBITIONS.md)
@@ -61,7 +63,7 @@ The last command uses the runtime account to verify PostgreSQL, pgvector, privil
 
 - `web/src/app/`, `ui/`, and `i18n/` contain the routes, UI, and messages.
 - `web/src/catalog/`, `config/`, and `data/` contain catalog queries and contracts, environment validation, and PostgreSQL access.
-- `web/src/discovery/` contains semantic retrieval, source selection, grounded generation, and the local usage guard.
+- `web/src/discovery/` contains semantic retrieval, source selection, grounded generation, and the shared online Budget Guard and visitor admission controls.
 - `web/src/exhibitions/` contains revision-bound editorial content, discovery handoff validation, and personalized tour composition.
 - `scripts/collection/` contains the sample curation, multilingual presentation inputs, and local preparation tool.
 - `db/` contains migrations, local configuration, and the fixture.

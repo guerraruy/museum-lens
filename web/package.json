@@ -19,7 +19,9 @@
     "db:fixture": "node --env-file-if-exists=../db/local/.env scripts/database.mjs fixture",
     "db:check": "node --env-file-if-exists=.env.local --conditions=react-server scripts/database.mjs check",
     "collection": "node --env-file-if-exists=../db/local/.env scripts/collection.mjs",
-    "test:discovery": "node --env-file-if-exists=.env.local --conditions=react-server --import tsx --test tests/discovery.test.ts"
+    "test:discovery": "node --env-file-if-exists=.env.local --env-file-if-exists=../db/local/.env --conditions=react-server --import tsx --test tests/discovery.test.ts",
+    "test:public-access": "node --env-file-if-exists=.env.local --env-file-if-exists=../db/local/.env --conditions=react-server --import tsx --test tests/public-access.test.ts",
+    "usage": "node --env-file-if-exists=.env.local --env-file-if-exists=../db/local/.env --conditions=react-server --import tsx scripts/usage.ts"
   },
   "dependencies": {
     "@langchain/core": "1.5.2",

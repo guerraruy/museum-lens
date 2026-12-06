@@ -1,7 +1,8 @@
 import { z } from "zod";
 import { museums, natures, periods, queryLimit, subjects } from "@/catalog/filters";
+import { isMuseumQuery } from "@/catalog/visitor-query";
 import type { CatalogObject } from "@/catalog/types";
-import type { DiscoveryResult, Reference } from "@/discovery/contracts";
+import type { AiState, DiscoveryResult, Reference } from "@/discovery/contracts";
 import { routing } from "@/i18n/routing";
 
 const recordId = z.string().max(110).regex(/^(?:smithsonian|deutsches-museum):[a-zA-Z0-9._-]+$/u);
@@ -12,7 +13,7 @@ export const exhibitionContextSchema = z.strictObject({
 export const exhibitionInputSchema = z.strictObject({
   locale: z.enum(routing.locales),
   topic: z.string().trim().min(1).max(queryLimit)
-    .refine((text) => !/[\p{Cc}]|\b[^\s@]+@[^\s@]+\.[^\s@]+|https?:\/\//iu.test(text)),
+    .refine(isMuseumQuery),
   filters: z.strictObject({ category: z.enum(subjects).optional(), museum: z.enum(museums).optional(),
     period: z.enum(periods).optional(), nature: z.enum(natures).optional() }).prefault({}),
   context: exhibitionContextSchema.optional(),
@@ -58,6 +59,6 @@ export type ExhibitionResult = {
   limitation?: string;
   selection: CatalogObject[];
   state: "tour" | "translation" | "insufficient_evidence" | "out_of_scope" | "invalid_context"
-    | "unavailable" | "busy" | "budget" | "generation_unavailable";
+    | AiState;
   technical: DiscoveryResult["technical"];
 };

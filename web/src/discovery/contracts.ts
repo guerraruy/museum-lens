@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { Filters } from "@/catalog/filters";
+import type { PaidDenial } from "./usage";
 import type { GalleryResults } from "@/catalog/types";
 
 const ids = z.array(z.string());
@@ -56,10 +57,12 @@ export type ExecutionRecord = {
   institution: string;
 };
 
+export type AiState = PaidDenial | "provider_unavailable" | "generation_unavailable";
+
 export type DiscoveryResult = {
   gallery: GalleryResults;
   strategy: Strategy;
-  state?: "ready" | "unavailable" | "busy" | "budget" | "generation_unavailable";
+  state?: AiState | "ready" | "invalid_query" | "rate_limited";
   answer?: Answer;
   exhibitionContext?: { ids: string[]; signature: string };
   technical: {

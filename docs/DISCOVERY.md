@@ -27,7 +27,7 @@ MUSEUMLENS_DISCOVERY_BUDGET_USD=0.10
 MUSEUMLENS_DISCOVERY_CACHE_SECRET=<generated 64-character hex string>
 ```
 
-Restart Next.js after editing the file. The switch defaults to disabled and requires a loopback request, a loopback database, the dedicated key, and a valid ceiling at or below US$0.10. Vercel deployments disable this pilot. Valid cache results remain available on loopback with the same cache secret when the paid switch is off.
+Restart Next.js after editing the file. The switch defaults to disabled and requires a loopback request, a loopback database, the dedicated key, and a valid ceiling at or below US$0.10. Vercel deployments disable this pilot. Valid cache results remain available on loopback with the same cache secret when the paid switch is off. Apply migration `006_public_ai_access` and use the database switch to pause or resume new calls without a restart. [Owner controls](#inspect-and-operate)
 
 Check access with the Models resource from inside `web/`. The request reads model metadata and dispatches no inference.
 
@@ -49,20 +49,11 @@ The OpenAI reference lists Responses and Structured Outputs for `gpt-6-luna`. Th
 
 ## Accounting
 
-The local online ledger uses integer nano-USD. It reserves a maximum of US$0.00004576 per embedding and US$0.001599 per generation, based on a 320-token embedding input cap and generation capped at 8,000 input and 900 output tokens. Generation reservations include regional and prompt cache write headroom. Twelve scenarios are expected to reserve less than US$0.01974 at the maximum if all twelve require both operations. Exact requests and cache hits reduce that ceiling. The development cap is cumulative and separate from offline preparation and the future public operating budget.
+The local online ledger uses integer nano-USD. It reserves a maximum of US$0.00004576 per embedding and US$0.001599 per generation, based on a 320-token embedding input cap and generation capped at 8,000 input and 900 output tokens. Generation reservations include regional and prompt cache write headroom. Twelve scenarios are expected to reserve less than US$0.01974 at the maximum if all twelve require both operations. Exact requests and cache hits reduce that ceiling. The development cap is cumulative and separate from offline preparation and the public operating scope.
 
 Standard short-context prices are US$0.13 per million embedding tokens and US$0.10 input, US$0.01 cached input, US$0.125 cache write, and US$0.50 output per million GPT-6 Luna tokens. After a response, the ledger reconciles reported usage at Standard rates, including usage for an invalid output when reported. An attempt with unknown usage retains the full reservation. Resolve an outstanding item only with per-attempt provider evidence. The SDK performs zero automatic retries. A per-key lease protects concurrent requests and a pending attempt prevents redispatch for the same key.
 
-Inspect the actual local ledger from the repository root.
-
-```sh
-docker compose --env-file db/local/.env exec -T postgres psql -U museumlens_migrator -d museumlens -c '
-  SELECT step, count(*) AS attempts,
-    coalesce(sum(settled_nanos), 0) / 1000000000.0 AS calculated_usd,
-    coalesce(sum(reserved_nanos) FILTER (WHERE settled_at IS NULL), 0) / 1000000000.0 AS held_usd
-  FROM discovery_attempts GROUP BY step;
-'
-```
+Inspect current development expenditure and any unresolved charges with the [owner commands](#inspect-and-operate).
 
 ## Focused validation
 
@@ -70,12 +61,7 @@ The integration tests use a disposable database clone and the actual LangChain a
 
 The six simulated integration tests passed. The focused checks also passed TypeScript, lint, production build, migration reapplication, and the database smoke check. Chromium verified Home suggestions, exact and catalog fallback requests, and simulated grounded answers in desktop and mobile layouts in dark and light themes. In the simulated telegraph comparison, PostgreSQL visual and evidence retrieval took 30 ms and 40 ms respectively on the local machine. Provider latency and tokens in that simulation are fixtures.
 
-With the app stopped and the active M3 release available, run from the root.
-
-```sh
-docker compose --env-file db/local/.env exec -T postgres createdb -U museumlens_migrator -T museumlens museumlens_m3_test
-npm --prefix web run test:discovery
-```
+[Reproduce the simulated integration checks](#reproduce-focused-validation).
 
 ## Live acceptance results
 
@@ -151,3 +137,75 @@ The owner approved the redesigned technical panel in both light and dark themes.
 Explore shows synchronized page controls above and below multi-page galleries. Both show the current page and page count. Their links preserve the locale and filters in the URL, keep the current search, and return the visitor to the upper controls at the start of the gallery.
 
 M3 is fully approved for local development. At final approval, the development ledger had settled US$0.011299620 across 81 provider attempts, with zero unsettled reservations and US$0.088700380 remaining. Pagination verification used catalog results without paid requests.
+
+## Public AI access and owner controls
+
+M5 extends the discovery and exhibition Budget Guard in migration `006_public_ai_access`. The online ledger retains historical attempts as development usage. Development keeps its cumulative US$0.10 ceiling. The separate public scope starts disabled with zero spend. Offline collection preparation and disposable simulated-provider tests have separate accounting.
+
+| Public control | Initial setting |
+| --- | --- |
+| Global daily budget | US$0.50 per UTC day |
+| Global monthly budget | US$5.00 per UTC month |
+| Monthly warning | 80% of settled usage, or US$4.00 at the default limit. One event per month. |
+| Daily AI operations | 10 discoveries and three personalized exhibitions, including explicitly generated alternate-language visits, per signed visitor |
+| Concurrent paid operations | Two globally and one per visitor |
+| General request frequency | 60 per visitor and 240 per trusted network prefix per minute. Shared limit of 240 per minute for temporary visit reads without either identifier. |
+
+A paid query embedding uses one discovery allowance even when no generation follows. If an operation reuses its query vector and makes a generation request, it uses one allowance for generation. A complete valid cache hit makes no dispatch and uses no individual AI allowance. Request limits still apply. The private uncacheable HTTP response can contain a result from the persistent PostgreSQL cache. Its technical panel separates the current lookup from the original execution. Cached answers and saved exhibitions keep their existing TTLs, release compatibility, and source checks.
+
+A scoped PostgreSQL transaction serializes paid admissions and records each dispatch before invoking OpenAI. The first dispatch takes one daily allowance and reserves any possible remaining stage. A later dispatch in a new UTC day or month checks the new window and allowance. Active holds cover possible stages under way. Unsettled sent attempts keep their full estimated charge in the window where dispatch started, including after a lease expires. A lease is valid for two minutes. An expired lease frees concurrency and any unused hold. One embedding and one generation are allowed per operation, with zero automatic retries. The provider deadline is 22 seconds per request. AI routes target a 72-second admission deadline within an 80-second function limit and stop dispatching when less than 30 seconds remain.
+
+### Inspect and operate
+
+Run from the repository root with Node.js 24 and the appropriate database connection. The default `development` scope uses the current local ledger. Use `--scope=production` against the intended database to inspect the prepared public row or, in M7, operate the deployed service. Status and pending views can use the regular server database role. Mutating commands use `MUSEUMLENS_USAGE_ADMIN_DATABASE_URL` or the local `MIGRATION_DATABASE_URL`. Keep that connection out of the web runtime.
+
+```sh
+npm --prefix web run usage -- status
+npm --prefix web run usage -- status --scope=production
+npm --prefix web run usage -- pending --scope=production
+npm --prefix web run usage -- disable
+npm --prefix web run usage -- enable
+npm --prefix web run usage -- prune
+```
+
+The `disable` and `enable` commands change the database switch. The environment switch and credential are still required for dispatch. A shutdown takes effect for subsequent authorizations, including the next stage of a running operation. An already authorized request can complete and settle. To change public limits, supply one or more options to `configure`. Monetary values are exact decimal US dollars.
+
+```sh
+npm --prefix web run usage -- configure --scope=production --daily=0.50 --monthly=5.00 \
+  --discoveries=10 --exhibitions=3 --concurrent=2
+```
+
+The operator sees UTC daily and monthly settled, reserved and unknown totals, remaining public budget, the current warning, and any unreviewed discrepancy. Development also shows its cumulative limit and remaining balance. `reservedUsd` shows stages yet to start. `unknownUsd` shows the full charge held for dispatches awaiting reliable usage. A pending attempt includes its local ID, model, pricing version, timestamps, and any available provider references.
+
+Settle a pending charge only with evidence for that particular attempt. After waiting at least two minutes from dispatch, pass the verified charge in integer nano-USD and a short receipt reference. Use zero only when evidence establishes there was no charge. Aggregate project totals can flag a discrepancy, but cannot resolve a particular request. A charge above its reservation blocks new paid admissions for the scope until the owner reviews it.
+
+```sh
+npm --prefix web run usage -- reconcile --scope=production --attempt="$MUSEUMLENS_ATTEMPT_UUID" \
+  --nanos="$MUSEUMLENS_VERIFIED_NANOS" --evidence="$MUSEUMLENS_EVIDENCE"
+npm --prefix web run usage -- review --scope=production --attempt="$MUSEUMLENS_ATTEMPT_UUID" \
+  --evidence="$MUSEUMLENS_REVIEW_REFERENCE"
+```
+
+Reported usage settles against recorded Standard rates. The public calculation keeps a 10% regional pricing margin. Verify billing against the dedicated project's actual region, service tier, and cached-token categories in M7. The database records the 80% warning and the runtime emits a server warning with the scope and UTC month. M7 must confirm who receives that warning through the existing operational channel and verify it is visible in the production logging setup. No notification service is required. [GPT-6 Luna pricing](https://developers.openai.com/api/docs/models/gpt-6-luna) · [Embedding pricing](https://developers.openai.com/api/docs/models/text-embedding-3-large)
+
+### Production configuration and M7 verification
+
+The web application requires Vercel's production deployment markers, the exact HTTPS `MUSEUMLENS_PUBLIC_ORIGIN`, dedicated `MUSEUMLENS_PUBLIC_API_KEY`, two distinct 32-byte secrets encoded as 64 hex characters, an explicit `MUSEUMLENS_PUBLIC_AI_ENABLED=true`, and the enabled public database row. Set `MUSEUMLENS_PUBLIC_CACHE_SECRET` and `MUSEUMLENS_PUBLIC_VISITOR_SECRET` separately. Provision and activate these only after the owner's M7 authorization. Preview deployments cannot dispatch paid requests and should use an isolated database and simulated-provider validation. Keep the offline and development credentials outside production configuration.
+
+After verifying Vercel overwrites `x-vercel-forwarded-for` for direct requests and confirming the effect of any proxy or custom routing, set `MUSEUMLENS_PUBLIC_NETWORK=vercel-direct` if applicable. Other forwarding headers are ignored. Verify the canonical origin and the signed `Secure`, `HttpOnly`, `SameSite=Lax` cookie in the actual deployment. Confirm least-privilege database grants, function and pool timeouts, regional pricing, the provider project budget, warning receipt, and cache-only availability during shutdown. The production database and credential, deployment, DNS, production smoke tests, and activation are M7 dependencies. [Vercel request headers](https://vercel.com/docs/headers/request-headers)
+
+The signed cookie lasts 24 hours and renews on a valid request in its last 12 hours. The server stores pseudonymous identifiers for rate and daily AI counters, and uses a daily HMAC of a trusted IPv4 /24 or IPv6 /64 network prefix when configured. It does not store raw IPs, raw queries, or full prompts. Clearing cookies and shared browsers or networks can affect limits. Validated output derived from a query and compatible vectors have one- or seven-day TTLs. Temporary visit links can be opened by anyone with the link until expiry. Rate windows are eligible for deletion after 48 hours and allowance windows after seven UTC days. Cleanup runs opportunistically and through `usage -- prune`. The financial ledger retains operational records without browser or network identifiers.
+
+The localized privacy page describes this handling in all three visitor languages. Paid calls are blocked if admission or spending controls fail. Conventional operations remain available when the catalog database is functioning. Cache access requires general admission even when paid access is paused or its budget is exhausted. Distinct messages cover a visitor limit, a general request limit, global exhaustion, shutdown, an unavailable provider, and an unavailable or unvalidated result. Structural source validation remains separate from factual review. [OpenAI API data controls](https://developers.openai.com/api/docs/guides/your-data)
+
+### Reproduce focused validation
+
+From the repository root, clone the migrated local database into a disposable database with the active development release. Run the suites sequentially since they share the disposable test scope. Both use simulated providers. The local browser can run with new paid operations disabled while retaining the existing cache secret.
+
+```sh
+docker compose --env-file db/local/.env exec -T postgres \
+  createdb -U museumlens_migrator -T museumlens museumlens_m5_test
+MUSEUMLENS_DISCOVERY_ENABLED=false npm --prefix web run test:public-access
+MUSEUMLENS_DISCOVERY_ENABLED=false npm --prefix web run test:discovery
+MUSEUMLENS_DISCOVERY_ENABLED=false npm --prefix web run dev
+```

@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
 import { writeFile } from "node:fs/promises";
-import { after, test } from "node:test";
+import { after, before, test } from "node:test";
+import { Client } from "pg";
 import { getPool } from "../src/data/pool";
-import { dimensions, embeddingModel, generationModel, loopback } from "../src/discovery/config";
+import { dimensions, embeddingModel, generationModel, loopback, type DiscoveryConfig } from "../src/discovery/config";
 import type { DiscoveryResult } from "../src/discovery/contracts";
 import { discoveryProvider } from "../src/discovery/provider";
 import { issueContext } from "../src/exhibitions/context";
@@ -13,10 +14,24 @@ import { discover } from "../src/discovery/service";
 const database = new URL(process.env.DATABASE_URL ?? "postgresql://localhost/museumlens");
 assert.ok(loopback.has(database.hostname) && database.pathname === "/museumlens",
   "Run against a disposable local clone of the museumlens database.");
-database.pathname = "/museumlens_m3_test";
+database.pathname = "/museumlens_m5_test";
 process.env.DATABASE_URL = database.href;
 
-const config = { enabled: true, apiKey: "test-only", cacheSecret: randomBytes(32).toString("hex"), ceiling: 100_000_000 };
+before(async () => {
+  const adminDatabase = new URL(process.env.MIGRATION_DATABASE_URL ?? "");
+  assert.ok(loopback.has(adminDatabase.hostname) && adminDatabase.pathname === "/museumlens");
+  adminDatabase.pathname = database.pathname;
+  const admin = new Client({ connectionString: adminDatabase.href });
+  try {
+    await admin.connect();
+    await admin.query("INSERT INTO discovery_controls (scope, enabled) VALUES ('test', true) ON CONFLICT DO NOTHING");
+  } finally {
+    await admin.end();
+  }
+});
+
+
+const config: DiscoveryConfig = { scope: "test", publicWindows: false, enabled: true, apiKey: "test-only", cacheSecret: randomBytes(32).toString("hex"), ceiling: 100_000_000 };
 const filters = { page: 1 };
 const morse = "smithsonian:nmah_1096762";
 const relay = "smithsonian:nmah_1193926";
@@ -112,7 +127,7 @@ test("exact filtered catalog results and unavailable AI dispatch no provider req
   const fallback = await discover("pt-br", filters, "Como funcionavam as primeiras calculadoras mecânicas?", "auto",
     { ...options, config: { ...config, enabled: false } });
   assert.equal(fallback.strategy, "catalog");
-  assert.equal(fallback.state, "unavailable");
+  assert.equal(fallback.state, "disabled");
   assert.equal(mock.requests.length, 0);
 });
 
@@ -312,11 +327,11 @@ test("concurrent requests are deduplicated and a provider failure with unknown u
   });
   const unavailable = await discover("en", filters, "Find pressure instruments aboard nineteenth-century vessels", "auto",
     { config, provider: failing });
-  assert.equal(unavailable.state, "unavailable");
+  assert.equal(unavailable.state, "provider_unavailable");
   const { rows: [totals] } = await getPool().query(
     `SELECT count(*) FILTER (WHERE settled_nanos = 136000 AND provider_id = 'resp_mock')::int AS reconciled,
             count(*) FILTER (WHERE settled_at IS NULL AND reserved_nanos = 45760)::int AS held
-     FROM discovery_attempts`,
+     FROM discovery_attempts WHERE scope = 'test'`,
   );
   assert.ok(totals.reconciled > 0);
   assert.ok(totals.held > 0);

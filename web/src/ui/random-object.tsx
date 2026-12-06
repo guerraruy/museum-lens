@@ -15,7 +15,7 @@ export function RandomObject({ filters = { page: 1 }, query = "", exact, visible
   const t = useTranslations("Catalog");
   const router = useRouter();
   const [pending, setPending] = useState(false);
-  const [message, setMessage] = useState<"noMatches" | "unavailable">();
+  const [message, setMessage] = useState<"noMatches" | "unavailable" | "rateLimited">();
 
   async function pick() {
     if (visible?.length) {
@@ -30,6 +30,10 @@ export function RandomObject({ filters = { page: 1 }, query = "", exact, visible
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ locale, filters, query, exact, operation: "random" }),
       });
+      if (response.status === 429) {
+        setMessage("rateLimited");
+        return;
+      }
       if (!response.ok) throw new Error("Random catalog request failed.");
       const { slug }: { slug: string | null } = await response.json();
       if (slug) router.push(objectHref(slug));

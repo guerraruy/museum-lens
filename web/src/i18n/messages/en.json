@@ -89,9 +89,13 @@
       "out_of_scope": "This topic falls outside the science and technology collection. Try another topic.",
       "invalid_context": "This discovery context is no longer available. Return to Explore or edit the topic to start a new visit.",
       "unavailable": "Personalized creation is temporarily unavailable. Editorial exhibitions are open.",
-      "busy": "This visit is being prepared. Try again in a moment.",
-      "budget": "The local AI budget has been reached. You can still visit the editorial exhibitions.",
-      "generation_unavailable": "MuseumLens couldn’t prepare a narrative with valid references. You can explore the selection or try another topic."
+      "busy": "Personalized creation is busy. Try again in a moment.",
+      "budget": "Personalized creation has reached its current limit. You can still visit saved and editorial exhibitions.",
+      "generation_unavailable": "MuseumLens couldn’t prepare a narrative with valid references. You can explore the selection or try another topic.",
+      "allowance": "You’ve reached today’s personalized exhibition limit. Try again tomorrow (UTC) or visit an editorial exhibition.",
+      "disabled": "New personalized exhibitions are paused. Saved and editorial exhibitions are still available.",
+      "provider_unavailable": "The AI service is temporarily unavailable. Try again later or visit an editorial exhibition.",
+      "rate_limited": "Too many requests in a short time. Wait a minute or visit an editorial exhibition."
     }
   },
   "About": {
@@ -176,7 +180,8 @@
       "en": "English",
       "de": "German"
     },
-    "random": "Surprise me"
+    "random": "Surprise me",
+    "rateLimited": "Wait a minute before requesting another random object."
   },
   "Institutional": {
     "navigation": "About this museum",
@@ -186,19 +191,25 @@
       "firstTitle": "Catalog search",
       "first": "The museum reads the active collection release from PostgreSQL. Conventional search matches catalog terms, titles, and descriptions. Filters apply to both search results and random discovery.",
       "secondTitle": "Retrieval research",
-      "second": "Offline research evaluated multilingual retrieval with exact cosine similarity and one vector per complete record. The collection reuses cached vectors where the source text and model settings match. Visitor search currently uses the catalog database and makes zero model calls.",
+      "second": "MuseumLens uses exact cosine similarity with one vector per complete record. Intelligent discovery can use a query embedding to find related records and generate a source-based explanation when evidence warrants it. The catalog works independently of the AI service.",
       "thirdTitle": "Sources and limits",
       "third": "Records vary in detail. Object pages link to the original evidence and distinguish the photographed object from a model, replica, or prototype when the catalog supports that distinction."
     },
     "privacy": {
       "title": "Privacy",
       "intro": "You can visit the museum and browse the catalog without signing in.",
-      "firstTitle": "Language and theme",
-      "first": "A first-party cookie saves your language. Your browser's local storage saves your theme. Clearing the museum's site data resets those preferences.",
-      "secondTitle": "Catalog queries",
-      "second": "Search text is sent in the request body to MuseumLens and used to match records in PostgreSQL. This application does not store a search history or send visitor queries to an AI provider. Gallery filters and page numbers are included in shareable URLs.",
-      "thirdTitle": "External sites",
-      "third": "Sources, license pages, and 3D viewers open on their providers’ sites. Those sites apply their own privacy policies. MuseumLens opens these links without sending a referrer."
+      "firstTitle": "Preferences and anonymous access",
+      "first": "A first-party cookie saves your language, and local storage saves your theme. A separate signed cookie identifies your browser for request and daily AI limits. It lasts 24 hours and can renew when you make a request. Clearing cookies can reset the browser identifier. A browser or network shared by several people can share limits.",
+      "secondTitle": "Queries and temporary results",
+      "second": "Catalog queries stay with MuseumLens. When AI is available and a compatible result is missing, MuseumLens can send the query or topic and selected museum excerpts to OpenAI. Leave out personal information. MuseumLens does not record raw queries, full prompts or a personal search history. It stores query vectors and validated results under keyed digests for up to seven days. Some results expire after one day. A temporary exhibition link can be opened by anyone who has it until the saved exhibition expires.",
+      "thirdTitle": "Request limits and retention",
+      "third": "MuseumLens uses pseudonymous browser identifiers and, when the hosting platform supplies reliable network information, daily digests of network prefixes. MuseumLens does not store raw IP addresses. Request counters expire after 48 hours and daily AI counters after seven days. Expired records are removed during maintenance. The spending ledger stores operational details such as tokens, charges and provider references without browser or network identifiers.",
+      "fourthTitle": "AI provider and external sites",
+      "fourth": "MuseumLens sets OpenAI’s response storage option to off. OpenAI may keep abuse-monitoring logs for up to 30 days under its standard policy. Source records, license pages and 3D viewers open on external sites without a referrer. Those sites apply their own privacy policies.",
+      "providerLink": "OpenAI API data controls",
+      "fifthTitle": "Privacy questions",
+      "fifth": "You can contact the MuseumLens project maintainer through GitHub.",
+      "contactLink": "MuseumLens project on GitHub"
     },
     "sources": {
       "title": "Sources, credits and licensing",
@@ -234,12 +245,12 @@
         "body": "You can still search the catalog by object name, topic, or inventory number."
       },
       "busy": {
-        "title": "Your discovery is in progress",
-        "body": "The same search is already running. Try again in a moment to see its results."
+        "title": "Intelligent discovery is busy",
+        "body": "Your search or another request is in progress. Try again in a moment."
       },
       "budget": {
-        "title": "The local AI spending limit has been reached",
-        "body": "You can keep exploring the collection with catalog search."
+        "title": "Intelligent discovery has reached its current limit",
+        "body": "Try again later. You can still search the catalog and revisit saved results."
       },
       "generation_unavailable": {
         "title": "An explanation is unavailable",
@@ -248,6 +259,26 @@
       "ready": {
         "title": "Continue in this language",
         "body": "Run discovery to look for related objects and evidence in the selected language. Catalog results are available now."
+      },
+      "allowance": {
+        "title": "You’ve reached today’s discovery limit",
+        "body": "Try again tomorrow (UTC). Catalog search and saved results are still available."
+      },
+      "disabled": {
+        "title": "New AI discoveries are paused",
+        "body": "You can still search the catalog and revisit saved results."
+      },
+      "provider_unavailable": {
+        "title": "The AI service is temporarily unavailable",
+        "body": "Try again later or keep exploring with catalog search."
+      },
+      "invalid_query": {
+        "title": "Try a museum-related question",
+        "body": "Leave out contact details and web links. You can also search by object name or inventory number."
+      },
+      "rate_limited": {
+        "title": "Too many requests in a short time",
+        "body": "Wait a minute or continue browsing the collection."
       }
     },
     "omittedClaims": "Some details were omitted because their cited passages did not support the references or dates given.",

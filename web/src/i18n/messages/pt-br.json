@@ -89,9 +89,13 @@
       "out_of_scope": "O tema está fora do acervo de ciência e tecnologia. Experimente outro assunto.",
       "invalid_context": "O contexto desta descoberta não está mais disponível. Volte à página Explorar ou edite o tema para iniciar uma nova visita.",
       "unavailable": "A criação personalizada está temporariamente indisponível. As exposições com curadoria estão abertas.",
-      "busy": "A visita está sendo preparada. Tente novamente daqui a pouco.",
-      "budget": "O limite local de gastos com IA foi atingido. Você ainda pode visitar as exposições com curadoria.",
-      "generation_unavailable": "O MuseumLens não conseguiu montar um percurso com referências válidas. Explore os objetos ou tente outro tema."
+      "busy": "A criação de exposições personalizadas está ocupada. Tente novamente em instantes.",
+      "budget": "A criação personalizada atingiu o limite atual. Você ainda pode visitar exposições salvas e da curadoria.",
+      "generation_unavailable": "O MuseumLens não conseguiu montar um percurso com referências válidas. Explore os objetos ou tente outro tema.",
+      "allowance": "Você atingiu o limite diário de exposições personalizadas. Tente amanhã (UTC) ou visite uma exposição da curadoria.",
+      "disabled": "Novas exposições personalizadas estão pausadas. As exposições salvas e da curadoria continuam disponíveis.",
+      "provider_unavailable": "O serviço de IA está temporariamente indisponível. Tente mais tarde ou visite uma exposição da curadoria.",
+      "rate_limited": "Muitas solicitações em pouco tempo. Aguarde um minuto ou visite uma exposição da curadoria."
     }
   },
   "About": {
@@ -176,7 +180,8 @@
       "en": "Inglês",
       "de": "Alemão"
     },
-    "random": "Surpreenda-me"
+    "random": "Surpreenda-me",
+    "rateLimited": "Aguarde um minuto antes de solicitar outro objeto aleatório."
   },
   "Institutional": {
     "navigation": "Sobre o museu",
@@ -186,19 +191,25 @@
       "firstTitle": "Busca no catálogo",
       "first": "O museu lê do PostgreSQL a versão ativa da coleção. A busca encontra correspondências nos termos do catálogo, nos títulos e nas descrições. Os filtros valem tanto para os resultados quanto para a descoberta aleatória.",
       "secondTitle": "Pesquisa sobre recuperação de informações",
-      "second": "A pesquisa offline avaliou a recuperação multilíngue com similaridade de cosseno exata e um vetor por registro completo. A coleção reaproveita vetores em cache quando o texto de origem e os parâmetros do modelo coincidem. A busca dos visitantes usa atualmente o banco de dados do catálogo, sem chamadas a modelos.",
+      "second": "O MuseumLens usa similaridade de cosseno exata com um vetor por registro completo. A busca inteligente pode usar um vetor da pergunta para encontrar registros relevantes e gerar uma explicação baseada em fontes quando há evidências suficientes. O catálogo funciona independentemente do serviço de IA.",
       "thirdTitle": "Fontes e limites",
       "third": "Os registros variam em nível de detalhe. As fichas remetem às fontes e identificam quando a peça fotografada é um modelo, uma réplica ou um protótipo, conforme o catálogo."
     },
     "privacy": {
       "title": "Privacidade",
       "intro": "Você pode visitar o museu e navegar pelo catálogo sem entrar em uma conta.",
-      "firstTitle": "Idioma e tema",
-      "first": "Um cookie do museu guarda o idioma. O armazenamento local do navegador guarda o tema. Ao limpar os dados do site do museu, as preferências voltam aos valores iniciais.",
-      "secondTitle": "Consultas ao catálogo",
-      "second": "O texto da busca segue no corpo da solicitação ao MuseumLens e é usado para encontrar registros no PostgreSQL. O aplicativo não guarda um histórico de buscas nem envia consultas dos visitantes a provedores de IA. Filtros e números de página aparecem nos endereços compartilháveis.",
-      "thirdTitle": "Sites externos",
-      "third": "As fontes, as páginas de licença e os visualizadores 3D abrem nos sites dos respectivos provedores. Esses sites seguem suas próprias políticas de privacidade. O MuseumLens abre os links sem enviar o endereço da página de origem."
+      "firstTitle": "Preferências e acesso anônimo",
+      "first": "Um cookie próprio do museu salva o idioma, e o armazenamento local do navegador salva o tema. Outro cookie, assinado, identifica o navegador para aplicar limites de solicitações e limites diários de IA. Ele dura 24 horas e pode ser renovado ao fazer uma solicitação. Apagar cookies pode redefinir o identificador. Quem usa o mesmo navegador ou a mesma rede pode compartilhar limites.",
+      "secondTitle": "Buscas e resultados temporários",
+      "second": "As buscas no catálogo ficam no MuseumLens. Quando a IA está disponível e falta um resultado compatível, o MuseumLens pode enviar a pergunta ou o tema e trechos de registros de museus à OpenAI. Evite inserir dados pessoais. O MuseumLens não registra as buscas originais, as instruções completas enviadas ao modelo nem um histórico pessoal de buscas. Ele guarda vetores de busca e resultados validados sob chaves criptográficas por até sete dias. Alguns resultados expiram após um dia. Quem tiver o link de uma exposição temporária pode abri-la até que ela expire.",
+      "thirdTitle": "Limites de solicitações e retenção",
+      "third": "O MuseumLens usa identificadores pseudonimizados do navegador e, quando a hospedagem fornece informações de rede confiáveis, resumos criptográficos diários de prefixos de rede. O MuseumLens não guarda endereços IP originais. Os contadores de solicitações expiram em 48 horas, e os contadores diários de IA expiram após sete dias. Registros expirados são removidos durante a manutenção. O registro de gastos guarda dados operacionais como tokens, valores e referências da provedora sem identificadores de navegador ou rede.",
+      "fourthTitle": "Provedora de IA e sites externos",
+      "fourth": "O MuseumLens desativa a opção de armazenamento de respostas da OpenAI. Pela política padrão, a OpenAI pode manter registros de monitoramento de abuso por até 30 dias. Registros originais, licenças e visualizadores 3D abrem em sites externos sem enviar o endereço da página de origem. Esses sites seguem suas próprias políticas de privacidade.",
+      "providerLink": "Controles de dados da API da OpenAI",
+      "fifthTitle": "Dúvidas sobre privacidade",
+      "fifth": "Você pode entrar em contato com a pessoa responsável pelo projeto MuseumLens pelo GitHub.",
+      "contactLink": "Projeto MuseumLens no GitHub"
     },
     "sources": {
       "title": "Fontes, créditos e licenças",
@@ -234,12 +245,12 @@
         "body": "Você ainda pode buscar no catálogo por nome, assunto ou número de inventário."
       },
       "busy": {
-        "title": "A busca está em andamento",
-        "body": "Já existe uma busca igual em andamento. Tente novamente em instantes para ver os resultados."
+        "title": "A busca inteligente está ocupada",
+        "body": "Sua busca ou outra solicitação está em andamento. Tente novamente em instantes."
       },
       "budget": {
-        "title": "O limite local de gastos com IA foi atingido",
-        "body": "Você pode continuar explorando o acervo com a busca no catálogo."
+        "title": "A busca inteligente atingiu o limite atual",
+        "body": "Tente mais tarde. Você ainda pode pesquisar no catálogo e rever resultados salvos."
       },
       "generation_unavailable": {
         "title": "A explicação está indisponível",
@@ -248,6 +259,26 @@
       "ready": {
         "title": "Continue neste idioma",
         "body": "Inicie a busca inteligente para encontrar objetos e fontes no idioma selecionado. Os resultados do catálogo já estão disponíveis."
+      },
+      "allowance": {
+        "title": "Você atingiu o limite diário de buscas inteligentes",
+        "body": "Tente amanhã (UTC). O catálogo e os resultados salvos continuam disponíveis."
+      },
+      "disabled": {
+        "title": "Novas buscas com IA estão pausadas",
+        "body": "Você ainda pode pesquisar no catálogo e rever resultados salvos."
+      },
+      "provider_unavailable": {
+        "title": "O serviço de IA está temporariamente indisponível",
+        "body": "Tente mais tarde ou continue explorando o catálogo."
+      },
+      "invalid_query": {
+        "title": "Experimente uma pergunta sobre o museu",
+        "body": "Evite dados de contato e links. Você também pode buscar pelo nome ou número de inventário do objeto."
+      },
+      "rate_limited": {
+        "title": "Muitas solicitações em pouco tempo",
+        "body": "Aguarde um minuto ou continue explorando a coleção."
       }
     },
     "omittedClaims": "Alguns detalhes foram omitidos porque os trechos citados não sustentavam as referências ou datas apresentadas.",

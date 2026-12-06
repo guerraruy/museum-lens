@@ -2,16 +2,16 @@ import "server-only";
 import { createHmac } from "node:crypto";
 import { activeRelease, findCatalogMatches, normalizeQuery, objectsById } from "@/catalog/catalog";
 import { facets, type Filters } from "@/catalog/filters";
+import { isMuseumQuery } from "@/catalog/visitor-query";
 import type { Locale } from "@/i18n/routing";
 import { dimensions, discoveryConfig, embeddingModel, generationModel, promptVersion, schemaVersion, searchVersion } from "./config";
 import type { Answer, CachedDiscovery, DiscoveryResult, Metrics } from "./contracts";
 import { resolveReferences, selectPassages, validateAnswer, visitorLanguage } from "./grounding";
-import { closeRun, measureRun, openRun, paidStep, readCache, writeCache } from "./ledger";
-import { discoveryProvider, prepareGeneration, queryFits, type DiscoveryProvider } from "./provider";
+import { closeRun, measureRun, openRun, paidStep, readCache, reservation, writeCache, type Payment } from "./ledger";
+import { discoveryProvider, prepareGeneration, queryFits, type DiscoveryOptions } from "./provider";
 import { canonicalQuery, queryEmbedding } from "./query-embedding";
 import { anchorsForQuery, retrieveEvidence, retrieveVisual, sourceRecords } from "./retrieval";
 
-type Options = { config?: ReturnType<typeof discoveryConfig>; provider?: DiscoveryProvider };
 const explanatory = /\b(?:how|why|when|who|where|explain|compare|comparison|difference|differences|versus|vs|come|perche|quando|chi|dove|spiega|confronta|confronto|differenza|differenze|como|por que|quando|quem|onde|explique|compare|comparacao|diferenca|diferencas|funcionava|funciona|inventou)\b/u;
 const visualRequest = /^(?:show me|find|browse|search for|what are some|mostrami|cerca|trova|quali oggetti|encontre|mostre|procure|buscar|quais objetos)\b/u;
 const timeOrIdentifier = /\d|\b(?:before|after|until|prior|antes|depois|prima|dopo|precede)\b/u;
@@ -40,7 +40,7 @@ function reportFailure(error: unknown) {
   console.warn("Discovery step unavailable.", code);
 }
 
-export async function discover(locale: Locale, filters: Filters, input: string, mode: "auto" | "catalog" | "cached", options: Options = {}): Promise<DiscoveryResult> {
+export async function discover(locale: Locale, filters: Filters, input: string, mode: "auto" | "catalog" | "cached", options: DiscoveryOptions = {}): Promise<DiscoveryResult> {
   const query = canonicalQuery(input);
   const applied = Object.fromEntries(facets.flatMap((facet) => filters[facet] ? [[facet, filters[facet]]] : []));
   const release = await activeRelease() ?? null;
@@ -60,10 +60,12 @@ export async function discover(locale: Locale, filters: Filters, input: string, 
   const intent = discoveryIntent(query);
   const exactIdentifierShape = /^(?:(?:smithsonian:)?(?:nasm|nmah)_[a-z0-9._-]+|(?:deutsches-museum:|dm-)\d+|\d+)$/iu.test(query);
   if (mode === "catalog" || matches.exact || exactIdentifierShape || !normalizeQuery(query)
-    || (intent === "catalog" && matches.total > 0) || !queryFits(query)) return catalog();
+    || (intent === "catalog" && matches.total > 0)) return catalog();
+  if (!isMuseumQuery(input) || !queryFits(query)) return catalog("invalid_query");
 
   const config = options.config ?? discoveryConfig();
-  if (!config.cacheSecret) return catalog("unavailable");
+  if (options.cacheAllowed === false) return catalog("unavailable");
+  if (!config.cacheSecret) return catalog("disabled");
 
   // Keep the existing visual-only cache keys because their retrieval and payload are unchanged.
   const versions = intent === "grounding" ? [promptVersion, schemaVersion] : ["museum-grounding-v3", "discovery-v2"];
@@ -106,9 +108,9 @@ export async function discover(locale: Locale, filters: Filters, input: string, 
   try {
     const hit = await cachedResult();
     if (hit) return hit;
-    if (!config.enabled) return catalog("unavailable");
+    if (!config.enabled) return catalog("disabled");
     if (mode === "cached") return catalog("ready");
-    const run = await openRun(key);
+    const run = await openRun(key, config.scope);
     if (!run) return (await cachedResult()) ?? catalog("busy");
     try {
       // A prior run may have populated the cache between the read and acquisition.
@@ -116,8 +118,9 @@ export async function discover(locale: Locale, filters: Filters, input: string, 
       if (completed) return completed;
 
       const provider = options.provider ?? discoveryProvider(config.apiKey);
+      const payment: Payment = { config, operation: run, kind: "discovery", visitor: options.visitor, deadline: options.deadline };
       const anchor = await anchorsForQuery(release, locale, filters, query);
-      const embedding = await queryEmbedding(release, query, config, provider, metrics);
+      const embedding = await queryEmbedding(release, query, payment, provider, metrics, intent === "grounding" ? reservation.generation : 0);
       if ("state" in embedding) return catalog(embedding.state);
       const { vector } = embedding;
 
@@ -145,11 +148,11 @@ export async function discover(locale: Locale, filters: Filters, input: string, 
           language: visitorLanguage(locale), query, objects: visualObjects,
         }, candidates);
         if (!grounded) return semanticResult(value, undefined, "generation_unavailable");
-        const generation = await paidStep(run, "generation", config.ceiling, metrics, (observe) => {
+        const generation = await paidStep(run, "generation", payment, metrics, (observe) => {
           metrics.generation = { model: generationModel };
           return provider.generate(grounded, observe);
         });
-        if (!generation.admitted) return semanticResult(value, undefined, "budget");
+        if (!generation.admitted) return semanticResult(value, undefined, generation.state);
         const validated = await measure("validation", () => validateAnswer(
           generation.value, grounded.passages, visualIds, evidence.documents.map(({ metadata }) => metadata),
         ));

@@ -57,7 +57,7 @@ function useExhibitionRequest() {
   const lock = useRef(false);
   const [pending, setPending] = useState(false);
   const [response, setResponse] = useState<ExhibitionResult>();
-  const [error, setError] = useState<"invalid" | "unavailable">();
+  const [error, setError] = useState<"invalid" | "unavailable" | "rate_limited">();
 
   async function submit(input: Topic | { visit: string }) {
     if (lock.current) return;
@@ -71,7 +71,7 @@ function useExhibitionRequest() {
         body: JSON.stringify({ ...input, locale }),
       });
       if (!reply.ok) {
-        setError(reply.status === 400 ? "invalid" : "unavailable");
+        setError(reply.status === 429 ? "rate_limited" : reply.status === 400 ? "invalid" : "unavailable");
         return;
       }
       const result: ExhibitionResult = await reply.json();
@@ -111,6 +111,8 @@ function ResultNotice({ result }: { result: ExhibitionResult }) {
     <div role="status">
       <h3>{t(`states.${result.state}`)}</h3>
       {result.limitation && <p>{result.limitation}</p>}
+      {(["allowance", "budget", "disabled", "provider_unavailable", "unavailable"].includes(result.state)) &&
+        <Link className="text-link" href="#editorial-exhibitions">{t("editorial")}</Link>}
     </div>
     {Object.keys(result.technical.current.latency).length > 0 && <ExhibitionTechnical result={result} />}
     {result.selection.length > 0 && <>
@@ -197,7 +199,7 @@ export function ExhibitionBuilder({ artwork }: { artwork: Photo[] }) {
           </div>
         </div>
         {pending && <p className="exhibition-status" role="status">{t("building")}</p>}
-        {error && <p className="exhibition-status" role="alert">{t(error === "invalid" ? "invalid" : "states.unavailable")}</p>}
+        {error && <p className="exhibition-status" role="alert">{t(error === "invalid" ? "invalid" : `states.${error}`)}</p>}
       </div>
     </section>
     {!pending && !error && response && !response.visit && !response.tour && <ResultNotice result={response} />}
@@ -222,7 +224,7 @@ export function ExhibitionTranslation({ result, visit }: { result: ExhibitionRes
       const translated = await submit({ visit });
       if (translated?.tour && translated.visit) router.refresh();
     }}>{pending ? t("building") : t("generateLanguage")}</button>
-    {(error || response) && <p role="status">{t(`states.${response?.state ?? "unavailable"}`)}</p>}
+    {(error || response) && <p role="status">{t(error === "invalid" ? "invalid" : `states.${error ?? response?.state ?? "unavailable"}`)}</p>}
     <div className="museum-grid">
       {result.selection.map((object) => <ObjectCard key={object.id} object={object} />)}
     </div>

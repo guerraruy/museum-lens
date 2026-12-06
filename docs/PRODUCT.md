@@ -64,8 +64,8 @@ Access is public and anonymous. Conventional browsing and editorial exhibitions 
 | --- | --- |
 | Global AI budget | US$5.00 per month and US$0.50 per day |
 | Monthly alert | 80%, equivalent to US$4.00 |
-| AI questions | 10 per visitor per day |
-| Custom exhibitions | 3 per visitor per day |
+| AI-assisted discoveries, including paid embedding-only searches | 10 per visitor per UTC day |
+| Personalized exhibitions | 3 per visitor per UTC day |
 | Reuse of a valid cached result | No charge against the visitor's individual AI allowance |
 
 Launch scope excludes accounts, invitations, individual or Telegram-based approvals, persistent favorites, personal history, conversation memory, uploads, and a custom 3D renderer. The public budget covers museum operations. Collection preparation and paid evaluation have separate authorizations and spending caps. [Architecture and usage controls](ARCHITECTURE.md#5-usage-controls-and-privacy)

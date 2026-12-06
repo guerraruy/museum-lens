@@ -70,6 +70,22 @@ export default async function InstitutionalPage({ params }: PageProps<"/[locale]
         <h2>{t(`${section}.thirdTitle`)}</h2>
         <p>{t(`${section}.third`)}</p>
       </section>
+      {section === "privacy" && <>
+        <section className="credits">
+          <h2>{t("privacy.fourthTitle")}</h2>
+          <p>{t("privacy.fourth")}</p>
+          <div className="credit-links">
+            <Reference href="https://developers.openai.com/api/docs/guides/your-data">{t("privacy.providerLink")}</Reference>
+          </div>
+        </section>
+        <section className="credits">
+          <h2>{t("privacy.fifthTitle")}</h2>
+          <p>{t("privacy.fifth")}</p>
+          <div className="credit-links">
+            <Reference href="https://github.com/guerraruy/museum-lens">{t("privacy.contactLink")}</Reference>
+          </div>
+        </section>
+      </>}
     </article>
   );
 }

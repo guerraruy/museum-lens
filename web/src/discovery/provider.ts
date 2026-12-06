@@ -3,7 +3,7 @@ import type { ChatPromptTemplate } from "@langchain/core/prompts";
 import { OpenAIEmbeddings, ChatOpenAI } from "@langchain/openai";
 import { getEncoding } from "js-tiktoken";
 import { z } from "zod";
-import { dimensions, embeddingModel, generationModel, tokenLimits } from "./config";
+import { dimensions, embeddingModel, generationModel, tokenLimits, type DiscoveryConfig } from "./config";
 import { responseSchema } from "./contracts";
 import { groundingPrompt, type ScopedPassage } from "./grounding";
 import type { Receipt } from "./ledger";
@@ -32,16 +32,16 @@ export function queryFits(query: string) {
 function readReceipt(payload: unknown, embedding: boolean, requestId: string | null): Receipt {
   const result = responseReceipt.safeParse(payload);
   const data = result.data;
-  const providerId = data?.id ?? requestId ?? undefined;
+  const identity = { providerId: data?.id, requestId: requestId ?? undefined };
   const usage = data?.usage;
   if (embedding) {
-    return usage?.prompt_tokens === undefined ? { providerId } : { providerId, usage: { input: usage.prompt_tokens } };
+    return usage?.prompt_tokens === undefined ? identity : { ...identity, usage: { input: usage.prompt_tokens } };
   }
-  if (usage?.input_tokens === undefined || usage.output_tokens === undefined) return { providerId };
+  if (usage?.input_tokens === undefined || usage.output_tokens === undefined) return identity;
   const cachedInput = usage.input_tokens_details?.cached_tokens;
   const cacheWriteInput = usage.input_tokens_details?.cache_write_tokens;
-  if ((cachedInput ?? 0) + (cacheWriteInput ?? 0) > usage.input_tokens) return { providerId };
-  return { providerId, usage: { input: usage.input_tokens, output: usage.output_tokens, cachedInput, cacheWriteInput } };
+  if ((cachedInput ?? 0) + (cacheWriteInput ?? 0) > usage.input_tokens) return identity;
+  return { ...identity, usage: { input: usage.input_tokens, output: usage.output_tokens, cachedInput, cacheWriteInput } };
 }
 
 export function discoveryProvider(apiKey: string, transport: typeof fetch = fetch) {
@@ -131,3 +131,11 @@ export async function packGeneration(
 }
 
 export type DiscoveryProvider = ReturnType<typeof discoveryProvider>;
+
+export type DiscoveryOptions = {
+  config?: DiscoveryConfig;
+  provider?: DiscoveryProvider;
+  visitor?: string;
+  cacheAllowed?: boolean;
+  deadline?: number;
+};

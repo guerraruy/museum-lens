@@ -34,7 +34,7 @@ export function ExploreGallery({ initial, filters, introduction }: {
   const [draft, setDraft] = useState("");
   const [mode, setMode] = useState<"auto" | "catalog" | "cached">("auto");
   const [attempt, setAttempt] = useState(0);
-  const [response, setResponse] = useState<{ key: string; result: DiscoveryResult | null }>();
+  const [response, setResponse] = useState<{ key: string; result: DiscoveryResult | null; rateLimited?: boolean }>();
   const requestKey = JSON.stringify([locale, filterUrl, query, mode, attempt]);
   const searching = Boolean(query);
   const pending = searching && response?.key !== requestKey;
@@ -72,6 +72,10 @@ export function ExploreGallery({ initial, filters, introduction }: {
       body: JSON.stringify({ locale: requestLocale, filters: Object.fromEntries(params), query: term, mode: requestMode }),
       signal: controller.signal,
     }).then(async (reply) => {
+      if (reply.status === 429) {
+        if (!controller.signal.aborted) setResponse({ key: requestKey, result: null, rateLimited: true });
+        return;
+      }
       if (!reply.ok) throw new Error("Discovery request failed.");
       const result: DiscoveryResult = await reply.json();
       if (!controller.signal.aborted) setResponse({ key: requestKey, result });
@@ -198,7 +202,11 @@ export function ExploreGallery({ initial, filters, introduction }: {
               carryExhibitionTopic({ topic: query, filters: { category, museum, period, nature }, context: result.exhibitionContext });
             }}><Layers3 size={16} aria-hidden />{exhibitions("convert")}</Link>
           </div>}
-          {results === null && <p className="empty-gallery" role="status">{t("unavailable")}</p>}
+          {results === null && (response?.rateLimited ? <section className="discovery-status" role="status">
+            <h3>{discovery("states.rate_limited.title")}</h3>
+            <p>{discovery("states.rate_limited.body")}</p>
+            <Link className="text-link" href="/explore" onClick={() => search("")}>{discovery("browse")}</Link>
+          </section> : <p className="empty-gallery" role="status">{t("unavailable")}</p>)}
           {result && <DiscoveryDetails result={result} />}
           {result && (result.strategy === "semantic" || result.strategy === "grounded") && !result.state && (!result.answer || (result.answer.status === "answered" || result.answer.status === "partial")) && (
             <button type="button" className="text-link discovery-catalog-switch" onClick={() => switchMode("catalog")}>{discovery("useCatalog")}</button>
