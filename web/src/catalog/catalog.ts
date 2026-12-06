@@ -27,7 +27,22 @@ export function normalizeQuery(value: string) {
 }
 
 function mapObject(row: Omit<CatalogObject, "slug">): CatalogObject {
-  return { ...row, slug: objectSlug(row.id) };
+  return { ...row, slug: objectSlug(row.id), photo: hostedPhoto(row.photo) };
+}
+
+function hostedPhoto(photo: Photo): Photo {
+  const base = URL.parse(process.env.MUSEUMLENS_MEDIA_BASE_URL ?? "");
+  if (!base || base.protocol !== "https:" || base.username || base.password || base.search || base.hash) {
+    if (process.env.VERCEL && photo.compact.url.startsWith("/catalog-media/")) {
+      throw new Error("Set MUSEUMLENS_MEDIA_BASE_URL to the HTTPS public photo directory.");
+    }
+    return photo;
+  }
+  if (!base.pathname.endsWith("/")) base.pathname += "/";
+  const resolve = (variant: Photo["compact"]) => variant.url.startsWith("/catalog-media/")
+    ? { ...variant, url: new URL(variant.url.slice(1), base).href }
+    : variant;
+  return { ...photo, compact: resolve(photo.compact), large: resolve(photo.large) };
 }
 
 const photoSql = `jsonb_build_object(
@@ -72,7 +87,7 @@ export async function filteredObjectsById(release: string, locale: Locale, ids: 
   return objectsById(release, locale, rows.map(({ id }) => id));
 }
 
-export async function getHomeCollection(locale: Locale) {
+export const getHomeCollection = cache(async (locale: Locale) => {
   const release = await activeRelease();
   if (!release) return { featured: [], themes: [], total: 0 };
   const { rows: [home] } = await getPool().query<{
@@ -106,7 +121,7 @@ export async function getHomeCollection(locale: Locale) {
     return cover ? [{ id: cover.category, name: cover.categoryName, photo: cover.photo }] : [];
   });
   return { featured, themes, total: home.total };
-}
+});
 
 // Keep catalog and semantic filters identical, including institution families and date ranges.
 export function objectFacetSql(first: number) {
@@ -223,8 +238,17 @@ export const getObject = cache(async (locale: Locale, slug: string): Promise<Obj
      JOIN source_revisions s ON s.id = e.source_revision_id
      WHERE e.release_id = $1 AND e.record_id = $3 AND e.role = 'visual'`, [release, locale, id],
   );
-  return { ...object, ...details };
+  return { ...object, ...details, photos: details.photos.map(hostedPhoto) };
 });
+
+export async function publishedObjectSlugs() {
+  const release = await activeRelease();
+  if (!release) return [];
+  const { rows } = await getPool().query<{ record_id: string }>(
+    "SELECT record_id FROM release_entries WHERE release_id = $1 AND role = 'visual' ORDER BY record_id", [release],
+  );
+  return rows.map(({ record_id }) => objectSlug(record_id));
+}
 
 export async function getRelatedObjects(locale: Locale, object: CatalogObject) {
   const release = await activeRelease();

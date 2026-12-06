@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { randomBytes } from "node:crypto";
+import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { Client } from "pg";
 import { runner } from "node-pg-migrate";
@@ -31,6 +32,81 @@ async function loadFixture() {
     await client.connect();
     await client.query(fixture);
     console.log("Hubble fixture loaded.");
+  } finally {
+    await client.end();
+  }
+}
+
+async function configureNeonAccess() {
+  const connectionString = readDatabaseUrl("MIGRATION_DATABASE_URL");
+  const direct = new URL(connectionString);
+  assert.ok(/^ep-[a-z0-9-]+\..+\.neon\.tech$/u.test(direct.hostname)
+    && !direct.hostname.split(".")[0].endsWith("-pooler") && direct.pathname === "/museumlens"
+    && direct.searchParams.get("sslmode") === "verify-full",
+  "Use the direct Neon museumlens migration URL with sslmode=verify-full.");
+
+  const credentialFile = new URL("../../db/local/.env.production.roles", import.meta.url);
+  const roles = [
+    { role: "museumlens_reader", variable: "DATABASE_URL", pooled: true },
+    { role: "museumlens_importer", variable: "MUSEUMLENS_COLLECTION_DATABASE_URL", pooled: false },
+  ];
+  const lines = roles.map(({ role, variable, pooled }) => {
+    const url = new URL(direct);
+    url.username = role;
+    url.password = randomBytes(32).toString("hex");
+    if (pooled) url.hostname = url.hostname.replace(".", "-pooler.");
+    return `${variable}=${url.href}`;
+  });
+  try {
+    await writeFile(credentialFile, lines.join("\n") + "\n", { mode: 0o600, flag: "wx" });
+  } catch (error) {
+    if (error.code !== "EEXIST") throw error;
+  }
+  process.loadEnvFile(fileURLToPath(credentialFile));
+  const client = new Client({ connectionString, connectionTimeoutMillis: 5_000 });
+  try {
+    await client.connect();
+    await client.query("BEGIN");
+    for (const { role, variable, pooled } of roles) {
+      const url = new URL(readDatabaseUrl(variable));
+      const host = pooled ? direct.hostname.replace(".", "-pooler.") : direct.hostname;
+      assert.ok(url.username === role && /^[a-f0-9]{64}$/u.test(url.password)
+        && url.hostname === host && url.pathname === direct.pathname && url.port === direct.port
+        && url.searchParams.get("sslmode") === "verify-full", "Hosted role credential does not match the migration endpoint.");
+      const existing = await client.query("SELECT 1 FROM pg_roles WHERE rolname = $1", [role]);
+      if (!existing.rowCount) await client.query(`CREATE ROLE ${role} LOGIN PASSWORD '${url.password}'`);
+    }
+    await client.query(`
+      REVOKE CONNECT, TEMPORARY ON DATABASE museumlens FROM PUBLIC;
+      REVOKE CREATE ON SCHEMA public FROM PUBLIC;
+      GRANT CONNECT ON DATABASE museumlens TO museumlens_reader, museumlens_importer;
+      GRANT USAGE ON SCHEMA public TO museumlens_reader, museumlens_importer;
+      GRANT SELECT ON institutions, records, source_revisions, collection_releases, active_release,
+        categories, category_translations, release_entries, entry_categories, presentations,
+        record_terms, media_assets, media_variants, entry_media, media_alts, embeddings
+        TO museumlens_reader, museumlens_importer;
+      GRANT INSERT ON institutions, records, source_revisions, collection_releases, active_release,
+        categories, category_translations, release_entries, entry_categories, presentations,
+        record_terms, media_assets, media_variants, entry_media, media_alts, embeddings
+        TO museumlens_importer;
+      GRANT UPDATE (state) ON collection_releases TO museumlens_importer;
+      GRANT UPDATE (release_id) ON active_release TO museumlens_importer;
+      GRANT SELECT ON discovery_controls TO museumlens_reader;
+      GRANT SELECT, INSERT, UPDATE, DELETE ON discovery_runs, discovery_cache, discovery_allowances,
+        museum_request_limits TO museumlens_reader;
+      GRANT SELECT, INSERT, UPDATE ON discovery_attempts TO museumlens_reader;
+      GRANT SELECT, INSERT ON discovery_warnings TO museumlens_reader;
+    `);
+    for (const { role } of roles) {
+      const { rows: [privileges] } = await client.query(
+        `SELECT has_schema_privilege($1, 'museumlens_admin', 'USAGE') AS admin,
+                has_schema_privilege($1, 'public', 'CREATE') AS ddl,
+                pg_has_role($1, 'neon_superuser', 'MEMBER') AS elevated`, [role],
+      );
+      assert.ok(!privileges.admin && !privileges.ddl && !privileges.elevated, "Hosted role has elevated permissions.");
+    }
+    await client.query("COMMIT");
+    console.log("Neon runtime and collection access configured. Credentials are in db/local/.env.production.roles.");
   } finally {
     await client.end();
   }
@@ -90,10 +166,10 @@ async function checkDatabase() {
   }
 }
 
-const commands = { migrate, fixture: loadFixture, check: checkDatabase };
+const commands = { migrate, fixture: loadFixture, check: checkDatabase, access: configureNeonAccess };
 const command = process.argv[2];
 try {
-  assert.ok(Object.hasOwn(commands, command), "Choose migrate, fixture or check.");
+  assert.ok(Object.hasOwn(commands, command), "Choose migrate, fixture, check or access.");
   await commands[command]();
 } catch (error) {
   // Avoid logging a driver error or connection URL with server configuration.

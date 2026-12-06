@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { getObject, getRelatedObjects, reportCatalogError } from "@/catalog/catalog";
 import { natures } from "@/catalog/filters";
+import { pageMetadata } from "@/config/metadata";
 import { Link } from "@/i18n/navigation";
 import { setLocaleFromParams } from "@/i18n/set-locale";
 import { ObjectCard } from "@/ui/object-card";
@@ -15,7 +16,8 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/objects/
   const locale = await setLocaleFromParams(params);
   const { slug } = await params;
   const object = await getObject(locale, slug).catch(reportCatalogError);
-  return object ? { title: object.title, description: object.summary } : {};
+  return object ? pageMetadata(locale, `/objects/${slug}`, object.title, object.summary, object.photo)
+    : { robots: { index: false, follow: false } };
 }
 
 export default async function ObjectPage({ params }: PageProps<"/[locale]/objects/[slug]">) {

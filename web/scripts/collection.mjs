@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
+import { parseArgs } from "node:util";
 import { Client } from "pg";
 import { readDatabaseUrl } from "../src/config/database-url.ts";
 
@@ -13,19 +14,28 @@ const licenses = {
 };
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
-async function insert(client, table, row) {
+async function insertRows(client, table, rows) {
   // Table names and column names are supplied by the release format.
-  const columns = Object.keys(row);
   assert.match(table, /^[a-z_]+$/);
-  for (const column of columns) assert.match(column, /^[a-z][a-z_0-9]*$/);
-  const values = Object.values(row).map((value) =>
-    value !== null && typeof value === "object" ? JSON.stringify(value) : value,
-  );
-  const placeholders = values.map((_, index) => `$${index + 1}`);
-  await client.query(
-    `INSERT INTO ${table} (${columns.join(", ")}) VALUES (${placeholders.join(", ")}) ON CONFLICT DO NOTHING`,
-    values,
-  );
+  for (let offset = 0; offset < rows.length; offset += 200) {
+    const batch = rows.slice(offset, offset + 200);
+    const columns = [...new Set(batch.flatMap(Object.keys))];
+    for (const column of columns) assert.match(column, /^[a-z][a-z_0-9]*$/);
+    const values = [];
+    const tuples = batch.map((row) => {
+      const placeholders = columns.map((column) => {
+        if (!Object.hasOwn(row, column)) return "DEFAULT";
+        const value = row[column];
+        values.push(value !== null && typeof value === "object" ? JSON.stringify(value) : value);
+        return `$${values.length}`;
+      });
+      return `(${placeholders.join(", ")})`;
+    });
+    await client.query(
+      `INSERT INTO ${table} (${columns.join(", ")}) VALUES ${tuples.join(", ")} ON CONFLICT DO NOTHING`,
+      values,
+    );
+  }
 }
 
 async function candidate(path) {
@@ -44,42 +54,53 @@ async function importCandidate(client, release) {
     console.log(`Release ${release.id} already exists (${existing.rows[0].state}).`);
     return;
   }
-  await insert(client, "collection_releases", {
+  await insertRows(client, "collection_releases", [{
     id: release.id, manifest_hash: release.manifestHash, source_snapshots: release.snapshots,
     rules_version: release.rules_version, projection_version: release.projection_version,
     embedding_environment: release.embedding, state: "staging",
-  });
-  for (const institution of release.institutions) await insert(client, "institutions", institution);
-  for (const [id, translations] of Object.entries(release.categories)) {
-    await insert(client, "categories", { id });
-    for (const [locale, name] of Object.entries(translations)) {
-      await insert(client, "category_translations", { category_id: id, locale, name });
-    }
-  }
+  }]);
+  await insertRows(client, "institutions", release.institutions);
+  const categories = Object.entries(release.categories);
+  await insertRows(client, "categories", categories.map(([id]) => ({ id })));
+  await insertRows(client, "category_translations", categories.flatMap(([id, translations]) =>
+    Object.entries(translations).map(([locale, name]) => ({ category_id: id, locale, name })),
+  ));
   const { model, dimensions } = release.embedding;
-  for (const [textSha, vector] of Object.entries(release.vectors)) {
-    await insert(client, "embeddings", { model, dimensions, text_sha256: textSha, embedding: vector });
-  }
+  await insertRows(client, "embeddings", Object.entries(release.vectors).map(([textSha, vector]) =>
+    ({ model, dimensions, text_sha256: textSha, embedding: vector }),
+  ));
+  const records = [];
+  const revisions = [];
+  const entries = [];
+  const entryCategories = [];
+  const presentations = [];
+  const terms = [];
+  const assets = [];
+  const variants = [];
+  const entryMedia = [];
+  const alts = [];
   for (const item of release.records) {
     const link = { release_id: release.id, record_id: item.record.id };
-    await insert(client, "records", item.record);
-    await insert(client, "source_revisions", item.revision);
-    await insert(client, "release_entries", { ...item.entry, ...link });
-    for (const category of item.categories) {
-      await insert(client, "entry_categories", { ...link, category_id: category });
-    }
-    for (const presentation of item.presentations) await insert(client, "presentations", { ...presentation, ...link });
-    for (const term of item.terms) await insert(client, "record_terms", { ...term, ...link });
+    records.push(item.record);
+    revisions.push(item.revision);
+    entries.push({ ...item.entry, ...link });
+    entryCategories.push(...item.categories.map((category_id) => ({ ...link, category_id })));
+    presentations.push(...item.presentations.map((presentation) => ({ ...presentation, ...link })));
+    terms.push(...item.terms.map((term) => ({ ...term, ...link })));
     for (const media of item.media) {
-      await insert(client, "media_assets", media.asset);
-      for (const { sha256: _checksum, ...variant } of media.variants) {
-        keyForVariant(variant, _checksum);
-        await insert(client, "media_variants", variant);
+      assets.push(media.asset);
+      for (const { sha256, ...variant } of media.variants) {
+        keyForVariant(variant, sha256);
+        variants.push(variant);
       }
-      await insert(client, "entry_media", { ...media.link, ...link });
-      for (const alt of media.alts) await insert(client, "media_alts", { ...alt, ...link });
+      entryMedia.push({ ...media.link, ...link });
+      alts.push(...media.alts.map((alt) => ({ ...alt, ...link })));
     }
   }
+  for (const [table, rows] of Object.entries({
+    records, source_revisions: revisions, release_entries: entries, entry_categories: entryCategories,
+    presentations, record_terms: terms, media_assets: assets, media_variants: variants, entry_media: entryMedia, media_alts: alts,
+  })) await insertRows(client, table, rows);
   console.log(`Imported ${release.id} as a staging release.`);
 }
 
@@ -225,13 +246,25 @@ async function inspect(client) {
 }
 
 const commands = { import: importCandidate, validate: validateRelease, activate, inspect };
-const [command, manifestPath] = process.argv.slice(2);
+const { values, positionals: [command, manifestPath, extra] } = parseArgs({
+  allowPositionals: true,
+  options: { neon: { type: "boolean" } },
+});
 let client;
 try {
-  assert.ok(Object.hasOwn(commands, command), "Choose import, validate, activate or inspect.");
-  const connectionString = readDatabaseUrl("MIGRATION_DATABASE_URL");
-  assert.ok(["127.0.0.1", "localhost", "[::1]"].includes(new URL(connectionString).hostname),
-    "Collection commands require a local database.");
+  assert.ok(Object.hasOwn(commands, command) && !extra, "Choose import, validate, activate or inspect.");
+  const connectionString = readDatabaseUrl(values.neon ? "MUSEUMLENS_COLLECTION_DATABASE_URL" : "MIGRATION_DATABASE_URL");
+  const target = new URL(connectionString);
+  if (values.neon) {
+    assert.ok(/^ep-[a-z0-9-]+\..+\.neon\.tech$/u.test(target.hostname)
+      && !target.hostname.split(".")[0].endsWith("-pooler") && target.pathname === "/museumlens"
+      && target.searchParams.get("sslmode") === "verify-full",
+    "Hosted collection commands require a direct Neon museumlens connection with sslmode=verify-full.");
+    assert.ok(command === "inspect" || manifestPath, "Provide an explicit reviewed candidate manifest for Neon.");
+  } else {
+    assert.ok(["127.0.0.1", "localhost", "[::1]"].includes(target.hostname),
+      "Collection commands require a local database unless --neon is provided.");
+  }
   const release = command === "inspect" ? null : await candidate(manifestPath);
   client = new Client({ connectionString, connectionTimeoutMillis: 5_000 });
   await client.connect();

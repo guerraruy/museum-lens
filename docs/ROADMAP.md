@@ -118,6 +118,8 @@ The person-day ranges estimate implementation, focused review, and expected adju
 
 ## M7 — Deployment
 
+**Status.** In preparation. The Frankfurt Neon Free database project and separate media pilot project exist. The production-oriented build and local reconstruction of the exact launch release passed. Hosted import, media qualification, and protected Vercel evaluation are pending. The public domain and production AI remain behind the owner approval gate. [Production runbook](PRODUCTION.md)
+
 **Goal and dependencies.** Publish the approved collection release at `museumlens.ruyguerra.dev` with verifiable AI operation. It depends on M5, M6, and authorized infrastructure access.
 
 **Deliverables and tasks.** Confirm Vercel Hobby eligibility, Neon Free quotas, and the chosen image hosting environment. Connect GitHub, GitHub Actions, and Vercel, prepare isolated environments, control production migration, and set up DNS and TLS. Configure the PostgreSQL pool for the serverless runtime and verify reuse under moderate concurrency. Verify the trusted network header on direct requests, regional billing and provider limits, and delivery of the recorded 80% alert through the existing operational channel. Configure localized metadata, the sitemap, `hreflang`, canonical URLs, and exclusion of searches and temporary tours. Document publication, rollback, AI shutdown, reconciliation, and response to quota exhaustion. Run smoke tests in preview and production. Enable AI after successful production checks and the applicable authorization.

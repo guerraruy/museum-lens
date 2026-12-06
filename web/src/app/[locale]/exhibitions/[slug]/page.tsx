@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { reportCatalogError } from "@/catalog/catalog";
+import { pageMetadata } from "@/config/metadata";
 import { editorialExhibitions } from "@/exhibitions/editorial";
 import { setLocaleFromParams } from "@/i18n/set-locale";
 import { ExhibitionVisit } from "@/ui/exhibition-visit";
@@ -12,7 +13,8 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/exhibiti
   const locale = await setLocaleFromParams(params);
   const { slug } = await params;
   const exhibition = (await shows(locale).catch(reportCatalogError))?.find((show) => show.slug === slug);
-  return exhibition ? { title: exhibition.tour.title, description: exhibition.tour.introduction.text } : {};
+  return exhibition ? pageMetadata(locale, `/exhibitions/${slug}`, exhibition.tour.title,
+    exhibition.tour.introduction.text, exhibition.cover.photo) : {};
 }
 
 export default async function EditorialExhibition({ params }: PageProps<"/[locale]/exhibitions/[slug]">) {

@@ -1,6 +1,7 @@
 import { BookOpen } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { activeRelease, objectsById, reportCatalogError } from "@/catalog/catalog";
+import { pageMetadata } from "@/config/metadata";
 import { editorialExhibitions } from "@/exhibitions/editorial";
 import { setLocaleFromParams } from "@/i18n/set-locale";
 import { ExhibitionBuilder, ExhibitionCatalog } from "@/ui/exhibition-builder";
@@ -18,7 +19,7 @@ const artworkIds = [
 export async function generateMetadata({ params }: PageProps<"/[locale]/exhibitions">) {
   const locale = await setLocaleFromParams(params);
   const t = await getTranslations({ locale, namespace: "Exhibitions" });
-  return { title: t("title"), description: t("intro") };
+  return pageMetadata(locale, "/exhibitions", t("title"), t("intro"));
 }
 
 export default async function ExhibitionsPage({ params }: PageProps<"/[locale]/exhibitions">) {

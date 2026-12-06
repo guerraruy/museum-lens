@@ -1,13 +1,14 @@
 import { ExternalLink } from "@/ui/external-link";
 import { ArrowUpRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
+import { pageMetadata } from "@/config/metadata";
 import { Link } from "@/i18n/navigation";
 import { setLocaleFromParams } from "@/i18n/set-locale";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/about">) {
   const locale = await setLocaleFromParams(params);
-  const t = await getTranslations({ locale, namespace: "Site" });
-  return { title: t("about") };
+  const t = await getTranslations({ locale, namespace: "About" });
+  return pageMetadata(locale, "/about", t("title"), t("intro"));
 }
 
 export default async function AboutPage({ params }: PageProps<"/[locale]/about">) {

@@ -16,10 +16,12 @@ export function requestSite(request: Request) {
   const internal = new URL(request.url);
   const host = request.headers.get("host") ?? internal.host;
   const origin = request.headers.get("origin");
-  const site = URL.parse(`${internal.protocol}//${host}`);
+  const vercel = process.env.VERCEL === "1";
+  const site = URL.parse(`${vercel ? "https:" : internal.protocol}//${host}`);
   if (!site || site.host !== host || site.origin !== origin || site.href !== site.origin + "/") return;
-  const local = !process.env.VERCEL && loopback.has(site.hostname) && loopback.has(internal.hostname);
-  if (!local && (publicOrigin() ?? internal.origin) !== site.origin) return;
+  const local = !vercel && loopback.has(site.hostname) && loopback.has(internal.hostname);
+  const allowed = vercel ? publicOrigin() ?? (process.env.VERCEL_URL && `https://${process.env.VERCEL_URL}`) : internal.origin;
+  if (!local && allowed !== site.origin) return;
   return { local, secure: !local || site.protocol === "https:" };
 }
 

@@ -10,6 +10,8 @@ The prototype and research use commit `0b644843bd84275597e4cafc6fc2b5774b5a0681`
 
 **Approved.** Create the application in `web/` and preserve `prototype/` and `research/`. Local commands, the build, and the Vercel Root Directory use `web/`. This isolation prevents Next.js from automatically loading the root `.env.local` used for offline research. The runtime infrastructure consists of one application, one database, and public image delivery. `scripts/collection/` coordinates offline work and reuses functions from `research/`. `db/migrations/` holds SQL migrations, and `db/` holds small, licensed fixtures.
 
+**M7 preparation.** Separate Neon Free projects in Frankfurt hold the PostgreSQL 17 target and the Object Storage pilot. The Vercel configuration pins the function region to Frankfurt. The importer can stage the reviewed manifest over a direct TLS connection with a collection-only role, and runtime uses the pooled reader. Media variants retain the same keys and resolve against an HTTPS base URL in hosted deployments. Publication metadata depends on the configured production origin. Hosted evaluation, media selection, and public cutover are pending. [Production runbook](PRODUCTION.md)
+
 | Area | Responsibility and boundary |
 | --- | --- |
 | `web/src/app`, `ui`, `i18n` | Routes, components, messages, and accessibility. Route Handlers validate input and map states to the UI. Server Components query services directly. |

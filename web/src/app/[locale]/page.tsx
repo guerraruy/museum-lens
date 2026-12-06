@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowRight, Atom, Binoculars, BookOpen, Calculator, Compass, HeartPulse, Plane, Radio, Zap } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { getHomeCollection, reportCatalogError } from "@/catalog/catalog";
+import { pageMetadata } from "@/config/metadata";
 import { Link } from "@/i18n/navigation";
 import { setLocaleFromParams } from "@/i18n/set-locale";
 import { CatalogPhoto } from "@/ui/catalog-photo";
@@ -9,6 +10,14 @@ import { RandomObject } from "@/ui/random-object";
 import { ObjectCard, objectHref } from "@/ui/object-card";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({ params }: PageProps<"/[locale]">) {
+  const locale = await setLocaleFromParams(params);
+  const [t, collection] = await Promise.all([
+    getTranslations({ locale, namespace: "Home" }), getHomeCollection(locale).catch(reportCatalogError),
+  ]);
+  return pageMetadata(locale, "", "MuseumLens AI", t("intro"), collection?.featured[0]?.photo);
+}
 
 const themeIcons = {
   space: Binoculars, physics: Atom, medicine: HeartPulse, communication: Radio,

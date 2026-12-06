@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { pageMetadata } from "@/config/metadata";
 import { Link } from "@/i18n/navigation";
 import { setLocaleFromParams } from "@/i18n/set-locale";
 import { ExternalLink } from "@/ui/external-link";
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/[info]">
   const locale = await setLocaleFromParams(params);
   const section = sectionKey((await params).info);
   const t = await getTranslations({ locale, namespace: "Institutional" });
-  return { title: t(`${section}.title`) };
+  return pageMetadata(locale, `/${section}`, t(`${section}.title`), t(`${section}.intro`));
 }
 
 function Reference({ href, children }: { href: string; children: string }) {
@@ -32,6 +33,7 @@ export default async function InstitutionalPage({ params }: PageProps<"/[locale]
   await setLocaleFromParams(params);
   const section = sectionKey((await params).info);
   const [t, site] = await Promise.all([getTranslations("Institutional"), getTranslations("Site")]);
+  const mediaHost = URL.parse(process.env.MUSEUMLENS_MEDIA_BASE_URL ?? "")?.hostname;
 
   return (
     <article className="wrap content-section">
@@ -71,6 +73,12 @@ export default async function InstitutionalPage({ params }: PageProps<"/[locale]
         <p>{t(`${section}.third`)}</p>
       </section>
       {section === "privacy" && <>
+        {process.env.VERCEL === "1" && <section className="credits">
+          <h2>{t("privacy.hostingTitle")}</h2>
+          <p>{t("privacy.hosting")}</p>
+          {mediaHost?.endsWith(".neon.tech") && <p>{t("privacy.media", { provider: "Neon" })}</p>}
+          {mediaHost?.endsWith(".pages.dev") && <p>{t("privacy.media", { provider: "Cloudflare Pages" })}</p>}
+        </section>}
         <section className="credits">
           <h2>{t("privacy.fourthTitle")}</h2>
           <p>{t("privacy.fourth")}</p>

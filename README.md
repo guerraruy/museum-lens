@@ -1,12 +1,14 @@
 # MuseumLens AI
 
-An independent digital museum of the history of science, technology, and inventions. The local museum has an illustrated gallery and object details in English, Italian, and Brazilian Portuguese, with objects from Smithsonian Open Access and the Deutsches Museum.
+An independent digital museum of the history of science, technology, and inventions. Explore objects from Smithsonian Open Access and the Deutsches Museum through an illustrated gallery and editorial tours in English, Italian, and Brazilian Portuguese. MuseumLens uses Next.js, TypeScript, PostgreSQL, pgvector, and LangChain for source-grounded discovery and personalized exhibitions.
+
+The validated launch collection has 4,984 illustrated objects and 503 complementary sources. Public deployment is in preparation. [Production runbook](docs/PRODUCTION.md)
 
 ## Running locally
 
 Use Node.js 24 LTS (see `.nvmrc`), npm, and Docker with Docker Compose v2 running. The visitor catalog reads from the active release in PostgreSQL.
 
-To try the development release with 1,974 illustrated objects and 452 complementary sources with the local preparation caches, follow the [local collection instructions](docs/COLLECTION.md). For a clean checkout with only the Hubble fixture, run these commands from the repository root.
+Use the [local collection instructions](docs/COLLECTION.md#m6-local-launch-release) to try the launch release with existing local artifacts. For a clean checkout with the Hubble fixture, run these commands from the repository root.
 
 ```sh
 cd web
