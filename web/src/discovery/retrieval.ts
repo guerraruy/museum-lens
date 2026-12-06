@@ -7,6 +7,7 @@ import type { Filters } from "@/catalog/filters";
 import { getPool } from "@/data/pool";
 import type { Locale } from "@/i18n/routing";
 import { dimensions, embeddingModel } from "./config";
+import type { ExecutionRecord, Metrics } from "./contracts";
 
 type Role = "visual" | "evidence_only";
 export type SourceSection = { field: string; note: number; paragraph: number; text: string };
@@ -41,6 +42,23 @@ type RetrievalInput = {
 };
 const sharedJoins = `FROM release_entries e JOIN records r ON r.id = e.record_id
   JOIN institutions i ON i.id = r.institution_id JOIN source_revisions s ON s.id = e.source_revision_id`;
+
+export async function executionRecords(release: string, locale: Locale, metrics: Metrics) {
+  const ids = [...new Set([
+    ...(metrics.catalogIds ?? []),
+    ...[metrics.visual, metrics.evidence, metrics.cited].flatMap((records) => records?.map(({ recordId }) => recordId) ?? []),
+  ])];
+  if (!ids.length) return;
+  const { rows } = await getPool().query<ExecutionRecord & { recordId: string }>(
+    `SELECT e.record_id AS "recordId", p.title AS "localizedTitle",
+       s.original_fields->'projection'->>'title' AS "originalTitle",
+       s.original_language AS "originalLanguage", i.official_name AS institution
+     ${sharedJoins}
+     LEFT JOIN presentations p ON p.release_id = e.release_id AND p.record_id = e.record_id AND p.locale = $2
+     WHERE e.release_id = $1 AND e.record_id = ANY($3::text[])`, [release, locale, ids],
+  );
+  return Object.fromEntries(rows.map(({ recordId, ...record }) => [recordId, record]));
+}
 
 export async function anchorsForQuery(release: string, locale: Locale, filters: Filters, query: string) {
   const { rows } = await getPool().query<{ recordId: string; term: string; identifier: boolean }>(

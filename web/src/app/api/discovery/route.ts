@@ -3,6 +3,7 @@ import { z } from "zod";
 import { reportCatalogError } from "@/catalog/catalog";
 import { filterSchema, queryLimit } from "@/catalog/filters";
 import { loopback } from "@/discovery/config";
+import { executionRecords } from "@/discovery/retrieval";
 import { discover } from "@/discovery/service";
 import { routing } from "@/i18n/routing";
 
@@ -29,5 +30,10 @@ export async function POST(request: Request) {
   const localRequest = site && loopback.has(site.hostname) && loopback.has(internalUrl.hostname);
   const result = await discover(locale, filters, query, localRequest ? mode : "catalog").catch(reportCatalogError);
   if (!result) return NextResponse.json({ error: "catalog_unavailable" }, { status: 503, headers });
+  const { release, historical, current } = result.technical;
+  if (release) {
+    result.technical.records = await executionRecords(release, locale, historical?.metrics ?? current)
+      .catch(reportCatalogError) ?? undefined;
+  }
   return NextResponse.json(result, { headers });
 }

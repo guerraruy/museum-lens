@@ -49,6 +49,13 @@ export type Metrics = {
   validation?: "passed" | "claims_omitted" | "rejected";
 };
 
+export type ExecutionRecord = {
+  localizedTitle: string | null;
+  originalTitle: string | null;
+  originalLanguage: "en" | "de";
+  institution: string;
+};
+
 export type DiscoveryResult = {
   gallery: GalleryResults;
   strategy: Strategy;
@@ -60,6 +67,7 @@ export type DiscoveryResult = {
     cache?: "hit" | "miss";
     current: Metrics;
     historical?: { createdAt: string; metrics: Metrics };
+    records?: Record<string, ExecutionRecord>;
   };
 };
 

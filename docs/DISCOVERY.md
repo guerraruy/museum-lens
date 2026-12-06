@@ -113,7 +113,7 @@ Luna reported 3,309 cached input tokens and 20,208 cache write tokens within its
 
 ## Owner acceptance corrections
 
-M3 passed the initial technical live pilot. Owner acceptance remains pending review of the corrected experience.
+M3 passed the initial technical live pilot. The owner accepted the corrected discovery results, grounded explanations, citations, and gallery behavior. The owner confirmed that gallery images load during normal browsing and that the blank areas in full-page screenshots were capture artifacts.
 
 The owner queries reached the existing semantic retrieval correctly. The cached traces for all three empty galleries contained relevant illustrated candidates. The answer model selected the galleries, so an empty selection erased the visual results even when PostgreSQL had retrieved useful objects. The grounding context also held only one to three source passages for these broad questions. For communication before radio, Luna saw only a Marconi passage despite the retrieval finding wired telegraphs and relay evidence. For timekeeping, earlier context omitted the atomic clock evidence and several useful mechanisms. The optics comparison was supported by a contextual passage in the record for an IBM scanning tunneling microscope replica, which the first answer did not use. These rejections were returned as insufficient evidence and passed structural validation.
 
@@ -143,3 +143,11 @@ Focused validation passed the production build and type check, lint, and the aff
 | **Remaining from the US$0.10 ceiling** | **0.089944935** |
 
 The cumulative total covers 73 provider attempts, with zero unsettled reservations.
+
+## Final M3 approval
+
+The owner approved the redesigned technical panel in both light and dark themes. It opens on demand and shows the search strategy, reported models and tokens, the executed pipeline with per-stage timing bars, and structural reference checks. Expandable record lists use local catalog titles and show retrieval rank, cosine similarity, and citation status. A cached result separates the current lookup from the original execution. Structural reference checks preserve traceability. Factual review requires reading the cited passages.
+
+Explore shows synchronized page controls above and below multi-page galleries. Both show the current page and page count. Their links preserve the locale and filters in the URL, keep the current search, and return the visitor to the upper controls at the start of the gallery.
+
+M3 is fully approved for local development. At final approval, the development ledger had settled US$0.011299620 across 81 provider attempts, with zero unsettled reservations and US$0.088700380 remaining. Pagination verification used catalog results without paid requests.

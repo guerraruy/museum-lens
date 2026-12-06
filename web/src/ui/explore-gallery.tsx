@@ -2,17 +2,19 @@
 
 import { ArrowLeft, ArrowRight, Search, SlidersHorizontal } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { facets, filterPath, filterSchema, museums, natures, periods, subjects, type Filters } from "@/catalog/filters";
 import type { DiscoveryResult } from "@/discovery/contracts";
 import type { GalleryResults } from "@/catalog/types";
 import { getPathname, Link, usePathname, useRouter } from "@/i18n/navigation";
 import { CatalogSearch, rememberCatalogQuery, takeCatalogQuery } from "./catalog-search";
-import { DiscoveryDetails, DiscoveryNotes } from "./discovery-notes";
+import { DiscoveryDetails } from "./discovery-details";
+import { DiscoveryNotes } from "./discovery-notes";
 import { ObjectCard } from "./object-card";
 import { RandomObject } from "./random-object";
 
 const choices = { category: subjects, museum: museums, period: periods, nature: natures };
+const galleryStartId = "gallery-start";
 
 export function ExploreGallery({ initial, filters, introduction }: {
   initial: GalleryResults | null; filters: Filters; introduction: { title: string; text: string };
@@ -21,6 +23,8 @@ export function ExploreGallery({ initial, filters, introduction }: {
   const discovery = useTranslations("Discovery");
   const locale = useLocale();
   const router = useRouter();
+  const galleryStart = useRef<HTMLDivElement>(null);
+  const requestedPage = useRef<number | null>(null);
   const pathname = usePathname();
   const filterUrl = filterPath(filters);
   const [query, setQuery] = useState("");
@@ -33,6 +37,14 @@ export function ExploreGallery({ initial, filters, introduction }: {
   const pending = searching && response?.key !== requestKey;
   const result = pending ? undefined : searching ? response?.result : undefined;
   const results = searching ? (result ? result.gallery : result) : initial;
+
+  // Search results can arrive after the new page URL is committed.
+  useLayoutEffect(() => {
+    if (!results || requestedPage.current !== filters.page) return;
+    requestedPage.current = null;
+    galleryStart.current?.scrollIntoView();
+    galleryStart.current?.focus({ preventScroll: true });
+  }, [filters.page, results]);
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
@@ -82,7 +94,26 @@ export function ExploreGallery({ initial, filters, introduction }: {
 
   const filtering = facets.some((facet) => filters[facet]);
   const pages = results ? Math.ceil(results.total / results.pageSize) : 0;
-  const pagination = (page: number) => filterPath({ ...filters, page }) + "#results";
+  const pageHref = (page: number) => `${filterPath({ ...filters, page })}#${galleryStartId}`;
+
+  function requestPage(page: number) {
+    requestedPage.current = page;
+  }
+
+  function pageControls(position: "top" | "bottom") {
+    if (pages <= 1 || filters.page > pages) return null;
+    return (
+      <nav className={`gallery-pagination gallery-pagination-${position}`} aria-label={t(position === "top" ? "paginationTop" : "pagination")}>
+        {filters.page > 1 && <Link className="museum-button" href={pageHref(filters.page - 1)} scroll={false} onNavigate={() => requestPage(filters.page - 1)}>
+          <ArrowLeft size={16} aria-hidden />{t("previous")}
+        </Link>}
+        <span className="object-meta">{t("page", { page: filters.page, pages })}</span>
+        {filters.page < pages && <Link className="museum-button" href={pageHref(filters.page + 1)} scroll={false} onNavigate={() => requestPage(filters.page + 1)}>
+          {t("next")}<ArrowRight size={16} aria-hidden />
+        </Link>}
+      </nav>
+    );
+  }
 
   return (
     <>
@@ -144,6 +175,7 @@ export function ExploreGallery({ initial, filters, introduction }: {
           {result && (result.strategy === "semantic" || result.strategy === "grounded") && !result.state && (!result.answer || (result.answer.status === "answered" || result.answer.status === "partial")) && (
             <button type="button" className="text-link discovery-catalog-switch" onClick={() => switchMode("catalog")}>{discovery("useCatalog")}</button>
           )}
+          <div id={galleryStartId} ref={galleryStart} tabIndex={-1}>{pageControls("top")}</div>
           {results && (results.objects.length ? (
             <div className="museum-grid">
               {results.objects.map((object, index) => <ObjectCard key={object.id} object={object} priority={index < 3} eager={searching} />)}
@@ -153,16 +185,10 @@ export function ExploreGallery({ initial, filters, introduction }: {
               <Search size={25} aria-hidden />
               <h3>{results.total ? t("pageMissing") : t("noMatches")}</h3>
               {!results.total && <p>{t("emptyHelp")}</p>}
-              {filters.page > 1 && <Link className="text-link" href={pagination(1)}>{t("firstPage")}</Link>}
+              {filters.page > 1 && <Link className="text-link" href={pageHref(1)} scroll={false} onNavigate={() => requestPage(1)}>{t("firstPage")}</Link>}
             </div>
           ))}
-          {pages > 1 && filters.page <= pages && (
-            <nav className="gallery-pagination" aria-label={t("pagination")}>
-              {filters.page > 1 && <Link className="museum-button" href={pagination(filters.page - 1)}><ArrowLeft size={16} aria-hidden />{t("previous")}</Link>}
-              <span className="object-meta">{t("page", { page: filters.page, pages })}</span>
-              {filters.page < pages && <Link className="museum-button" href={pagination(filters.page + 1)}>{t("next")}<ArrowRight size={16} aria-hidden /></Link>}
-            </nav>
-          )}
+          {pageControls("bottom")}
         </section>
       </div>
     </>
